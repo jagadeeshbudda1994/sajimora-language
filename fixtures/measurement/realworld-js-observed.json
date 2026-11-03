@@ -1,0 +1,243 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "FRONTEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:realworld-react",
+    "serviceId": "realworld-react",
+    "apiVersion": null,
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "profile": {
+    "toolVersion": "0.1.0",
+    "clientProfile": "STATIC_FETCH_V1",
+    "configFingerprint": "native-ts-fast"
+  },
+  "completeness": {
+    "complete": false,
+    "unresolvedEndpoints": [],
+    "blockers": [
+      {
+        "code": "TS_NO_CLIENT_CALL_RECOGNIZED",
+        "message": "38 source file(s) were read under src and none produced a client contract this extractor can publish, so this artifact carries no consumer expectations and must not be read as a client that makes none",
+        "file": "src"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 55; facts from this file may be incomplete",
+        "file": "src/components/App.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 21; facts from this file may be incomplete",
+        "file": "src/components/Article/ArticleActions.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 8; facts from this file may be incomplete",
+        "file": "src/components/Article/ArticleMeta.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 10; facts from this file may be incomplete",
+        "file": "src/components/Article/Comment.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 1; facts from this file may be incomplete",
+        "file": "src/components/Article/CommentContainer.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 1; facts from this file may be incomplete",
+        "file": "src/components/Article/CommentInput.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 1; facts from this file may be incomplete",
+        "file": "src/components/Article/CommentList.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 19; facts from this file may be incomplete",
+        "file": "src/components/Article/DeleteButton.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 42; facts from this file may be incomplete",
+        "file": "src/components/Article/index.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 8; facts from this file may be incomplete",
+        "file": "src/components/ArticleList.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 37; facts from this file may be incomplete",
+        "file": "src/components/ArticlePreview.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 1; facts from this file may be incomplete",
+        "file": "src/components/Editor.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 7; facts from this file may be incomplete",
+        "file": "src/components/Header.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 8; facts from this file may be incomplete",
+        "file": "src/components/Home/Banner.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 1; facts from this file may be incomplete",
+        "file": "src/components/Home/MainView.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 8; facts from this file may be incomplete",
+        "file": "src/components/Home/Tags.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 46; facts from this file may be incomplete",
+        "file": "src/components/Home/index.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 8; facts from this file may be incomplete",
+        "file": "src/components/ListErrors.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 1; facts from this file may be incomplete",
+        "file": "src/components/ListPagination.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 1; facts from this file may be incomplete",
+        "file": "src/components/Login.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 16; facts from this file may be incomplete",
+        "file": "src/components/Profile.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 32; facts from this file may be incomplete",
+        "file": "src/components/ProfileFavorites.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 1; facts from this file may be incomplete",
+        "file": "src/components/Register.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 65; facts from this file may be incomplete",
+        "file": "src/components/Settings.js"
+      },
+      {
+        "code": "TS_PARSE_ERROR",
+        "message": "Tree-sitter reported a syntax error near line 12; facts from this file may be incomplete",
+        "file": "src/index.js"
+      }
+    ]
+  },
+  "integrity": {
+    "sha256": "97bfcdb64570d2c4894f16a7fa00b51df7d575acb95965f4652546d819189f7a"
+  },
+  "payload": {
+    "clientContracts": [],
+    "type_pool": {
+      "ts:src/components/App.js#App": {
+        "kind": "UNKNOWN",
+        "reason": "`App` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/App.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Article/index.js#Article": {
+        "kind": "UNKNOWN",
+        "reason": "`Article` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Article/index.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Header.js#Header": {
+        "kind": "UNKNOWN",
+        "reason": "`Header` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Header.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Home/index.js#Home": {
+        "kind": "UNKNOWN",
+        "reason": "`Home` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Home/index.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/ListErrors.js#ListErrors": {
+        "kind": "UNKNOWN",
+        "reason": "`ListErrors` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/ListErrors.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Profile.js#Profile": {
+        "kind": "UNKNOWN",
+        "reason": "`Profile` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Profile.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/ProfileFavorites.js#ProfileFavorites": {
+        "kind": "UNKNOWN",
+        "reason": "`ProfileFavorites` extends `Profile`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/ProfileFavorites.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Settings.js#Settings": {
+        "kind": "UNKNOWN",
+        "reason": "`Settings` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Settings.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Settings.js#SettingsForm": {
+        "kind": "UNKNOWN",
+        "reason": "`SettingsForm` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Settings.js",
+          "line": 0
+        }
+      }
+    },
+    "path_pool": []
+  }
+}

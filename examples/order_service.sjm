@@ -1,0 +1,36 @@
+# -------------------------------------------------------------------------
+# Sajimora Language (.sjm) - Order Service (Consumer Example)
+# -------------------------------------------------------------------------
+
+define choices for OrderStatus:
+    Pending, Paid, Shipped, Cancelled
+
+define schema Order version 1:
+    id is UUID
+    user_id is UUID
+    total_amount is Float
+    status is OrderStatus, default Pending
+    created_at is Timestamp
+
+define error OrderError:
+    NotFound(message is Text) with status 404
+    PaymentRequired(message is Text) with status 402
+
+define service OrderService using database as db (read, write), mailer as mail (send):
+
+    # Route 1: Create Order
+    to create order from POST "/api/orders" with body as Order -> returns Order or OrderError:
+        save body into db.orders as saved_order
+
+        run concurrently:
+            send order_confirmation via mail to saved_order.user_id
+
+        return saved_order
+
+    # Route 2: Get Order by ID
+    to get order from GET "/api/orders/{id: UUID}" -> returns Order or OrderError:
+        find record in db.orders where id is id into found_order
+            otherwise fail with OrderError.NotFound("Order not found")
+
+        return found_order
+

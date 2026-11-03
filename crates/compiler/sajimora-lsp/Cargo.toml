@@ -1,0 +1,19 @@
+[package]
+name = "sajimora-lsp"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+sajimora-syntax.workspace = true
+sajimora-parser.workspace = true
+sajimora-hir.workspace = true
+sajimora-types.workspace = true
+sajimora-contract.workspace = true
+sajimora-ai.workspace = true
+rowan.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+

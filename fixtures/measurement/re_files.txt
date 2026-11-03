@@ -1,0 +1,16 @@
+application/src/main/java/org/thingsboard/server/controller/RuleEngineController.java
+application/src/main/java/org/thingsboard/server/controller/DeviceController.java
+application/src/main/java/org/thingsboard/server/controller/EdgeController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/chirpstack/ChirpStackIntegrationController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/http/HttpIntegrationController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/kpn/KpnIntegrationController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/loriot/LoriotIntegrationController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/oc/OceanConnectIntegrationController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/particle/ParticleIntegrationController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/sigfox/SigFoxIntegrationController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/thingpark/ThingParkIntegrationController.java
+common/integration/http-integrations/src/main/java/org/thingsboard/integration/http/controller/tmobile/TMobileIotCdpIntegrationController.java
+common/transport/http/src/main/java/org/thingsboard/server/transport/http/DeviceApiController.java
+application/src/main/java/org/thingsboard/server/controller/RpcV1Controller.java
+application/src/main/java/org/thingsboard/server/controller/RpcV2Controller.java
+application/src/main/java/org/thingsboard/server/controller/TelemetryController.java

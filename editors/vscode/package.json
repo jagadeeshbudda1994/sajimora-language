@@ -1,0 +1,41 @@
+{
+  "name": "sajimora",
+  "displayName": "Sajimora Language Support",
+  "description": "Declarative syntax highlighting and language configuration for Sajimora (.sjm) contract-first systems language",
+  "version": "0.5.0",
+  "publisher": "sajimora",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "sajimora",
+    "sjm",
+    "contracts",
+    "systems"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "sajimora",
+        "aliases": [
+          "Sajimora",
+          "sjm"
+        ],
+        "extensions": [
+          ".sjm"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sajimora",
+        "scopeName": "source.sjm",
+        "path": "./syntaxes/sajimora.tmLanguage.json"
+      }
+    ]
+  }
+}

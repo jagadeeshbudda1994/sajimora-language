@@ -1,0 +1,212 @@
+{
+  "artifacts": [
+    {
+      "file": "shape-lane-grocery-fe-before.json",
+      "kind": "FRONTEND_CONTRACT",
+      "serviceId": "frontend-service",
+      "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+      "toolVersion": "0.1.0",
+      "configFingerprint": "native-ts-fast",
+      "integritySha256": "87e7d7af583607cb83ba3ed100c750487bb12d83b107cec4780d065c96560887",
+      "lane": "frontend",
+      "roots": 35,
+      "directions": {
+        "consumer-request": {
+          "roots": 35,
+          "fullyShaped": 24,
+          "resolvedLeaves": 0,
+          "unknownLeaves": 11,
+          "unresolvedLeafPositions": 11,
+          "leafPositions": 11,
+          "fieldsTotal": 0,
+          "fieldsUnknown": 0
+        },
+        "consumer-response": {
+          "roots": 35,
+          "fullyShaped": 6,
+          "resolvedLeaves": 18,
+          "unknownLeaves": 29,
+          "unresolvedLeafPositions": 29,
+          "leafPositions": 47,
+          "fieldsTotal": 18,
+          "fieldsUnknown": 2
+        }
+      },
+      "traversalComplete": 8,
+      "incomplete": 27,
+      "rootUnknown": 27,
+      "fullyShapedRoots": 6,
+      "parameterNamesPreserved": false,
+      "pool": {
+        "nodes": 43,
+        "unknownNodes": 2,
+        "emptyObjects": 1,
+        "refsIntoPool": 0
+      },
+      "completenessBlockers": 1,
+      "unresolvedEndpoints": 27,
+      "aggregate": {
+        "resolvedLeaves": 18,
+        "unknownLeaves": 40,
+        "structuralNodes": 72,
+        "fieldsTotal": 18,
+        "fieldsUnknown": 2,
+        "danglingRefs": 0,
+        "hollowRefs": 0,
+        "emptyObjectTargets": 0,
+        "guardTruncatedRefs": 0,
+        "reasons": {},
+        "rawReasons": {}
+      },
+      "distribution": [
+        [
+          "Response type could not be resolved from call context",
+          27
+        ],
+        [
+          "Request body expression: payload",
+          4
+        ],
+        [
+          "Request body expression: data",
+          3
+        ],
+        [
+          "Union member types are not expanded, so this field stays unresolved",
+          2
+        ],
+        [
+          "Request body expression: credentials",
+          1
+        ],
+        [
+          "Request body expression: formData",
+          1
+        ],
+        [
+          "Request body expression: newStatus",
+          1
+        ],
+        [
+          "Request body expression: product",
+          1
+        ]
+      ],
+      "statusCodeFamilies": [],
+      "evidenceClasses": [],
+      "decoderKinds": [
+        [
+          "UNKNOWN",
+          27
+        ],
+        [
+          "INFERRED_TYPE",
+          8
+        ]
+      ],
+      "parameterFields": 0
+    },
+    {
+      "file": "shape-lane-grocery-fe-after.json",
+      "kind": "FRONTEND_CONTRACT",
+      "serviceId": "frontend-service",
+      "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+      "toolVersion": "0.1.0",
+      "configFingerprint": "native-ts-fast",
+      "integritySha256": "dc39a96d04ec7fddfd960d9dacb3016141a84f190b47ee68bf84b59e5a8c84bb",
+      "lane": "frontend",
+      "roots": 35,
+      "directions": {
+        "consumer-request": {
+          "roots": 35,
+          "fullyShaped": 24,
+          "resolvedLeaves": 0,
+          "unknownLeaves": 11,
+          "unresolvedLeafPositions": 11,
+          "leafPositions": 11,
+          "fieldsTotal": 0,
+          "fieldsUnknown": 0
+        },
+        "consumer-response": {
+          "roots": 35,
+          "fullyShaped": 8,
+          "resolvedLeaves": 22,
+          "unknownLeaves": 27,
+          "unresolvedLeafPositions": 27,
+          "leafPositions": 49,
+          "fieldsTotal": 18,
+          "fieldsUnknown": 0
+        }
+      },
+      "traversalComplete": 8,
+      "incomplete": 27,
+      "rootUnknown": 27,
+      "fullyShapedRoots": 8,
+      "parameterNamesPreserved": false,
+      "pool": {
+        "nodes": 43,
+        "unknownNodes": 2,
+        "emptyObjects": 1,
+        "refsIntoPool": 0
+      },
+      "completenessBlockers": 1,
+      "unresolvedEndpoints": 27,
+      "aggregate": {
+        "resolvedLeaves": 22,
+        "unknownLeaves": 38,
+        "structuralNodes": 76,
+        "fieldsTotal": 18,
+        "fieldsUnknown": 0,
+        "danglingRefs": 0,
+        "hollowRefs": 0,
+        "emptyObjectTargets": 0,
+        "guardTruncatedRefs": 0,
+        "reasons": {},
+        "rawReasons": {}
+      },
+      "distribution": [
+        [
+          "Response type could not be resolved from call context",
+          27
+        ],
+        [
+          "Request body expression: payload",
+          4
+        ],
+        [
+          "Request body expression: data",
+          3
+        ],
+        [
+          "Request body expression: credentials",
+          1
+        ],
+        [
+          "Request body expression: formData",
+          1
+        ],
+        [
+          "Request body expression: newStatus",
+          1
+        ],
+        [
+          "Request body expression: product",
+          1
+        ]
+      ],
+      "statusCodeFamilies": [],
+      "evidenceClasses": [],
+      "decoderKinds": [
+        [
+          "UNKNOWN",
+          27
+        ],
+        [
+          "INFERRED_TYPE",
+          8
+        ]
+      ],
+      "parameterFields": 0
+    }
+  ]
+}

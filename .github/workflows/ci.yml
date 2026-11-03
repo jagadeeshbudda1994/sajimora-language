@@ -1,0 +1,32 @@
+name: Sajimora Monorepo CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  rust-check-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        run: rustup default 1.99.0
+      - name: Cargo Check
+        run: cargo check --workspace --all-targets
+      - name: Cargo Test
+        run: cargo test --workspace
+
+  python-engine-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: pip install -r requirements.lock
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -p "test_*.py"

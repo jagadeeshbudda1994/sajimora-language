@@ -1,0 +1,173 @@
+{
+  "corpora": {
+    "micronaut-guide": {
+      "profile": "MICRONAUT",
+      "routes": [
+        [
+          "GET",
+          "/subscriptions"
+        ],
+        [
+          "GET",
+          "/subscriptions/{id}"
+        ],
+        [
+          "POST",
+          "/subscriptions"
+        ]
+      ],
+      "complete": true,
+      "blockers": []
+    },
+    "quarkus-reactive-routes": {
+      "profile": "QUARKUS",
+      "routes": [
+        [
+          "GET",
+          "/"
+        ],
+        [
+          "GET",
+          "/hello"
+        ]
+      ],
+      "complete": false,
+      "blockers": [
+        "JAVA_MAPPING_FRAMEWORK_UNPARSED"
+      ]
+    },
+    "helidon-quickstart-se-3.2.20": {
+      "profile": "HELIDON",
+      "routes": [
+        [
+          "GET",
+          "/greet"
+        ],
+        [
+          "GET",
+          "/greet/{name}"
+        ],
+        [
+          "PUT",
+          "/greet/greeting"
+        ]
+      ],
+      "complete": false,
+      "blockers": [
+        "JAVA_HELIDON_ROUTE_REGISTER_UNPARSED"
+      ]
+    },
+    "spring-webflux-functional-tests": {
+      "profile": "SPRING_WEBFLUX_FUNCTIONAL",
+      "routes_count": 64,
+      "blockers": {
+        "JAVA_WEBFLUX_FUNCTIONAL_UNPARSED": 6,
+        "JAVA_FUNCTIONAL_ROUTE_NEST_UNPARSED": 4,
+        "JAVA_FUNCTIONAL_ROUTE_PATH_UNRESOLVED": 3
+      }
+    },
+    "jersey-managed-client-example": {
+      "profile": "JAX_RS",
+      "routes": [
+        [
+          "GET",
+          "/app/client/animals"
+        ],
+        [
+          "GET",
+          "/app/client/car/{id}"
+        ],
+        [
+          "GET",
+          "/app/client/glassfish"
+        ],
+        [
+          "GET",
+          "/app/resource/car/{id}"
+        ],
+        [
+          "GET",
+          "/app/resource/cat"
+        ],
+        [
+          "GET",
+          "/app/resource/dog"
+        ],
+        [
+          "GET",
+          "/app/resource/elefant"
+        ]
+      ],
+      "complete": false,
+      "blockers": [
+        "JAVA_JAXRS_MEDIA_TYPE_UNPARSED",
+        "JAVA_JAXRS_MEDIA_TYPE_UNPARSED",
+        "JAVA_JAXRS_RESPONSE_UNPARSED"
+      ]
+    },
+    "cloudflare-hono-commerce-template": {
+      "profile": "HONO",
+      "routes": [
+        [
+          "GET",
+          "/api"
+        ],
+        [
+          "GET",
+          "/api/products"
+        ],
+        [
+          "GET",
+          "/api/products/:slug"
+        ],
+        [
+          "GET",
+          "/api/raw-catalog"
+        ],
+        [
+          "GET",
+          "/llms-full.txt"
+        ],
+        [
+          "GET",
+          "/llms.txt"
+        ]
+      ],
+      "blockers": []
+    },
+    "fresh-website": {
+      "profile": "FRESH",
+      "routes": [
+        [
+          "GET",
+          "/docs"
+        ],
+        [
+          "GET",
+          "/raw"
+        ],
+        [
+          "GET",
+          "/update"
+        ]
+      ],
+      "blockers": []
+    }
+  },
+  "notes": {
+    "apache-httpclient5": "real examples live under src/test (excluded by design); TB HC5 infrastructure creates no request objects; package gate fixed and fixture-tested",
+    "bun-serve": "Bun repo route tests are *.test.ts (excluded); no OSS Bun.serve routes app found; fixture-only",
+    "workers-raw-dispatch": "Cloudflare templates use Hono; no raw fetch-dispatch app found; fixture-only",
+    "nest-axios": "HttpService calls only in spec files (excluded); library, not an app; fixture-only",
+    "kotlin-spring": "JAVA_SOURCE_NOT_PARSED blocker on real Spring Boot Kotlin module",
+    "scala": "JAVA_SOURCE_NOT_PARSED blocker on Scalatra auth module",
+    "groovy": "JAVA_SOURCE_NOT_PARSED blocker on Spock build-logic sources",
+    "not-fixed": [
+      "Quarkus injected io.vertx.ext.web.Router route (named blocker)",
+      "Helidon 4 HttpRouting (named blocker)",
+      "Bun bare-function route values (named blocker)",
+      "WebFlux nest/andNest composition (blocked, not fabricated)",
+      "SvelteKit/Nuxt/Remix/Astro real-repo checks not run this round"
+    ]
+  }
+}

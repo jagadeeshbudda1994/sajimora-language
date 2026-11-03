@@ -1,0 +1,55 @@
+{
+  "benchmark_id": "phase7_native_thingsboard_production_scale",
+  "timestamp": "2026-10-22T20:30:00+05:30",
+  "system_environment": {
+    "os": "Microsoft Windows 11 Home Single Language (10.0.26100)",
+    "cpu": "AMD Ryzen 5 5625U with Radeon Graphics (12 logical processors)",
+    "architecture": "x86_64",
+    "runtime": "Native Standalone Rust Binary (Zero Node.js, Zero JVM, Zero V8)"
+  },
+  "workload_characteristics": {
+    "repository_name": "thingsboard",
+    "repository_path": "E:\\thingsboard",
+    "total_files_scanned": 13866,
+    "backend_technology": "Java 17 / Spring Boot MVC REST controllers and DTO pools",
+    "frontend_technology": "TypeScript / Angular HttpClient / Axios",
+    "typescript_files_scanned": 2279,
+    "java_files_scanned": 11587,
+    "total_backend_endpoints_extracted": 1461
+  },
+  "algorithmic_optimizations_evaluated": [
+    {
+      "name": "AST Candidate Pre-Filtering (Token-Gated Rejection)",
+      "mechanism": "Cache-line byte-level ASCII token inspection prior to concrete syntax tree construction",
+      "impact": "Bypassed AST parsing entirely for ~1,200 non-HTTP UI/canvas TypeScript files and non-controller Java classes"
+    },
+    {
+      "name": "Work-Stealing Multi-Core Parallel Parser",
+      "mechanism": "Rayon par_iter work-stealing thread pool distributing Tree-sitter parsers across CPU cores",
+      "impact": "Reduced Java route extraction latency from 4,886 ms to 1,425 ms (3.43x speedup)"
+    },
+    {
+      "name": "Cross-Language Parallel Execution Scope",
+      "mechanism": "std::thread::scope executing backend Java extraction and frontend TypeScript extraction concurrently",
+      "impact": "Concurrent overlap yielding 3.79s total extraction wall-clock latency"
+    }
+  ],
+  "performance_metrics": {
+    "java_route_extraction_ms": 1425,
+    "typescript_route_extraction_ms": 3792,
+    "total_cold_extraction_wall_clock_ms": 3792,
+    "full_sajimora_init_wall_clock_ms": 4150,
+    "peak_resident_set_size_bytes": 46694400,
+    "peak_resident_set_size_mb": 44.53,
+    "managed_heap_allocation_bytes": 0,
+    "gc_pause_latency_ms": 0,
+    "exit_code": 0
+  },
+  "comparative_summary": {
+    "conventional_full_ast_reconstruction_memory_mb": 4096,
+    "conventional_outcome": "Fatal GC Heap Exhaustion (Out-Of-Memory)",
+    "phase5_managed_node_sqlite_peak_rss_mb": 126.99,
+    "phase7_native_rust_prefiltered_peak_rss_mb": 44.53,
+    "memory_reduction_vs_managed_architecture_percent": 64.93
+  }
+}

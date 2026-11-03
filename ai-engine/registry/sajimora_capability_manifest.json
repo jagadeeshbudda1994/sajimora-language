@@ -1,0 +1,330 @@
+{
+  "version": "1.0.0",
+  "description": "Sajimora Core Engine Capability Registry (Source-Grounded)",
+  "source_repository": "E:\\sajimora-lang",
+  "read_only_invariant": "Crate tree is immutable; capabilities are exposed via deterministic adapters",
+  "capabilities": [
+    {
+      "capability_id": "salsa.lower_hir",
+      "display_name": "Lower Source to HIR Symbol Table",
+      "subsystem": "salsa_hir",
+      "description": "Incrementally lowers Rowan concrete syntax tree into typed HIR symbol table with memoized dependency tracking",
+      "provenance": {
+        "crate": "sajimora-hir",
+        "file": "src/db.rs",
+        "function": "lower_hir_query",
+        "signature": "pub fn lower_hir_query(db: &dyn HirDb, file: SourceFile) -> SymbolTable"
+      },
+      "inputs": {
+        "path": {
+          "type": "string",
+          "description": "Relative source path of .sjm file"
+        },
+        "text": {
+          "type": "string",
+          "description": "UTF-8 content of source file"
+        }
+      },
+      "outputs": {
+        "symbol_table": {
+          "type": "SymbolTable",
+          "description": "HIR symbol definitions, schemas, services, and route trees"
+        }
+      },
+      "authority_gate": "CompilerTypeChecker",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "salsa.source_input",
+      "display_name": "Salsa Source File Input",
+      "subsystem": "salsa_hir",
+      "description": "Defines Salsa input ingredient for file modification and dependency invalidation",
+      "provenance": {
+        "crate": "sajimora-hir",
+        "file": "src/db.rs",
+        "struct": "SourceFile",
+        "signature": "#[salsa::input] pub struct SourceFile { pub path: String, pub text: String }"
+      },
+      "inputs": {
+        "path": "String",
+        "text": "String"
+      },
+      "outputs": {
+        "instance": "SourceFile"
+      },
+      "authority_gate": "HirDb",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "rowan.parse_cst",
+      "display_name": "Lossless Rowan CST Parser",
+      "subsystem": "syntax_rowan",
+      "description": "Parses .sjm text into lossless Red-Green Concrete Syntax Tree with full trivia and diagnostics",
+      "provenance": {
+        "crate": "sajimora-parser",
+        "file": "src/lib.rs",
+        "function": "parse",
+        "signature": "pub fn parse(text: &str) -> (sajimora_syntax::SyntaxNode, Vec<ParseError>)"
+      },
+      "inputs": {
+        "text": {
+          "type": "string",
+          "description": "Source text to parse"
+        }
+      },
+      "outputs": {
+        "cst": {
+          "type": "SyntaxNode",
+          "description": "Root Rowan SyntaxNode of kind SourceFile"
+        },
+        "errors": {
+          "type": "array",
+          "items": "ParseError",
+          "description": "List of syntax errors with exact SourceSpan"
+        }
+      },
+      "authority_gate": "RowanParser",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "rowan.syntax_kinds",
+      "display_name": "Rowan Syntax Kinds Taxonomy",
+      "subsystem": "syntax_rowan",
+      "description": "236 distinct syntax token and composite node kinds defining the Sajimora language grammar",
+      "provenance": {
+        "crate": "sajimora-syntax",
+        "file": "src/syntax_kind.rs",
+        "enum": "SyntaxKind",
+        "signature": "pub enum SyntaxKind { ... }"
+      },
+      "core_declarations": [
+        "SourceFile",
+        "SchemaDecl",
+        "ServiceDecl",
+        "RouteDecl",
+        "ChoicesDecl",
+        "ErrorDecl",
+        "NativeLibDecl",
+        "RecordDecl",
+        "FieldDecl",
+        "UpcastBlock",
+        "DowncastBlock",
+        "IntentStmt",
+        "FunctionDecl",
+        "StartDecl"
+      ],
+      "authority_gate": "SajimoraGrammar",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "contract.evaluate_evolution",
+      "display_name": "VerdictAuthority Contract Evolution Audit",
+      "subsystem": "contract_authority",
+      "description": "Deterministic authority comparing active HIR SymbolTable against stored ContractArtifactEnvelope baseline. Enforces bidirectional algebraic invariants (upcasts/downcasts) and wire digest integrity.",
+      "provenance": {
+        "crate": "sajimora-contract",
+        "file": "src/authority.rs",
+        "struct": "VerdictAuthority",
+        "function": "evaluate_evolution",
+        "signature": "pub fn evaluate_evolution(table: &SymbolTable, previous_envelope: Option<&ContractArtifactEnvelope>) -> Verdict"
+      },
+      "inputs": {
+        "table": {
+          "type": "SymbolTable"
+        },
+        "previous_envelope": {
+          "type": "Option<&ContractArtifactEnvelope>"
+        }
+      },
+      "outputs": {
+        "verdict": {
+          "type": "Verdict",
+          "enum": [
+            "Pass",
+            "Inconclusive(String)",
+            "Violation(Vec<ContractViolation>)"
+          ]
+        }
+      },
+      "authority_gate": "VerdictAuthority",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "contract.envelope_integrity",
+      "display_name": "Contract Artifact Envelope Integrity Check",
+      "subsystem": "contract_authority",
+      "description": "Verifies SHA-256 canonical digest and lockfile manifest integrity",
+      "provenance": {
+        "crate": "sajimora-contract",
+        "file": "src/envelope.rs",
+        "struct": "ContractArtifactEnvelope",
+        "function": "verify_integrity",
+        "signature": "pub fn verify_integrity(&self) -> bool"
+      },
+      "inputs": {},
+      "outputs": {
+        "is_valid": "bool"
+      },
+      "authority_gate": "VerdictAuthority",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "ai.expand_engine",
+      "display_name": "In-Place Intent Comment Expansion",
+      "subsystem": "ai_expansion",
+      "description": "Extracts '?>' intent comments, grounds them against AST evidence, and replaces them in-place with verified Sajimora code",
+      "provenance": {
+        "crate": "sajimora-ai",
+        "file": "src/expand.rs",
+        "struct": "ExpandEngine",
+        "function": "expand_intents",
+        "signature": "pub fn expand_intents(source_text: &str) -> Result<String, Vec<String>>"
+      },
+      "inputs": {
+        "source_text": "string"
+      },
+      "outputs": {
+        "expanded_text": "string"
+      },
+      "authority_gate": "TruthGate",
+      "permission": "code_expansion",
+      "status": "stable"
+    },
+    {
+      "capability_id": "ai.truth_gate",
+      "display_name": "TruthGate Grounding Auditor",
+      "subsystem": "ai_expansion",
+      "description": "Validates that AI expansion code adheres strictly to extracted IntentSlots without hallucinating unauthorized fields or routes",
+      "provenance": {
+        "crate": "sajimora-ai",
+        "file": "src/gate.rs",
+        "struct": "TruthGate",
+        "function": "validate_expansion",
+        "signature": "pub fn validate_expansion(prompt: &str, slots: &IntentSlots, code: &str) -> Result<(), String>"
+      },
+      "inputs": {
+        "prompt": "string",
+        "slots": "IntentSlots",
+        "code": "string"
+      },
+      "outputs": {
+        "status": "Result<(), String>"
+      },
+      "authority_gate": "TruthGate",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "ai.slot_tagger",
+      "display_name": "Deterministic Intent Slot Extractor",
+      "subsystem": "ai_expansion",
+      "description": "Extracts intent action, route path, entity, HTTP method, and error status from '?>' intent prompt",
+      "provenance": {
+        "crate": "sajimora-ai",
+        "file": "src/slot_tagger.rs",
+        "struct": "SlotTagger",
+        "function": "extract_slots",
+        "signature": "pub fn extract_slots(prompt: &str) -> IntentSlots"
+      },
+      "inputs": {
+        "prompt": "string"
+      },
+      "outputs": {
+        "slots": "IntentSlots"
+      },
+      "authority_gate": "DeterministicRegexTagger",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "cli.check",
+      "display_name": "Sajimora Check Pipeline",
+      "subsystem": "cli_toolchain",
+      "description": "End-to-end check of syntax, types, capabilities, unexpanded intents, and wire contracts",
+      "provenance": {
+        "crate": "sajimora-cli",
+        "file": "src/main.rs",
+        "command": "sjm check <file> [--json] [--target <mode>]"
+      },
+      "inputs": {
+        "file": "path",
+        "json": "bool",
+        "target": "Option<String>"
+      },
+      "outputs": {
+        "report": "json or stdout"
+      },
+      "authority_gate": "VerdictAuthority + TypeChecker",
+      "permission": "read_only",
+      "status": "stable"
+    },
+    {
+      "capability_id": "cli.lock",
+      "display_name": "Generate Contract Lockfile",
+      "subsystem": "cli_toolchain",
+      "description": "Generates or updates the .sajimora/contract.lock baseline envelope",
+      "provenance": {
+        "crate": "sajimora-cli",
+        "file": "src/main.rs",
+        "command": "sjm lock <file>"
+      },
+      "inputs": {
+        "file": "path"
+      },
+      "outputs": {
+        "lockfile": ".sajimora/contract.lock"
+      },
+      "authority_gate": "VerdictAuthority",
+      "permission": "filesystem_write",
+      "status": "stable"
+    },
+    {
+      "capability_id": "cli.build_native",
+      "display_name": "Cranelift AOT Binary Compiler",
+      "subsystem": "runtime_codegen",
+      "description": "Compiles .sjm program into independent native binary executable using Cranelift",
+      "provenance": {
+        "crate": "sajimora-cli",
+        "file": "src/main.rs",
+        "command": "sjm build <file> [-o <out>]"
+      },
+      "inputs": {
+        "file": "path",
+        "output": "path"
+      },
+      "outputs": {
+        "binary": "executable"
+      },
+      "authority_gate": "CompilerTypeChecker",
+      "permission": "filesystem_write",
+      "status": "stable"
+    },
+    {
+      "capability_id": "cli.export_c",
+      "display_name": "ANSI C99 Header Export",
+      "subsystem": "ffi",
+      "description": "Exports C-ABI header file (.h) for embedding Sajimora runtime into C/C++ host",
+      "provenance": {
+        "crate": "sajimora-cli",
+        "file": "src/main.rs",
+        "command": "sjm export-c <file> [-o <header_path>]"
+      },
+      "inputs": {
+        "file": "path",
+        "output": "path"
+      },
+      "outputs": {
+        "header": "header.h"
+      },
+      "authority_gate": "CHeaderGenerator",
+      "permission": "filesystem_write",
+      "status": "stable"
+    }
+  ]
+}

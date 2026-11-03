@@ -1,0 +1,40 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V1",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "BACKEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:023abcbd535be63cafda6e1fab49d7b6b7439ff8",
+    "serviceId": "api",
+    "apiVersion": null,
+    "parentCommit": "abcdef",
+    "candidateSnapshot": "working-tree:3de81c66bf1e3d70"
+  },
+  "profile": {
+    "toolVersion": "32.9.0",
+    "frameworkProfile": "SPRING_MVC",
+    "codecProfile": "JACKSON_DEFAULT_V1",
+    "configFingerprint": null
+  },
+  "completeness": {
+    "complete": false,
+    "unresolvedEndpoints": [],
+    "blockers": [
+      {
+        "code": "MISSING_PARENT_BLOB",
+        "message": "Cannot read tree for revision abcdef: Command failed: git --no-optional-locks -C E:\\sajimora-v32 ls-tree -r -z --full-tree abcdef\nfatal: Not a valid object name abcdef\n"
+      },
+      {
+        "code": "UNRESOLVED_JACKSON_CONFIG",
+        "message": "No application.properties or application.yml found in candidate snapshot. Jackson naming strategy is unresolved."
+      }
+    ]
+  },
+  "payload": {
+    "baseUrls": [],
+    "proxyPrefixes": [],
+    "endpoints": []
+  },
+  "integrity": {
+    "sha256": "a08917e5252f4ef3a5baa4b9766678d6cc5a5fe87e7b464f626d8028bb6e3bdb"
+  }
+}

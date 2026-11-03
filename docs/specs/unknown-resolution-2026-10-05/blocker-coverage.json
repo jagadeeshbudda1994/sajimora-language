@@ -1,0 +1,5110 @@
+{
+  "date": "2026-10-05",
+  "revision": "0439df09f31b0e8101b9f0a6be556c087d86818d",
+  "contracts": 761,
+  "typeBlockers": 681,
+  "totalBlockerOccurrences": 1706,
+  "note": "Occurrence counts and distinct call counts overlap. Mapping assigns implementation ownership, not guaranteed resolution.",
+  "issues": [
+    {
+      "reason": "Response type could not be resolved from call context",
+      "occurrences": 66,
+      "distinctCalls": 66,
+      "specs": [
+        "04-consumer-flow-and-templates.md",
+        "10-observed-contract-evidence.md"
+      ],
+      "examples": [
+        {
+          "call": "GET https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true @ ui-ngx/generate-icon-metadata.js:19",
+          "path": "expectedResponse"
+        },
+        {
+          "call": "POST /api/noauth/resetPasswordByEmail @ ui-ngx/src/app/core/auth/auth.service.ts:145",
+          "path": "expectedResponse"
+        },
+        {
+          "call": "POST /api/auth/changePassword @ ui-ngx/src/app/core/auth/auth.service.ts:163",
+          "path": "expectedResponse"
+        }
+      ]
+    },
+    {
+      "reason": "HTTP payload expression is not resolved",
+      "occurrences": 58,
+      "distinctCalls": 58,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "POST /api/auth/2fa/verification/check?providerType=${unresolvedQueryValue}&verificationCode=${unresolvedQueryValue} @ ui-ngx/src/app/core/auth/auth.service.ts:128",
+          "path": "requestBody"
+        },
+        {
+          "call": "POST /api/noauth/activateByEmailCode?emailCode=${unresolvedQueryValue} @ ui-ngx/src/app/core/auth/auth.service.ts:175",
+          "path": "requestBody"
+        },
+        {
+          "call": "POST /api/noauth/resendEmailActivation?email=${unresolvedQueryValue} @ ui-ngx/src/app/core/auth/auth.service.ts:181",
+          "path": "requestBody"
+        }
+      ]
+    },
+    {
+      "reason": "Recursive TS contract: ui-ngx/src/app/shared/models/query/query.models.ts:KeyFilterPredicate",
+      "occurrences": 100,
+      "distinctCalls": 29,
+      "specs": [
+        "03-recursive-wire-graphs.md"
+      ],
+      "examples": [
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[37].type.properties[20].type.elementType.properties[3].type.types[3].properties[2].type.elementType"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[37].type.properties[20].type.elementType.properties[3].type.types[4].properties[2].type.elementType.properties[0].type"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[39].type.elementType.properties[20].type.elementType.properties[3].type.types[3].properties[2].type.elementType"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved TS type: moment_.unitOfTime.DurationConstructor",
+      "occurrences": 76,
+      "distinctCalls": 18,
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[37].type.properties[3].type.elementType.properties[4].type.types[0]"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[37].type.properties[4].type.elementType.properties[4].type.types[0]"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[39].type.elementType.properties[3].type.elementType.properties[4].type.types[0]"
+        }
+      ]
+    },
+    {
+      "reason": "Unsupported TypeScript type (time: number, prevValue: any) => any",
+      "occurrences": 76,
+      "distinctCalls": 18,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[37].type.properties[3].type.elementType.properties[10].type"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[37].type.properties[4].type.elementType.properties[10].type"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[14].type.properties[2].type.types[1].elementType.properties[9].type.properties[39].type.elementType.properties[3].type.elementType.properties[10].type"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved generic MatDialogRef",
+      "occurrences": 19,
+      "distinctCalls": 18,
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:45",
+          "path": "expectedResponse.properties[0].type.elementType.properties[15].type"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/dashboard.service.ts:51",
+          "path": "expectedResponse.properties[0].type.elementType.properties[15].type"
+        },
+        {
+          "call": "GET /api/dashboards?dashboardIds=${unresolvedQueryValue} @ ui-ngx/src/app/core/http/dashboard.service.ts:56",
+          "path": "expectedResponse.elementType.properties[15].type"
+        }
+      ]
+    },
+    {
+      "reason": "Intersection has incompatible or unsupported members",
+      "occurrences": 11,
+      "distinctCalls": 10,
+      "specs": [
+        "07-semantic-type-fidelity.md"
+      ],
+      "examples": [
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/event.service.ts:23",
+          "path": "expectedResponse.properties[0].type.elementType.properties[10].type"
+        },
+        {
+          "call": "POST <dynamic> @ ui-ngx/src/app/core/http/event.service.ts:30",
+          "path": "expectedResponse.properties[0].type.elementType.properties[10].type"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/role.service.ts:29",
+          "path": "expectedResponse.properties[0].type.elementType.properties[9].type"
+        }
+      ]
+    },
+    {
+      "reason": "Recursive TS contract: ui-ngx/src/app/shared/models/alarm-rule.models.ts:AlarmRuleFilterPredicate",
+      "occurrences": 60,
+      "distinctCalls": 8,
+      "specs": [
+        "03-recursive-wire-graphs.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/alarm/rule/${alarmRuleId} @ ui-ngx/src/app/core/http/alarm-rules.service.ts:29",
+          "path": "expectedResponse.properties[12].type.properties[2].type.properties[0].type.properties[0].type.properties[1].type.properties[2].type.elementType.properties[3].type.elementType.types[3].properties[2].type.elementType"
+        },
+        {
+          "call": "GET /api/alarm/rule/${alarmRuleId} @ ui-ngx/src/app/core/http/alarm-rules.service.ts:29",
+          "path": "expectedResponse.properties[12].type.properties[2].type.properties[1].type.properties[0].type.properties[1].type.properties[2].type.elementType.properties[3].type.elementType.types[3].properties[2].type.elementType"
+        },
+        {
+          "call": "GET /api/alarm/rule/${alarmRuleId} @ ui-ngx/src/app/core/http/alarm-rules.service.ts:29",
+          "path": "expectedResponse.properties[12].type.properties[2].type.properties[2].type.properties[0].type.properties[1].type.properties[2].type.elementType.properties[3].type.elementType.types[3].properties[2].type.elementType"
+        }
+      ]
+    },
+    {
+      "reason": "Unsupported TypeScript type (property: FormProperty, model: any) => boolean",
+      "occurrences": 30,
+      "distinctCalls": 8,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/widgetTypes?widgetsBundleId=${unresolvedQueryValue} @ ui-ngx/src/app/core/http/widget.service.ts:145",
+          "path": "expectedResponse.elementType.properties[12].type.properties[5].type.elementType.properties[12].type"
+        },
+        {
+          "call": "GET /api/widgetTypes?widgetsBundleId=${unresolvedQueryValue} @ ui-ngx/src/app/core/http/widget.service.ts:145",
+          "path": "expectedResponse.elementType.properties[12].type.properties[6].type.elementType.properties[12].type"
+        },
+        {
+          "call": "GET /api/widgetTypes?widgetsBundleId=${unresolvedQueryValue} @ ui-ngx/src/app/core/http/widget.service.ts:145",
+          "path": "expectedResponse.elementType.properties[12].type.properties[7].type.elementType.properties[12].type"
+        }
+      ]
+    },
+    {
+      "reason": "Recursive TS contract: ui-ngx/src/app/shared/models/dynamic-form.models.ts:FormProperty",
+      "occurrences": 30,
+      "distinctCalls": 8,
+      "specs": [
+        "03-recursive-wire-graphs.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/widgetTypes?widgetsBundleId=${unresolvedQueryValue} @ ui-ngx/src/app/core/http/widget.service.ts:145",
+          "path": "expectedResponse.elementType.properties[12].type.properties[5].type.elementType.properties[33].type.elementType"
+        },
+        {
+          "call": "GET /api/widgetTypes?widgetsBundleId=${unresolvedQueryValue} @ ui-ngx/src/app/core/http/widget.service.ts:145",
+          "path": "expectedResponse.elementType.properties[12].type.properties[6].type.elementType.properties[33].type.elementType"
+        },
+        {
+          "call": "GET /api/widgetTypes?widgetsBundleId=${unresolvedQueryValue} @ ui-ngx/src/app/core/http/widget.service.ts:145",
+          "path": "expectedResponse.elementType.properties[12].type.properties[7].type.elementType.properties[33].type.elementType"
+        }
+      ]
+    },
+    {
+      "reason": "Recursive TS contract: ui-ngx/src/app/shared/models/resource.models.ts:ImageDescriptor",
+      "occurrences": 9,
+      "distinctCalls": 7,
+      "specs": [
+        "03-recursive-wire-graphs.md"
+      ],
+      "examples": [
+        {
+          "call": "POST /api/image @ ui-ngx/src/app/core/http/image.service.ts:49",
+          "path": "expectedResponse.properties[15].type.properties[5].type"
+        },
+        {
+          "call": "PUT <dynamic> @ ui-ngx/src/app/core/http/image.service.ts:59",
+          "path": "expectedResponse.properties[15].type.properties[5].type"
+        },
+        {
+          "call": "PUT /api/images/${type}/${key}/info @ ui-ngx/src/app/core/http/image.service.ts:66",
+          "path": "expectedResponse.properties[15].type.properties[5].type"
+        }
+      ]
+    },
+    {
+      "reason": "keyof requires a nonempty finite object key set",
+      "occurrences": 6,
+      "distinctCalls": 6,
+      "specs": [
+        "07-semantic-type-fidelity.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/ai/solution/${solutionId} @ ui-ngx/src/app/core/http/solutions-creator.service.ts:27",
+          "path": "expectedResponse.properties[3].type.properties[0].type.properties[2].type.elementType.properties[3].type"
+        },
+        {
+          "call": "POST /api/ai/solution/start @ ui-ngx/src/app/core/http/solutions-creator.service.ts:31",
+          "path": "expectedResponse.properties[3].type.properties[0].type.properties[2].type.elementType.properties[3].type"
+        },
+        {
+          "call": "POST /api/ai/solution/${solutionId}/create @ ui-ngx/src/app/core/http/solutions-creator.service.ts:39",
+          "path": "expectedResponse.properties[3].type.properties[0].type.properties[2].type.elementType.properties[3].type"
+        }
+      ]
+    },
+    {
+      "reason": "Payload binding formData lacks a qualified type",
+      "occurrences": 5,
+      "distinctCalls": 5,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "POST /api/image @ ui-ngx/src/app/core/http/image.service.ts:49",
+          "path": "requestBody"
+        },
+        {
+          "call": "PUT <dynamic> @ ui-ngx/src/app/core/http/image.service.ts:59",
+          "path": "requestBody"
+        },
+        {
+          "call": "POST <dynamic> @ ui-ngx/src/app/core/http/ota-package.service.ts:94",
+          "path": "requestBody"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved generic Partial",
+      "occurrences": 7,
+      "distinctCalls": 5,
+      "specs": [
+        "07-semantic-type-fidelity.md"
+      ],
+      "examples": [
+        {
+          "call": "POST /api/notification/rule @ ui-ngx/src/app/core/http/notification.service.ts:112",
+          "path": "expectedResponse.properties[10].type"
+        },
+        {
+          "call": "POST /api/notification/rule @ ui-ngx/src/app/core/http/notification.service.ts:112",
+          "path": "requestBody.properties[10].type"
+        },
+        {
+          "call": "GET /api/notification/rule/${id} @ ui-ngx/src/app/core/http/notification.service.ts:116",
+          "path": "expectedResponse.properties[10].type"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved TS type: TranslationObject",
+      "occurrences": 5,
+      "distinctCalls": 5,
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/translation/full/${lang} @ ui-ngx/src/app/core/translate/translate-default-loader.ts:27",
+          "path": "expectedResponse"
+        },
+        {
+          "call": "GET /api/noauth/translation/login/${lang} @ ui-ngx/src/app/core/translate/translate-default-loader.ts:29",
+          "path": "expectedResponse"
+        },
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/translate/translate-default-loader.ts:32",
+          "path": "expectedResponse"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved TS type: T",
+      "occurrences": 5,
+      "distinctCalls": 4,
+      "specs": [
+        "07-semantic-type-fidelity.md"
+      ],
+      "examples": [
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/admin.service.ts:38",
+          "path": "expectedResponse.properties[1].type"
+        },
+        {
+          "call": "POST /api/admin/settings @ ui-ngx/src/app/core/http/admin.service.ts:44",
+          "path": "expectedResponse.properties[1].type"
+        },
+        {
+          "call": "POST /api/admin/settings @ ui-ngx/src/app/core/http/admin.service.ts:44",
+          "path": "requestBody.properties[1].type"
+        }
+      ]
+    },
+    {
+      "reason": "Recursive TS contract: ui-ngx/src/app/shared/models/calculated-field.models.ts:CalculatedFieldGeofencing",
+      "occurrences": 5,
+      "distinctCalls": 4,
+      "specs": [
+        "03-recursive-wire-graphs.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/calculatedField/${calculatedFieldId} @ ui-ngx/src/app/core/http/calculated-fields.service.ts:33",
+          "path": "expectedResponse.types[2].properties[12].type.properties[1].type.valueType"
+        },
+        {
+          "call": "POST /api/calculatedField @ ui-ngx/src/app/core/http/calculated-fields.service.ts:37",
+          "path": "expectedResponse.types[2].properties[12].type.properties[1].type.valueType"
+        },
+        {
+          "call": "POST /api/calculatedField @ ui-ngx/src/app/core/http/calculated-fields.service.ts:37",
+          "path": "requestBody.types[2].properties[12].type.properties[1].type.valueType"
+        }
+      ]
+    },
+    {
+      "reason": "Recursive TS contract: ui-ngx/src/app/shared/models/custom-menu.models.ts:MenuItem",
+      "occurrences": 5,
+      "distinctCalls": 4,
+      "specs": [
+        "03-recursive-wire-graphs.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/customMenu @ ui-ngx/src/app/core/http/custom-menu.service.ts:39",
+          "path": "expectedResponse.properties[0].type.elementType.properties[4].type.elementType"
+        },
+        {
+          "call": "GET /api/customMenu/${customMenuId}/config @ ui-ngx/src/app/core/http/custom-menu.service.ts:68",
+          "path": "expectedResponse.properties[0].type.elementType.properties[4].type.elementType"
+        },
+        {
+          "call": "PUT /api/customMenu/${customMenuId}/config @ ui-ngx/src/app/core/http/custom-menu.service.ts:76",
+          "path": "expectedResponse.properties[10].type.properties[0].type.elementType.properties[4].type.elementType"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved TS type: object",
+      "occurrences": 4,
+      "distinctCalls": 4,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/translation/full/${localeCode} @ ui-ngx/src/app/core/http/custom-translation.service.ts:38",
+          "path": "expectedResponse"
+        },
+        {
+          "call": "POST /api/translation/custom/${localeCode} @ ui-ngx/src/app/core/http/custom-translation.service.ts:54",
+          "path": "requestBody"
+        },
+        {
+          "call": "GET /api/translation/custom/${localeCode} @ ui-ngx/src/app/core/http/custom-translation.service.ts:58",
+          "path": "expectedResponse"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved generic Map",
+      "occurrences": 5,
+      "distinctCalls": 4,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "POST /api/notification/request @ ui-ngx/src/app/core/http/notification.service.ts:58",
+          "path": "expectedResponse.properties[13].type.properties[0].type"
+        },
+        {
+          "call": "POST /api/notification/request @ ui-ngx/src/app/core/http/notification.service.ts:58",
+          "path": "requestBody.properties[13].type.properties[0].type"
+        },
+        {
+          "call": "GET /api/notification/request/${id} @ ui-ngx/src/app/core/http/notification.service.ts:74",
+          "path": "expectedResponse.properties[13].type.properties[0].type"
+        }
+      ]
+    },
+    {
+      "reason": "Angular non-body observe mode requires response-envelope modeling",
+      "occurrences": 3,
+      "distinctCalls": 3,
+      "specs": [
+        "05-http-options-and-interceptors.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/blobEntity/${blobEntityId}/download @ ui-ngx/src/app/core/http/blob-entity.service.ts:55",
+          "path": "expectedResponse"
+        },
+        {
+          "call": "GET /api/v2/report/${reportId}/download @ ui-ngx/src/app/core/http/report.service.ts:49",
+          "path": "expectedResponse"
+        },
+        {
+          "call": "POST /api/v2/report/test @ ui-ngx/src/app/core/http/report.service.ts:62",
+          "path": "expectedResponse"
+        }
+      ]
+    },
+    {
+      "reason": "Computed/spread payload properties are unresolved",
+      "occurrences": 3,
+      "distinctCalls": 3,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "POST <dynamic> @ ui-ngx/src/app/core/http/event.service.ts:30",
+          "path": "requestBody"
+        },
+        {
+          "call": "POST <dynamic> @ ui-ngx/src/app/core/http/event.service.ts:36",
+          "path": "requestBody"
+        },
+        {
+          "call": "POST /api/iot-hub/device/register?versionId=${unresolvedQueryValue} @ ui-ngx/src/app/core/http/iot-hub-api.service.ts:170",
+          "path": "requestBody"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved TS type: File",
+      "occurrences": 2,
+      "distinctCalls": 2,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/otaPackage/${otaPackageId} @ ui-ngx/src/app/core/http/ota-package.service.ts:51",
+          "path": "expectedResponse.properties[21].type"
+        },
+        {
+          "call": "POST /api/otaPackage @ ui-ngx/src/app/core/http/ota-package.service.ts:80",
+          "path": "expectedResponse.properties[21].type"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved TS type: Config",
+      "occurrences": 3,
+      "distinctCalls": 2,
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/reportTemplate/${reportTemplateId} @ ui-ngx/src/app/core/http/report-template.service.ts:29",
+          "path": "expectedResponse.properties[12].type"
+        },
+        {
+          "call": "POST /api/reportTemplate @ ui-ngx/src/app/core/http/report-template.service.ts:37",
+          "path": "expectedResponse.properties[12].type"
+        },
+        {
+          "call": "POST /api/reportTemplate @ ui-ngx/src/app/core/http/report-template.service.ts:37",
+          "path": "requestBody.properties[12].type"
+        }
+      ]
+    },
+    {
+      "reason": "Payload binding refreshTokenRequest lacks a qualified type",
+      "occurrences": 1,
+      "distinctCalls": 1,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "POST /api/auth/token @ ui-ngx/src/app/core/auth/auth.service.ts:531",
+          "path": "requestBody"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved TS type: null",
+      "occurrences": 1,
+      "distinctCalls": 1,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "DELETE /api/deviceGroupOtaPackage/${otaPackageId} @ ui-ngx/src/app/core/http/entity-group.service.ts:162",
+          "path": "expectedResponse"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved TS type: Blob",
+      "occurrences": 1,
+      "distinctCalls": 1,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "GET /api/integration/${integrationId}/export-package @ ui-ngx/src/app/core/http/integration.service.ts:106",
+          "path": "expectedResponse"
+        }
+      ]
+    },
+    {
+      "reason": "Angular binary/dynamic responseType is not qualified",
+      "occurrences": 1,
+      "distinctCalls": 1,
+      "specs": [
+        "05-http-options-and-interceptors.md"
+      ],
+      "examples": [
+        {
+          "call": "GET <dynamic> @ ui-ngx/src/app/core/http/iot-hub-api.service.ts:152",
+          "path": "expectedResponse"
+        }
+      ]
+    },
+    {
+      "reason": "Unresolved generic $Values",
+      "occurrences": 1,
+      "distinctCalls": 1,
+      "specs": [
+        "07-semantic-type-fidelity.md"
+      ],
+      "examples": [
+        {
+          "call": "PUT /api/ai/solution/${solutionId}/${dataKey} @ ui-ngx/src/app/core/http/solutions-creator.service.ts:47",
+          "path": "requestBody"
+        }
+      ]
+    },
+    {
+      "reason": "Payload binding widgetTypeDetails lacks a qualified type",
+      "occurrences": 1,
+      "distinctCalls": 1,
+      "specs": [
+        "08-request-and-serialization-contracts.md"
+      ],
+      "examples": [
+        {
+          "call": "POST /api/widgetType @ ui-ngx/src/app/core/http/widget.service.ts:199",
+          "path": "requestBody"
+        }
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "code": "UNSUPPORTED_CLIENT_WRAPPER",
+      "message": "Angular option wrappers/spreads are not qualified",
+      "occurrences": 696,
+      "files": [
+        "ui-ngx/src/app/core/auth/auth.service.ts",
+        "ui-ngx/src/app/core/http/admin.service.ts",
+        "ui-ngx/src/app/core/http/agent.service.ts",
+        "ui-ngx/src/app/core/http/ai-chat.service.ts",
+        "ui-ngx/src/app/core/http/ai-model.service.ts",
+        "ui-ngx/src/app/core/http/alarm-comment.service.ts",
+        "ui-ngx/src/app/core/http/alarm-rules.service.ts",
+        "ui-ngx/src/app/core/http/alarm.service.ts",
+        "ui-ngx/src/app/core/http/api-key.service.ts",
+        "ui-ngx/src/app/core/http/asset-profile.service.ts",
+        "ui-ngx/src/app/core/http/asset.service.ts",
+        "ui-ngx/src/app/core/http/attribute.service.ts",
+        "ui-ngx/src/app/core/http/audit-log.service.ts",
+        "ui-ngx/src/app/core/http/blob-entity.service.ts",
+        "ui-ngx/src/app/core/http/calculated-fields.service.ts",
+        "ui-ngx/src/app/core/http/component-descriptor.service.ts",
+        "ui-ngx/src/app/core/http/converter-library.service.ts",
+        "ui-ngx/src/app/core/http/converter.service.ts",
+        "ui-ngx/src/app/core/http/custom-menu.service.ts",
+        "ui-ngx/src/app/core/http/custom-translation.service.ts",
+        "ui-ngx/src/app/core/http/customer.service.ts",
+        "ui-ngx/src/app/core/http/dashboard-report.service.ts",
+        "ui-ngx/src/app/core/http/dashboard.service.ts",
+        "ui-ngx/src/app/core/http/development.service.ts",
+        "ui-ngx/src/app/core/http/device-profile.service.ts",
+        "ui-ngx/src/app/core/http/device.service.ts",
+        "ui-ngx/src/app/core/http/domain.service.ts",
+        "ui-ngx/src/app/core/http/edge.service.ts",
+        "ui-ngx/src/app/core/http/entities-version-control.service.ts",
+        "ui-ngx/src/app/core/http/entity-group.service.ts",
+        "ui-ngx/src/app/core/http/entity-relation.service.ts",
+        "ui-ngx/src/app/core/http/entity-view.service.ts",
+        "ui-ngx/src/app/core/http/entity.service.ts",
+        "ui-ngx/src/app/core/http/event.service.ts",
+        "ui-ngx/src/app/core/http/git-hub.service.ts",
+        "ui-ngx/src/app/core/http/image.service.ts",
+        "ui-ngx/src/app/core/http/integration.service.ts",
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts",
+        "ui-ngx/src/app/core/http/job.service.ts",
+        "ui-ngx/src/app/core/http/mobile-app.service.ts",
+        "ui-ngx/src/app/core/http/mobile-application.service.ts",
+        "ui-ngx/src/app/core/http/notification.service.ts",
+        "ui-ngx/src/app/core/http/oauth2.service.ts",
+        "ui-ngx/src/app/core/http/ota-package.service.ts",
+        "ui-ngx/src/app/core/http/queue.service.ts",
+        "ui-ngx/src/app/core/http/report-template.service.ts",
+        "ui-ngx/src/app/core/http/report.service.ts",
+        "ui-ngx/src/app/core/http/resource.service.ts",
+        "ui-ngx/src/app/core/http/role.service.ts",
+        "ui-ngx/src/app/core/http/rule-chain.service.ts",
+        "ui-ngx/src/app/core/http/rule-engine.service.ts",
+        "ui-ngx/src/app/core/http/scheduler-event.service.ts",
+        "ui-ngx/src/app/core/http/secret-storage.service.ts",
+        "ui-ngx/src/app/core/http/self-register.service.ts",
+        "ui-ngx/src/app/core/http/signup.service.ts",
+        "ui-ngx/src/app/core/http/solutions-creator.service.ts",
+        "ui-ngx/src/app/core/http/system-setup.service.ts",
+        "ui-ngx/src/app/core/http/tenant-profile.service.ts",
+        "ui-ngx/src/app/core/http/tenant.service.ts",
+        "ui-ngx/src/app/core/http/trendz.service.ts",
+        "ui-ngx/src/app/core/http/two-factor-authentication.service.ts",
+        "ui-ngx/src/app/core/http/ui-settings.service.ts",
+        "ui-ngx/src/app/core/http/usage-info.service.ts",
+        "ui-ngx/src/app/core/http/user-permissions.service.ts",
+        "ui-ngx/src/app/core/http/user-settings.service.ts",
+        "ui-ngx/src/app/core/http/user.service.ts",
+        "ui-ngx/src/app/core/http/white-labeling.service.ts",
+        "ui-ngx/src/app/core/http/widget.service.ts",
+        "ui-ngx/src/app/core/services/resources.service.ts",
+        "ui-ngx/src/app/shared/models/js-function.models.ts"
+      ],
+      "specs": [
+        "04-consumer-flow-and-templates.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_HTTP_WRAPPER",
+      "message": "Endpoint path is resolved; dynamic query values and constraints require qualification",
+      "occurrences": 61,
+      "files": [
+        "ui-ngx/src/app/core/auth/auth.service.ts",
+        "ui-ngx/src/app/core/http/agent.service.ts",
+        "ui-ngx/src/app/core/http/asset-profile.service.ts",
+        "ui-ngx/src/app/core/http/asset.service.ts",
+        "ui-ngx/src/app/core/http/blob-entity.service.ts",
+        "ui-ngx/src/app/core/http/calculated-fields.service.ts",
+        "ui-ngx/src/app/core/http/component-descriptor.service.ts",
+        "ui-ngx/src/app/core/http/converter.service.ts",
+        "ui-ngx/src/app/core/http/customer.service.ts",
+        "ui-ngx/src/app/core/http/dashboard.service.ts",
+        "ui-ngx/src/app/core/http/device-profile.service.ts",
+        "ui-ngx/src/app/core/http/device.service.ts",
+        "ui-ngx/src/app/core/http/edge.service.ts",
+        "ui-ngx/src/app/core/http/entity-group.service.ts",
+        "ui-ngx/src/app/core/http/entity-relation.service.ts",
+        "ui-ngx/src/app/core/http/entity-view.service.ts",
+        "ui-ngx/src/app/core/http/integration.service.ts",
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts",
+        "ui-ngx/src/app/core/http/notification.service.ts",
+        "ui-ngx/src/app/core/http/oauth2.service.ts",
+        "ui-ngx/src/app/core/http/queue.service.ts",
+        "ui-ngx/src/app/core/http/report-template.service.ts",
+        "ui-ngx/src/app/core/http/report.service.ts",
+        "ui-ngx/src/app/core/http/resource.service.ts",
+        "ui-ngx/src/app/core/http/role.service.ts",
+        "ui-ngx/src/app/core/http/rule-chain.service.ts",
+        "ui-ngx/src/app/core/http/scheduler-event.service.ts",
+        "ui-ngx/src/app/core/http/secret-storage.service.ts",
+        "ui-ngx/src/app/core/http/tenant-profile.service.ts",
+        "ui-ngx/src/app/core/http/tenant.service.ts",
+        "ui-ngx/src/app/core/http/two-factor-authentication.service.ts",
+        "ui-ngx/src/app/core/http/user.service.ts",
+        "ui-ngx/src/app/core/http/white-labeling.service.ts",
+        "ui-ngx/src/app/core/http/widget.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression ''/api/noauth/oauth2Clients?platform=' + PlatformType.WEB'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/auth/auth.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/admin/settings/${key}?systemByDefault=${systemByDefault ? 'true': 'false'}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/admin.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'T'",
+      "occurrences": 4,
+      "files": [
+        "ui-ngx/src/app/core/http/admin.service.ts",
+        "ui-ngx/src/app/core/http/entity-group.service.ts",
+        "ui-ngx/src/app/core/services/resources.service.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression 'url'",
+      "occurrences": 73,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts",
+        "ui-ngx/src/app/core/http/alarm.service.ts",
+        "ui-ngx/src/app/core/http/asset-profile.service.ts",
+        "ui-ngx/src/app/core/http/asset.service.ts",
+        "ui-ngx/src/app/core/http/attribute.service.ts",
+        "ui-ngx/src/app/core/http/blob-entity.service.ts",
+        "ui-ngx/src/app/core/http/converter.service.ts",
+        "ui-ngx/src/app/core/http/custom-menu.service.ts",
+        "ui-ngx/src/app/core/http/customer.service.ts",
+        "ui-ngx/src/app/core/http/dashboard-report.service.ts",
+        "ui-ngx/src/app/core/http/dashboard.service.ts",
+        "ui-ngx/src/app/core/http/device-profile.service.ts",
+        "ui-ngx/src/app/core/http/device.service.ts",
+        "ui-ngx/src/app/core/http/domain.service.ts",
+        "ui-ngx/src/app/core/http/edge.service.ts",
+        "ui-ngx/src/app/core/http/entity-group.service.ts",
+        "ui-ngx/src/app/core/http/entity-view.service.ts",
+        "ui-ngx/src/app/core/http/entity.service.ts",
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts",
+        "ui-ngx/src/app/core/http/mobile-app.service.ts",
+        "ui-ngx/src/app/core/http/notification.service.ts",
+        "ui-ngx/src/app/core/http/ota-package.service.ts",
+        "ui-ngx/src/app/core/http/resource.service.ts",
+        "ui-ngx/src/app/core/http/role.service.ts",
+        "ui-ngx/src/app/core/http/rule-chain.service.ts",
+        "ui-ngx/src/app/core/http/rule-engine.service.ts",
+        "ui-ngx/src/app/core/http/scheduler-event.service.ts",
+        "ui-ngx/src/app/core/http/two-factor-authentication.service.ts",
+        "ui-ngx/src/app/core/http/user.service.ts",
+        "ui-ngx/src/app/core/http/widget.service.ts",
+        "ui-ngx/src/app/core/services/resources.service.ts",
+        "ui-ngx/src/app/modules/common/modules-map.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/agentInfos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customer/${customerId}/agentInfos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/agent/profiles${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/agent/profileInfos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/agent/${agentId}/apps${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/agent/${agentId}/events${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/agent/app/${applicationId}/relatedEntity/${relatedEntityId.entityType}/${relatedEntityId.id}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/agent/app/template/${appType}/${configType}/version/${encodeURIComponent(version)}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/agent/app/profiles${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/agent/profile/${agentProfileId}/bulk${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/agent/profile/${agentProfileId}/appProfile/${applicationProfileId}/bulk${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/agent.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/ai/model${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/ai-model.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/alarm/${alarmId}/comment${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm-comment.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Recursive contract AlarmRuleFilterPredicate is not finitely qualified",
+      "occurrences": 16,
+      "files": [
+        "ui-ngx/src/app/shared/models/alarm-rule.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/alarm/rules${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm-rules.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/alarm/rules/${entityType}/${id}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm-rules.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/alarm/rules/names${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm-rules.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/alarm${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/v2/alarm${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/alarms${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/v2/alarms${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/alarm/types${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/alarm.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/apiKeys/${userId}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/api-key.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/assetProfiles${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/asset-profile.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/assetProfile/${assetProfileId}?inlineImages=true`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/asset-profile.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/assetProfileInfos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/asset-profile.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/assets${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/asset.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customer/${customerId}/assets${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/asset.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/assets${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/asset.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/plugins/telemetry/${entityId.entityType}/${entityId.id}/${attributeScope}`'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/attribute.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/plugins/telemetry/${entityId.entityType}/${entityId.id}/timeseries/delete`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/attribute.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/plugins/telemetry/${entityId.entityType}/${entityId.id}/timeseries/${timeseriesScope}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/attribute.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/plugins/telemetry/${entityId.entityType}/${entityId.id}/values/timeseries`'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/attribute.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/audit/logs${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/audit-log.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/audit/logs/customer/${customerId}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/audit-log.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/audit/logs/user/${userId}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/audit-log.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/audit/logs/entity/${entityId.entityType}/${entityId.id}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/audit-log.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNSUPPORTED_CLIENT_WRAPPER",
+      "message": "Angular binary/dynamic responseType is not qualified",
+      "occurrences": 4,
+      "files": [
+        "ui-ngx/src/app/core/http/blob-entity.service.ts",
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts",
+        "ui-ngx/src/app/core/http/report.service.ts"
+      ],
+      "specs": [
+        "04-consumer-flow-and-templates.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNSUPPORTED_CLIENT_WRAPPER",
+      "message": "Angular non-body observe mode is not qualified",
+      "occurrences": 3,
+      "files": [
+        "ui-ngx/src/app/core/http/blob-entity.service.ts",
+        "ui-ngx/src/app/core/http/report.service.ts"
+      ],
+      "specs": [
+        "04-consumer-flow-and-templates.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Recursive contract CalculatedFieldGeofencing is not finitely qualified",
+      "occurrences": 4,
+      "files": [
+        "ui-ngx/src/app/shared/models/calculated-field.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/calculatedFields${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/calculated-fields.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/${entityType}/${id}/calculatedFields${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/calculated-fields.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/calculatedFields/names${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/calculated-fields.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/components/${componentType}&ruleChainType=${ruleChainType}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/component-descriptor.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/${integrationType}/vendors?converterType=${converterType.toLowerCase()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/converter-library.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/${integrationType}/${encodeURIComponent(vendorName)}/models?converterType=${converterType.toLowerCase()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/converter-library.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/${integrationType}/${encodeURIComponent(vendorName)}/${encodeURIComponent(modelName)}/${converterType.toLowerCase()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/converter-library.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/${integrationType}/${encodeURIComponent(vendorName)}/${encodeURIComponent(modelName)}/${converterType.toLowerCase()}/metadata`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/converter-library.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/${integrationType}/${encodeURIComponent(vendorName)}/${encodeURIComponent(modelName)}/${converterType.toLowerCase()}/payload`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/converter-library.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Recursive contract MenuItem is not finitely qualified",
+      "occurrences": 4,
+      "files": [
+        "ui-ngx/src/app/shared/models/custom-menu.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customMenu/${customMenuId}/assign/${assigneeType}?force=${force}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/custom-menu.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customMenu/${customMenuId}?force=${force}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/custom-menu.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'object'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/custom-translation.service.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customers${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/customer.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/customers${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/customer.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/dashboards${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/dashboard.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'moment_.unitOfTime.DurationConstructor'",
+      "occurrences": 72,
+      "files": [
+        "ui-ngx/src/app/shared/models/time/time.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Unsupported TypeScript type (time: number, prevValue: any) => any",
+      "occurrences": 72,
+      "files": [
+        "ui-ngx/src/app/shared/models/widget.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Recursive contract KeyFilterPredicate is not finitely qualified",
+      "occurrences": 82,
+      "files": [
+        "ui-ngx/src/app/shared/models/query/query.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Generic MatDialogRef requires qualified type arguments",
+      "occurrences": 18,
+      "files": [
+        "ui-ngx/src/app/shared/models/dashboard.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/${tenantId}/dashboards${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/dashboard.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroup/${groupId}/dashboards${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/dashboard.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/deviceProfiles${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/device-profile.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/deviceProfile/${deviceProfileId}?inlineImages=true`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/device-profile.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/resource/lwm2m/page${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/device-profile.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api${deviceInfoQuery.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/device.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/devices${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/device.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customer/${customerId}/devices${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/device.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/devices${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/device.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/domain/infos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/domain.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/edges${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/edge.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/edgeInfos${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/edge.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/edges${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/edge.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/edge/${entityId.id}/events` + `${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/edge.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entities/vc/info/${versionId}/${externalEntityId.entityType}/${externalEntityId.id}?internalEntityId=${internalEntityId.id}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entities-version-control.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entities/vc/version/${externalEntityId.entityType}/${externalEntityId.id}${pageLink.toQuery()}&branch=${encodedBranch}&internalEntityId=${internalEntityId.id}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entities-version-control.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entities/vc/version/${entityType}${pageLink.toQuery()}&branch=${encodedBranch}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entities-version-control.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entities/vc/version${pageLink.toQuery()}&branch=${encodedBranch}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entities-version-control.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entities/vc/diff/${entityId.entityType}/${entityId.id}?versionId=${versionId}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entities-version-control.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/owners${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/ownerInfos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/ownerInfo/${ownerId.entityType}/${ownerId.id}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'null'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroups/${groupType}${pageLink.toQuery()}&includeShared=${includeShared}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroupInfos/${groupType}${pageLink.toQuery()}&includeShared=${includeShared}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroups/${groupType}/shared${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroupInfos/${groupType}/shared${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroupsHierarchy/${ownerType}/${ownerId}/${groupType}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroupInfosHierarchy/${ownerType}/${ownerId}/${groupType}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroups/${ownerType}/${ownerId}/${groupType}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroupInfos/${ownerType}/${ownerId}/${groupType}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/owner/${ownerId.entityType}/${ownerId.id}/${entityId.entityType}/${entityId.id}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/entityGroups/edge/${edgeId}/${groupType}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-group.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/relation?fromId=${fromId.id}&fromType=${fromId.entityType}` +\n      `&relationType=${relationType}&toId=${toId.id}&toType=${toId.entityType}`'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-relation.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/entityViews${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-view.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customer/${customerId}/entityViews${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-view.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/entityViews${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/entity-view.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/events/${entityId.entityType}/${entityId.id}/${eventType}` +\n              `${pageLink.toQuery()}&tenantId=${tenantId}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/event.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Intersection has incompatible or unsupported members",
+      "occurrences": 10,
+      "files": [
+        "ui-ngx/src/app/shared/models/event.models.ts",
+        "ui-ngx/src/app/shared/models/role.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/events/${entityId.entityType}/${entityId.id}` +\n      `${pageLink.toQuery()}&tenantId=${tenantId}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/event.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/events/${entityId.entityType}/${entityId.id}/clear?tenantId=${tenantId}` +\n      (pageLink.startTime ? `&startTime=${pageLink.startTime}` : ``) +\n      (pageLink.endTime ? `&endTime=${pageLink.endTime}` : ``)'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/event.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Recursive contract ImageDescriptor is not finitely qualified",
+      "occurrences": 7,
+      "files": [
+        "ui-ngx/src/app/shared/models/resource.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${IMAGES_URL_PREFIX}/${type}/${encodeURIComponent(key)}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/image.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${IMAGES_URL_PREFIX}${pageLink.toQuery()}&imageSubType=${imageSubType}&includeSystemImages=${includeSystemImages}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/image.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${IMAGES_URL_PREFIX}/${type}/${encodeURIComponent(key)}/info`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/image.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression 'imageLink'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/image.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression 'imageUrl'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/image.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${IMAGES_URL_PREFIX}/${type}/${encodeURIComponent(key)}?force=${force}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/image.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${IMAGES_URL_PREFIX}/${type}/${encodeURIComponent(key)}/export`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/image.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/integrationInfos${pageLink.toQuery()}&isEdgeTemplate=${isEdgeTemplate}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/integration.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/integrations${pageLink.toQuery()}&isEdgeTemplate=${isEdgeTemplate}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/integration.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/edge/${edgeId}/integrations${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/integration.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'Blob'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/integration.service.ts",
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/versions/published${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNSUPPORTED_CLIENT_WRAPPER",
+      "message": "Angular parameter/header obligations require independent qualification",
+      "occurrences": 20,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "04-consumer-flow-and-templates.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/item-listing/filterInfo/${itemType}`\n      + `?ceOnly=false&tbVersion=${tbVersionToInt(env.tbVersion)}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/item-listing/widgetCategories?${queryParams.join('&')}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/versions/${versionId}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/items/${itemId}/published`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/listings/public/by-slug/${encodeURIComponent(slug)}/item-version?${queryParams.join('&')}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/versions/${versionId}/readme`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/versions/${versionId}/fileData`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/iot-hub/installedItems${query}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/versions/publishedVersions`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${this.baseUrl}/api/creators/${creatorId}/profile`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/iot-hub-api.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/jobs${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/job.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/mobile/bundle/infos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/mobile-app.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/notifications${pageLink.toQuery()}&unreadOnly=${unreadOnly}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/notification.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Generic Map requires qualified type arguments",
+      "occurrences": 3,
+      "files": [
+        "ui-ngx/src/app/shared/models/notification.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/notification/entitiesLimitIncreaseRequest/${entityType}?subscriptionViolation=${subscriptionViolation}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/notification.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/notification/requests${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/notification.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Generic Partial requires qualified type arguments",
+      "occurrences": 5,
+      "files": [
+        "ui-ngx/src/app/shared/models/notification.models.ts",
+        "ui-ngx/src/app/shared/models/two-factor-auth.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/notification/rules${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/notification.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/notification/target/recipients${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/notification.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/oauth2/client/infos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/oauth2.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/otaPackages${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/ota-package.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/otaPackages/${deviceProfileId}/${type}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/ota-package.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'File'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/shared/models/ota-package.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/otaPackages/group/${deviceGroupId}/${type}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/ota-package.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/queues${pageLink.toQuery()}&serviceType=${serviceType}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/queue.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/queueStats${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/queue.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'Config'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/report-template.service.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/reportTemplateInfos/all${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/report-template.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/v2/reports${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/report.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/v2/reportInfos/all${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/report.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/resource/tenant${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/resource.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/resource/${resourceId}?force=${force}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/resource.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/groupPermission/info/${groupPermissionId}?isUserGroup=${isUserGroup}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/role.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/ruleChains${pageLink.toQuery()}&type=${type}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/rule-chain.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'FcNote'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/shared/models/rule-node.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Interface inheritance could not be qualified",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/shared/models/rule-node.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/edge/${edgeId}/ruleChains${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/rule-chain.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/schedulerEvents${pageLink.toQuery()}${type ? `&type=${type}` : ''}${edgeId ? `&edgeId=${edgeId}` : ''}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/scheduler-event.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/scheduledReports${query.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/scheduler-event.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/secrets${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/secret-storage.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "keyof requires a nonempty finite object key set",
+      "occurrences": 6,
+      "files": [
+        "ui-ngx/src/app/shared/models/solution-creator.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenantProfiles${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/tenant-profile.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenantProfileInfos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/tenant-profile.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenants${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/tenant.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenantInfos${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/tenant.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/permission/${entityId.entityType}/${entityId.id}/${operation}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/user-permissions.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/settings/${paths.join(',')}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/user-settings.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/settings/${UserSettingsType.DOC_LINKS}`'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/user-settings.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/settings/${UserSettingsType.QUICK_LINKS}`'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/user-settings.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/settings/${UserSettingsType.GETTING_STARTED}`'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/http/user-settings.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/tenant/${tenantId}/users${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/user.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customer/${customerId}/users${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/user.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/customer/users${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/user.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/users/assign/${alarmId}${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/user.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/user/users${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/user.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/users/info${pageLink.toQuery()}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/user.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/widgetsBundles${pageLink.toQuery()}&tenantOnly=${tenantOnly}&fullSearch=${fullSearch}&scadaFirst=${scadaFirst}`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/widget.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/api/widgetsBundle/${widgetsBundleId}?inlineImages=true`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/http/widget.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Unsupported TypeScript type (property: FormProperty, model: any) => boolean",
+      "occurrences": 336,
+      "files": [
+        "ui-ngx/src/app/shared/models/dynamic-form.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Recursive contract FormProperty is not finitely qualified",
+      "occurrences": 24,
+      "files": [
+        "ui-ngx/src/app/shared/models/dynamic-form.models.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`${helpBaseUrl}/help/${lang}/${key}.md`'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/services/help.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression 'downloadUrl'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/core/services/resources.service.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNRESOLVED_TS_TYPE",
+      "message": "Cannot resolve TypeScript type, interface, or Zod schema 'TranslationObject'",
+      "occurrences": 5,
+      "files": [
+        "ui-ngx/src/app/core/translate/translate-default-loader.ts"
+      ],
+      "specs": [
+        "02-pinned-dependency-context.md",
+        "03-recursive-wire-graphs.md",
+        "07-semantic-type-fidelity.md",
+        "08-request-and-serialization-contracts.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '`/assets/locale/locale.constant-${lang}.json`'",
+      "occurrences": 2,
+      "files": [
+        "ui-ngx/src/app/core/translate/translate-default-loader.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "UNSUPPORTED_CLIENT_WRAPPER",
+      "message": "Nonliteral fetch options may change method/body",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/modules/common/modules-map.ts"
+      ],
+      "specs": [
+        "04-consumer-flow-and-templates.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression 'removeTbResourcePrefix(moduleLink)'",
+      "occurrences": 3,
+      "files": [
+        "ui-ngx/src/app/shared/models/js-function.models.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    },
+    {
+      "code": "DYNAMIC_URL",
+      "message": "Unresolved route expression '(typeof urlData === 'string') ? urlData : ('url' in urlData ? urlData.url : this.sanitizer.sanitize(SecurityContext.URL, urlData))'",
+      "occurrences": 1,
+      "files": [
+        "ui-ngx/src/app/shared/pipe/safe-svg.pipe.ts"
+      ],
+      "specs": [
+        "06-dynamic-routes-and-service-ownership.md",
+        "05-http-options-and-interceptors.md"
+      ]
+    }
+  ],
+  "consumerEvidence": [
+    {
+      "reason": "Unresolved response type for GET https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true at ui-ngx/generate-icon-metadata.js:19",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Call source is absent from the sealed consumer program",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "HTTP call identity is ambiguous or absent in consumer traversal",
+      "distinctCalls": 88,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Response passed to an opaque function",
+      "distinctCalls": 219,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Returned response has an unqualified external entry point",
+      "distinctCalls": 658,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "RxJS projection output requires contract reconciliation",
+      "distinctCalls": 93,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err) => {\n            this.utils.updateQueryParam('publicId', null);",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err) => {\n        this.notifyUnauthenticated();\n        this.notifyU",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((authenticated) => {\n          if (authenticated) {\n            if (ope",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((response) => this.loadUserFromAccessToken(response.token))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((response) => {\n            this.updateAndValidateTokens(response.token",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: BinaryExpression",
+      "distinctCalls": 60,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: IfStatement",
+      "distinctCalls": 39,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/noauth/resetPasswordByEmail at ui-ngx/src/app/core/auth/auth.service.ts:145",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: finalize(() => {this.isLoading = false})",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/auth/changePassword at ui-ngx/src/app/core/auth/auth.service.ts:163",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Response assignment and Angular template binding require reconciliation",
+      "distinctCalls": 235,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/noauth/resendEmailActivation?email=${unresolvedQueryValue} at ui-ngx/src/app/core/auth/auth.service.ts:181",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/auth/logout at ui-ngx/src/app/core/auth/auth.service.ts:198",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: PropertyAssignment",
+      "distinctCalls": 32,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: ArrowFunction",
+      "distinctCalls": 218,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Response return from callback or anonymous wrapper requires reconciliation",
+      "distinctCalls": 72,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(() => this.adminService.getJwtSettings())",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(null))",
+      "distinctCalls": 16,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/admin/repositorySettings at ui-ngx/src/app/core/http/admin.service.ts:90",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(false))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((hasAutoCommitSettings) => {\n        if (hasAutoCommitSettings) {\n     ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/admin/autoCommitSettings at ui-ngx/src/app/core/http/admin.service.ts:120",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: ConditionalExpression",
+      "distinctCalls": 47,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((info: SubscriptionInfo) => {\n      if (!info.offline && !info.nonProdu",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of({ instructions: '' }))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((saved) => this.agentService.getAgentInfoById(saved.id.id))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedAgent) => this.agentService.getAgentInfoById(savedAgent.id.id))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(saved => this.agentService.getAgentInfoById(saved.id.id))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<AgentInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(full => this.agentService.getAgentProvisionInstructions(full.id.id).pi",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: takeUntilDestroyed(this.destroyRef)",
+      "distinctCalls": 10,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: NewExpression",
+      "distinctCalls": 6,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((saved) => this.agentService.getAgentProfileInfoById(saved.id.id))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<AgentProfileInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(nextIds => this.agentService.assignAppProfilesToAgentProfile(profileId",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(profiles => {\n        const selectedIds = (profiles || []).map(p => p.",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: takeUntil(this.destroy$)",
+      "distinctCalls": 13,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(full =>\n          this.agentService.createAgentAppEvent(app.id.id, { ac",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(full =>\n          this.agentService.createAgentAppEvent(this.entity.id.",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(full => confirmUpdateDrift(this.dialog, full).pipe(\n        map(confirm",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(full => {\n        const composeDownStep$ = full?.templateVersion\n      ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: PrefixUnaryExpression",
+      "distinctCalls": 11,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(page => this.enrichWithTemplates(page))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(saved => this.agentService.getAgentApplicationInfoById(saved.id.id))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(saved => this.applyRelatedEntityChange(saved, relatedEntityIdPrev, rela",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(event => {\n              this.reloadEntity();\n              if (event) ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(dumpYaml(profileCompose, 0).trimEnd() + '\\n'))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(futureYaml => this.dialog.open<AgentAppAssignCompareDialogComponent, Ag",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(() => this.agentService.createAgentAppEvent(ctx.existingApplicationId, ",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of([] as AgentAppTemplate[]))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(current => {\n        const desiredVersion = app.desiredTemplateVersion;",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: ArrayLiteralExpression",
+      "distinctCalls": 25,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(page))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of([]))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of<AgentAppProfile | null>(null))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(page => this.enrich(page))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<EntityInfoData>()))",
+      "distinctCalls": 5,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: finalize(() => dialogRef.close())",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: takeUntilDestroyed(destroyRef)",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/ai/chats/${chatId}/messages at ui-ngx/src/app/core/http/ai-chat.service.ts:59",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/ai/model/${aiModelId} at ui-ngx/src/app/core/http/ai-model.service.ts:33",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: ForOfStatement",
+      "distinctCalls": 4,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(field => this.alarmRulesService.saveAlarmRule({ ...field, debugSetting",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/assetProfile/${assetProfileId} at ui-ngx/src/app/core/http/asset-profile.service.ts:44",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Opaque subscription callback",
+      "distinctCalls": 4,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<AssetProfileInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: SpreadElement",
+      "distinctCalls": 3,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Response method reference escapes captured calls",
+      "distinctCalls": 13,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedAsset) => this.assetService.getAssetInfo(savedAsset.id.id)\n      ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/asset/${assetId} at ui-ngx/src/app/core/http/asset.service.ts:103",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: concatMap(() => this.edgeService.getEdgeEvents(this.entityId, pageLink))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(attributes => {\n            if (attributes.length) {\n              cons",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(shape => {\n          this.shape = shape;\n          this.svgParams = sv",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST <dynamic> at ui-ngx/src/app/core/http/attribute.service.ts:76",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST <dynamic> at ui-ngx/src/app/core/http/attribute.service.ts:105",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Dynamic response property/index access",
+      "distinctCalls": 5,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<BlobEntityWithCustomerInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/blobEntity/${blobEntityId} at ui-ngx/src/app/core/http/blob-entity.service.ts:51",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /api/blobEntity/${blobEntityId}/download at ui-ngx/src/app/core/http/blob-entity.service.ts:55",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(field => this.calculatedFieldsService.saveCalculatedField({ ...field, ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(output => beautifyJs(output, {indent_size: 4}))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(result => {\n          if (result.error) {\n            this.store.dispa",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/http/converter-library.service.ts:23",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: shareReplay(1)",
+      "distinctCalls": 4,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/http/converter-library.service.ts:35",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/http/converter-library.service.ts:47",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(converter => this.converterService.saveConverter({ ...converter, debug",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/converter/${converterId} at ui-ngx/src/app/core/http/converter.service.ts:65",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(value => {\n            if (value.contentType === ContentType.JSON) {\n  ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<CustomMenuInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: share({\n          connector: () => new ReplaySubject(1),\n          resetOnError:",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /api/translation/full/${localeCode} at ui-ngx/src/app/core/http/custom-translation.service.ts:38",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /api/translation/custom/${localeCode} at ui-ngx/src/app/core/http/custom-translation.service.ts:58",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedCustomer) => this.customerService.getCustomerInfo(savedCustomer.i",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/customer/${customerId} at ui-ngx/src/app/core/http/customer.service.ts:45",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((info) => {\n            entityGroup.customerTitle = info.title;\n       ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((resolvedEntityGroup) => {\n          const token = groupConfigFactoryTo",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: PropertyDeclaration",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST <dynamic> at ui-ngx/src/app/core/http/dashboard-report.service.ts:387",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => getHomeDashboard(store, resourcesService))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((dashboard) =>\n        (getCurrentAuthUser(this.store).isPublic ? of(nu",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((dashboard) => {\n          dashboard = this.dashboardUtils.validateAndU",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: SpreadAssignment",
+      "distinctCalls": 3,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err) => {\n          if (err.status === HttpStatusCode.Conflict) {\n  ",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedDashboard) => this.dashboardService.getDashboardInfo(savedDashboa",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/dashboard/${dashboardId} at ui-ngx/src/app/core/http/dashboard.service.ts:129",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => resolveMenuHomeDashboard(menuService, dashboardService, resourc",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((dashboard) => {\n      if (!dashboard) {\n        return resolveMenuHome",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/deviceProfile/${deviceProfileId} at ui-ngx/src/app/core/http/device-profile.service.ts:122",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<DeviceProfileInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(device => this.deviceProfileService.getDeviceProfileInfo(device.deviceP",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(e => {\n        this.addDeviceWizardStepper.selectedIndex = 0;\n       ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedDevice) => this.deviceService.getDeviceInfo(savedDevice.id.id)\n  ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((e: HttpErrorResponse) => {\n          if (e.error.message.includes('D",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/device/${deviceId} at ui-ngx/src/app/core/http/device.service.ts:140",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((credentials) => {\n          credentials.credentialsId = credentialsId;",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(err => of(`Line: ${entityData.lineNumber}; Error: ${err.error.message",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(err =>\n              of({\n                result: 'ERROR',\n          ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(err =>\n        of({\n          result: 'ERROR',\n          msg: `<b>\"${",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(err => {\n        return throwError(() => err);\n      })",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap((response: any) => {\n        if (response.result && response.result.to",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: timeout(10000)",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified response use: TemplateSpan",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/customer/device/${deviceName}/claim at ui-ngx/src/app/core/http/device.service.ts:228",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(savedDomain => shouldUpdateClients\n          ? this.domainService.upda",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedEdge) => this.edgeService.getEdgeInfo(savedEdge.id.id)\n      )",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/edge/${edgeId} at ui-ngx/src/app/core/http/edge.service.ts:50",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/customer/edge/${edgeId} at ui-ngx/src/app/core/http/edge.service.ts:70",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/edge/sync/${edgeId} at ui-ngx/src/app/core/http/edge.service.ts:128",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<EntityVersion>()))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/deviceGroupOtaPackage/${otaPackageId} at ui-ngx/src/app/core/http/entity-group.service.ts:162",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/entityGroup/${entityGroupId} at ui-ngx/src/app/core/http/entity-group.service.ts:175",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: concatMap((data) => data)",
+      "distinctCalls": 4,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: expand((data) => {\n          if (data.hasNext) {\n            pageLink.page += 1;",
+      "distinctCalls": 4,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: toArray()",
+      "distinctCalls": 6,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((_err) => {\n                       params.hierarchyCallbacks.refreshC",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err) => {\n                      if (ignoreErrors) {\n                ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err) => {\n                  if (ignoreErrors) {\n                    ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(null)\n        )",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE <dynamic> at ui-ngx/src/app/core/http/entity-relation.service.ts:25",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/relations?entityId=${unresolvedQueryValue}&entityType=${unresolvedQueryValue} at ui-ngx/src/app/core/http/entity-relation.service.ts:32",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedEntityView) => this.entityViewService.getEntityViewInfo(savedEnti",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/entityView/${entityViewId} at ui-ngx/src/app/core/http/entity-view.service.ts:96",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<EntityInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: concatMap(data => from(data.data))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: expand(data => {\n            if (data.hasNext) {\n              pageLink.page += ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(entities => entities.length ?\n          forkJoin(entities.map((entity,",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(rawData => rawData.length ?\n          forkJoin(rawData.map(e => from(t",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: expand(data => {\n          if (data.hasNext) {\n            pageLink.page += 1;\n ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(alarms => alarms.length\n          ? forkJoin(alarms.map((alarm, index)",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST <dynamic> at ui-ngx/src/app/core/http/event.service.ts:36",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(imageInfo => this.imageService.getImageString(\n            `${IMAGES_U",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(imageInfo => {\n              imageInfo.title = metadata.title;\n       ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<ImageResourceInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/http/image.service.ts:117",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/http/image.service.ts:146",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE <dynamic> at ui-ngx/src/app/core/http/image.service.ts:188",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err) => of(toResourceDeleteResult(image, err)))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(integration => this.integrationService.saveIntegration({ ...integratio",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/integration/${integrationId} at ui-ngx/src/app/core/http/integration.service.ts:75",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/edge/${edgeId}/integration/${integrationId} at ui-ngx/src/app/core/http/integration.service.ts:96",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /api/integration/${integrationId}/export-package at ui-ngx/src/app/core/http/integration.service.ts:106",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/http/iot-hub-api.service.ts:152",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((blob: Blob) => blob.arrayBuffer())",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(itemIds => this.iotHubApiService.getItemsPublishedVersions(itemIds, { ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: finalize(() => this.config.getTable().updateData())",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(value => {\n        value.status = MobileAppStatus.SUSPENDED;\n        re",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for PUT /api/mobile/bundle/${id}/oauth2Clients at ui-ngx/src/app/core/http/mobile-app.service.ts:51",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: finalize(() => {this.openingEditDialog = false;})",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(appBundleInfo => this.editBundle(appBundleInfo))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: takeUntil(this.router.events.pipe(skip(1)))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(() => this.dialogs.alert(\n            this.translate.instant('entity.in",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(() => this.dialogs.alert(\n            this.translate.instant('subscript",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<NotificationTemplate>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(() => this.dialogs.alert(\n            this.translate.instant('trendz-an",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(res => {\n        return this.uploadOtaPackageFile(res.id.id, otaPackage",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => this.deleteOtaPackage(res.id.id))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/otaPackage/${otaPackageId} at ui-ngx/src/app/core/http/ota-package.service.ts:99",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<QueueInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedQueue) => this.queueService.getQueueById(savedQueue.id.id)\n      ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/queues/${queueId} at ui-ngx/src/app/core/http/queue.service.ts:41",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap(reportTemplate => this.resolveReadonly(reportTemplate).pipe(\n        m",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedReportTemplate) => this.reportTemplateService.getReportTemplate(s",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/reportTemplate/${reportTemplateId} at ui-ngx/src/app/core/http/report-template.service.ts:41",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<ReportTemplateInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/v2/report/${reportId} at ui-ngx/src/app/core/http/report.service.ts:34",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /api/v2/report/${reportId}/download at ui-ngx/src/app/core/http/report.service.ts:49",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/v2/report/test at ui-ngx/src/app/core/http/report.service.ts:62",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => {\n          this.publicStatusControl.setValue(!isPublic, { emit",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<ResourceInfo>()))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of({} as Resource))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE <dynamic> at ui-ngx/src/app/core/http/resource.service.ts:130",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err) => of(toResourceDeleteResult(resource, err)))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/role/${roleId} at ui-ngx/src/app/core/http/role.service.ts:49",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<RuleChain>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of({name: 'Rule Chain Input'} as RuleChain))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(ruleChain => this.ruleChainService.getRuleChainMetadata(ruleChainId).pi",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => {\n          return of(labelsList);\n        })",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/ruleChain/${ruleChainId} at ui-ngx/src/app/core/http/rule-chain.service.ts:85",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(err => {\n            if (err.status === HttpStatusCode.Conflict) {\n  ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap((debugIn) => {\n          return this.openTestScriptDialog(script, scri",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((result) => {\n          if (result.error) {\n            this.store.disp",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/edge/${edgeId}/ruleChain/${ruleChainId} at ui-ngx/src/app/core/http/rule-chain.service.ts:266",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((ruleChains) => {\n        this.componentsData.autoAssignToEdgeRuleChain",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/rule-engine/ at ui-ngx/src/app/core/http/rule-engine.service.ts:19",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST <dynamic> at ui-ngx/src/app/core/http/rule-engine.service.ts:28",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<SchedulerEventWithCustomerInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/schedulerEvent/${schedulerEventId} at ui-ngx/src/app/core/http/scheduler-event.service.ts:70",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/edge/${edgeId}/schedulerEvent/${schedulerEventId} at ui-ngx/src/app/core/http/scheduler-event.service.ts:84",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for PUT /api/schedulerEvent/${schedulerEventId}/enabled/${enabled} at ui-ngx/src/app/core/http/scheduler-event.service.ts:89",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<SecretStorage>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/secret/${secretId} at ui-ngx/src/app/core/http/secret-storage.service.ts:29",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err) => of(toSecretDeleteResult(secret, err)))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/selfRegistration/selfRegistrationParams at ui-ngx/src/app/core/http/self-register.service.ts:82",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(err => {\n              this.creatorStep.set('chat');\n              th",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: takeUntil(this.cancelPending$)",
+      "distinctCalls": 4,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err: HttpErrorResponse) => {\n            if (err?.status === 400) {\n",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/tenantProfile/${tenantProfileId} at ui-ngx/src/app/core/http/tenant-profile.service.ts:36",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedTenant) => this.tenantService.getTenantInfo(savedTenant.id.id))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/tenant/${tenantId} at ui-ngx/src/app/core/http/tenant.service.ts:50",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap((savedConfig) => {\n        this.trendzSettingsForm.patchValue(savedCon",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(data => this.twoFaService.verifyAndSaveTwoFaAccountConfig(data, null, {",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/auth/2fa/verification/send?providerType=${unresolvedQueryValue} at ui-ngx/src/app/core/http/two-factor-authentication.service.ts:71",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /api/uiSettings/helpBaseUrl at ui-ngx/src/app/core/http/ui-settings.service.ts:22",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(true))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE <dynamic> at ui-ngx/src/app/core/http/user-settings.service.ts:42",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<UserEmailInfo>()))",
+      "distinctCalls": 2,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((savedUser) => this.userService.getUserInfo(savedUser.id.id))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/user/${userId} at ui-ngx/src/app/core/http/user.service.ts:103",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for POST /api/user/sendActivationMail?email=${unresolvedQueryValue} at ui-ngx/src/app/core/http/user.service.ts:117",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(() => this.whiteLabelingService.getCurrentLoginWhiteLabelParams())",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/widgetsBundle/${widgetsBundleId} at ui-ngx/src/app/core/http/widget.service.ts:137",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap(widgetsBundleFqn => {\n        widgetsBundleFqn.push(fqn);\n        retur",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err: HttpErrorResponse) => of(this.lookupFailure<WidgetType>(err)))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: mergeMap((widgetTypeDetails) =>\n        this.http.delete(`/api/widgetType/${widg",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError((err: HttpErrorResponse) => of(this.lookupFailure<WidgetTypeInfo>(err",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for DELETE /api/widgetType/${widgetTypeId} at ui-ngx/src/app/core/http/widget.service.ts:247",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: catchError(() => of(emptyPageData<WidgetTypeInfo>()))",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unqualified RxJS operator: switchMap((data) => {\n        if (this.excludeWidgetTypeIds?.length) {\n         ",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/services/resources.service.ts:121",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/services/resources.service.ts:159",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /api/translation/full/${lang} at ui-ngx/src/app/core/translate/translate-default-loader.ts:27",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /api/noauth/translation/login/${lang} at ui-ngx/src/app/core/translate/translate-default-loader.ts:29",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/translate/translate-default-loader.ts:32",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET /assets/locale/locale.constant-en_US.json at ui-ngx/src/app/core/translate/translate-default-loader.ts:52",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/core/translate/translate-default-loader.ts:55",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/modules/common/modules-map.ts:798",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/shared/models/js-function.models.ts:235",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    },
+    {
+      "reason": "Unresolved response type for GET <dynamic> at ui-ngx/src/app/shared/models/js-function.models.ts:268",
+      "distinctCalls": 1,
+      "specs": [
+        "01-evidence-and-customer-results.md",
+        "04-consumer-flow-and-templates.md"
+      ]
+    }
+  ]
+}

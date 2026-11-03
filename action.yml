@@ -1,0 +1,200 @@
+name: 'Sajimora Contract Verification'
+description: 'Verify cross-language API contracts (Java Spring backend vs TypeScript consumers) from sealed contract artifacts. Advisory by default; enforcement is opt-in.'
+author: 'Sajimora'
+
+inputs:
+  version:
+    description: 'Sajimora CLI version to install (for example 0.1.0). Empty means the latest published release.'
+    required: false
+    default: ''
+  release-repo:
+    description: 'GitHub owner/repo that publishes the Sajimora release assets.'
+    required: false
+    default: 'Jagadeesh-Budda/Sajimora-v0.10'
+  repo-path:
+    description: 'Path to repository root'
+    required: false
+    default: '.'
+  fail-on-violation:
+    description: 'Fail the workflow step if cross-language API violations are detected (default: advisory)'
+    required: false
+    default: 'false'
+  strict:
+    description: 'Fail closed on violations and on INCONCLUSIVE or ANALYSIS_ERROR verdicts'
+    required: false
+    default: 'false'
+  trust-policy:
+    description: 'Path to an Ed25519 trust policy JSON for artifact admission, supplied by the workflow author'
+    required: false
+
+outputs:
+  verdict:
+    description: 'Verification outcome (LIKELY_PRESERVED, LIKELY_VIOLATED, INCONCLUSIVE, or ANALYSIS_ERROR)'
+    value: ${{ steps.verify.outputs.verdict }}
+  findings-count:
+    description: 'Number of breaking contract findings in the report'
+    value: ${{ steps.verify.outputs.findings-count }}
+  report-path:
+    description: 'Path to the generated cross-language impact report JSON'
+    value: ${{ steps.verify.outputs.report-path }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Resolve Sajimora version
+      id: version
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        RELEASE_REPO: ${{ inputs.release-repo }}
+      run: |
+        set -euo pipefail
+        if [ -n "$INPUT_VERSION" ]; then
+          echo "version=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        LATEST="$(curl -fsSL "https://api.github.com/repos/${RELEASE_REPO}/releases/latest" \
+          | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | tr -d 'v' || true)"
+        if [ -z "$LATEST" ]; then
+          echo "::error::Could not resolve the latest Sajimora release for ${RELEASE_REPO}. Set the version input."
+          exit 1
+        fi
+        echo "version=$LATEST" >> "$GITHUB_OUTPUT"
+
+    - name: Install Sajimora (Linux and macOS)
+      if: runner.os != 'Windows'
+      shell: bash
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
+        RELEASE_REPO: ${{ inputs.release-repo }}
+      run: |
+        set -euo pipefail
+        if command -v sajimora >/dev/null 2>&1; then
+          echo "Using the Sajimora binary already on PATH: $(command -v sajimora)"
+          echo "This action does not checksum-verify a pre-installed binary."
+          exit 0
+        fi
+        case "$RUNNER_OS" in
+          Linux) ASSET="sajimora-v${VERSION}-x86_64-unknown-linux-gnu.tar.gz" ;;
+          macOS)
+            if [ "$(uname -m)" = "arm64" ]; then
+              ASSET="sajimora-v${VERSION}-aarch64-apple-darwin.tar.gz"
+            else
+              ASSET="sajimora-v${VERSION}-x86_64-apple-darwin.tar.gz"
+            fi
+            ;;
+          *) echo "::error::Unsupported runner OS: $RUNNER_OS"; exit 1 ;;
+        esac
+        BASE_URL="https://github.com/${RELEASE_REPO}/releases/download/v${VERSION}"
+        TMP_DIR="$(mktemp -d)"
+        trap 'rm -rf "$TMP_DIR"' EXIT
+        curl -fsSL "${BASE_URL}/${ASSET}" -o "${TMP_DIR}/${ASSET}"
+        curl -fsSL "${BASE_URL}/${ASSET}.sha256" -o "${TMP_DIR}/${ASSET}.sha256"
+        (
+          cd "$TMP_DIR"
+          if command -v sha256sum >/dev/null 2>&1; then sha256sum -c "${ASSET}.sha256"
+          else shasum -a 256 -c "${ASSET}.sha256"
+          fi
+        )
+        # Outside the workspace: a binary copied into the repository would be
+        # picked up by the source walkers this action runs.
+        BIN_DIR="${RUNNER_TEMP}/sajimora-bin"
+        mkdir -p "$BIN_DIR"
+        tar -xzf "${TMP_DIR}/${ASSET}" -C "$BIN_DIR"
+        chmod 755 "$BIN_DIR"/* 2>/dev/null || true
+        echo "$BIN_DIR" >> "$GITHUB_PATH"
+        "$BIN_DIR/sajimora" --version
+
+    - name: Install Sajimora (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
+        RELEASE_REPO: ${{ inputs.release-repo }}
+      run: |
+        $ErrorActionPreference = 'Stop'
+        if (Get-Command sajimora -ErrorAction SilentlyContinue) {
+          Write-Host "Using the Sajimora binary already on PATH (not checksum-verified by this action)."
+          exit 0
+        }
+        $asset = "sajimora-v$env:VERSION-x86_64-pc-windows-msvc.zip"
+        $baseUrl = "https://github.com/$env:RELEASE_REPO/releases/download/v$env:VERSION"
+        $tmp = Join-Path $env:RUNNER_TEMP "sajimora-dl-$([Guid]::NewGuid().ToString('N'))"
+        New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+        try {
+          Invoke-WebRequest -Uri "$baseUrl/$asset" -OutFile (Join-Path $tmp $asset) -UseBasicParsing
+          Invoke-WebRequest -Uri "$baseUrl/$asset.sha256" -OutFile (Join-Path $tmp "$asset.sha256") -UseBasicParsing
+        } catch {
+          throw "Could not download $asset or its checksum from $baseUrl : $($_.Exception.Message)"
+        }
+        $expected = (Get-Content -Raw (Join-Path $tmp "$asset.sha256")).Trim().Split()[0].ToLowerInvariant()
+        $actual = (Get-FileHash -Path (Join-Path $tmp $asset) -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($expected -ne $actual) { throw "Checksum mismatch for ${asset}: expected $expected, got $actual" }
+        Write-Host "Checksum verified: $actual"
+        $binDir = Join-Path $env:RUNNER_TEMP 'sajimora-bin'
+        New-Item -ItemType Directory -Force -Path $binDir | Out-Null
+        Expand-Archive -Path (Join-Path $tmp $asset) -DestinationPath $binDir -Force
+        Add-Content -Path $env:GITHUB_PATH -Value $binDir
+        & (Join-Path $binDir 'sajimora.exe') --version
+
+    - name: Run Sajimora Differential Contract Verification
+      id: verify
+      shell: bash
+      env:
+        REPO_PATH: ${{ inputs.repo-path }}
+        TRUST_POLICY: ${{ inputs.trust-policy }}
+        FAIL_ON_VIOLATION: ${{ inputs.fail-on-violation }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        cd "$REPO_PATH"
+        REPORT_OUT=".sajimora/impact-report.json"
+
+        ARGS=(verify)
+        if [ "$FAIL_ON_VIOLATION" = "true" ]; then
+          ARGS+=(--fail-on-violation)
+        fi
+        if [ "$STRICT" = "true" ]; then
+          ARGS+=(--strict)
+        fi
+        if [ -n "$TRUST_POLICY" ]; then
+          ARGS+=(--trust-policy "$TRUST_POLICY")
+        fi
+
+        EXIT_CODE=0
+        sajimora "${ARGS[@]}" || EXIT_CODE=$?
+
+        VERDICT="ANALYSIS_ERROR"
+        FINDINGS_COUNT="0"
+
+        if [ -f "$REPORT_OUT" ]; then
+          VERDICT=$(jq -r '.verdict // "ANALYSIS_ERROR"' "$REPORT_OUT" 2>/dev/null || echo "UNKNOWN")
+          FINDINGS_COUNT=$(jq -r '.findings | length' "$REPORT_OUT" 2>/dev/null || echo "0")
+        fi
+
+        echo "verdict=$VERDICT" >> $GITHUB_OUTPUT
+        echo "findings-count=$FINDINGS_COUNT" >> $GITHUB_OUTPUT
+        echo "report-path=$REPORT_OUT" >> $GITHUB_OUTPUT
+
+        echo "=========================================================="
+        echo "Sajimora Contract Verification Verdict: $VERDICT"
+        echo "Contract Violations Detected: $FINDINGS_COUNT"
+        echo "=========================================================="
+
+        if { [ "$FAIL_ON_VIOLATION" = "true" ] || [ "$STRICT" = "true" ]; } && [ "$VERDICT" = "LIKELY_VIOLATED" ]; then
+          echo "::error title=Cross-Language API Violation Detected::Sajimora detected breaking contract violations between backend and frontend clients."
+          exit 1
+        fi
+
+        if [ "$STRICT" = "true" ] && ([ "$VERDICT" = "INCONCLUSIVE" ] || [ "$VERDICT" = "ANALYSIS_ERROR" ]); then
+          echo "::error title=Sajimora Verification Inconclusive/Error::Verification failed closed in strict mode with verdict: $VERDICT"
+          exit 3
+        fi
+
+        if [ "$EXIT_CODE" -ne 0 ] && { [ "$FAIL_ON_VIOLATION" = "true" ] || [ "$STRICT" = "true" ]; }; then
+          echo "::error title=Sajimora Verification Failed::Verification exited with code $EXIT_CODE"
+          exit $EXIT_CODE
+        fi
+
+branding:
+  icon: 'shield'
+  color: 'blue'

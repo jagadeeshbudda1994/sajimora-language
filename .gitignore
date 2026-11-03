@@ -1,0 +1,43 @@
+# Rust build outputs
+target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Compatibility junctions for tests
+rust/
+crates/fixtures
+crates/target
+crates/examples
+
+# Sajimora local state and caches
+**/.sajimora/
+.sajimora/
+
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Large model binaries (tracked via Git LFS or external release assets)
+models/production/*.gguf
+!models/manifest.json
+!models/checksums.sha256
+
+# Temporary test outputs
+.tmp-extract/
+*.tmp
+logs/*.log
+scratch/
+.f0-prod-*
+.java-advisory-*
+
+# IDE & OS caches
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

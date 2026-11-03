@@ -1,0 +1,13 @@
+[package]
+name = "sajimora-syntax"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rowan.workspace = true
+logos.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+

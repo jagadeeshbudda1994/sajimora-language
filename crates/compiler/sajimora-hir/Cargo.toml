@@ -1,0 +1,16 @@
+[package]
+name = "sajimora-hir"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+salsa.workspace = true
+sajimora-syntax.workspace = true
+sajimora-parser.workspace = true
+rowan.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+miette.workspace = true
+

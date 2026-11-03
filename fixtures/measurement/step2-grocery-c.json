@@ -1,0 +1,324 @@
+{
+  "delta": {
+    "newFindings": [],
+    "existingFindings": [],
+    "resolvedFindings": []
+  },
+  "schemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "assurance": "ADVISORY_ONLY",
+  "verdict": "INCONCLUSIVE",
+  "property": "JAVA_JSON_TS_RESPONSE_COMPATIBILITY",
+  "verdictScope": "Static Compatibility Supported",
+  "repository": {
+    "repositoryId": "git-root:native",
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "scope": {
+    "framework": "SPRING_MVC",
+    "codec": "JACKSON_DEFAULT_V1",
+    "client": "STATIC_FETCH_V1",
+    "complete": false
+  },
+  "completeness": {
+    "endpointResolved": false,
+    "javaWireResolved": false,
+    "tsContractResolved": false,
+    "requestResolved": false,
+    "responseResolved": false,
+    "consumerTraversalComplete": false,
+    "unresolvedEvidence": [
+      "Target artifact HEAD is incomplete.",
+      "frontend/src/services/adminapi.js: target service mismatch",
+      "frontend/src/utils/locationTime.js: target service mismatch",
+      "frontend/src/context/CartContext.jsx: target service mismatch",
+      "frontend/src/api/homeDashboardApi.ts: target service mismatch",
+      "frontend/src/api/ordersApi.ts: target service mismatch",
+      "frontend/src/pages/ProductDetailPage.jsx: target service mismatch",
+      "frontend/src/pages/Products.jsx: target service mismatch",
+      "frontend/src/context/AuthContext.jsx: target service mismatch",
+      "frontend/src/pages/Register.jsx: target service mismatch",
+      "frontend/src/services/groceryApi.js: target service mismatch"
+    ]
+  },
+  "findings": [],
+  "blockers": [
+    {
+      "code": "UNMATCHED_TARGET_SERVICE_ID",
+      "message": "35 consumer contract(s) declare target service id(s) [grocery-backend] but the compared backend is service id 'springboot-groceries'; no consumer can link, so an empty finding set is a configuration mismatch, not evidence of compatibility"
+    },
+    {
+      "code": "UNRESOLVED_TS_CLIENT",
+      "message": "1 HTTP client call(s) (GET at line 12) do not expose a statically resolvable endpoint; their routes are absent from this artifact",
+      "file": "frontend/src/utils/fetchHelper.js"
+    }
+  ],
+  "counts": {
+    "changedEndpoints": 0,
+    "linkedEndpoints": 0,
+    "affectedConsumers": 0,
+    "unresolvedLinks": 10,
+    "abstentionsByCode": {
+      "UNCLASSIFIED": 10
+    }
+  },
+  "artifacts": {
+    "base": {
+      "repositoryId": "git-root:native",
+      "serviceId": "springboot-groceries",
+      "snapshot": "HEAD",
+      "digest": "806263e2e9a7dafa02af6e6a8cb2352bb87e79f89ca7b63cbad9b6dc5040c85e"
+    },
+    "candidate": {
+      "repositoryId": "git-root:native",
+      "serviceId": "springboot-groceries",
+      "snapshot": "HEAD",
+      "digest": "806263e2e9a7dafa02af6e6a8cb2352bb87e79f89ca7b63cbad9b6dc5040c85e"
+    },
+    "targets": [
+      {
+        "repositoryId": "git-root:grocery-frontend",
+        "serviceId": "grocery-frontend",
+        "snapshot": "HEAD",
+        "digest": "e718ea0e7571f45c7ce8697fff09b34d1ab865a2d97d11a442a28150475cdba6"
+      }
+    ]
+  },
+  "shapeCoverage": {
+    "base": {
+      "serviceId": "springboot-groceries",
+      "lane": "backend",
+      "roots": 94,
+      "fullyShapedRoots": 94,
+      "positionsTotal": 452,
+      "positionsResolved": 452,
+      "resolvedRatePercent": 100.0,
+      "fullyShapedRatePercent": 100.0,
+      "distanceToComplete": 0,
+      "untypedSourceDebt": {
+        "untypedSource": 0,
+        "runtimeDecided": 0,
+        "extractorGap": 0,
+        "unclassified": 0
+      },
+      "distanceHistogram": [
+        {
+          "distance": 0,
+          "roots": 94
+        }
+      ],
+      "nearestRoutes": []
+    },
+    "candidate": {
+      "serviceId": "springboot-groceries",
+      "lane": "backend",
+      "roots": 94,
+      "fullyShapedRoots": 94,
+      "positionsTotal": 452,
+      "positionsResolved": 452,
+      "resolvedRatePercent": 100.0,
+      "fullyShapedRatePercent": 100.0,
+      "distanceToComplete": 0,
+      "untypedSourceDebt": {
+        "untypedSource": 0,
+        "runtimeDecided": 0,
+        "extractorGap": 0,
+        "unclassified": 0
+      },
+      "distanceHistogram": [
+        {
+          "distance": 0,
+          "roots": 94
+        }
+      ],
+      "nearestRoutes": []
+    },
+    "targets": [
+      {
+        "serviceId": "grocery-frontend",
+        "lane": "frontend",
+        "roots": 35,
+        "fullyShapedRoots": 1,
+        "positionsTotal": 58,
+        "positionsResolved": 13,
+        "resolvedRatePercent": 22.4,
+        "fullyShapedRatePercent": 2.9,
+        "distanceToComplete": 45,
+        "untypedSourceDebt": {
+          "untypedSource": 0,
+          "runtimeDecided": 0,
+          "extractorGap": 45,
+          "unclassified": 0
+        },
+        "distanceHistogram": [
+          {
+            "distance": 0,
+            "roots": 1
+          },
+          {
+            "distance": 1,
+            "roots": 23
+          },
+          {
+            "distance": 2,
+            "roots": 11
+          }
+        ],
+        "nearestRoutes": [
+          {
+            "route": "PUT cart/*/update",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "POST orders",
+            "direction": "CONSUMER",
+            "positionsTotal": 3,
+            "positionsResolved": 2,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "POST cart/*/add",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "POST auth/logout",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET user/me",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET products/grouped",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET products/*",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET orders/me",
+            "direction": "CONSUMER",
+            "positionsTotal": 4,
+            "positionsResolved": 3,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET data/reverse-geocode-client",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET categories",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          }
+        ],
+        "topDebtReasons": [
+          {
+            "class": "extractorGap",
+            "reason": "Response type could not be resolved from call context",
+            "positions": 32
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Request body expression: payload",
+            "positions": 4
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Request body expression: data",
+            "positions": 3
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Union member types are not expanded, so this field stays unresolved",
+            "positions": 2
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Request body expression: credentials",
+            "positions": 1
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Request body expression: formData",
+            "positions": 1
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Request body expression: newStatus",
+            "positions": 1
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Request body expression: product",
+            "positions": 1
+          }
+        ]
+      }
+    ]
+  }
+}

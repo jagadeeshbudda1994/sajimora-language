@@ -1,0 +1,89 @@
+[workspace]
+resolver = "2"
+members = [
+    # Compiler & Language crates
+    "crates/compiler/sajimora-syntax",
+    "crates/compiler/sajimora-parser",
+    "crates/compiler/sajimora-types",
+    "crates/compiler/sajimora-hir",
+    "crates/compiler/sajimora-codegen",
+    "crates/compiler/sajimora-runtime",
+    "crates/compiler/sajimora-contract",
+    "crates/compiler/sajimora-ai",
+    "crates/compiler/sajimora-ffi",
+    "crates/compiler/sajimora-lsp",
+
+    # Platform & Verifier crates
+    "crates/platform/contract-core",
+    "crates/platform/source-index",
+    "crates/platform/verifier",
+    "crates/platform/telemetry-core",
+    "crates/platform/sajimora-mcp",
+
+    # Distinct CLI Binaries
+    "crates/cli/sjm-cli",
+    "crates/cli/sajimora-cli",
+]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+authors = ["The Sajimora Project <admin@sajimora.com>"]
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+# Compiler core dependencies
+rowan = "0.16.1"
+logos = "0.16.1"
+salsa = "0.28.5"
+miette = { version = "7.5", features = ["fancy"] }
+ryu-js = "1.0.3"
+cranelift = "0.137.1"
+cranelift-jit = "0.137.1"
+cranelift-module = "0.137.1"
+cranelift-frontend = "0.137.1"
+
+# Platform & Verifier core dependencies
+tokio = { version = "1.53.1", features = ["full"] }
+rmcp = { version = "3.5.0", features = ["server", "transport-io"] }
+rmcp-macros = "3.5.0"
+quick-xml = "=0.36.0"
+getrandom = "0.4"
+base64 = "0.22"
+sha2 = "0.11.0"
+ed25519-dalek = { version = "3.0.0", features = ["pem"] }
+
+# Shared general dependencies
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order", "float_roundtrip"] }
+clap = { version = "4.5", features = ["derive"] }
+thiserror = "2.0"
+anyhow = "1.0"
+hex = "0.4"
+uuid = { version = "1.10", features = ["v4", "serde"] }
+
+# Compiler crate workspace dependencies
+sajimora-syntax = { path = "crates/compiler/sajimora-syntax" }
+sajimora-parser = { path = "crates/compiler/sajimora-parser" }
+sajimora-hir = { path = "crates/compiler/sajimora-hir" }
+sajimora-types = { path = "crates/compiler/sajimora-types" }
+sajimora-contract = { path = "crates/compiler/sajimora-contract" }
+sajimora-codegen = { path = "crates/compiler/sajimora-codegen" }
+sajimora-ai = { path = "crates/compiler/sajimora-ai" }
+sajimora-runtime = { path = "crates/compiler/sajimora-runtime" }
+sajimora-lsp = { path = "crates/compiler/sajimora-lsp" }
+sajimora-ffi = { path = "crates/compiler/sajimora-ffi" }
+
+# Platform crate workspace dependencies
+contract-core = { path = "crates/platform/contract-core" }
+source-index = { path = "crates/platform/source-index" }
+verifier = { path = "crates/platform/verifier" }
+telemetry-core = { path = "crates/platform/telemetry-core" }
+sajimora-mcp = { path = "crates/platform/sajimora-mcp" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

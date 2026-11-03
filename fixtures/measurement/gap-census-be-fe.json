@@ -1,0 +1,273 @@
+{
+  "artifacts": [
+    {
+      "file": "backend-contract.json",
+      "kind": "BACKEND_CONTRACT",
+      "serviceId": "thingsboard",
+      "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+      "toolVersion": "0.1.0",
+      "configFingerprint": "e3b0c44298fc1c149afbf4c8996fb924",
+      "integritySha256": "8226f20cb152a70872f4c86c420665a4d1bc88a0aba07a7e23186626e34480db",
+      "lane": "backend",
+      "roots": 1665,
+      "directions": {
+        "RESPONSE": {
+          "roots": 887,
+          "fullyShaped": 504,
+          "resolvedLeaves": 9482,
+          "unknownLeaves": 626,
+          "unresolvedLeafPositions": 626,
+          "leafPositions": 10108,
+          "fieldsTotal": 12045,
+          "fieldsUnknown": 516
+        },
+        "REQUEST": {
+          "roots": 778,
+          "fullyShaped": 711,
+          "resolvedLeaves": 1839,
+          "unknownLeaves": 110,
+          "unresolvedLeafPositions": 110,
+          "leafPositions": 1949,
+          "fieldsTotal": 2297,
+          "fieldsUnknown": 87
+        }
+      },
+      "traversalComplete": null,
+      "incomplete": null,
+      "rootUnknown": 39,
+      "fullyShapedRoots": 1215,
+      "parameterNamesPreserved": true,
+      "pool": {
+        "nodes": 456,
+        "unknownNodes": 0,
+        "emptyObjects": 1,
+        "refsIntoPool": 0
+      },
+      "completenessBlockers": 21,
+      "unresolvedEndpoints": 0,
+      "aggregate": {
+        "resolvedLeaves": 11321,
+        "unknownLeaves": 736,
+        "structuralNodes": 22321,
+        "fieldsTotal": 14342,
+        "fieldsUnknown": 603,
+        "danglingRefs": 0,
+        "hollowRefs": 0,
+        "emptyObjectTargets": 3,
+        "guardTruncatedRefs": 0,
+        "reasons": {},
+        "rawReasons": {}
+      },
+      "distribution": [
+        [
+          "org.thingsboard.server.common.data.id.EntityId declares @JsonSerialize; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          414
+        ],
+        [
+          "Unresolved Java type: ResponseEntity",
+          29
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.config.AgentAppConfig declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          25
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.step.AgentAppStep declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          20
+        ],
+        [
+          "org.thingsboard.server.common.data.query.KeyFilterPredicate declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          16
+        ],
+        [
+          "org.thingsboard.server.common.data.device.data.DeviceConfiguration declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          15
+        ],
+        [
+          "org.thingsboard.server.common.data.device.data.DeviceTransportConfiguration declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          15
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.step.state.AgentAppStepState declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          12
+        ],
+        [
+          "org.thingsboard.server.common.data.alarm.rule.condition.AlarmCondition declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.device.profile.AlarmConditionSpec declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.device.profile.AlarmSchedule declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.notification.template.DeliveryMethodNotificationTemplate declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.notification.targets.NotificationTargetConfig declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          9
+        ],
+        [
+          "org.thingsboard.server.common.data.selfregistration.CaptchaParams declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          8
+        ]
+      ],
+      "statusCodeFamilies": [
+        [
+          "SUCCESS_2XX",
+          1664
+        ],
+        [
+          "ERROR_4XX_5XX",
+          1
+        ]
+      ],
+      "evidenceClasses": [
+        [
+          "IMPLEMENTATION_DERIVED",
+          1652
+        ],
+        [
+          "DECLARED_SPECIFICATION",
+          13
+        ]
+      ],
+      "decoderKinds": [],
+      "parameterFields": 3798
+    },
+    {
+      "file": "shape-lane-tb-fe-final.json",
+      "kind": "FRONTEND_CONTRACT",
+      "serviceId": "frontend-service",
+      "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+      "toolVersion": "0.1.0",
+      "configFingerprint": "native-ts-fast",
+      "integritySha256": "33ae7eb5af1e9ef9358041ddf6c838814503e6fa0c425d4fdec25659cf0d05bc",
+      "lane": "frontend",
+      "roots": 687,
+      "directions": {
+        "consumer-request": {
+          "roots": 687,
+          "fullyShaped": 563,
+          "resolvedLeaves": 2216,
+          "unknownLeaves": 212,
+          "unresolvedLeafPositions": 238,
+          "leafPositions": 2454,
+          "fieldsTotal": 2818,
+          "fieldsUnknown": 143
+        },
+        "consumer-response": {
+          "roots": 687,
+          "fullyShaped": 314,
+          "resolvedLeaves": 10747,
+          "unknownLeaves": 654,
+          "unresolvedLeafPositions": 838,
+          "leafPositions": 11585,
+          "fieldsTotal": 13531,
+          "fieldsUnknown": 560
+        }
+      },
+      "traversalComplete": 622,
+      "incomplete": 65,
+      "rootUnknown": 60,
+      "fullyShapedRoots": 290,
+      "parameterNamesPreserved": false,
+      "pool": {
+        "nodes": 4870,
+        "unknownNodes": 491,
+        "emptyObjects": 514,
+        "refsIntoPool": 10
+      },
+      "completenessBlockers": 16,
+      "unresolvedEndpoints": 60,
+      "aggregate": {
+        "resolvedLeaves": 12963,
+        "unknownLeaves": 866,
+        "structuralNodes": 26943,
+        "fieldsTotal": 16349,
+        "fieldsUnknown": 703,
+        "danglingRefs": 0,
+        "hollowRefs": 210,
+        "emptyObjectTargets": 0,
+        "guardTruncatedRefs": 31,
+        "reasons": {},
+        "rawReasons": {}
+      },
+      "distribution": [
+        [
+          "Non-identifier or unresolvable type expression: any",
+          243
+        ],
+        [
+          "hollow reference `X`",
+          210
+        ],
+        [
+          "Type `X` could not be resolved in local type pool",
+          80
+        ],
+        [
+          "Non-identifier or unresolvable type expression: {[alias: string]: string }",
+          29
+        ],
+        [
+          "Non-identifier or unresolvable type expression: Record<string, any>",
+          28
+        ],
+        [
+          "Response type could not be resolved from call context",
+          27
+        ],
+        [
+          "Type expansion exceeded the depth budget (N)",
+          23
+        ],
+        [
+          "Non-identifier or unresolvable type expression: { [field: string]: StepField }",
+          20
+        ],
+        [
+          "`X` declares a type parameter `X` that is not bound at this use site",
+          16
+        ],
+        [
+          "Non-identifier or unresolvable type expression: FilterPredicateValue<number>",
+          16
+        ],
+        [
+          "Request body expression: defaultHttpOptionsFromConfig(config)",
+          14
+        ],
+        [
+          "Non-identifier or unresolvable type expression: Partial<UserAdditionalInfo>",
+          13
+        ],
+        [
+          "Non-identifier or unresolvable type expression: { [stepId: string]: AgentAppStepState }",
+          12
+        ],
+        [
+          "Non-identifier or unresolvable type expression: {[actionSourceId: string]: Array<WidgetActionDescriptor>}",
+          12
+        ]
+      ],
+      "statusCodeFamilies": [],
+      "evidenceClasses": [],
+      "decoderKinds": [
+        [
+          "INFERRED_TYPE",
+          652
+        ],
+        [
+          "UNKNOWN",
+          35
+        ]
+      ],
+      "parameterFields": 0
+    }
+  ]
+}

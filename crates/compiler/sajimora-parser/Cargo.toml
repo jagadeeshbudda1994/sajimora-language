@@ -1,0 +1,16 @@
+[package]
+name = "sajimora-parser"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rowan.workspace = true
+sajimora-syntax.workspace = true
+thiserror.workspace = true
+miette.workspace = true
+
+[dev-dependencies]
+expect-test = "1.5.1"
+

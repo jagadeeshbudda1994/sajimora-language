@@ -1,0 +1,18 @@
+# Milestone M5.1: Test arithmetic, loops, branches, and records
+define record Point:
+    x as Int
+    y as Int
+
+to calculate with a as Int, b as Int -> returns Int:
+    let mutable sum be 0
+    for i from 1 to 5:
+        set sum to sum + i
+    if sum > 5:
+        return sum + a - b
+    otherwise:
+        return 0
+
+to start application -> returns Int:
+    let pt be Point { x: 30, y: 10 }
+    let math_res be calculate(pt.x, pt.y)
+    return math_res

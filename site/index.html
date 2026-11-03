@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sajimora™ — Native AST Contract Verification for Java & TypeScript</title>
+  <meta name="description" content="Catch cross-language API breaking changes in CI as a single pipeline step. Static AST parsing of Java and TypeScript, zero mock files, zero Docker, zero specification drift.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#06080E',
+            card: '#0D111C',
+            cardHover: '#131929',
+            borderSubtle: 'rgba(255, 255, 255, 0.08)',
+            borderHighlight: 'rgba(99, 102, 241, 0.4)',
+            accent: {
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+            }
+          },
+          backgroundImage: {
+            'grid-pattern': "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
+            'hero-radial': "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.25), transparent)",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .bg-grid {
+      background-size: 28px 28px;
+    }
+    .glow-indigo {
+      box-shadow: 0 0 80px -20px rgba(99, 102, 241, 0.35);
+    }
+    .glow-card {
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+    .code-syntax-keyword { color: #f43f5e; }
+    .code-syntax-type { color: #38bdf8; }
+    .code-syntax-string { color: #34d399; }
+    .code-syntax-func { color: #fbbf24; }
+    .code-syntax-comment { color: #64748b; font-style: italic; }
+  </style>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <!-- OpenGraph / Social Media Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sajimora™ — LLM Proposes. Sajimora Verifies.">
+  <meta property="og:description" content="Deterministic, evidence-grounded cross-language contract verification for enterprise systems.">
+  <meta property="og:image" content="https://sajimora.com/sajimora_hero_lockup.png">
+  <meta property="og:url" content="https://sajimora.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sajimora™ — LLM Proposes. Sajimora Verifies.">
+  <meta name="twitter:description" content="Deterministic, evidence-grounded cross-language contract verification for enterprise systems.">
+  <meta name="twitter:image" content="https://sajimora.com/sajimora_hero_lockup.png">
+</head>
+<body class="bg-canvas text-slate-300 font-sans antialiased selection:bg-indigo-500 selection:text-white min-h-screen">
+
+  <!-- Ambient Grid Background -->
+  <div class="fixed inset-0 bg-grid bg-grid-pattern opacity-40 pointer-events-none -z-10"></div>
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-hero-radial pointer-events-none -z-10"></div>
+
+  <!-- Announcement Bar -->
+  <div class="bg-gradient-to-r from-indigo-950/70 via-indigo-900/40 to-indigo-950/70 border-b border-indigo-500/20 py-2 px-4 text-center text-xs text-indigo-300 flex items-center justify-center space-x-2">
+    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span class="font-semibold text-white">Private Beta Active</span>
+    <span class="text-indigo-400/60">•</span>
+    <span>Measured on ThingsBoard: 841 distinct Spring endpoints (1,669 contract records) and 687 TypeScript contracts</span>
+    <a href="#pilot" class="underline underline-offset-2 text-white font-medium hover:text-indigo-200 ml-1">Request pilot access →</a>
+  </div>
+
+  <!-- Navigation -->
+  <header class="border-b border-white/[0.06] sticky top-0 z-50 backdrop-blur-xl bg-canvas/80">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center space-x-3 group">
+        <img src="sajimora_icon.png" alt="Sajimora Logo" class="w-9 h-9 rounded-xl shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform object-contain">
+        <div class="flex items-center space-x-2">
+          <span class="font-extrabold text-xl tracking-tight text-white">Sajimora&trade;</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider bg-white/[0.06] border border-white/[0.08] text-slate-400 px-2 py-0.5 rounded-full">Rust CLI</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-400">
+        <a href="benchmark.html" class="hover:text-white transition flex items-center space-x-1.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 font-bold">New</span><span>1,000-Repo Benchmark</span></a>
+        <a href="whitepaper.html" class="hover:text-white transition flex items-center space-x-1.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-violet-500/20 text-violet-400 border border-violet-500/30 font-bold">PDF</span><span>Whitepaper</span></a>
+        <a href="#heal" class="hover:text-white transition flex items-center space-x-1.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold">Hero</span><span>Auto-Heal</span></a>
+        <a href="#demo" class="hover:text-white transition">Live Break Demo</a>
+        <a href="#architecture" class="hover:text-white transition">Architecture</a>
+        <a href="#polyrepo" class="hover:text-white transition">Polyrepo</a>
+        <a href="#privacy" class="hover:text-white transition">Zero-Telemetry</a>
+        <a href="#roadmap" class="hover:text-white transition">Roadmap</a>
+        <a href="#comparison" class="hover:text-white transition">Comparison</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center space-x-4">
+        <a href="https://github.com/Jagadeesh-Budda/Sajimora-v0.10" target="_blank" class="hidden sm:flex items-center space-x-2 text-xs font-mono text-slate-400 hover:text-white transition px-3 py-1.5 rounded-lg border border-white/[0.08] hover:border-white/20">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>v0.1.0</span>
+        </a>
+        <a href="#pilot" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-lg shadow-indigo-600/30 flex items-center space-x-1.5">
+          <span>Request Team Pilot</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-24 pb-20 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      
+      <!-- Pill Badge -->
+      <div class="inline-flex items-center space-x-3 bg-slate-900/80 border border-cyan-500/30 rounded-full px-5 py-2 mb-8 text-xs font-medium shadow-lg shadow-cyan-950/50 backdrop-blur-md">
+        <span class="flex h-2 w-2 relative">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+        </span>
+        <span class="font-bold tracking-wider text-cyan-300 font-mono text-[11px]">LLM PROPOSES. SAJIMORA™ VERIFIES.</span>
+        <span class="text-slate-600">|</span>
+        <span class="text-slate-300">Deterministic Cross-Language Contract Guardrail</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] mb-8">
+        Stop backend PRs from breaking your frontend in production.
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+        Sajimora&trade; compares the wire shapes <span class="text-white font-semibold">Java</span> (Spring MVC / JAX-RS) and <span class="text-white font-semibold">TypeScript</span> (NestJS, Express/Fastify, Next.js App Router) endpoints produce against the contracts <span class="text-white font-semibold">React / Angular (TypeScript)</span> consumers call, then reports a deterministic verdict <span class="text-indigo-400 font-mono font-bold">in the CI pipeline you already run</span> — or fails closed when the evidence is missing.
+        Zero mock files. Zero running Docker containers. Zero specification drift.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+        <a href="#pilot" class="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold px-8 py-4 rounded-xl transition shadow-xl shadow-indigo-600/35 flex items-center justify-center space-x-2 text-sm sm:text-base">
+          <span>Get Free Pilot for Your Engineering Team</span>
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a href="#demo" class="w-full sm:w-auto bg-card hover:bg-cardHover border border-white/[0.08] hover:border-white/20 text-slate-300 font-semibold px-8 py-4 rounded-xl transition text-sm sm:text-base flex items-center justify-center space-x-2">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Watch 60s Live Simulation</span>
+        </a>
+      </div>
+
+      <!-- Quick Install CLI Widget -->
+      <div class="max-w-xl mx-auto mb-12">
+        <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-[11px] font-mono text-indigo-300 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Private Pilot Pre-release • Ed25519 Signed Native Binaries</span>
+        </div>
+        <div class="bg-card/90 border border-white/[0.12] rounded-xl p-2.5 backdrop-blur-md shadow-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div class="flex items-center space-x-1.5 px-2">
+            <button onclick="setInstallCmd('pilot')" id="cmd-tab-pilot" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition bg-indigo-600 text-white">pilot</button>
+            <button onclick="setInstallCmd('cargo')" id="cmd-tab-cargo" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition bg-white/[0.04] text-slate-400 hover:text-white">cargo (source)</button>
+            <button onclick="setInstallCmd('pkg')" id="cmd-tab-pkg" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition bg-white/[0.04] text-slate-400 hover:text-white">brew / winget</button>
+          </div>
+          <div class="flex items-center justify-between flex-1 bg-canvas/80 border border-white/[0.06] rounded-lg px-3 py-2 text-xs font-mono text-slate-300">
+            <span class="text-indigo-400 select-none mr-2">$</span>
+            <span id="install-cmd-text" class="truncate flex-1 text-left">curl -fsSL https://releases.sajimora.com/pilot/install.sh | sh</span>
+            <button onclick="copyInstallCmd()" id="copy-btn" class="ml-2 text-slate-400 hover:text-white transition flex items-center space-x-1 p-1 rounded hover:bg-white/[0.06]" title="Copy command">
+              <svg id="copy-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span id="copy-feedback" class="text-[11px] text-emerald-400 font-sans hidden">Copied!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="pt-6 border-t border-white/[0.06] max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-xs font-mono text-slate-500 uppercase tracking-wider">
+        <div class="flex items-center space-x-2">
+          <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span>Single Compiled Rust Binary</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span>Zero Business Logic Leaves Runner</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          <span>Cryptographically Deterministic</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Break Inspector (The Hero Interactive Demo) -->
+  <section id="demo" class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold mb-3">Interactive CI Simulator</h2>
+      <p class="text-2xl sm:text-3xl font-extrabold text-white">Experience Sajimora&trade; in Real Time</p>
+      <p class="text-slate-400 text-sm mt-2">Toggle between a breaking refactor and a safe commit to watch Sajimora's™ AST engine react instantaneously.</p>
+    </div>
+
+    <!-- Interactive PR Scenario Switcher -->
+    <div class="flex items-center justify-center mb-6">
+      <div class="inline-flex p-1.5 rounded-xl bg-card border border-white/[0.12] space-x-2">
+        <button onclick="setSimMode('break')" id="sim-btn-break" class="px-4 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center space-x-2 bg-rose-600/90 text-white shadow-lg shadow-rose-600/30">
+          <span class="w-2 h-2 rounded-full bg-rose-300 animate-pulse"></span>
+          <span>1. Breaking Refactor (Field Renamed)</span>
+        </button>
+        <button onclick="setSimMode('safe')" id="sim-btn-safe" class="px-4 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center space-x-2 bg-white/[0.04] text-slate-400 hover:text-white">
+          <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span>2. Safe PR (@JsonProperty Alias)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-card border border-white/[0.08] glow-card overflow-hidden">
+      
+      <!-- Interactive Tab Header -->
+      <div class="bg-[#0B0F19] px-6 py-4 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center space-x-2">
+          <button onclick="switchTab('producer')" id="tab-btn-producer" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition bg-indigo-600 text-white">
+            1. Backend Code (Java)
+          </button>
+          <button onclick="switchTab('consumer')" id="tab-btn-consumer" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition bg-white/[0.04] text-slate-400 hover:text-white">
+            2. Frontend Consumer (TypeScript)
+          </button>
+          <button onclick="switchTab('verdict')" id="tab-btn-verdict" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition bg-white/[0.04] text-slate-400 hover:text-white flex items-center space-x-1.5">
+            <span id="verdict-dot" class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span id="verdict-tab-title">3. CI Guardrail Verdict (2s)</span>
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-2 text-xs font-mono">
+          <span class="text-slate-500">CI Gate:</span>
+          <span id="sim-status-badge" class="text-rose-400 font-bold bg-rose-500/10 px-2.5 py-1 rounded-md border border-rose-500/20">PR #89 BLOCKED</span>
+        </div>
+      </div>
+
+      <!-- Tab 1: Producer Java Code -->
+      <div id="tab-content-producer" class="p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto bg-[#070A12]">
+        <div class="text-slate-500 text-xs mb-3 flex items-center justify-between">
+          <span>📁 src/main/java/com/company/dto/DashboardDTO.java</span>
+          <span id="producer-badge" class="text-rose-400 font-semibold">⚠️ Unsafe refactor in PR</span>
+        </div>
+        <pre><code id="producer-code-block"><span class="code-syntax-keyword">public class</span> <span class="code-syntax-type">DashboardDTO</span> {
+    <span class="code-syntax-keyword">private</span> <span class="code-syntax-type">Long</span> id;
+    
+    <span class="code-syntax-comment">// ⚠️ DEVELOPER REFACTOR: Renamed 'lowStock' to 'lowStockAlerts'</span>
+<span class="bg-rose-500/20 text-rose-300 block -mx-6 px-6 py-0.5 border-l-2 border-rose-500">-   private int lowStock;</span>
+<span class="bg-emerald-500/20 text-emerald-300 block -mx-6 px-6 py-0.5 border-l-2 border-emerald-500">+   private int lowStockAlerts;</span>
+
+    <span class="code-syntax-keyword">public int</span> <span class="code-syntax-func">getLowStockAlerts</span>() {
+        <span class="code-syntax-keyword">return this</span>.lowStockAlerts;
+    }
+}</code></pre>
+        <div id="producer-explanation" class="mt-4 p-3 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 text-xs">
+          💡 <span class="text-slate-200 font-medium">Why unit tests pass locally:</span> The backend developer ran <code class="text-indigo-300">mvn test</code>. All Java unit tests passed 100% because the Java getter matches. The developer opened a PR unaware that the frontend dashboard will crash at runtime.
+        </div>
+      </div>
+
+      <!-- Tab 2: Consumer TypeScript Code -->
+      <div id="tab-content-consumer" class="hidden p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto bg-[#070A12]">
+        <div class="text-slate-500 text-xs mb-3 flex items-center justify-between">
+          <span>📁 frontend/src/api/dashboardApi.ts</span>
+          <span id="consumer-badge" class="text-slate-400">Untouched on main</span>
+        </div>
+        <pre><code id="consumer-code-block"><span class="code-syntax-keyword">import</span> { <span class="code-syntax-type">DashboardDTO</span> } <span class="code-syntax-keyword">from</span> <span class="code-syntax-string">'../types/dashboard'</span>;
+
+<span class="code-syntax-keyword">export const</span> <span class="code-syntax-func">fetchDashboard</span> = <span class="code-syntax-keyword">async</span> (): <span class="code-syntax-type">Promise</span>&lt;<span class="code-syntax-type">DashboardDTO</span>&gt; =&gt; {
+    <span class="code-syntax-keyword">const</span> res = <span class="code-syntax-keyword">await</span> api.<span class="code-syntax-func">get</span>&lt;<span class="code-syntax-type">DashboardDTO</span>&gt;(<span class="code-syntax-string">'/api/dashboard'</span>);
+    
+    <span class="code-syntax-comment">// 💥 RUNTIME DISASTER: res.data.lowStock is now undefined!</span>
+    <span class="code-syntax-keyword">if</span> (res.data.<span class="text-rose-400 font-bold underline">lowStock</span> &gt; <span class="code-syntax-string">5</span>) {
+        showInventoryWarning();
+    }
+    <span class="code-syntax-keyword">return</span> res.data;
+};</code></pre>
+        <div id="consumer-explanation" class="mt-4 p-3 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 text-xs">
+          💡 <span class="text-slate-200 font-medium">The Silent Outage:</span> The frontend type file expects <code class="text-rose-400">$.lowStock</code>. In production, users see a blank screen: <code class="text-rose-400">TypeError: Cannot read properties of undefined</code>.
+        </div>
+      </div>
+
+      <!-- Tab 3: Sajimora&trade; CI Verdict -->
+      <div id="tab-content-verdict" class="hidden p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto bg-[#070A12]">
+        <div class="text-slate-500 text-xs mb-3 flex items-center justify-between">
+          <span>⚡ GitHub Actions Runner — <code class="text-indigo-300">sajimora verify --fail-on-violation</code></span>
+          <span id="verdict-time" class="text-indigo-400 font-semibold font-mono">Completed in 1.91s</span>
+        </div>
+
+        <div id="verdict-container" class="space-y-4">
+          <div class="text-slate-400">
+            [+] Parsing Java AST: 93 endpoints, 43 DTOs (1.05s)<br>
+            [+] Parsing TypeScript AST: 36 client contracts (0.82s)<br>
+            [+] JCS Canonical Differential Comparison (0.04s)
+          </div>
+
+          <div id="verdict-box" class="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-200 space-y-2">
+            <div class="flex items-center space-x-2 text-rose-400 font-bold text-sm">
+              <svg class="w-5 h-5 text-rose-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+              <span>CONTRACT BREAKING VIOLATION: $.lowStock (required ➔ missing)</span>
+            </div>
+            <div class="text-xs text-slate-300 pl-7 space-y-1">
+              <div>• <span class="text-slate-400">Endpoint:</span> <code class="text-white bg-slate-900 px-1 py-0.5 rounded">GET /api/dashboard</code></div>
+              <div>• <span class="text-slate-400">Backend Origin:</span> <span class="text-indigo-400 underline">DashboardDTO.java:18</span> (field renamed to <code class="text-emerald-400">lowStockAlerts</code>)</div>
+              <div>• <span class="text-slate-400">Broken Consumer:</span> <span class="text-indigo-400 underline">frontend/src/api/dashboardApi.ts:22</span></div>
+              <div>• <span class="text-slate-400">Contracts:</span> 35 client contracts ingested (3 traversal-complete, 32 fail-closed UNRESOLVED)</div>
+            </div>
+          </div>
+
+          <div id="verdict-exit-line" class="text-rose-400 font-bold text-xs">
+            ❌ LIKELY_VIOLATED — exit 1 with enforcement enabled (--strict / --fail-on-violation).
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mid-Simulator Conversion Anchor -->
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-5 p-6 rounded-2xl border border-indigo-500/30 bg-gradient-to-r from-indigo-950/40 via-card to-slate-950 glow-card shadow-xl">
+      <div class="flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-white font-mono">Run this verification gate on your repositories</h4>
+          <p class="text-xs text-slate-400 mt-0.5">Air-gapped, zero-telemetry CLI qualification available for enterprise engineering teams.</p>
+        </div>
+      </div>
+      <a href="#pilot" class="whitespace-nowrap px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold tracking-wide transition shadow-lg shadow-indigo-600/30 flex items-center gap-2 group">
+        <span>Request Pilot Access</span>
+        <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Comparison Matrix: Why Existing Solutions Fail -->
+  <section id="comparison" class="py-20 px-6 border-t border-white/[0.06] bg-slate-950/40">
+    <div class="max-w-6xl mx-auto">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold mb-3">Honest Comparison</h2>
+        <p class="text-3xl font-extrabold text-white">Why hasn't this problem been solved?</p>
+        <p class="text-slate-400 text-sm mt-3">Because every previous tool imposed massive manual developer friction.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Card 1: Manual Broker & DSL Tools -->
+        <div class="rounded-2xl bg-card border border-white/[0.08] p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-mono text-rose-400 font-semibold mb-2">Manual Consumer Contracts</div>
+            <h3 class="text-xl font-bold text-white mb-3">Manual DSLs & Broker Tools</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Requires developers to write, mock, and maintain dedicated contract JSON/DSL files for every single endpoint call.
+            </p>
+            <ul class="space-y-2.5 text-xs text-slate-400 mb-6 font-mono">
+              <li class="flex items-center text-rose-400">✕ High developer paperwork</li>
+              <li class="flex items-center text-rose-400">✕ Teams abandon it within 6 months</li>
+              <li class="flex items-center text-rose-400">✕ Slow contract broker synchronization</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/[0.06] text-xs text-slate-500 font-mono">
+            Outcome: Too much maintenance overhead
+          </div>
+        </div>
+
+        <!-- Card 2: Schema Generators -->
+        <div class="rounded-2xl bg-card border border-white/[0.08] p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-mono text-amber-400 font-semibold mb-2">Schema Code Generation</div>
+            <h3 class="text-xl font-bold text-white mb-3">Schema & Spec Generators</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Relies on human developers to keep schema annotations and YAML specs up-to-date. In real-world enterprise repos, documentation silently drifts from true wire behavior.
+            </p>
+            <ul class="space-y-2.5 text-xs text-slate-400 mb-6 font-mono">
+              <li class="flex items-center text-amber-400">✕ Vulnerable to spec drift</li>
+              <li class="flex items-center text-amber-400">✕ Bloated annotations on every Java DTO</li>
+              <li class="flex items-center text-amber-400">✕ Doesn't verify what the client actually calls</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-white/[0.06] text-xs text-slate-500 font-mono">
+            Outcome: False sense of security
+          </div>
+        </div>
+
+        <!-- Card 3: Sajimora (Winner) -->
+        <div class="rounded-2xl bg-gradient-to-b from-indigo-950/40 via-card to-card border border-indigo-500/40 p-8 glow-indigo flex flex-col justify-between relative">
+          <div class="absolute -top-3 right-6 bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-mono text-[10px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
+            Zero-Paperwork
+          </div>
+          <div>
+            <div class="text-xs font-mono text-indigo-400 font-semibold mb-2">Pure Native AST Verification</div>
+            <h3 class="text-xl font-bold text-white mb-3">Sajimora</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Directly parses native Java and TypeScript ASTs using Tree-sitter. Derives wire contracts automatically without any human input.
+            </p>
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6 font-mono">
+              <li class="flex items-center text-emerald-400">✓ Zero contract files to write or maintain</li>
+              <li class="flex items-center text-emerald-400">✓ One CI step, no services to start or keep warm</li>
+              <li class="flex items-center text-emerald-400">✓ Catches renamed, deleted, or retyped fields</li>
+              <li class="flex items-center text-emerald-400">✓ Zero Docker or running servers needed</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-indigo-500/20 text-xs text-indigo-300 font-mono font-semibold">
+            Outcome: Automated CI protection that devs love
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Architecture: How It Works Under the Hood -->
+  <section id="architecture" class="py-20 px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold mb-3">Under the Hood</h2>
+      <p class="text-3xl font-extrabold text-white">How one CI step does the whole job</p>
+      <p class="text-slate-400 text-sm mt-3">Pure static AST analysis. No JVM spinning up. No headless browsers. No mocked servers.</p>
+    </div>
+
+    <!-- Visual Architecture Pipeline Diagram -->
+    <div class="mb-14 p-6 sm:p-8 rounded-2xl bg-card border border-white/[0.08] glow-card">
+      <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-6 flex items-center justify-between">
+        <span class="flex items-center space-x-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+          <span>Zero-Mock Verification Pipeline</span>
+        </span>
+        <span class="text-indigo-400">Single Native Rust Binary</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        
+        <!-- Column 1: Source AST Ingestion -->
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-mono">
+            <div class="flex items-center space-x-2 text-indigo-300 font-bold mb-1">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span>Backend Ingestion (Java)</span>
+            </div>
+            <p class="text-slate-400 text-[11px] leading-relaxed">
+              Tree-sitter extracts <code class="text-slate-200">@RestController</code> paths, Jackson <code class="text-slate-200">@JsonProperty</code> names, Lombok getters & generic DTOs.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-mono">
+            <div class="flex items-center space-x-2 text-indigo-300 font-bold mb-1">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span>Frontend Ingestion (TypeScript)</span>
+            </div>
+            <p class="text-slate-400 text-[11px] leading-relaxed">
+              Extracts Axios, Fetch, & Angular <code class="text-slate-200">HttpClient</code> calls, URL templates, and expected response interfaces.
+            </p>
+          </div>
+        </div>
+
+        <!-- Column 2: Linking & JCS Hashing -->
+        <div class="p-6 rounded-xl bg-gradient-to-b from-indigo-950/50 to-slate-900 border border-indigo-500/30 text-center relative">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600/30 border border-indigo-500/50 mx-auto flex items-center justify-center text-indigo-300 mb-3 shadow-inner">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </div>
+          <h4 class="text-white font-bold text-sm mb-1">Deterministic Linker</h4>
+          <p class="text-[11px] font-mono text-indigo-300 mb-3">JCS RFC-8785 Canonical Diff</p>
+          <div class="text-[11px] text-slate-400 text-left space-y-1.5 font-mono bg-black/40 p-2.5 rounded-lg border border-white/[0.04]">
+            <div class="text-emerald-400">✓ Path normalization</div>
+            <div class="text-emerald-400">✓ Wire shape expansion</div>
+            <div class="text-emerald-400">✓ Fast-check invariants</div>
+          </div>
+        </div>
+
+        <!-- Column 3: CI PR Output -->
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs font-mono">
+            <div class="flex items-center space-x-2 text-emerald-400 font-bold mb-1">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              <span>Delta Clean: Exit 0</span>
+            </div>
+            <p class="text-slate-400 text-[11px]">
+              PR check turns green. Zero added breaking wire changes. PR is completely safe to merge.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-rose-500/30 text-xs font-mono">
+            <div class="flex items-center space-x-2 text-rose-400 font-bold mb-1">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+              <span>Breaking Wire Change: Exit 1</span>
+            </div>
+            <p class="text-slate-400 text-[11px]">
+              PR check blocked. Pinpoints exact file, line number, endpoint, and broken frontend client.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08] relative">
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 font-mono font-bold flex items-center justify-center text-sm mb-4">01</div>
+        <h4 class="font-bold text-white mb-2 text-base">Tree-sitter Parsing</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Parallel multi-threaded Rust threads walk Java controllers, records, Lombok accessors, and TypeScript Axios/Fetch calls file by file — on the ThingsBoard corpus named in the benchmarks below (1,354 production <code class="text-slate-300">.java</code> files in the served module, 5,479 across every module its build declares, and 2,280 <code class="text-slate-300">.ts</code> files under <code class="text-indigo-300">ui-ngx/src</code>) the backend extraction takes 6–8 s and the frontend about 10 s on a laptop CPU.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08] relative">
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 font-mono font-bold flex items-center justify-center text-sm mb-4">02</div>
+        <h4 class="font-bold text-white mb-2 text-base">Type Normalization</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Resolves class inheritance, constructor properties, type aliases (<code class="text-indigo-300">RestOf&lt;T&gt;</code>, <code class="text-indigo-300">Partial</code>), nullability, and Spring Pageable wrappers.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08] relative">
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 font-mono font-bold flex items-center justify-center text-sm mb-4">03</div>
+        <h4 class="font-bold text-white mb-2 text-base">JCS RFC 8785 Hashing</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Canonical JSON (RFC-8785) contract envelopes are hashed and signed with Ed25519. Repeated runs on the same commit produce byte-identical artifacts.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08] relative">
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 font-mono font-bold flex items-center justify-center text-sm mb-4">04</div>
+        <h4 class="font-bold text-white mb-2 text-base">Differential Ratchet</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Compares candidate changes against the baseline. Only new breaking wire changes fail the build; legacy debt is safely quarantined.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Real Enterprise Benchmarks -->
+  <section id="benchmarks" class="py-20 px-6 border-y border-white/[0.06] bg-slate-950/50">
+    <div class="max-w-6xl mx-auto">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold mb-3">Empirical Results</h2>
+        <p class="text-3xl font-extrabold text-white">Measured on real public repositories</p>
+        <p class="text-slate-400 text-sm mt-3">Thousand-endpoint backends, not hello-world apps. Every figure names the corpus that produced it.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="p-8 rounded-2xl bg-card border border-white/[0.08] text-center">
+          <div class="text-4xl font-extrabold text-white font-mono mb-2">841</div>
+          <div class="text-sm font-semibold text-slate-200 mb-1">Distinct Java Endpoints Parsed</div>
+          <div class="text-xs text-slate-500 font-mono mb-4">ThingsBoard application • 1,669 contract records (887 responses + 782 requests)</div>
+          <div class="text-xs font-mono text-amber-400 bg-amber-500/10 py-1 px-3 rounded-full inline-block border border-amber-500/20">
+            Shape-distance and unresolved positions are reported per artifact
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-card border border-white/[0.08] text-center">
+          <div class="text-4xl font-extrabold text-white font-mono mb-2">690</div>
+          <div class="text-sm font-semibold text-slate-200 mb-1">TypeScript Consumer Contracts</div>
+          <div class="text-xs text-slate-500 font-mono mb-4">ThingsBoard ui-ngx • annotated .ts • --ts-root src • 9,318 leaf positions</div>
+          <div class="text-xs font-mono text-emerald-400 bg-emerald-500/10 py-1 px-3 rounded-full inline-block border border-emerald-500/20">
+            81.4% leaf positions resolved • 128 of 690 roots fully shaped
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-card border border-white/[0.08] text-center">
+          <div class="text-4xl font-extrabold text-white font-mono mb-2">32 of 35</div>
+          <div class="text-sm font-semibold text-slate-200 mb-1">Contracts Abstained, Not Passed</div>
+          <div class="text-xs text-slate-500 font-mono mb-4">Groceries frontend • untyped JS / JSX • 1 fully-shaped response</div>
+          <div class="text-xs font-mono text-emerald-400 bg-emerald-500/10 py-1 px-3 rounded-full inline-block border border-emerald-500/20">
+            3 traversal-complete • 0 verdicts fabricated
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Progressive Disclosure: Technical Benchmark Methodology & Reproducibility -->
+      <div class="mt-8 max-w-4xl mx-auto">
+        <details class="group border border-white/[0.08] rounded-2xl bg-card/60 p-5 transition open:bg-card open:border-indigo-500/40 shadow-lg">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-mono text-xs text-indigo-300 hover:text-indigo-200 select-none">
+            <span class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-md bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 group-open:rotate-90 transition-transform">
+                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+              <span class="font-semibold tracking-tight">Measurement Methodology, Reproduction Commands & Footnotes</span>
+            </span>
+            <span class="text-[10px] font-sans px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              Expand Specs
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-white/[0.06] text-[11px] font-mono text-slate-400 leading-relaxed space-y-2.5">
+            <p>
+              <strong class="text-slate-200">• Sealed Artifact Reproduction:</strong> Re-measured 2026-10-25 against the checked-out public repositories at their current revisions, with one canonical walker over the sealed artifacts. Each figure comes from a run recorded in <code class="text-indigo-300 bg-black/40 px-1 py-0.5 rounded">scripts/measurement/runs/</code> with its repository commit, command line and artifact hash, and each artifact reproduced byte-identically across two consecutive runs.
+            </p>
+            <p>
+              <strong class="text-slate-200">• Leaf Positions & UNKNOWN Reporting:</strong> A "leaf position" is one wire node reachable from a contract — following every type reference and counting an unresolvable reference as unresolved — so "resolved" is the share of those positions that are not UNKNOWN, and an UNKNOWN always carries the reason it stayed unresolved.
+            </p>
+            <p>
+              <strong class="text-slate-200">• Signature & Traversal Integrity:</strong> Endpoint counts are distinct method + path signatures; the artifact stores one record per direction, which is why the record count is roughly double. Traversal-complete means the consumer walk finished, not that a response shape was found.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Level 2: Self-Healing Tests & Deterministic Synthesis Section -->
+  <section id="heal" class="py-20 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-3.5 py-1 mb-4 text-xs font-mono text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Beta Hero Feature & Tech Previews • Zero LLMs</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Self-Healing Tests & Autonomous Synthesis</h2>
+      <p class="text-slate-400 text-sm mt-3">When you refactor a service method signature, dozens of unit tests break. Sajimora uses native Tree-sitter AST rewriting to auto-repair test call sites in milliseconds — with 100% determinism.</p>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+      
+      <!-- HERO FEATURE CARD: sajimora heal -->
+      <div class="p-8 rounded-2xl bg-gradient-to-b from-emerald-950/30 via-card to-card border border-emerald-500/40 relative glow-card">
+        <div class="flex items-center justify-between mb-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 uppercase tracking-wider">
+            🌟 Hero Feature • Ready for Beta
+          </span>
+          <span class="text-xs font-mono text-slate-400">&lt; 50ms native</span>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-3">AST Signature Auto-Healer</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+          Never waste engineering hours updating broken test calls after method refactorings. Sajimora updates call sites with type-safe default inference, atomic file writes, and zero side effects.
+        </p>
+        <div class="bg-canvas/90 border border-white/[0.08] rounded-xl p-4 font-mono text-xs text-slate-300 mb-6 space-y-2">
+          <div class="text-emerald-400 font-bold">$ sajimora heal --test-dir src/test/java</div>
+          <div class="text-slate-400">  [SCAN] Discovered 28 broken test call sites across 7 suites</div>
+          <div class="text-slate-400">  [HEAL] Injected default parameter `(total, false /* isVip */)`</div>
+          <div class="text-emerald-400">  [OK] Preserved inline comments verbatim. All tests compile cleanly.</div>
+        </div>
+        <ul class="text-xs font-mono text-slate-300 space-y-2.5">
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">Comment Preservation: Never strips inline comments or docstrings</span>
+          </li>
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">Fixed-Point Idempotent: <code>heal(heal(x)) == heal(x)</code></span>
+          </li>
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">Strict Abstention: Fails closed on side-effecting arguments</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- TECH PREVIEWS CARD: Synthesis & Differential Gate -->
+      <div class="p-8 rounded-2xl bg-card border border-white/[0.08] relative flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 uppercase tracking-wider">
+              🧪 Developer Tech Previews
+            </span>
+            <span class="text-xs font-mono text-slate-400">Early Access</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">Compiler-Sound Test Synthesis</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            Autonomous verification and test synthesis running 100% locally with zero LLMs and zero hallucinations.
+          </p>
+
+          <div class="space-y-4 text-xs font-mono">
+            <div class="p-3.5 rounded-xl bg-canvas/60 border border-white/[0.06]">
+              <div class="text-indigo-400 font-bold mb-1">sajimora gen-invariants</div>
+              <p class="text-slate-400 font-sans text-xs">Synthesizes property tests (jqwik & fast-check) proving idempotence, null-safety, and domain boundaries.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-canvas/60 border border-white/[0.06]">
+              <div class="text-indigo-400 font-bold mb-1">sajimora gen-unit</div>
+              <p class="text-slate-400 font-sans text-xs">Pure Rust Tier 1 constraint branch solver with strict 2-hop Demeter mock budget. Zero phantom tests.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-canvas/60 border border-white/[0.06]">
+              <div class="text-indigo-400 font-bold mb-1">sajimora verify-behavior</div>
+              <p class="text-slate-400 font-sans text-xs">Differential bisimulation gate: detects regressions between Git revisions with SHA-256 witnesses.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/[0.06] text-xs font-mono text-slate-500 mt-6">
+          Status: Evaluated and verified across 73 formal regression suites.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Polyrepo Contract Verification Section -->
+  <section id="polyrepo" class="py-20 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold mb-3">Polyrepo Architecture</h2>
+      <p class="text-3xl font-extrabold text-white">How verification works when frontend and backend live in separate repos</p>
+      <p class="text-slate-400 text-sm mt-3">Monorepos verify in a single step. For polyrepos, Sajimora replaces slow staging environments with sealed cryptographic contract artifacts.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      
+      <!-- Step 1: Producer Export -->
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08] relative flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/20">Step 1 • Backend Repo</span>
+            <span class="text-slate-500 text-[11px] font-mono">Java CI</span>
+          </div>
+          <h4 class="font-bold text-white text-base mb-2">Export Sealed Contract</h4>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            On every backend commit or release tag, the Java pipeline runs static AST export to generate a canonical contract envelope:
+          </p>
+          <div class="p-2.5 rounded-lg bg-black/60 border border-white/[0.06] text-xs font-mono text-indigo-300 mb-3">
+            $ sajimora extract-backend --repo . --java-root src/main/java --out backend-contract.json
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed font-mono">
+            ➔ Emits <span class="text-slate-300">backend-contract.json</span> sealed with an Ed25519 signature and SHA-256 JCS digest.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-white/[0.04] text-[11px] text-emerald-400 font-mono">
+          ✓ Zero business logic exported (structural AST schema, field names & line pointers only)
+        </div>
+      </div>
+
+      <!-- Step 2: Artifact Storage -->
+      <div class="p-6 rounded-2xl bg-gradient-to-b from-indigo-950/30 via-card to-card border border-indigo-500/30 relative flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono font-bold text-indigo-300 bg-indigo-500/20 px-2.5 py-1 rounded-md border border-indigo-500/40">Step 2 • Storage</span>
+            <span class="text-slate-400 text-[11px] font-mono">Any Artifact Store</span>
+          </div>
+          <h4 class="font-bold text-white text-base mb-2">Publish Envelope</h4>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            The sealed contract envelope is a plain JSON file — 12 MB for the 1,669-record ThingsBoard backend above (841 distinct endpoints), and it scales with the number of wire shapes rather than with lines of source. It is published to your existing infrastructure:
+          </p>
+          <ul class="text-[11px] font-mono text-slate-300 space-y-2 mb-3">
+            <li class="flex items-center space-x-2">
+              <span class="text-emerald-400">✓</span>
+              <span>GitHub Release / Actions Asset</span>
+            </li>
+            <li class="flex items-center space-x-2">
+              <span class="text-emerald-400">✓</span>
+              <span>Private AWS S3 / GCS bucket</span>
+            </li>
+            <li class="flex items-center space-x-2">
+              <span class="text-emerald-400">✓</span>
+              <span>Internal OCI registry / Artifactory</span>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-4 pt-3 border-t border-indigo-500/20 text-[11px] text-indigo-300 font-mono">
+          ✓ No external broker SaaS required
+        </div>
+      </div>
+
+      <!-- Step 3: Consumer Verification -->
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08] relative flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/20">Step 3 • Frontend Repo</span>
+            <span class="text-slate-500 text-[11px] font-mono">TypeScript CI</span>
+          </div>
+          <h4 class="font-bold text-white text-base mb-2">Zero-Server CI Verification</h4>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            In the React or Angular PR pipeline, Sajimora compares the backend envelope it pulled against the client contracts extracted from this repo. On the ThingsBoard pair above that is 690 client contracts against 841 distinct endpoints and took 26.6–26.7 s at a 346 MB peak, on the laptop named in the FAQ below:
+          </p>
+          <div class="p-2.5 rounded-lg bg-black/60 border border-white/[0.06] text-xs font-mono text-indigo-300 mb-3">
+            $ sajimora check-contract --trusted-local \<br>
+            &nbsp;&nbsp;&nbsp;--base backend-baseline.json --candidate backend-contract.json \<br>
+            &nbsp;&nbsp;&nbsp;--target frontend-contract.json
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed font-mono">
+            ➔ Flags broken client calls without running the Java backend, database, or Docker. <span class="text-slate-400">--trusted-local accepts unsigned artifacts and stays advisory; with <span class="text-white">--trust-policy</span> a signed producer list governs admission instead.</span>
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-white/[0.04] text-[11px] text-emerald-400 font-mono">
+          ✓ Complete isolation across teams
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Zero-Telemetry & Enterprise Privacy Section -->
+  <section id="privacy" class="py-20 px-6 max-w-6xl mx-auto border-t border-white/[0.06] bg-slate-950/40">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold mb-3">Security Model</h2>
+      <p class="text-3xl font-extrabold text-white">Air-Gapped by Design. Zero Telemetry Phone-Home.</p>
+      <p class="text-slate-400 text-sm mt-3">Built specifically for financial institutions, defense contractors, and healthcare organizations whose source code cannot touch external SaaS servers.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08]">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <h4 class="font-bold text-white mb-2 text-sm">Runs Entirely On Your Runner</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Distributed as a single compiled native binary. Operates completely offline inside private, firewalled runners.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08]">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+        </div>
+        <h4 class="font-bold text-white mb-2 text-sm">Zero Telemetry Beacons</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          No tracking pings. No usage counters. No background daemons. The binary makes zero outbound network calls by default.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08]">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h4 class="font-bold text-white mb-2 text-sm">RFC-8785 Sealed Digests</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Contract envelopes are canonicalized and signed locally using Ed25519. A modified envelope fails verification at admission time.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08]">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </div>
+        <h4 class="font-bold text-white mb-2 text-sm">Fail-Closed Boundary Gate</h4>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Untracked or ambiguous boundaries abstain as <code class="text-slate-300 font-mono text-[11px]">UNRESOLVED</code> rather than guessing or fabricating claims.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Future Roadmap Section -->
+  <section id="roadmap" class="py-20 px-6 max-w-6xl mx-auto border-t border-white/[0.06]">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold mb-3">Product Roadmap</h2>
+      <p class="text-3xl font-extrabold text-white">The Path to Universal AST Contract Governance</p>
+      <p class="text-slate-400 text-sm mt-3">From Java and TypeScript to enterprise-wide multi-language API verification.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Milestone 1 -->
+      <div class="p-6 rounded-2xl bg-gradient-to-b from-indigo-950/40 via-card to-card border border-indigo-500/40 relative">
+        <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider mb-4">
+          Phase 1 • Active Now
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Java & TypeScript Core</h3>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Production static AST extraction calibrated on enterprise monorepos and polyrepos.
+        </p>
+        <ul class="text-xs font-mono text-slate-300 space-y-2">
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">Java Spring Boot 2.x & 3.x (Spring MVC, JAX-RS, Records, Lombok)</span>
+          </li>
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">TypeScript providers: NestJS, Express/Fastify, Next.js App Router</span>
+          </li>
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">TypeScript consumers: React & Angular (Axios, Fetch, HttpClient)</span>
+          </li>
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">RFC-8785 JCS Canonical Diff Engine</span>
+          </li>
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">GitHub Actions CI Guardrail CLI</span>
+          </li>
+          <li class="flex items-center space-x-2 text-emerald-400">
+            <span>✓</span>
+            <span class="text-slate-300">AST Signature Auto-Healer (<code>sajimora heal</code>)</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Milestone 2 -->
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08] relative">
+        <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/[0.04] text-slate-400 border border-white/[0.08] uppercase tracking-wider mb-4">
+          Phase 2 • Q1 2027
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Polyrepo Hub & Python AST</h3>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Expanding language extractors and multi-cloud artifact registry synchronization.
+        </p>
+        <ul class="text-xs font-mono text-slate-300 space-y-2">
+          <li class="flex items-center space-x-2 text-indigo-400">
+            <span>○</span>
+            <span class="text-slate-300">Python AST: FastAPI & Django REST Framework</span>
+          </li>
+          <li class="flex items-center space-x-2 text-indigo-400">
+            <span>○</span>
+            <span class="text-slate-300">Native GitLab CI & Azure DevOps pipeline steps</span>
+          </li>
+          <li class="flex items-center space-x-2 text-indigo-400">
+            <span>○</span>
+            <span class="text-slate-300">OCI & S3 automated contract artifact sync</span>
+          </li>
+          <li class="flex items-center space-x-2 text-indigo-400">
+            <span>○</span>
+            <span class="text-slate-300">Next.js & Remix server-action wire extraction</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Milestone 3 -->
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08] relative">
+        <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/[0.04] text-slate-400 border border-white/[0.08] uppercase tracking-wider mb-4">
+          Phase 3 • Q2 2027
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Go, .NET & Enterprise Matrix</h3>
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Universal multi-protocol contract verification and deployment safety gating.
+        </p>
+        <ul class="text-xs font-mono text-slate-300 space-y-2">
+          <li class="flex items-center space-x-2 text-indigo-400">
+            <span>○</span>
+            <span class="text-slate-300">Go AST Extractor (<code class="text-indigo-300 text-[11px]">net/http</code>, <code class="text-indigo-300 text-[11px]">gin</code>, <code class="text-indigo-300 text-[11px]">fiber</code>)</span>
+          </li>
+          <li class="flex items-center space-x-2 text-indigo-400">
+            <span>○</span>
+            <span class="text-slate-300">C# / .NET Core 8 & 9 WebAPI extractors</span>
+          </li>
+          <li class="flex items-center space-x-2 text-indigo-400">
+            <span>○</span>
+            <span class="text-slate-300">gRPC & Protobuf wire differential analysis</span>
+          </li>
+          <li class="flex items-center space-x-2 text-indigo-400">
+            <span>○</span>
+            <span class="text-slate-300">"Can I Deploy?" Cross-Service Release Matrix</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pilot Request & Lead Capture Form -->
+  <section id="pilot" class="py-24 px-6 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-b from-indigo-950/60 via-card to-card border border-indigo-500/30 p-8 sm:p-14 glow-indigo relative z-10 text-center">
+      
+      <div class="inline-flex items-center space-x-2 bg-indigo-500/20 border border-indigo-500/40 rounded-full px-3.5 py-1 mb-6 text-xs font-mono text-indigo-300">
+        <span>Cohort Limited to 10 Engineering Teams</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-6">
+        Get Sajimora in your CI runner next week.
+      </h2>
+
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed">
+        We personally pair with your platform or backend leads to configure Sajimora in your GitHub Actions or GitLab CI in 15 minutes. Free 30-day trial: every rate we quote names the corpus and command that produced it, and anything the engine cannot prove is reported as UNKNOWN instead of passed.
+      </p>
+
+      <form class="max-w-md mx-auto space-y-4" onsubmit="handleFormSubmit(event)">
+        <label for="pilot-email" class="block text-left text-xs font-mono text-slate-400">Work email for your pilot slot</label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="email" id="pilot-email" required placeholder="e.g. alex@acme.com" class="flex-1 px-4 py-3.5 rounded-xl bg-canvas border border-white/[0.12] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
+          <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-lg shadow-indigo-600/30 text-sm whitespace-nowrap">
+            Request Pilot
+          </button>
+        </div>
+        <div id="form-success" class="hidden text-emerald-400 font-mono text-xs pt-2 text-left">
+          ✓ Your mail client should open with the request pre-filled. If nothing opened, write to <a href="mailto:partner@sajimora.com" class="underline">partner@sajimora.com</a>.
+        </div>
+        <p class="text-left text-[11px] text-slate-500 font-mono leading-relaxed">
+          This page has no server and fires no request: submitting opens your own mail client, so your address leaves only when you press send.
+        </p>
+      </form>
+
+      <div class="mt-8 pt-8 border-t border-white/[0.08] flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-mono">
+        <span>✓ Runs Entirely On Your CI Runner</span>
+        <span>✓ Zero Business Logic Leaves Infra</span>
+        <span>✓ No Credit Card Required</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-20 px-6 max-w-4xl mx-auto border-t border-white/[0.06]">
+    <div class="text-center mb-16">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold mb-3">Common Inquiries</h2>
+      <p class="text-3xl font-extrabold text-white">Frequently Asked Questions</p>
+    </div>
+
+    <div class="space-y-4">
+      
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08]">
+        <h4 class="font-bold text-white text-base mb-2">Does our proprietary source code ever leave our CI runner?</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          <span class="text-white font-semibold">Never.</span> Sajimora is a single compiled native Rust binary that links no HTTP or socket client, so it has no way to send your source, AST nodes, or results anywhere. It runs inside your private GitHub Actions runner, GitLab CI job, or local terminal.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08]">
+        <h4 class="font-bold text-white text-base mb-2">What happens if a repository has a non-standard or custom HTTP wrapper?</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Sajimora fails closed: a call whose URL or response type it cannot resolve stays <code class="text-indigo-300 font-mono text-xs">UNKNOWN</code> with the reason attached, and the artifact carries a <code class="text-indigo-300 font-mono text-xs">TS_UNRESOLVED_CLIENT_URL</code> blocker instead of a guess — 16 of them on the ThingsBoard <code class="text-white bg-slate-900 px-1 rounded">ui-ngx</code> corpus above. Known wrapper shapes (Axios config-object calls, one-hop HTTP helper modules, Angular <code class="text-white bg-slate-900 px-1 rounded">HttpClient</code>) are extracted directly. What is <em>not</em> configurable today is a custom base URL prefix or your own helper name list; the only config file is <code class="text-indigo-300 font-mono text-xs">.sajimora/config.json</code>, whose single supported key (<code class="text-white bg-slate-900 px-1 rounded">polyrepo.localSiblings</code>) tells the MCP lane where sibling checkouts live.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08]">
+        <h4 class="font-bold text-white text-base mb-2">What frameworks and languages are supported today?</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          <span class="text-white font-semibold">Backend:</span> Java Spring MVC / JAX-RS (Spring Boot 2.x and 3.x, Java Records, Lombok getters, Jackson serialization), NestJS, Express/Fastify, and Next.js App Router (JSON route handlers).<br>
+          <span class="text-white font-semibold">Frontend:</span> TypeScript and JavaScript applications running React or Angular (Axios, Fetch API, Angular HttpClient), plus declarative Java HTTP clients (Feign / HTTP Interface / MicroProfile REST Client).<br>
+          <span class="text-white font-semibold">Not extracted:</span> Micronaut, Play MVC, Vert.x, Spark, Struts2, JSF, Spring WebFlux functional routes, RSocket, gRPC, GraphQL, Next.js Pages Router, Koa, Hapi, Hono, Restify, Polka and Elysia. A detected framework is named in a blocker; it is never silently reported as an empty complete service.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-card border border-white/[0.08]">
+        <h4 class="font-bold text-white text-base mb-2">How fast does Sajimora run in pull request checks?</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          It is static analysis only — no JVM boot, no container, no running service — so it is one more step rather than a new pipeline. On the ThingsBoard corpus above, <code class="text-white bg-slate-900 px-1 rounded">extract-backend</code> took 6.2–8.2 s and peaked at a 112 MB working set, and <code class="text-white bg-slate-900 px-1 rounded">extract-frontend</code> took 9.9–10.4 s and peaked at 182–184 MB. Those are two consecutive warm runs of each command; the backend step walks every module the root <code class="text-white bg-slate-900 px-1 rounded">pom.xml</code> declares — 5,479 <code class="text-white bg-slate-900 px-1 rounded">.java</code> files, of which 1,354 sit in the served <code class="text-white bg-slate-900 px-1 rounded">application</code> module — so that it can resolve a DTO that lives in a sibling module, while serving endpoints only from the module you asked it to verify. The frontend step walks 2,280 <code class="text-white bg-slate-900 px-1 rounded">.ts</code> files under <code class="text-white bg-slate-900 px-1 rounded">ui-ngx/src</code>. Machine: AMD Ryzen 5 5625U, 12 logical cores, 15.3 GB RAM, Windows 11 (build 26200). Every artifact was byte-identical across its repeated runs. Reproduce it with
+          <code class="text-white bg-slate-900 px-1 rounded">sajimora extract-backend --repo &lt;thingsboard&gt; --java-root application/src/main/java --service-id thingsboard --out backend.json</code>.
+          We publish timings only with the machine, corpus and command that produced them, because a bare second count is not reproducible.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.06] py-12 px-6 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center space-x-3">
+        <img src="sajimora_icon.png" alt="Sajimora" class="w-6 h-6 rounded-md object-contain shadow-sm shadow-cyan-500/20">
+        <span class="font-bold text-slate-300 text-sm">Sajimora&trade;</span>
+        <span>&bull; &copy; 2026 The Sajimora&trade; Project. All rights reserved.</span>
+      </div>
+      <div class="flex items-center space-x-6 text-slate-400">
+        <a href="#architecture" class="hover:text-white transition">Architecture</a>
+        <a href="#comparison" class="hover:text-white transition">Comparison</a>
+        <a href="#faq" class="hover:text-white transition">Security</a>
+        <a href="mailto:partner@sajimora.com" class="hover:text-white transition">partner@sajimora.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tab & Simulation Script -->
+  <script>
+    // CLI Install Command Tabs
+    const installCommands = {
+      pilot: 'curl -fsSL https://releases.sajimora.com/pilot/install.sh | sh',
+      cargo: 'cargo build --release  # Standalone Rust workspace',
+      pkg: '# Package managers (brew, winget) launch post-patent filing'
+    };
+
+    let currentTool = 'pilot';
+
+    function setInstallCmd(tool) {
+      currentTool = tool;
+      document.getElementById('install-cmd-text').textContent = installCommands[tool];
+      
+      ['pilot', 'cargo', 'pkg'].forEach(t => {
+        const btn = document.getElementById('cmd-tab-' + t);
+        if (t === tool) {
+          btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition bg-indigo-600 text-white';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition bg-white/[0.04] text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    function copyInstallCmd() {
+      const text = installCommands[currentTool];
+      navigator.clipboard.writeText(text).then(() => {
+        const feedback = document.getElementById('copy-feedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 2000);
+      });
+    }
+
+    // Code & CI Tab Switcher
+    function switchTab(tabId) {
+      document.getElementById('tab-content-producer').classList.add('hidden');
+      document.getElementById('tab-content-consumer').classList.add('hidden');
+      document.getElementById('tab-content-verdict').classList.add('hidden');
+
+      ['producer', 'consumer', 'verdict'].forEach(id => {
+        const btn = document.getElementById('tab-btn-' + id);
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('bg-white/[0.04]', 'text-slate-400');
+      });
+
+      document.getElementById('tab-content-' + tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      activeBtn.classList.remove('bg-white/[0.04]', 'text-slate-400');
+      activeBtn.classList.add('bg-indigo-600', 'text-white');
+    }
+
+    // Interactive PR Simulator Mode (Break vs Safe)
+    function setSimMode(mode) {
+      const btnBreak = document.getElementById('sim-btn-break');
+      const btnSafe = document.getElementById('sim-btn-safe');
+      const statusBadge = document.getElementById('sim-status-badge');
+      const verdictDot = document.getElementById('verdict-dot');
+      const verdictTabTitle = document.getElementById('verdict-tab-title');
+      const producerBadge = document.getElementById('producer-badge');
+      const producerCode = document.getElementById('producer-code-block');
+      const producerExpl = document.getElementById('producer-explanation');
+      const consumerBadge = document.getElementById('consumer-badge');
+      const consumerCode = document.getElementById('consumer-code-block');
+      const consumerExpl = document.getElementById('consumer-explanation');
+      const verdictBox = document.getElementById('verdict-box');
+      const verdictExit = document.getElementById('verdict-exit-line');
+
+      if (mode === 'break') {
+        // Buttons
+        btnBreak.className = 'px-4 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center space-x-2 bg-rose-600/90 text-white shadow-lg shadow-rose-600/30';
+        btnSafe.className = 'px-4 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center space-x-2 bg-white/[0.04] text-slate-400 hover:text-white';
+        
+        // Status Badges
+        statusBadge.className = 'text-rose-400 font-bold bg-rose-500/10 px-2.5 py-1 rounded-md border border-rose-500/20';
+        statusBadge.textContent = 'PR #89 BLOCKED';
+        verdictDot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        verdictTabTitle.textContent = '3. CI Guardrail Verdict (Blocked)';
+
+        // Producer Code
+        producerBadge.className = 'text-rose-400 font-semibold';
+        producerBadge.textContent = '⚠️ Unsafe refactor in PR';
+        producerCode.innerHTML = `<span class="code-syntax-keyword">public class</span> <span class="code-syntax-type">DashboardDTO</span> {
+    <span class="code-syntax-keyword">private</span> <span class="code-syntax-type">Long</span> id;
+    
+    <span class="code-syntax-comment">// ⚠️ DEVELOPER REFACTOR: Renamed 'lowStock' to 'lowStockAlerts'</span>
+<span class="bg-rose-500/20 text-rose-300 block -mx-6 px-6 py-0.5 border-l-2 border-rose-500">-   private int lowStock;</span>
+<span class="bg-emerald-500/20 text-emerald-300 block -mx-6 px-6 py-0.5 border-l-2 border-emerald-500">+   private int lowStockAlerts;</span>
+
+    <span class="code-syntax-keyword">public int</span> <span class="code-syntax-func">getLowStockAlerts</span>() {
+        <span class="code-syntax-keyword">return this</span>.lowStockAlerts;
+    }
+}`;
+        producerExpl.innerHTML = `💡 <span class="text-slate-200 font-medium">Why unit tests pass locally:</span> The backend developer ran <code class="text-indigo-300">mvn test</code>. All Java unit tests passed 100% because the Java getter matches. The developer opened a PR unaware that the frontend dashboard will crash at runtime.`;
+
+        // Consumer Code
+        consumerBadge.className = 'text-rose-400 font-semibold';
+        consumerBadge.textContent = '💥 Unhandled Breaking Contract';
+        consumerCode.innerHTML = `<span class="code-syntax-keyword">import</span> { <span class="code-syntax-type">DashboardDTO</span> } <span class="code-syntax-keyword">from</span> <span class="code-syntax-string">'../types/dashboard'</span>;
+
+<span class="code-syntax-keyword">export const</span> <span class="code-syntax-func">fetchDashboard</span> = <span class="code-syntax-keyword">async</span> (): <span class="code-syntax-type">Promise</span>&lt;<span class="code-syntax-type">DashboardDTO</span>&gt; =&gt; {
+    <span class="code-syntax-keyword">const</span> res = <span class="code-syntax-keyword">await</span> api.<span class="code-syntax-func">get</span>&lt;<span class="code-syntax-type">DashboardDTO</span>&gt;(<span class="code-syntax-string">'/api/dashboard'</span>);
+    
+    <span class="code-syntax-comment">// 💥 RUNTIME DISASTER: res.data.lowStock is now undefined!</span>
+    <span class="code-syntax-keyword">if</span> (res.data.<span class="text-rose-400 font-bold underline">lowStock</span> &gt; <span class="code-syntax-string">5</span>) {
+        showInventoryWarning();
+    }
+    <span class="code-syntax-keyword">return</span> res.data;
+};`;
+        consumerExpl.innerHTML = `💡 <span class="text-slate-200 font-medium">The Silent Outage:</span> The frontend type file expects <code class="text-rose-400">$.lowStock</code>. In production, users see a blank screen: <code class="text-rose-400">TypeError: Cannot read properties of undefined</code>.`;
+
+        // Verdict Box
+        verdictBox.className = 'p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-200 space-y-2';
+        verdictBox.innerHTML = `
+          <div class="flex items-center space-x-2 text-rose-400 font-bold text-sm">
+            <svg class="w-5 h-5 text-rose-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+            <span>CONTRACT BREAKING VIOLATION: $.lowStock (required ➔ missing)</span>
+          </div>
+          <div class="text-xs text-slate-300 pl-7 space-y-1">
+            <div>• <span class="text-slate-400">Endpoint:</span> <code class="text-white bg-slate-900 px-1 py-0.5 rounded">GET /api/dashboard</code></div>
+            <div>• <span class="text-slate-400">Backend Origin:</span> <span class="text-indigo-400 underline">DashboardDTO.java:18</span> (field renamed to <code class="text-emerald-400">lowStockAlerts</code>)</div>
+            <div>• <span class="text-slate-400">Broken Consumer:</span> <span class="text-indigo-400 underline">frontend/src/api/dashboardApi.ts:22</span></div>
+            <div>• <span class="text-slate-400">Contracts:</span> 35 client contracts ingested (3 traversal-complete, 32 fail-closed UNRESOLVED)</div>
+          </div>`;
+        verdictExit.className = 'text-rose-400 font-bold text-xs';
+        verdictExit.textContent = '❌ LIKELY_VIOLATED — exit 1 with enforcement enabled (--strict / --fail-on-violation).';
+      } else {
+        // Safe Mode
+        btnSafe.className = 'px-4 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center space-x-2 bg-emerald-600/90 text-white shadow-lg shadow-emerald-600/30';
+        btnBreak.className = 'px-4 py-2 rounded-lg text-xs font-mono font-bold transition flex items-center space-x-2 bg-white/[0.04] text-slate-400 hover:text-white';
+
+        // Status Badges
+        statusBadge.className = 'text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20';
+        statusBadge.textContent = 'PR #89 PASSED';
+        verdictDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        verdictTabTitle.textContent = '3. CI Guardrail Verdict (Passed)';
+
+        // Producer Code
+        producerBadge.className = 'text-emerald-400 font-semibold';
+        producerBadge.textContent = '✓ Backward-compatible @JsonProperty applied';
+        producerCode.innerHTML = `<span class="code-syntax-keyword">public class</span> <span class="code-syntax-type">DashboardDTO</span> {
+    <span class="code-syntax-keyword">private</span> <span class="code-syntax-type">Long</span> id;
+    
+    <span class="code-syntax-comment">// ✅ SAFE REFACTOR: Explicit Jackson alias keeps the wire name stable</span>
+<span class="bg-indigo-500/20 text-indigo-300 block -mx-6 px-6 py-0.5 border-l-2 border-indigo-500">    @JsonProperty("lowStock")</span>
+<span class="bg-emerald-500/20 text-emerald-300 block -mx-6 px-6 py-0.5 border-l-2 border-emerald-500">+   private int lowStockAlerts;</span>
+
+    <span class="code-syntax-keyword">public int</span> <span class="code-syntax-func">getLowStockAlerts</span>() {
+        <span class="code-syntax-keyword">return this</span>.lowStockAlerts;
+    }
+}`;
+        producerExpl.innerHTML = `💡 <span class="text-emerald-400 font-medium">Zero Wire Disruption:</span> By annotating with <code class="text-indigo-300">@JsonProperty("lowStock")</code>, the wire JSON retains the exact key expected by the frontend. Sajimora's Java AST extractor validates this alias deterministically.`;
+
+        // Consumer Code
+        consumerBadge.className = 'text-emerald-400 font-semibold';
+        consumerBadge.textContent = '✓ Wire Compatible (Zero edits needed)';
+        consumerCode.innerHTML = `<span class="code-syntax-keyword">import</span> { <span class="code-syntax-type">DashboardDTO</span> } <span class="code-syntax-keyword">from</span> <span class="code-syntax-string">'../types/dashboard'</span>;
+
+<span class="code-syntax-keyword">export const</span> <span class="code-syntax-func">fetchDashboard</span> = <span class="code-syntax-keyword">async</span> (): <span class="code-syntax-type">Promise</span>&lt;<span class="code-syntax-type">DashboardDTO</span>&gt; =&gt; {
+    <span class="code-syntax-keyword">const</span> res = <span class="code-syntax-keyword">await</span> api.<span class="code-syntax-func">get</span>&lt;<span class="code-syntax-type">DashboardDTO</span>&gt;(<span class="code-syntax-string">'/api/dashboard'</span>);
+    
+    <span class="code-syntax-comment">// ✅ RUNTIME SAFE: res.data.lowStock is still emitted under that name</span>
+    <span class="code-syntax-keyword">if</span> (res.data.<span class="text-emerald-400 font-bold">lowStock</span> &gt; <span class="code-syntax-string">5</span>) {
+        showInventoryWarning();
+    }
+    <span class="code-syntax-keyword">return</span> res.data;
+};`;
+        consumerExpl.innerHTML = `💡 <span class="text-emerald-400 font-medium">Runtime Safe:</span> The frontend consumer expects <code class="text-emerald-300">$.lowStock</code>. Because the backend aliased the renamed field, <code class="text-emerald-300">res.data.lowStock</code> still arrives under that name and the client needs no change.`;
+
+        // Verdict Box
+        verdictBox.className = 'p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-200 space-y-2';
+        verdictBox.innerHTML = `
+          <div class="flex items-center space-x-2 text-emerald-400 font-bold text-sm">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <span>NO BREAKING WIRE CHANGES DETECTED</span>
+          </div>
+          <div class="text-xs text-slate-300 pl-7 space-y-1">
+            <div>• <span class="text-slate-400">Contracts:</span> 35 client contracts ingested — 3 linked and clean, 32 abstained as UNRESOLVED</div>
+            <div>• <span class="text-slate-400">Wire Contract Status:</span> <span class="text-emerald-400 font-semibold">No regression on any linked contract</span></div>
+            <div>• <span class="text-slate-400">Integrity:</span> SHA-256 JCS digests sealed and identical to baseline</div>
+            <div>• <span class="text-slate-400">Verdict:</span> Nothing new broke. Abstained contracts are listed, not counted as passes.</div>
+          </div>`;
+        verdictExit.className = 'text-emerald-400 font-bold text-xs';
+        verdictExit.textContent = '✓ LIKELY_PRESERVED — exit 0 (advisory by default; no PR is blocked).';
+      }
+    }
+
+    // Change this one constant to route pilot requests; the mailto link in #form-success must match.
+    const LEAD_INBOX = 'partner@sajimora.com';
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('pilot-email');
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      let queue = [];
+      try {
+        queue = JSON.parse(localStorage.getItem('sajimora_pilot_leads') || '[]');
+      } catch (err) {
+        queue = [];
+      }
+      queue.push({ email: email, timestamp: new Date().toISOString() });
+      try {
+        localStorage.setItem('sajimora_pilot_leads', JSON.stringify(queue));
+      } catch (err) {}
+
+      const subject = encodeURIComponent('Sajimora pilot request: ' + email);
+      const body = encodeURIComponent(
+        'Work email: ' + email +
+        '\n\nStack (Spring Boot version / React or Angular): \nWhat broke most recently: \n'
+      );
+      window.location.href = 'mailto:' + LEAD_INBOX + '?subject=' + subject + '&body=' + body;
+
+      document.getElementById('form-success').classList.remove('hidden');
+      emailInput.value = '';
+    }
+  </script>
+
+  <!-- Floating Quick-Action Pilot Pill -->
+  <div id="sticky-pilot-pill" class="fixed bottom-6 right-6 z-40 hidden md:block">
+    <a href="#pilot" class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/90 hover:bg-indigo-950/90 text-slate-200 border border-indigo-500/40 hover:border-indigo-400 shadow-xl backdrop-blur-md text-xs font-mono font-medium transition duration-200 hover:scale-105 group">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="text-indigo-300 group-hover:text-white">Architecture Pilot</span>
+      <span class="text-slate-500 group-hover:text-indigo-300 transition-colors">→</span>
+    </a>
+  </div>
+
+</body>
+</html>

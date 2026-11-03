@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sajimora AI — Strategic Master Roadmap 2026–2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        darkMode: true,
+        background: '#0f172a',
+        primaryColor: '#1e293b',
+        primaryTextColor: '#f8fafc',
+        primaryBorderColor: '#38bdf8',
+        lineColor: '#38bdf8',
+        secondaryColor: '#334155',
+        tertiaryColor: '#1e1b4b'
+      }
+    });
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19;
+      color: #e2e8f0;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-6 md:p-12 selection:bg-cyan-500/30">
+
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto mb-12 border-b border-slate-800 pb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="inline-flex p-2.5 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 shadow-lg shadow-cyan-500/20">
+          <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-400 bg-clip-text text-transparent">
+          Sajimora AI — Strategic Master Roadmap
+        </h1>
+      </div>
+      <p class="text-sm text-slate-400">
+        From Formal Verification Engine to Autonomous Multi-Service Engineering Mesh (2026 – 2027)
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+        Rust Core
+      </span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/30">
+        Zero-LLM Solver
+      </span>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+        Sub-200ms
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto space-y-16">
+
+    <!-- Section 1: The 4-Layer Verification Architecture -->
+    <section class="glass-card rounded-2xl p-6 md:p-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Core Engine Pipeline</span>
+        <h2 class="text-2xl font-bold text-white mt-1">1. The 4-Layer Verification Architecture</h2>
+        <p class="text-sm text-slate-400 mt-1">End-to-end formal proof pipeline from network wire contracts down to live production telemetry.</p>
+      </div>
+
+      <div class="mermaid bg-slate-950/60 p-6 rounded-xl border border-slate-800/80 overflow-x-auto">
+graph TD
+    subgraph Layer1["Layer 1: Wire Contract Boundary (Production Ready)"]
+        L1A["Tree-Sitter Parallel AST Parsers"] --> L1B["Directional Subtyping: S_wire in C_expected"]
+        L1B --> L1C["SHA-256 Incompatibility Witness in sub-200ms"]
+    end
+
+    subgraph Layer2["Layer 2: Symbolic Logic and Negative Solver (In-Tree)"]
+        L2A["Control Flow Graph (CFG) Builder"] --> L2B["Tier 1 Bounded SMT Interval Solver"]
+        L2B --> L2C["Adversarial Negative Tests and Bisimulation"]
+    end
+
+    subgraph Layer3["Layer 3: Component AST and DOM Reachability (Q1 2027)"]
+        L3A["React JSX and Angular Template AST Traversal"] --> L3B["State Store Binding (Redux, NgRx, Pinia)"]
+        L3B --> L3C["Static TypeError and White-Screen Eliminator"]
+    end
+
+    subgraph Layer4["Layer 4: Production Observability and OTel Replay (H2 2027)"]
+        L4A["Live OpenTelemetry Spans and JaCoCo Ingestion"] --> L4B["Solver Parameter Domain Calibration"]
+        L4B --> L4C["Risk-Weighted Blast Radius and Production Replay"]
+    end
+
+    L1C --> L2A
+    L2C --> L3A
+    L3C --> L4A
+      </div>
+    </section>
+
+    <!-- Section 2: Strategic 4 Pillars -->
+    <section class="glass-card rounded-2xl p-6 md:p-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Platform Pillars</span>
+        <h2 class="text-2xl font-bold text-white mt-1">2. Strategic Architecture: The 4 Core Pillars</h2>
+        <p class="text-sm text-slate-400 mt-1">Modular architecture connecting low-level Rust AST parsers to enterprise governance admission webhooks.</p>
+      </div>
+
+      <div class="mermaid bg-slate-950/60 p-6 rounded-xl border border-slate-800/80 overflow-x-auto">
+graph TD
+    subgraph Pillar1["Pillar I: Formal Verification Core"]
+        A1["Deterministic Tree-Sitter AST Parsers"]
+        A2["RFC 8785 Canonical Hashing"]
+        A3["Directional Type Inclusion Algebra"]
+        A4["SMT Symbolic Execution and Bisimulation"]
+    end
+
+    subgraph Pillar2["Pillar II: Cross-Language Semantic Bridge"]
+        B1["Java Spring and Jackson Semantics Beachhead"]
+        B2["TypeScript and React and Angular AST Calls"]
+        B3["Python FastAPI and Go Structs"]
+        B4["gRPC and Protobuf and Event Schemas"]
+    end
+
+    subgraph Pillar3["Pillar III: Autonomous Healing and Workflows"]
+        C1["CrossSync Multi-Repo Companion PRs"]
+        C2["1-Click Lead Triage and Auto-Patch Portal"]
+        C3["Native MCP Server for Cursor and Claude"]
+        C4["In-Gutter IDE Live Diagnostics"]
+    end
+
+    subgraph Pillar4["Pillar IV: Enterprise Governance and Fleet Mesh"]
+        D1["Centralized Microservice Contract Registry"]
+        D2["Kubernetes and ArgoCD Admission Gates"]
+        D3["Ed25519 Cryptographic Proof Ledger"]
+        D4["SOC 2 and FedRAMP Audit Trails"]
+    end
+
+    A4 --> B1
+    B4 --> C1
+    C4 --> D1
+      </div>
+    </section>
+
+    <!-- Section 3: Evolution Roadmap -->
+    <section class="glass-card rounded-2xl p-6 md:p-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Timeline & Execution</span>
+        <h2 class="text-2xl font-bold text-white mt-1">3. Comprehensive Phased Roadmap (2026 – 2027)</h2>
+        <p class="text-sm text-slate-400 mt-1">From free MCP developer adoption to multi-service enterprise fleet monetization.</p>
+      </div>
+
+      <div class="mermaid bg-slate-950/60 p-6 rounded-xl border border-slate-800/80 overflow-x-auto">
+graph LR
+    P1["Phase 1 (Q4 2026)<br/>• Pure Rust CLI and Native MCP<br/>• Free Cursor and Claude Release<br/>• Spring Boot + TS Beachhead<br/>• MS for Startups ($150k) and YC/AI Grant"]
+    --> P2["Phase 2 (Q1 2027)<br/>• Layer 3 DOM Reachability<br/>• CrossSync Companion PRs<br/>• 1-Click Lead Triage Portal<br/>• Python FastAPI and Go Support"]
+    --> P3["Phase 3 (Q2 2027)<br/>• IDE In-Gutter LSP Extension<br/>• SMT Solver 2.0 (Non-linear)<br/>• gRPC and Protobuf Schemas<br/>• Institutional Seed ($2M-$4M)"]
+    --> P4["Phase 4 (H2 2027)<br/>• Layer 4 OTel Trace Replay<br/>• Centralized Cloud Registry<br/>• K8s and ArgoCD Admission Gates<br/>• Enterprise Fleet SaaS and SOC 2"]
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto mt-16 text-center text-xs text-slate-500 border-t border-slate-800/60 pt-8">
+    Sajimora AI © 2026. All rights reserved. Deterministic Verification Infrastructure for the AI Era.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,813 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "FRONTEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:realworld-react",
+    "serviceId": "realworld-react",
+    "apiVersion": null,
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "profile": {
+    "toolVersion": "0.1.0",
+    "clientProfile": "STATIC_FETCH_V1",
+    "configFingerprint": "native-ts-fast"
+  },
+  "completeness": {
+    "complete": false,
+    "unresolvedEndpoints": [
+      "DELETE /api/articles/:param",
+      "DELETE /api/articles/:param/comments/:param",
+      "DELETE /api/articles/:param/favorite",
+      "DELETE /api/profiles/:param/follow",
+      "GET /api/articles",
+      "GET /api/articles/:param",
+      "GET /api/articles/:param/comments",
+      "GET /api/articles/feed",
+      "GET /api/profiles/:param",
+      "GET /api/tags",
+      "GET /api/user",
+      "POST /api/articles",
+      "POST /api/articles/:param/comments",
+      "POST /api/articles/:param/favorite",
+      "POST /api/profiles/:param/follow",
+      "POST /api/users",
+      "POST /api/users/login",
+      "PUT /api/articles/:param",
+      "PUT /api/user"
+    ],
+    "blockers": []
+  },
+  "integrity": {
+    "sha256": "b65adce35f747183f6327dc6d0b0fceeea06d34d51c2fd60f2ee859cb37ee51f"
+  },
+  "payload": {
+    "clientContracts": [
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "DELETE",
+        "normalizedRoute": "/api/articles/:param",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 54
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 54,
+            "usage": "requests.del(`/articles/${slug}`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 54
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "DELETE",
+        "normalizedRoute": "/api/articles/:param/comments/:param",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 75
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 75,
+            "usage": "requests.del(`/articles/${slug}/comments/${commentId}`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 75
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "DELETE",
+        "normalizedRoute": "/api/articles/:param/favorite",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 64
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 64,
+            "usage": "requests.del(`/articles/${slug}/favorite`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 64
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "DELETE",
+        "normalizedRoute": "/api/profiles/:param/follow",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 86
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 86,
+            "usage": "requests.del(`/profiles/${username}/follow`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 86
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "GET",
+        "normalizedRoute": "/api/articles",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 48
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 48,
+            "usage": "requests.get(`/articles?${limit(10, page)}`)"
+          },
+          {
+            "file": "src/agent.js",
+            "line": 50,
+            "usage": "requests.get(`/articles?author=${encode(author)}&${limit(5, page)}`)"
+          },
+          {
+            "file": "src/agent.js",
+            "line": 52,
+            "usage": "requests.get(`/articles?tag=${encode(tag)}&${limit(10, page)}`)"
+          },
+          {
+            "file": "src/agent.js",
+            "line": 58,
+            "usage": "requests.get(`/articles?favorited=${encode(author)}&${limit(5, page)}`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 48
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "GET",
+        "normalizedRoute": "/api/articles/:param",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 62
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 62,
+            "usage": "requests.get(`/articles/${slug}`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 62
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "GET",
+        "normalizedRoute": "/api/articles/:param/comments",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 77
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 77,
+            "usage": "requests.get(`/articles/${slug}/comments`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 77
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "GET",
+        "normalizedRoute": "/api/articles/feed",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 60
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 60,
+            "usage": "requests.get('/articles/feed?limit=10&offset=0')"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 60
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "GET",
+        "normalizedRoute": "/api/profiles/:param",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 84
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 84,
+            "usage": "requests.get(`/profiles/${username}`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 84
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "GET",
+        "normalizedRoute": "/api/tags",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 41
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 41,
+            "usage": "requests.get('/tags')"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 41
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "GET",
+        "normalizedRoute": "/api/user",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 31
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 31,
+            "usage": "requests.get('/user')"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 31
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "POST",
+        "normalizedRoute": "/api/articles",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 68
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 68,
+            "usage": "requests.post('/articles', { article })"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 68
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "POST",
+        "normalizedRoute": "/api/articles/:param/comments",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 73
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 73,
+            "usage": "requests.post(`/articles/${slug}/comments`, { comment })"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 73
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "POST",
+        "normalizedRoute": "/api/articles/:param/favorite",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 56
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 56,
+            "usage": "requests.post(`/articles/${slug}/favorite`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 56
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "POST",
+        "normalizedRoute": "/api/profiles/:param/follow",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 82
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 82,
+            "usage": "requests.post(`/profiles/${username}/follow`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 82
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "POST",
+        "normalizedRoute": "/api/users",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 35
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 35,
+            "usage": "requests.post('/users', { user: { username, email, password } })"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 35
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "POST",
+        "normalizedRoute": "/api/users/login",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 33
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 33,
+            "usage": "requests.post('/users/login', { user: { email, password } })"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 33
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "PUT",
+        "normalizedRoute": "/api/articles/:param",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 66
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 66,
+            "usage": "requests.put(`/articles/${article.slug}`, { article: omitSlug(article) })"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 66
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "PUT",
+        "normalizedRoute": "/api/user",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 37
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 37,
+            "usage": "requests.put('/user', { user })"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 37
+      }
+    ],
+    "type_pool": {
+      "ts:src/components/App.js#App": {
+        "kind": "UNKNOWN",
+        "reason": "`App` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/App.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Article/CommentInput.js#CommentInput": {
+        "kind": "UNKNOWN",
+        "reason": "`CommentInput` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Article/CommentInput.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Article/index.js#Article": {
+        "kind": "UNKNOWN",
+        "reason": "`Article` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Article/index.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Editor.js#Editor": {
+        "kind": "UNKNOWN",
+        "reason": "`Editor` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Editor.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Header.js#Header": {
+        "kind": "UNKNOWN",
+        "reason": "`Header` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Header.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Home/index.js#Home": {
+        "kind": "UNKNOWN",
+        "reason": "`Home` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Home/index.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/ListErrors.js#ListErrors": {
+        "kind": "UNKNOWN",
+        "reason": "`ListErrors` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/ListErrors.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Login.js#Login": {
+        "kind": "UNKNOWN",
+        "reason": "`Login` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Login.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Profile.js#Profile": {
+        "kind": "UNKNOWN",
+        "reason": "`Profile` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Profile.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/ProfileFavorites.js#ProfileFavorites": {
+        "kind": "UNKNOWN",
+        "reason": "`ProfileFavorites` extends `Profile`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/ProfileFavorites.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Register.js#Register": {
+        "kind": "UNKNOWN",
+        "reason": "`Register` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Register.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Settings.js#Settings": {
+        "kind": "UNKNOWN",
+        "reason": "`Settings` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Settings.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Settings.js#SettingsForm": {
+        "kind": "UNKNOWN",
+        "reason": "`SettingsForm` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Settings.js",
+          "line": 0
+        }
+      }
+    },
+    "path_pool": [
+      "src/agent.js"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/liferay/liferay-portal",
+  "revision": "ac02feca514d0c84f7f68e7868af46309ee55804",
+  "measurement": "Physical lines and nonblank physical lines from pinned source archive; includes comments. Not cloc code-only SLOC.",
+  "sourceGroups": {
+    "java-backend": {
+      "files": 62682,
+      "bytes": 492210575,
+      "physicalLines": 15971907,
+      "nonblankLines": 12790182,
+      "generatedMarkerFiles": 19126,
+      "generatedMarkerPhysicalLines": 9364143,
+      "testPathFiles": 12467,
+      "testPathPhysicalLines": 4243852,
+      "mainWebResourceFiles": 9,
+      "mainWebResourcePhysicalLines": 345
+    },
+    "js-ts-frontend": {
+      "files": 16478,
+      "bytes": 55802818,
+      "physicalLines": 2176299,
+      "nonblankLines": 1840542,
+      "generatedMarkerFiles": 194,
+      "generatedMarkerPhysicalLines": 37357,
+      "testPathFiles": 5097,
+      "testPathPhysicalLines": 968729,
+      "mainWebResourceFiles": 6411,
+      "mainWebResourcePhysicalLines": 771217
+    },
+    "jsp-server-rendered": {
+      "files": 3664,
+      "bytes": 10280771,
+      "physicalLines": 276520,
+      "nonblankLines": 227721,
+      "generatedMarkerFiles": 13,
+      "generatedMarkerPhysicalLines": 426,
+      "testPathFiles": 29,
+      "testPathPhysicalLines": 393,
+      "mainWebResourceFiles": 3633,
+      "mainWebResourcePhysicalLines": 276204
+    }
+  },
+  "frameworkEvidence": {
+    "jaxRsFiles": 3300,
+    "springMvcFiles": 113
+  },
+  "measuredFiles": 82824,
+  "archiveSha256": "4fbe24072bef5a8521493b1652fe8332413e2df7e5fe215fd4743b1bb9cec8b2"
+}

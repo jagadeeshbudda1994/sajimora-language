@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SajimoraCompactIntermediateRepresentation",
+  "version": "1.0.0",
+  "description": "Canonical boundary between natural-language intent interpretation and deterministic compiler execution in Sajimora",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "modify_existing_service",
+        "create_new_service",
+        "define_data_schema",
+        "define_choices_enum",
+        "define_error_variants",
+        "evaluate_contract_evolution",
+        "expand_intent_annotation",
+        "audit_repository_routes",
+        "run_verification_checks",
+        "build_native_binary",
+        "configure_service_runtime"
+      ],
+      "description": "High-level logical intent classification"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "Functional domain (e.g., payment_service, telemetry, inventory)"
+        },
+        "service": {
+          "type": "string",
+          "description": "Specific service name if applicable"
+        },
+        "file": {
+          "type": "string",
+          "description": "Relative workspace file path if applicable"
+        }
+      },
+      "required": [
+        "domain"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Concrete feature and engineering requirements expressed in snake_case tokens"
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "preserve_existing_behavior": {
+          "type": "boolean",
+          "default": true
+        },
+        "require_tests": {
+          "type": "boolean",
+          "default": true
+        },
+        "allow_destructive_changes": {
+          "type": "boolean",
+          "default": false
+        },
+        "strict_zero_breakage": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "preserve_existing_behavior",
+        "require_tests",
+        "allow_destructive_changes"
+      ]
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Evidence artifacts required before execution (e.g. target_declaration, git_diff, AST_slice)"
+    },
+    "execution_scope": {
+      "type": "object",
+      "properties": {
+        "allowed_crates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "workspace_relative": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "workspace_relative"
+      ]
+    },
+    "clarification_needed": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "question": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "required"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "intent",
+    "target",
+    "requirements",
+    "constraints",
+    "evidence_requirements",
+    "execution_scope",
+    "clarification_needed"
+  ],
+  "additionalProperties": false
+}

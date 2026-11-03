@@ -1,0 +1,490 @@
+{
+  "authorityDecision": {
+    "gate": "SEMANTIC_SCOPE",
+    "reason": "UNSUPPORTED_SEMANTIC_SCOPE",
+    "source": "VERDICT_AUTHORITY",
+    "stage": "SEMANTIC_SCOPE"
+  },
+  "closures": {
+    "ambientReference": {
+      "ambiguities": [],
+      "closureName": "AmbientReferenceClosure",
+      "completeness": "COMPLETE",
+      "failures": [],
+      "occurrences": [],
+      "provenance": [],
+      "status": "DISCOVERY_COMPLETE_WITHIN_ANALYSIS_UNIVERSE",
+      "unrecognizedForms": []
+    },
+    "inheritance": {
+      "ambiguities": [],
+      "closureName": "InheritanceClosure",
+      "completeness": "COMPLETE",
+      "failures": [],
+      "occurrences": [],
+      "provenance": [],
+      "status": "DISCOVERY_COMPLETE_WITHIN_ANALYSIS_UNIVERSE",
+      "unrecognizedForms": []
+    },
+    "interfaceImpl": {
+      "ambiguities": [],
+      "closureName": "InterfaceImplClosure",
+      "completeness": "COMPLETE",
+      "failures": [],
+      "occurrences": [],
+      "provenance": [],
+      "status": "DISCOVERY_COMPLETE_WITHIN_ANALYSIS_UNIVERSE",
+      "unrecognizedForms": []
+    },
+    "override": {
+      "ambiguities": [],
+      "closureName": "OverrideClosure",
+      "completeness": "COMPLETE",
+      "failures": [],
+      "occurrences": [],
+      "provenance": [],
+      "status": "DISCOVERY_COMPLETE_WITHIN_ANALYSIS_UNIVERSE",
+      "unrecognizedForms": []
+    },
+    "reExport": {
+      "ambiguities": [],
+      "closureName": "ReExportClosure",
+      "completeness": "COMPLETE",
+      "failures": [],
+      "occurrences": [],
+      "provenance": [],
+      "status": "DISCOVERY_COMPLETE_WITHIN_ANALYSIS_UNIVERSE",
+      "unrecognizedForms": []
+    },
+    "typeReference": {
+      "ambiguities": [],
+      "closureName": "TypeReferenceClosure",
+      "completeness": "COMPLETE",
+      "failures": [],
+      "occurrences": [],
+      "provenance": [],
+      "status": "DISCOVERY_COMPLETE_WITHIN_ANALYSIS_UNIVERSE",
+      "unrecognizedForms": []
+    },
+    "valueReference": {
+      "ambiguities": [],
+      "closureName": "ValueReferenceClosure",
+      "completeness": "COMPLETE",
+      "failures": [],
+      "occurrences": [],
+      "provenance": [],
+      "status": "DISCOVERY_COMPLETE_WITHIN_ANALYSIS_UNIVERSE",
+      "unrecognizedForms": []
+    }
+  },
+  "compatibility": [
+    {
+      "result": {
+        "reason": "OMITTED_HISTORICAL_CONSUMER",
+        "status": "UNDECIDABLE"
+      },
+      "usageSiteId": "packages/zod/src/v4/core/util.ts:109:5:TYPE_ANNOTATION"
+    }
+  ],
+  "consumers": [
+    {
+      "bindingPresenceAtCandidate": "ABSENT",
+      "bindingState": "WAS_BOUND_NOW_ABSENT",
+      "canonicalOccurrence": {
+        "declarationSymbol": "ToZodNormalizeEnum",
+        "occurrenceId": "packages/zod/src/v4/core/util.ts:109:5:TYPE_ANNOTATION",
+        "provenanceTrace": [],
+        "referencedSymbol": "ToZodNormalizeEnum",
+        "resolutionStatus": "UNDECIDABLE",
+        "semanticRole": "VALUE",
+        "sourceFile": "<omitted-historical>",
+        "sourceSpan": {
+          "column": 1,
+          "end": 0,
+          "line": 1,
+          "start": 0
+        },
+        "syntaxKind": 0,
+        "usageRole": "CALL_SITE"
+      },
+      "enumerationInconsistencyCause": null,
+      "evaluationStatus": "EVALUABLE",
+      "existenceAtParent": "PRESENT",
+      "identityResult": "IDENTITY_UNCERTAIN",
+      "mutationStatus": "UNCHANGED",
+      "provenance": "UNCHANGED",
+      "usageSiteId": "packages/zod/src/v4/core/util.ts:109:5:TYPE_ANNOTATION"
+    }
+  ],
+  "discovery": {
+    "excludedFiles": [
+      [
+        "packages/docs/app/(doc)/[[...slug]]/page.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/(doc)/layout.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/(doc)/not-found.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/api/search/route.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/blog/[slug]/page.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/blog/layout.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/blog/page.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/blog/rss.xml/route.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/layout.config.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/layout.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/llms-full.txt/route.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/llms.txt/route.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/not-found.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/app/og.png/route.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/accordion.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/blog-feed.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/blog-toc.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/bronze.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/codec-image.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/copy-markdown-button.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/ecosystem.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/featured.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/github-star-pill.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/gold.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/heading.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/hero-logo.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/if.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/inkeep-bubble.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/inkeep-search.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/inline-code-title.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/platinum.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/scroller.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/sidebar-item.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/sidebar-logo.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/silver.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/tabs.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/components/themed-image.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/content/api.test.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/loaders/get-llm-text.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/loaders/source.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/loaders/stars.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/pages/api/_og.tsx",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/source.config.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/docs/vitest.config.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/bundle-size.test.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/default-locale.test.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/example-mini.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/example.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/locale-treeshake.test.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/valibot-boolean.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/valibot-object.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/valibot-simple-object.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/valibot-string.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-boolean.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-default-import.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-full.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-locale.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-locales.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-mini-boolean.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-mini-full.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-mini-object.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-mini-simple-object.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-mini-string.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-named-import.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-object.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod-string.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod3-boolean.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod3-full.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod3-object.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "packages/treeshake/zod3-string.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "play.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/check-comments.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/check-lockstep.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/check-semver.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/check-versions.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/compile-fuzz.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/enable-compile.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/fail-on-console.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/triage-signal.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "scripts/write-stub-package-jsons.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ],
+      [
+        "vitest.compile.config.ts",
+        "NOT_INCLUDED_BY_PROJECT_CONFIGURATION"
+      ]
+    ],
+    "parseFailures": [],
+    "status": "DISCOVERY_COMPLETE",
+    "unreadableFiles": []
+  },
+  "identity": [],
+  "mutation": {
+    "characterization": {
+      "afterExists": false,
+      "afterParsed": false,
+      "beforeExists": true,
+      "beforeParsed": true,
+      "classification": "SYMBOL_DELETED",
+      "isAstDiffDerived": true,
+      "targetSymbolId": "E:/sajimora-v32/scripts/campaign/repos/zod/packages/zod/src/v4/core/util.ts::TYPE_ALIAS::ToZodNormalizeEnum"
+    },
+    "contracts": {
+      "after": {},
+      "before": {}
+    }
+  },
+  "semanticScope": {
+    "reason": "TS_TYPE_ALIAS_STRUCTURAL_POSSIBLE",
+    "unsupportedRelationshipPossible": true
+  },
+  "target": {
+    "declarationLocation": {
+      "filePath": "E:/sajimora-v32/scripts/campaign/repos/zod/packages/zod/src/v4/core/util.ts",
+      "line": 102
+    },
+    "fingerprint": {
+      "components": {
+        "globallyQualifiedOwner": "E:/sajimora-v32/scripts/campaign/repos/zod/packages/zod/src/v4/core/util.ts",
+        "kind": "TYPE_ALIAS",
+        "parameterTypeFingerprint": "",
+        "symbolLocalName": "ToZodNormalizeEnum"
+      },
+      "value": "E:/sajimora-v32/scripts/campaign/repos/zod/packages/zod/src/v4/core/util.ts::TYPE_ALIAS::ToZodNormalizeEnum:"
+    },
+    "kind": "TYPE_ALIAS",
+    "ownerId": null,
+    "persistentSymbolId": "E:/sajimora-v32/scripts/campaign/repos/zod/packages/zod/src/v4/core/util.ts::TYPE_ALIAS::ToZodNormalizeEnum",
+    "qualifiedName": "ToZodNormalizeEnum",
+    "symbolId": "ToZodNormalizeEnum"
+  }
+}

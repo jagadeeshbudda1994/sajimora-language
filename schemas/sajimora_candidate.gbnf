@@ -1,0 +1,23 @@
+root ::= "{\n  \"status\": " status ",\n  " body "\n}"
+
+status ::= "\"CANDIDATE\"" | "\"RESOLVED\"" | "\"INCONCLUSIVE\"" | "\"UNRESOLVABLE\""
+
+body ::= candidatebody | inconclusivebody
+
+candidatebody ::= "\"candidate\": {\n    \"http_method\": " method ",\n    \"resolved_path\": " path ",\n    \"path_variables\": " stringlist "\n  },\n  \"evidence\": " evidencelist
+
+inconclusivebody ::= "\"candidate\": null,\n  \"unresolved_dependencies\": " stringlist
+
+method ::= "\"GET\"" | "\"POST\"" | "\"PUT\"" | "\"DELETE\"" | "\"PATCH\"" | "\"HEAD\"" | "\"OPTIONS\""
+
+path ::= "\"/" [a-zA-Z0-9_\-\.\:\/\{\}\<\>]* "\""
+
+stringlist ::= "[\n    " (string (",\n    " string)*)? "\n  ]"
+
+evidencelist ::= "[\n    " (evidenceitem (",\n    " evidenceitem)*)? "\n  ]"
+
+evidenceitem ::= "{\n      \"symbol\": " string ",\n      \"evidence_type\": " evidencetype "\n    }"
+
+evidencetype ::= "\"AST_ROUTE_DECLARATION\"" | "\"CONFIG_BINDING\"" | "\"VARIABLE_ASSIGNMENT\"" | "\"IMPORT_RESOLUTION\"" | "\"FRAMEWORK_ROUTING\""
+
+string ::= "\"" [a-zA-Z0-9_\-\.\:\/\\ ]* "\""

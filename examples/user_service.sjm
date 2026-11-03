@@ -1,0 +1,87 @@
+# -------------------------------------------------------------------------
+# Sajimora Language (.sjm) - Canonical Service Example
+# -------------------------------------------------------------------------
+
+define choices for Role:
+    Admin, Member, Guest
+
+define choices for AccountStatus:
+    Active, Suspended, PendingVerification
+
+define schema User version 2:
+    id is UUID
+    email is Email
+    display_name is Text (previously "name" in version 1)
+    role is Role, default Member
+    status is AccountStatus, default Active
+    created_at is Timestamp
+
+    # Inbound: When older v1 clients send a request with "name"
+    upcast from version 1 as v1:
+        set display_name to v1.name
+        set role to Role.Member
+        set status to AccountStatus.Active
+
+    # Outbound: When older v1 clients call us and expect "name" in the response
+    downcast to version 1:
+        set name to self.display_name
+
+define error ApiError:
+    Conflict(message is Text) with status 409
+    NotFound(message is Text) with status 404
+    Unauthorized(message is Text) with status 401
+
+# -------------------------------------------------------------------------
+# Native Library Manifests (Two-Tier Isolation)
+# -------------------------------------------------------------------------
+define native library libcrypto:
+    source is "crates/crypto"
+    isolation is InProcess
+    requires capabilities: []
+
+define native library libpostgres:
+    source is "crates/pg_driver"
+    isolation is SubprocessWorker
+    requires capabilities: [Network.Socket(port: 5432)]
+
+# -------------------------------------------------------------------------
+# Service Definition with Explicit Capabilities
+# -------------------------------------------------------------------------
+define service UserService using database as db (read, write), mailer as mail (send):
+
+    # Route 1: Create User
+    # Inferred Capabilities: [db.read, db.write, mail.send]
+    to create user from POST "/api/users" with body as User -> returns User or ApiError:
+        if db has record in users where email is body.email:
+            fail with ApiError.Conflict("Email already registered")
+
+        save body into db.users as saved_user
+
+        # Structured Concurrency: Task Arena bound to this lexical scope
+        run concurrently:
+            send welcome_email via mail to saved_user.email
+
+        return saved_user
+
+    # Route 2: Get User by ID
+    # Inferred Capabilities: [db.read]
+    to get user from GET "/api/users/{id: UUID}" -> returns User or ApiError:
+        find record in db.users where id is id into found_user
+            otherwise fail with ApiError.NotFound("User not found")
+
+        return found_user
+
+# -------------------------------------------------------------------------
+# Explicit Application Entrypoint
+# -------------------------------------------------------------------------
+to start application -> returns Void or SystemError:
+    read secret "DATABASE_PASSWORD" into db_pass
+    read env "DATABASE_URL" into db_url
+    read env "SMTP_URL" into smtp_url
+
+    connect database at db_url with password db_pass into db
+    connect mailer at smtp_url into mail
+
+    start server on port 8080 with:
+        mount UserService(db, mail)
+

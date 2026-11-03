@@ -1,0 +1,862 @@
+{
+  "schemaVersion": "TSCC_EXECUTABLE_RESULTS_V1",
+  "stage": "pilot",
+  "shard": "0/1",
+  "contractSha256": "f1c574b6775292462280286f3ee004aae6491cd0c9ccc7cc25d04f2a3e7a8b67",
+  "createdAt": "2026-09-25T16:23:45.960Z",
+  "results": [
+    {
+      "rowId": "B1",
+      "label": "Direct barrel",
+      "family": "B",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "BARREL",
+      "seal": {
+        "rowId": "B1",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "BARREL",
+        "parentSha": "f01250e291ca39cbf2d7d80d7f9ddcad082e9aa4",
+        "candidateSha": "1ae7576b00907ae1ee07e21b4432258f8c8e3ead",
+        "targetFile": "lib/provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "PRESERVED",
+        "parentSourceSha256": "a226ffecf9164c232e7f3aa66096559b03868d110a1a2e91c8948542e74bb4b4",
+        "candidateOverlaySha256": "d26a3387cdacaece7d071f41ade5aeac183014e2f0756661e191e92baa6b1915",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "PRESERVED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 0,
+        "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "actualVerdict": "UNKNOWN",
+      "certified": false,
+      "proofPathValid": false,
+      "firstFailingGate": "SEMANTIC_SCOPE",
+      "blocker": "EDGE_OMISSION",
+      "runtimeMs": 658,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": false
+    },
+    {
+      "rowId": "B2",
+      "label": "Export-all",
+      "family": "B",
+      "status": "UNEXECUTED",
+      "exclusion": "CERTIFIED_F0_PROFILE_DOES_NOT_DEFINE_THIS_RESOLUTION_OR_CONSUMER_SEMANTICS",
+      "represented": false,
+      "executedPublicCaseB": false,
+      "oracleStatus": "ORACLE_UNRESOLVED"
+    },
+    {
+      "rowId": "C1",
+      "label": "`baseUrl`",
+      "family": "C",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "ALIAS",
+      "seal": {
+        "rowId": "C1",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "ALIAS",
+        "parentSha": "05dcc3a9c8dd8545c7f02e483c33865a3d63b062",
+        "candidateSha": "b1bde6e1f64f13424a271d63f2608076607a77b6",
+        "targetFile": "lib/provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "PRESERVED",
+        "parentSourceSha256": "9c3fce377813d5fdb10c04e691049fb414b4c6fdb2786f56175397439daa0fd8",
+        "candidateOverlaySha256": "d26a3387cdacaece7d071f41ade5aeac183014e2f0756661e191e92baa6b1915",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "PRESERVED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 0,
+        "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "actualVerdict": "UNKNOWN",
+      "certified": false,
+      "proofPathValid": false,
+      "firstFailingGate": "COVERAGE",
+      "blocker": "MISSING_EVIDENCE",
+      "runtimeMs": 457,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": false
+    },
+    {
+      "rowId": "C2",
+      "label": "Simple `paths`",
+      "family": "C",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "ALIAS",
+      "seal": {
+        "rowId": "C2",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "ALIAS",
+        "parentSha": "a894b35b70cb3fd04bf07ab4e76856110f340e8b",
+        "candidateSha": "71d16e2d964bab8cf3dd0c33af7e8f93c1b1542c",
+        "targetFile": "lib/provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "VIOLATED",
+        "parentSourceSha256": "9c3fce377813d5fdb10c04e691049fb414b4c6fdb2786f56175397439daa0fd8",
+        "candidateOverlaySha256": "756b8515df76e1b4bd42e400e5a307165c17b23581cc6434edf17cc5284844c1",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "VIOLATED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 2,
+        "diagnosticsSha256": "502527f2739017def48e80ced364689a0030c02da75ccb09a74d91794d526371"
+      },
+      "actualVerdict": "UNKNOWN",
+      "certified": false,
+      "proofPathValid": false,
+      "firstFailingGate": "COVERAGE",
+      "blocker": "MISSING_EVIDENCE",
+      "runtimeMs": 488,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": false
+    },
+    {
+      "rowId": "C7",
+      "label": "Alias → barrel → provider",
+      "family": "C",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "BARREL",
+      "seal": {
+        "rowId": "C7",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "BARREL",
+        "parentSha": "33b51e13f02c541fb46bbc8930c48fb3e9586ec6",
+        "candidateSha": "f6d6a2bb7aaccf6de3529ee1492d3bace5c2ec49",
+        "targetFile": "lib/provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "PRESERVED",
+        "parentSourceSha256": "a226ffecf9164c232e7f3aa66096559b03868d110a1a2e91c8948542e74bb4b4",
+        "candidateOverlaySha256": "d26a3387cdacaece7d071f41ade5aeac183014e2f0756661e191e92baa6b1915",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "PRESERVED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 0,
+        "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "actualVerdict": "UNKNOWN",
+      "certified": false,
+      "proofPathValid": false,
+      "firstFailingGate": "SEMANTIC_SCOPE",
+      "blocker": "EDGE_OMISSION",
+      "runtimeMs": 447,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": false
+    },
+    {
+      "rowId": "D1",
+      "label": "Local package",
+      "family": "D",
+      "status": "UNEXECUTED",
+      "exclusion": "CERTIFIED_F0_PROFILE_DOES_NOT_DEFINE_THIS_RESOLUTION_OR_CONSUMER_SEMANTICS",
+      "represented": false,
+      "executedPublicCaseB": false,
+      "oracleStatus": "ORACLE_UNRESOLVED"
+    },
+    {
+      "rowId": "D5",
+      "label": "Package subpath",
+      "family": "D",
+      "status": "UNEXECUTED",
+      "exclusion": "CERTIFIED_F0_PROFILE_DOES_NOT_DEFINE_THIS_RESOLUTION_OR_CONSUMER_SEMANTICS",
+      "represented": false,
+      "executedPublicCaseB": false,
+      "oracleStatus": "ORACLE_UNRESOLVED"
+    },
+    {
+      "rowId": "AG12",
+      "label": "Unsupported syntax",
+      "family": "AG",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "FAIL_CLOSED",
+      "seal": {
+        "rowId": "AG12",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "FAIL_CLOSED",
+        "parentSha": "7538485b1ff57f3b1900d38fbbae43dbf2ae225b",
+        "candidateSha": "4edfda4967c026c4b790b0c1d7d57db57148a2d6",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "UNKNOWN",
+        "parentSourceSha256": "0d179fe37a98c2806a0add07513cd44832ffab53b0279f8171fc855b1f60474b",
+        "candidateOverlaySha256": "75ed859b301a589a570d1a9b4ecd7308e47632b6283b9b773e5f465d883bcaa1",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "UNKNOWN",
+        "method": "predeclared unsupported fail-closed condition; not derived from Sajimora"
+      },
+      "actualVerdict": "UNKNOWN",
+      "certified": false,
+      "proofPathValid": false,
+      "firstFailingGate": "CLOSURE_COMPLETENESS",
+      "blocker": "UNSUPPORTED_SYNTAX",
+      "runtimeMs": 528,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": false
+    },
+    {
+      "rowId": "AG14",
+      "label": "Dynamic import ambiguity",
+      "family": "AG",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "FAIL_CLOSED",
+      "seal": {
+        "rowId": "AG14",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "FAIL_CLOSED",
+        "parentSha": "f71f5888209a625e6b0970f42ef82ab4ae05db11",
+        "candidateSha": "8193160e4573e590619cd8208091eea5d32353e6",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "UNKNOWN",
+        "parentSourceSha256": "0d179fe37a98c2806a0add07513cd44832ffab53b0279f8171fc855b1f60474b",
+        "candidateOverlaySha256": "6102fd9d14dee0d293b81520e055708bfc83480cbd0ee56f6f6bcca0853152cd",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "UNKNOWN",
+        "method": "predeclared unsupported fail-closed condition; not derived from Sajimora"
+      },
+      "actualVerdict": "UNKNOWN",
+      "certified": false,
+      "proofPathValid": false,
+      "firstFailingGate": "CLOSURE_COMPLETENESS",
+      "blocker": "UNSUPPORTED_SYNTAX",
+      "runtimeMs": 453,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": false
+    },
+    {
+      "rowId": "A1.v01",
+      "label": "`./foo`",
+      "family": "A",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "DIRECT",
+      "seal": {
+        "rowId": "A1.v01",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "DIRECT",
+        "parentSha": "8e839fe2beef580f7ead639d9f405c53ff34aec2",
+        "candidateSha": "a272837f9831893f3d672999619577929fb60383",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "PRESERVED",
+        "parentSourceSha256": "0adf29e6dde8ae34e85f0ddac960c395e4356e011af373fbc53df377d298c485",
+        "candidateOverlaySha256": "6102fd9d14dee0d293b81520e055708bfc83480cbd0ee56f6f6bcca0853152cd",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "PRESERVED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 0,
+        "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "actualVerdict": "PRESERVED",
+      "certified": true,
+      "proofPathValid": true,
+      "firstFailingGate": null,
+      "blocker": null,
+      "runtimeMs": 509,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": true
+    },
+    {
+      "rowId": "A1.v02",
+      "label": "`../foo`",
+      "family": "A",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "DIRECT",
+      "seal": {
+        "rowId": "A1.v02",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "DIRECT",
+        "parentSha": "77fa4cce9a55adff6a71c810a770342fe2893ea7",
+        "candidateSha": "dfe32f9dc4e4475b58b12c416969db7d1b83f0d4",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "PRESERVED",
+        "parentSourceSha256": "0adf29e6dde8ae34e85f0ddac960c395e4356e011af373fbc53df377d298c485",
+        "candidateOverlaySha256": "6102fd9d14dee0d293b81520e055708bfc83480cbd0ee56f6f6bcca0853152cd",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "PRESERVED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 0,
+        "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "actualVerdict": "PRESERVED",
+      "certified": true,
+      "proofPathValid": true,
+      "firstFailingGate": null,
+      "blocker": null,
+      "runtimeMs": 458,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": true
+    },
+    {
+      "rowId": "A1.v04",
+      "label": "extensionless import",
+      "family": "A",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "DIRECT",
+      "seal": {
+        "rowId": "A1.v04",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "DIRECT",
+        "parentSha": "19676c1f38d65648cad751b5616bf1f1ca6daaee",
+        "candidateSha": "7b0468063cd3b16a9229c3b2db3dfb61fe6597c0",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "VIOLATED",
+        "parentSourceSha256": "0adf29e6dde8ae34e85f0ddac960c395e4356e011af373fbc53df377d298c485",
+        "candidateOverlaySha256": "75ed859b301a589a570d1a9b4ecd7308e47632b6283b9b773e5f465d883bcaa1",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "VIOLATED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 2,
+        "diagnosticsSha256": "502527f2739017def48e80ced364689a0030c02da75ccb09a74d91794d526371"
+      },
+      "actualVerdict": "VIOLATED",
+      "certified": true,
+      "proofPathValid": true,
+      "firstFailingGate": null,
+      "blocker": null,
+      "runtimeMs": 606,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": true
+    },
+    {
+      "rowId": "A2.v01",
+      "label": "single named import",
+      "family": "A",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "DIRECT",
+      "seal": {
+        "rowId": "A2.v01",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "DIRECT",
+        "parentSha": "f46b237fc9a9a24ddf9c3fb67084e079bfcfc01e",
+        "candidateSha": "625b39fa5b1e2d0a021f619beb46689faafe6a11",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "VIOLATED",
+        "parentSourceSha256": "0adf29e6dde8ae34e85f0ddac960c395e4356e011af373fbc53df377d298c485",
+        "candidateOverlaySha256": "75ed859b301a589a570d1a9b4ecd7308e47632b6283b9b773e5f465d883bcaa1",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "VIOLATED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 2,
+        "diagnosticsSha256": "502527f2739017def48e80ced364689a0030c02da75ccb09a74d91794d526371"
+      },
+      "actualVerdict": "VIOLATED",
+      "certified": true,
+      "proofPathValid": true,
+      "firstFailingGate": null,
+      "blocker": null,
+      "runtimeMs": 499,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": true
+    },
+    {
+      "rowId": "A2.v03",
+      "label": "renamed named import",
+      "family": "A",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "DIRECT",
+      "seal": {
+        "rowId": "A2.v03",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "DIRECT",
+        "parentSha": "2147cb6b1cefc68842d35eb87182b1eb349824d2",
+        "candidateSha": "554c4547d1795d69cff031e61f52baa79f2a5efa",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "PRESERVED",
+        "parentSourceSha256": "0adf29e6dde8ae34e85f0ddac960c395e4356e011af373fbc53df377d298c485",
+        "candidateOverlaySha256": "6102fd9d14dee0d293b81520e055708bfc83480cbd0ee56f6f6bcca0853152cd",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "PRESERVED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 0,
+        "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "actualVerdict": "PRESERVED",
+      "certified": true,
+      "proofPathValid": true,
+      "firstFailingGate": null,
+      "blocker": null,
+      "runtimeMs": 521,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": true
+    },
+    {
+      "rowId": "A3.v01",
+      "label": "default export",
+      "family": "A",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "DIRECT",
+      "seal": {
+        "rowId": "A3.v01",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "DIRECT",
+        "parentSha": "ea3b813a6913c1286f40d9c849cdfe33727ff9ad",
+        "candidateSha": "19a3c3fc734a485e04780d7824d93afb088a6d17",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "VIOLATED",
+        "parentSourceSha256": "0adf29e6dde8ae34e85f0ddac960c395e4356e011af373fbc53df377d298c485",
+        "candidateOverlaySha256": "75ed859b301a589a570d1a9b4ecd7308e47632b6283b9b773e5f465d883bcaa1",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "VIOLATED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 2,
+        "diagnosticsSha256": "502527f2739017def48e80ced364689a0030c02da75ccb09a74d91794d526371"
+      },
+      "actualVerdict": "VIOLATED",
+      "certified": true,
+      "proofPathValid": true,
+      "firstFailingGate": null,
+      "blocker": null,
+      "runtimeMs": 610,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": true
+    },
+    {
+      "rowId": "A4.v01",
+      "label": "property access",
+      "family": "A",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "DIRECT",
+      "seal": {
+        "rowId": "A4.v01",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "DIRECT",
+        "parentSha": "485b4494b736a936c646c1df0147c68240d4c0a7",
+        "candidateSha": "986b1f8b69502450d886deb8a11fa4fe9e6bc03c",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "PRESERVED",
+        "parentSourceSha256": "0adf29e6dde8ae34e85f0ddac960c395e4356e011af373fbc53df377d298c485",
+        "candidateOverlaySha256": "6102fd9d14dee0d293b81520e055708bfc83480cbd0ee56f6f6bcca0853152cd",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "PRESERVED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 0,
+        "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "actualVerdict": "PRESERVED",
+      "certified": true,
+      "proofPathValid": true,
+      "firstFailingGate": null,
+      "blocker": null,
+      "runtimeMs": 656,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": true
+    },
+    {
+      "rowId": "B6.v01",
+      "label": "2-hop",
+      "family": "B",
+      "status": "UNEXECUTED",
+      "exclusion": "CERTIFIED_F0_PROFILE_DOES_NOT_DEFINE_THIS_RESOLUTION_OR_CONSUMER_SEMANTICS",
+      "represented": false,
+      "executedPublicCaseB": false,
+      "oracleStatus": "ORACLE_UNRESOLVED"
+    },
+    {
+      "rowId": "AF1",
+      "label": "Direct",
+      "family": "AF",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "DIRECT",
+      "seal": {
+        "rowId": "AF1",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "DIRECT",
+        "parentSha": "755ecd0eab0f422878804d5c17fbea0fc4d674b4",
+        "candidateSha": "27a080aabf410cb9e39e4a5786676909535cb061",
+        "targetFile": "provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "PRESERVED",
+        "parentSourceSha256": "0adf29e6dde8ae34e85f0ddac960c395e4356e011af373fbc53df377d298c485",
+        "candidateOverlaySha256": "6102fd9d14dee0d293b81520e055708bfc83480cbd0ee56f6f6bcca0853152cd",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "PRESERVED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 0,
+        "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "actualVerdict": "PRESERVED",
+      "certified": true,
+      "proofPathValid": true,
+      "firstFailingGate": null,
+      "blocker": null,
+      "runtimeMs": 577,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": true
+    },
+    {
+      "rowId": "AF2",
+      "label": "Direct + alias",
+      "family": "AF",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "ALIAS",
+      "seal": {
+        "rowId": "AF2",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "ALIAS",
+        "parentSha": "9b42f4f259578f121064170ca6d9d70e6317bb05",
+        "candidateSha": "d2895c7792aa4a5ccfebcc8158e63aa849bb741e",
+        "targetFile": "lib/provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "VIOLATED",
+        "parentSourceSha256": "9c3fce377813d5fdb10c04e691049fb414b4c6fdb2786f56175397439daa0fd8",
+        "candidateOverlaySha256": "756b8515df76e1b4bd42e400e5a307165c17b23581cc6434edf17cc5284844c1",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "VIOLATED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 2,
+        "diagnosticsSha256": "502527f2739017def48e80ced364689a0030c02da75ccb09a74d91794d526371"
+      },
+      "actualVerdict": "UNKNOWN",
+      "certified": false,
+      "proofPathValid": false,
+      "firstFailingGate": "COVERAGE",
+      "blocker": "MISSING_EVIDENCE",
+      "runtimeMs": 597,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": false
+    },
+    {
+      "rowId": "AF3",
+      "label": "Direct + barrel",
+      "family": "AF",
+      "status": "EXECUTED",
+      "represented": true,
+      "executedPublicCaseB": true,
+      "fixtureKind": "BARREL",
+      "seal": {
+        "rowId": "AF3",
+        "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+        "fixtureKind": "BARREL",
+        "parentSha": "7e88b19590bdd8137cbaa0ed36c817f9474617dd",
+        "candidateSha": "8876d8afd24c6b4907318d991a60c6712df5779e",
+        "targetFile": "lib/provider.ts",
+        "targetSymbol": "calc",
+        "consumerFile": "consumer.ts",
+        "expected": "VIOLATED",
+        "parentSourceSha256": "a226ffecf9164c232e7f3aa66096559b03868d110a1a2e91c8948542e74bb4b4",
+        "candidateOverlaySha256": "756b8515df76e1b4bd42e400e5a307165c17b23581cc6434edf17cc5284844c1",
+        "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+        "typescriptVersion": "5.9.3",
+        "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+        "resourceBudget": {
+          "profile": "INITIAL_RESOURCE_PROFILE",
+          "campaignTimeoutMs": 120000
+        },
+        "sealedBeforeInvocation": true
+      },
+      "oracle": {
+        "status": "ORACLE_RESOLVED",
+        "verdict": "VIOLATED",
+        "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+        "compilerExit": 2,
+        "diagnosticsSha256": "502527f2739017def48e80ced364689a0030c02da75ccb09a74d91794d526371"
+      },
+      "actualVerdict": "UNKNOWN",
+      "certified": false,
+      "proofPathValid": false,
+      "firstFailingGate": "SEMANTIC_SCOPE",
+      "blocker": "EDGE_OMISSION",
+      "runtimeMs": 594,
+      "resourceOutcome": "NONE",
+      "correctCertifiedVerdict": false
+    }
+  ],
+  "summary": {
+    "denominator": 475,
+    "rowsRepresentedByValidSealedFixtures": 16,
+    "rowsActuallyExecutedThroughPublicCaseB": 16,
+    "rowsWithIndependentOracle": 16,
+    "rowsWithCorrectCertifiedVerdicts": 8,
+    "expectedUnknown": 2,
+    "unexpectedUnknown": 6,
+    "verifiedFailClosedNegatives": 2,
+    "invalidInput": 0,
+    "resourceExhaustion": 0,
+    "certifiedOracleMismatches": 0,
+    "proofPathViolations": 0,
+    "unexecutedIds": [
+      "B2",
+      "D1",
+      "D5",
+      "B6.v01"
+    ],
+    "oracleUnresolvedIds": [
+      "B2",
+      "D1",
+      "D5",
+      "B6.v01"
+    ],
+    "family": {
+      "A": {
+        "total": 7,
+        "represented": 7,
+        "executed": 7,
+        "correctCertified": 7
+      },
+      "AF": {
+        "total": 3,
+        "represented": 3,
+        "executed": 3,
+        "correctCertified": 1
+      },
+      "AG": {
+        "total": 2,
+        "represented": 2,
+        "executed": 2,
+        "correctCertified": 0
+      },
+      "B": {
+        "total": 3,
+        "represented": 1,
+        "executed": 1,
+        "correctCertified": 0
+      },
+      "C": {
+        "total": 3,
+        "represented": 3,
+        "executed": 3,
+        "correctCertified": 0
+      },
+      "D": {
+        "total": 2,
+        "represented": 0,
+        "executed": 0,
+        "correctCertified": 0
+      }
+    },
+    "composition": {
+      "ALIAS": {
+        "total": 3,
+        "represented": 3,
+        "executed": 3,
+        "correctCertified": 0
+      },
+      "BARREL": {
+        "total": 3,
+        "represented": 3,
+        "executed": 3,
+        "correctCertified": 0
+      },
+      "DIRECT": {
+        "total": 8,
+        "represented": 8,
+        "executed": 8,
+        "correctCertified": 8
+      },
+      "FAIL_CLOSED": {
+        "total": 2,
+        "represented": 2,
+        "executed": 2,
+        "correctCertified": 0
+      }
+    },
+    "interactions": {
+      "required": 0,
+      "covered": 0,
+      "note": "Interactions are intentionally blocked until all 475 individual rows are represented and executed."
+    },
+    "releaseBlocked": false
+  },
+  "reproduce": "node scripts/test-runtime/run-tsx-command.cjs scripts/campaign/run_typescript_caseb_coverage_campaign.ts --stage pilot --shard 0/1"
+}

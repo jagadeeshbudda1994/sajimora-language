@@ -1,0 +1,33 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V1",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "FRONTEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:023abcbd535be63cafda6e1fab49d7b6b7439ff8",
+    "serviceId": "web",
+    "apiVersion": null,
+    "parentCommit": "abcdef",
+    "candidateSnapshot": "working-tree:3de81c66bf1e3d70"
+  },
+  "profile": {
+    "toolVersion": "32.9.0",
+    "clientProfile": "MULTI_CLIENT_V1",
+    "configFingerprint": null
+  },
+  "completeness": {
+    "complete": false,
+    "unresolvedEndpoints": [],
+    "blockers": [
+      {
+        "code": "MISSING_PARENT_BLOB",
+        "message": "Cannot read tree for revision abcdef: Command failed: git --no-optional-locks -C E:\\sajimora-v32 ls-tree -r -z --full-tree abcdef\nfatal: Not a valid object name abcdef\n"
+      }
+    ]
+  },
+  "payload": {
+    "clientContracts": []
+  },
+  "integrity": {
+    "sha256": "92effab37ff2a1a1590af663acc3d53e87e9118d3bd20c0edf0092720daf37b4"
+  }
+}

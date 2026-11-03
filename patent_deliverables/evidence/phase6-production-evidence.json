@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-09-29T16:55:19.000Z",
+  "environment": {
+    "node": "v22.19.0",
+    "v8": "12.4.254.21-node.29",
+    "platform": "win32",
+    "arch": "x64",
+    "cpuModel": "AMD Ryzen 5 5625U with Radeon Graphics",
+    "cpuCores": 12,
+    "memoryTotalBytes": 16505372672
+  },
+  "authority": {
+    "contract": "VerdictAuthority.ts",
+    "sha256Digest": "7bc9af6915eab2f1c4ad7ebf5e1e8181007021ad0c4328cdb30679dc0a0576bc",
+    "integrityStatus": "SEALED_AND_FROZEN"
+  },
+  "workload": {
+    "suite": "Semantic Coverage Specification v1",
+    "totalQueries": 911,
+    "concurrency": 6,
+    "executionModel": "Node.js worker_threads dynamic pool",
+    "durationMs": 1686000,
+    "durationMinutes": 28.1,
+    "sequentialBaselineDurationMs": 5316000,
+    "sequentialBaselineDurationMinutes": 88.6,
+    "speedupFactor": 3.15
+  },
+  "conservation": {
+    "totalDiscoveredReferences": 1814,
+    "confirmedStaticConsumers": 1775,
+    "unresolvedPotentialBoundaries": 39,
+    "generatedObligations": 2673,
+    "accountedObligations": 2673,
+    "unaccountedObligations": 0,
+    "silentDrops": 0,
+    "conservationSatisfied": true,
+    "failedQueries": 0,
+    "invariantCheck": "|Accounted| = |Total| = 2673 (Exact Match)"
+  },
+  "resultsSummary": {
+    "total": 911,
+    "passed": 560,
+    "failed": 351,
+    "errors": 0,
+    "passRate": "61.5%",
+    "exactVerdictMatching": true,
+    "expectedVerdictCounts": {
+      "PRESERVED": 297,
+      "VIOLATED": 459,
+      "UNKNOWN": 25,
+      "NOT_APPLICABLE": 130
+    },
+    "actualVerdictCounts": {
+      "PRESERVED": 0,
+      "VIOLATED": 422,
+      "UNKNOWN": 359,
+      "NOT_APPLICABLE": 130,
+      "ERROR": 0
+    },
+    "tierBreakdown": {
+      "1": { "category": "Core Type Safety & OOP", "total": 380, "passed": 224, "passRate": "58.9%" },
+      "2": { "category": "Resolution & Topology", "total": 225, "passed": 111, "passRate": "49.3%" },
+      "3": { "category": "Type System Depth", "total": 125, "passed": 108, "passRate": "86.4%" },
+      "4": { "category": "Framework & Modern TS", "total": 90, "passed": 45, "passRate": "50.0%" },
+      "5": { "category": "Behavioral & Dynamic", "total": 70, "passed": 51, "passRate": "72.9%" },
+      "6": { "category": "Edge Cases & Exotic", "total": 21, "passed": 21, "passRate": "100.0%" }
+    },
+    "latency": {
+      "totalMs": 10110731,
+      "meanMs": 11098,
+      "p50Ms": 12034,
+      "p95Ms": 19961,
+      "maxMs": 23898
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "phase": "PHASE_0",
+  "title": "TypeScript Commercial Coverage Phase 0 Baseline Audit Manifest",
+  "timestamp": "2026-09-26T20:02:30.000Z",
+  "toolchain": {
+    "os": "Windows",
+    "nodeVersion": "v22.19.0",
+    "npmVersion": "10.9.3",
+    "typeScriptVersion": "5.9.3",
+    "typeScriptCompilerPath": "node_modules/typescript/bin/tsc",
+    "executionFlags": {
+      "strict": true,
+      "strictNullChecks": true,
+      "strictFunctionTypes": true,
+      "exactOptionalPropertyTypes": false,
+      "noUncheckedIndexedAccess": false
+    }
+  },
+  "frozenInvariants": {
+    "verdictAuthorityPath": "packages/core/src/sajimora/authority/VerdictAuthority.ts",
+    "expectedSha256": "7bc9af6915eab2f1c4ad7ebf5e1e8181007021ad0c4328cdb30679dc0a0576bc",
+    "measuredSha256": "7bc9af6915eab2f1c4ad7ebf5e1e8181007021ad0c4328cdb30679dc0a0576bc",
+    "status": "PASSED_HASH_EQUALITY"
+  },
+  "worktreeState": {
+    "commitRef": "HEAD",
+    "clean": false,
+    "reviewedState": "DIRTY_WORKTREE_ACTIVE_CALIBRATION",
+    "notes": "Worktree contains modified and untracked implementation files calibrated against commercial readiness matrix v1."
+  },
+  "baselineCommandResults": [
+    {
+      "command": "npm run test:core",
+      "exitCode": 0,
+      "status": "PASSED",
+      "details": "VerdictAuthority, AuthorityGateGoldens, CompletenessAlgebra all passed."
+    },
+    {
+      "command": "npm run test:production",
+      "exitCode": 0,
+      "status": "PASSED",
+      "details": "Generic ProductionVerificationCore (6 tests), TypeScriptProductionAdapter (5 invariants), TypeScriptProductionAdversarial (6 checks), TypeScriptPhase0Certification (18 fixtures) all passed."
+    },
+    {
+      "command": "node scripts/test-runtime/run-tsx.cjs packages/analysis/tests/sajimora/WorkspaceSubpathResolution.test.ts",
+      "exitCode": 0,
+      "status": "PASSED",
+      "details": "5/5 subpath resolution cases passed."
+    },
+    {
+      "command": "npm run test:ts-phase0",
+      "exitCode": 0,
+      "status": "PASSED",
+      "details": "All 18 mandatory Phase 0 fixtures passed (empty ledger, all-NA, compiler-static, formal, mixed, unknown+violation, forged, silent drop, duplicate obligations/verdicts, wrong consumer/target, unchanged body unadmitted behavior, comments/strings/dead-branches/altered-expressions reject witness, valid scalar multiplication witness)."
+    }
+  ],
+  "contractIntegrity": {
+    "section3_1_AggregationPrecedence": "ENFORCED (Conservation -> Violated -> NotApplicable -> Unknown -> FormalPreserved)",
+    "section3_2_DualPromotionTiers": "ENFORCED (COMPILER_STATIC cannot claim aggregate preserved; only F0_FORMAL can)",
+    "section3_3_DiscoveryCompleteness": "ENFORCED (Zero silent drops; ConservationGate rejects drop with ConservationAbortError)",
+    "section3_4_ChangeTriggers": "ENFORCED (Target scoped provenance and change identities)",
+    "section3_5_TrustBoundaryAudit": "ENFORCED (Regex heuristic witnesses replaced by AST inspection; comments/strings/dead-branches rejected)"
+  },
+  "phase0ExitGate": {
+    "baselineManifestRecorded": true,
+    "authorityHashPassed": true,
+    "ledgerReceiptCliDecisionsAgree": true,
+    "emptyAllNaLedgersNotPreserved": true,
+    "unsafeWitnessPromotionBlocked": true,
+    "mandatoryFixturesPassed": "18/18",
+    "readyForPhase1A": true
+  }
+}

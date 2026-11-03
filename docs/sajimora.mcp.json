@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sajimora": {
+      "command": "sajimora-mcp",
+      "args": [
+        "--allowed-root",
+        "./artifacts",
+        "--trusted-local"
+      ]
+    }
+  }
+}

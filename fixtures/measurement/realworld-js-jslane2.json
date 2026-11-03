@@ -1,0 +1,159 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "FRONTEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:realworld-react",
+    "serviceId": "realworld-react",
+    "apiVersion": null,
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "profile": {
+    "toolVersion": "0.1.0",
+    "clientProfile": "STATIC_FETCH_V1",
+    "configFingerprint": "native-ts-fast"
+  },
+  "completeness": {
+    "complete": false,
+    "unresolvedEndpoints": [],
+    "blockers": [
+      {
+        "code": "TS_NO_CLIENT_CALL_RECOGNIZED",
+        "message": "38 source file(s) were read under src and none produced a client contract this extractor can publish, so this artifact carries no consumer expectations and must not be read as a client that makes none",
+        "file": "src"
+      },
+      {
+        "code": "TS_UNRESOLVED_CLIENT_URL",
+        "message": "4 HTTP client call(s) (DELETE at line 20, GET at line 22, PUT at line 24, POST at line 26) do not expose a statically resolvable endpoint; their routes are absent from this artifact",
+        "file": "src/agent.js"
+      }
+    ]
+  },
+  "integrity": {
+    "sha256": "71d0576af12af1cef5ac463e49772a565fd3c1b6fe1e8d8f1151b65a470e7045"
+  },
+  "payload": {
+    "clientContracts": [],
+    "type_pool": {
+      "ts:src/components/App.js#App": {
+        "kind": "UNKNOWN",
+        "reason": "`App` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/App.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Article/CommentInput.js#CommentInput": {
+        "kind": "UNKNOWN",
+        "reason": "`CommentInput` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Article/CommentInput.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Article/index.js#Article": {
+        "kind": "UNKNOWN",
+        "reason": "`Article` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Article/index.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Editor.js#Editor": {
+        "kind": "UNKNOWN",
+        "reason": "`Editor` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Editor.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Header.js#Header": {
+        "kind": "UNKNOWN",
+        "reason": "`Header` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Header.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Home/index.js#Home": {
+        "kind": "UNKNOWN",
+        "reason": "`Home` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Home/index.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/ListErrors.js#ListErrors": {
+        "kind": "UNKNOWN",
+        "reason": "`ListErrors` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/ListErrors.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Login.js#Login": {
+        "kind": "UNKNOWN",
+        "reason": "`Login` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Login.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Profile.js#Profile": {
+        "kind": "UNKNOWN",
+        "reason": "`Profile` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Profile.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/ProfileFavorites.js#ProfileFavorites": {
+        "kind": "UNKNOWN",
+        "reason": "`ProfileFavorites` extends `Profile`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/ProfileFavorites.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Register.js#Register": {
+        "kind": "UNKNOWN",
+        "reason": "`Register` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Register.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Settings.js#Settings": {
+        "kind": "UNKNOWN",
+        "reason": "`Settings` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Settings.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Settings.js#SettingsForm": {
+        "kind": "UNKNOWN",
+        "reason": "`SettingsForm` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Settings.js",
+          "line": 0
+        }
+      }
+    },
+    "path_pool": []
+  }
+}

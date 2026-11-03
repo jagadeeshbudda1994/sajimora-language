@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-09-19T10:34:09.649Z",
+  "environment": {
+    "node": "v22.19.0",
+    "v8": "12.4.254.21-node.29",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "repository": {
+    "repoName": "zod",
+    "parentSha": "68a609ac9b9516e6fe84e3558f17ce16b1032bef",
+    "candidateSha": "2ec972ecc5a8af8135ed072d2d5b5363c27bb46f",
+    "subject": "Phase 5 patent controlled evidence"
+  },
+  "phases": {
+    "ingestion": {
+      "durationMs": 140953.5483,
+      "before": {
+        "rss": 150573056,
+        "heapUsed": 49653400,
+        "heapTotal": 74457088
+      },
+      "after": {
+        "rss": 3171995648,
+        "heapUsed": 2873735832,
+        "heapTotal": 3072061440
+      },
+      "report": {
+        "repoName": "zod",
+        "parentSha": "68a609ac9b9516e6fe84e3558f17ce16b1032bef",
+        "candidateSha": "2ec972ecc5a8af8135ed072d2d5b5363c27bb46f",
+        "projectKey": "root",
+        "candidateContractsCount": 2,
+        "historicalObligationsCount": 7,
+        "proofObligationsCount": 2,
+        "identityMappingsCount": 1,
+        "certificatesCount": 7,
+        "durationMs": 140938
+      },
+      "dbPath": "E:\\sajimora-v32\\patent_deliverables\\evidence\\zod-phase5-patent-evidence.db"
+    },
+    "warm": {
+      "before": {
+        "rss": 126128128,
+        "heapUsed": 46739488,
+        "heapTotal": 68689920
+      },
+      "after": {
+        "rss": 128098304,
+        "heapUsed": 48428648,
+        "heapTotal": 68689920
+      },
+      "postGc": {
+        "rss": 129277952,
+        "heapUsed": 38977960,
+        "heapTotal": 74719232
+      },
+      "astTraversalCount": "NOT MEASURED",
+      "fullRepositoryScanCount": "NOT MEASURED",
+      "candidateAnalyses": 3,
+      "persistentStore": "SQLite file reopened in a separate process",
+      "runs": [
+        {
+          "durationMs": 15.385099999999966,
+          "counters": {
+            "dualProgramBuilds": 0,
+            "singleProgramBuilds": 0,
+            "analysisContextGetProgram": 0,
+            "consumerDiscovery": 0,
+            "gitValidate": 0,
+            "snapshotMaterialize": 0
+          },
+          "result": {
+            "analyzable": true,
+            "mutationsCount": 2,
+            "evaluations": [
+              {
+                "targetSymbol": "ToZodNormalizeEnum",
+                "verdict": "UNKNOWN",
+                "authorityReason": "UNSUPPORTED_SEMANTIC_SCOPE"
+              },
+              {
+                "targetSymbol": "ToZodNormalize",
+                "verdict": "PRESERVED",
+                "authorityReason": "ALL_EVALUABLE_COMPATIBLE"
+              }
+            ]
+          },
+          "memoryAfterQuery": {
+            "rss": 126992384,
+            "heapUsed": 47422592,
+            "heapTotal": 68689920
+          }
+        },
+        {
+          "durationMs": 6.596399999999903,
+          "counters": {
+            "dualProgramBuilds": 0,
+            "singleProgramBuilds": 0,
+            "analysisContextGetProgram": 0,
+            "consumerDiscovery": 0,
+            "gitValidate": 0,
+            "snapshotMaterialize": 0
+          },
+          "result": {
+            "analyzable": true,
+            "mutationsCount": 2,
+            "evaluations": [
+              {
+                "targetSymbol": "ToZodNormalizeEnum",
+                "verdict": "UNKNOWN",
+                "authorityReason": "UNSUPPORTED_SEMANTIC_SCOPE"
+              },
+              {
+                "targetSymbol": "ToZodNormalize",
+                "verdict": "PRESERVED",
+                "authorityReason": "ALL_EVALUABLE_COMPATIBLE"
+              }
+            ]
+          },
+          "memoryAfterQuery": {
+            "rss": 127590400,
+            "heapUsed": 47964728,
+            "heapTotal": 68689920
+          }
+        },
+        {
+          "durationMs": 5.024000000000069,
+          "counters": {
+            "dualProgramBuilds": 0,
+            "singleProgramBuilds": 0,
+            "analysisContextGetProgram": 0,
+            "consumerDiscovery": 0,
+            "gitValidate": 0,
+            "snapshotMaterialize": 0
+          },
+          "result": {
+            "analyzable": true,
+            "mutationsCount": 2,
+            "evaluations": [
+              {
+                "targetSymbol": "ToZodNormalizeEnum",
+                "verdict": "UNKNOWN",
+                "authorityReason": "UNSUPPORTED_SEMANTIC_SCOPE"
+              },
+              {
+                "targetSymbol": "ToZodNormalize",
+                "verdict": "PRESERVED",
+                "authorityReason": "ALL_EVALUABLE_COMPATIBLE"
+              }
+            ]
+          },
+          "memoryAfterQuery": {
+            "rss": 128098304,
+            "heapUsed": 48428360,
+            "heapTotal": 68689920
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+[package]
+name = "sajimora-codegen"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+sajimora-hir.workspace = true
+sajimora-types.workspace = true
+cranelift.workspace = true
+cranelift-jit.workspace = true
+cranelift-module.workspace = true
+cranelift-frontend.workspace = true
+target-lexicon = "0.13"
+thiserror.workspace = true
+miette.workspace = true
+serde.workspace = true
+

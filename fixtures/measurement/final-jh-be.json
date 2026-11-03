@@ -1,0 +1,5155 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "BACKEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:native",
+    "serviceId": "jhipster-sample-app",
+    "apiVersion": null,
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "profile": {
+    "toolVersion": "0.1.0",
+    "frameworkProfile": "SPRING_MVC",
+    "codecProfile": "JACKSON_DEFAULT_V1",
+    "configFingerprint": "e3b0c44298fc1c149afbf4c8996fb924"
+  },
+  "completeness": {
+    "complete": true,
+    "unresolvedEndpoints": [],
+    "blockers": []
+  },
+  "integrity": {
+    "sha256": "68dbfa94c28ee19ddd3cc339ced3084f87a52d6f0b586cb3e76acfe34a89547c"
+  },
+  "payload": {
+    "baseUrls": [],
+    "proxyPrefixes": [],
+    "endpoints": [
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/account",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 103,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#getAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/account",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 119,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#saveAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/account",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 119,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#saveAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/account/change-password",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              },
+              {
+                "text": "change-password",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 148,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#changePassword",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/account/change-password",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              },
+              {
+                "text": "change-password",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.PasswordChangeDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/PasswordChangeDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.PasswordChangeDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 148,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#changePassword",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/account/reset-password/finish",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              },
+              {
+                "text": "reset-password",
+                "isParam": false
+              },
+              {
+                "text": "finish",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 182,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#finishPasswordReset",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/account/reset-password/finish",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              },
+              {
+                "text": "reset-password",
+                "isParam": false
+              },
+              {
+                "text": "finish",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.web.rest.vm.KeyAndPasswordVM",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/KeyAndPasswordVM.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.web.rest.vm.KeyAndPasswordVM",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 182,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#finishPasswordReset",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/account/reset-password/init",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              },
+              {
+                "text": "reset-password",
+                "isParam": false
+              },
+              {
+                "text": "init",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 162,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#requestPasswordReset",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/account/reset-password/init",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "account",
+                "isParam": false
+              },
+              {
+                "text": "reset-password",
+                "isParam": false
+              },
+              {
+                "text": "init",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "PRIMITIVE",
+          "scalar": "string"
+        },
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 162,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#requestPasswordReset",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/activate",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "activate",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "key",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 88,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#activateAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/activate",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "activate",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "key",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 88,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#activateAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "ARRAY",
+          "elementType": {
+            "kind": "REF",
+            "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 5,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          "isStreamOrFlux": false
+        },
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 163,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#getAllUsers",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.User",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.User",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 105,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#createUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 105,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#createUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 134,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#updateUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 134,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#updateUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users/{login}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "login"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 199,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#deleteUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users/{login}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "login"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 199,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#deleteUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users/{login}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "login"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 186,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#getUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users/{login}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "login"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 186,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#getUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users/{login}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "login"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 134,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#updateUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/admin/users/{login}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "admin",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "login"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1486709a822c3c884ca9dabae6cba43da4c555ce30b7b365f09cbdd67f8e748d",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+          "line": 134,
+          "astIdentity": "io.github.jhipster.sample.web.rest.UserResource#updateUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/authenticate",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authenticate",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "1c5857c0eed58dae025bf4628678751b33447c88c4ba2559000932c78d494957",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthenticateController.java",
+          "line": 74,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthenticateController#isAuthenticated",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/authenticate",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authenticate",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.web.rest.AuthenticateController.JWTToken",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthenticateController.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.web.rest.AuthenticateController.JWTToken",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1c5857c0eed58dae025bf4628678751b33447c88c4ba2559000932c78d494957",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthenticateController.java",
+          "line": 56,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthenticateController#authorize",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/authenticate",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authenticate",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.web.rest.vm.LoginVM",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/LoginVM.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.web.rest.vm.LoginVM",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "1c5857c0eed58dae025bf4628678751b33447c88c4ba2559000932c78d494957",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthenticateController.java",
+          "line": 56,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthenticateController#authorize",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/authorities",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authorities",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "ARRAY",
+          "elementType": {
+            "kind": "REF",
+            "ref": "java:io.github.jhipster.sample.domain.Authority",
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Authority.java",
+              "line": 5,
+              "astIdentity": "io.github.jhipster.sample.domain.Authority",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          "isStreamOrFlux": false
+        },
+        "provenance": {
+          "sha256": "33c463bf86cff5dff463e6dbd341a30f9b0e6b6aa045c3f6fe165fcacd4111bc",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+          "line": 67,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthorityResource#getAllAuthorities",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/authorities",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authorities",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Authority",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Authority.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Authority",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "33c463bf86cff5dff463e6dbd341a30f9b0e6b6aa045c3f6fe165fcacd4111bc",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+          "line": 49,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthorityResource#createAuthority",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/authorities",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authorities",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Authority",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Authority.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Authority",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "33c463bf86cff5dff463e6dbd341a30f9b0e6b6aa045c3f6fe165fcacd4111bc",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+          "line": 49,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthorityResource#createAuthority",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/authorities/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authorities",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "33c463bf86cff5dff463e6dbd341a30f9b0e6b6aa045c3f6fe165fcacd4111bc",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+          "line": 94,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthorityResource#deleteAuthority",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/authorities/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authorities",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "33c463bf86cff5dff463e6dbd341a30f9b0e6b6aa045c3f6fe165fcacd4111bc",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+          "line": 94,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthorityResource#deleteAuthority",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/authorities/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authorities",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Authority",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Authority.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Authority",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "33c463bf86cff5dff463e6dbd341a30f9b0e6b6aa045c3f6fe165fcacd4111bc",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+          "line": 80,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthorityResource#getAuthority",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/authorities/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "authorities",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "33c463bf86cff5dff463e6dbd341a30f9b0e6b6aa045c3f6fe165fcacd4111bc",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+          "line": 80,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthorityResource#getAuthority",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "eagerload",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "required": false
+          }
+        ],
+        "headers": [],
+        "body": {
+          "kind": "ARRAY",
+          "elementType": {
+            "kind": "REF",
+            "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+              "line": 5,
+              "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          "isStreamOrFlux": false
+        },
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 146,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#getAllBankAccounts",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "eagerload",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "required": false
+          }
+        ],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 146,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#getAllBankAccounts",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 51,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#createBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 51,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#createBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 177,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#deleteBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 177,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#deleteBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 164,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#getBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 164,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#getBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PATCH",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 107,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#partialUpdateBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PATCH",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 107,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#partialUpdateBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 73,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#updateBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/bank-accounts/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "bank-accounts",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "d8c46f0f0623bba3807c05fb1f727d73d31d5689702150e1fea1fce608532077",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+          "line": 73,
+          "astIdentity": "io.github.jhipster.sample.web.rest.BankAccountResource#updateBankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/labels",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "ARRAY",
+          "elementType": {
+            "kind": "REF",
+            "ref": "java:io.github.jhipster.sample.domain.Label",
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+              "line": 5,
+              "astIdentity": "io.github.jhipster.sample.domain.Label",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          "isStreamOrFlux": false
+        },
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 142,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#getAllLabels",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/labels",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Label",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Label",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 51,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#createLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/labels",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Label",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Label",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 51,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#createLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/labels/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 167,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#deleteLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/labels/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 167,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#deleteLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/labels/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Label",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Label",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 154,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#getLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/labels/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 154,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#getLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PATCH",
+          "normalizedRoute": {
+            "rawPath": "/api/labels/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Label",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Label",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 105,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#partialUpdateLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PATCH",
+          "normalizedRoute": {
+            "rawPath": "/api/labels/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Label",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Label",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 105,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#partialUpdateLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/labels/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Label",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Label",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 73,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#updateLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/labels/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "labels",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Label",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Label",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "fe5af66ee381b81917a0b72dacb5f6cadfba240bd4ea39210f3b987650bf8019",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+          "line": 73,
+          "astIdentity": "io.github.jhipster.sample.web.rest.LabelResource#updateLabel",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/operations",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "eagerload",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "required": false
+          }
+        ],
+        "headers": [],
+        "body": {
+          "kind": "ARRAY",
+          "elementType": {
+            "kind": "REF",
+            "ref": "java:io.github.jhipster.sample.domain.Operation",
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+              "line": 5,
+              "astIdentity": "io.github.jhipster.sample.domain.Operation",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          "isStreamOrFlux": false
+        },
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 153,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#getAllOperations",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/operations",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "eagerload",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "required": false
+          }
+        ],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 153,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#getAllOperations",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/operations",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Operation",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Operation",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 56,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#createOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/operations",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Operation",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Operation",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 56,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#createOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/operations/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 188,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#deleteOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/api/operations/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 188,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#deleteOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/operations/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Operation",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Operation",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 175,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#getOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/operations/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": true
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 175,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#getOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PATCH",
+          "normalizedRoute": {
+            "rawPath": "/api/operations/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Operation",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Operation",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 112,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#partialUpdateOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PATCH",
+          "normalizedRoute": {
+            "rawPath": "/api/operations/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Operation",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Operation",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 112,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#partialUpdateOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/operations/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Operation",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Operation",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 78,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#updateOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/api/operations/{id}",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "operations",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.domain.Operation",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.domain.Operation",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "9e40d15a3faf84be287118a2e7c2f3d1f171e5ca719acf54b2c0fe88030792a9",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+          "line": 78,
+          "astIdentity": "io.github.jhipster.sample.web.rest.OperationResource#updateOperation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/register",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "register",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 71,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#registerAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/api/register",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "register",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.github.jhipster.sample.web.rest.vm.ManagedUserVM",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+            "line": 5,
+            "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "217f9e65478a2c45076d6880d33a0385acaa71b74f5b9b9b88274c2925895448",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java",
+          "line": 71,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AccountResource#registerAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "jhipster-sample-app",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/api/users",
+            "segments": [
+              {
+                "text": "api",
+                "isParam": false
+              },
+              {
+                "text": "users",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "ARRAY",
+          "elementType": {
+            "kind": "REF",
+            "ref": "java:io.github.jhipster.sample.service.dto.UserDTO",
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/UserDTO.java",
+              "line": 5,
+              "astIdentity": "io.github.jhipster.sample.service.dto.UserDTO",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          "isStreamOrFlux": false
+        },
+        "provenance": {
+          "sha256": "dc96e448f33eb662523e13063484d5fe39455cac853e7ce6341db885339352dd",
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/PublicUserResource.java",
+          "line": 46,
+          "astIdentity": "io.github.jhipster.sample.web.rest.PublicUserResource#getAllPublicUsers",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      }
+    ],
+    "type_pool": {
+      "java:io.github.jhipster.sample.domain.Authority": {
+        "kind": "OBJECT",
+        "name": "Authority",
+        "properties": [
+          {
+            "wireName": "name",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Authority.java",
+              "line": 30,
+              "astIdentity": "io.github.jhipster.sample.domain.Authority.name",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/domain/Authority.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.domain.Authority",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.domain.BankAccount": {
+        "kind": "OBJECT",
+        "name": "BankAccount",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+              "line": 30,
+              "astIdentity": "io.github.jhipster.sample.domain.BankAccount.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "name",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+              "line": 34,
+              "astIdentity": "io.github.jhipster.sample.domain.BankAccount.name",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "balance",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+              "line": 38,
+              "astIdentity": "io.github.jhipster.sample.domain.BankAccount.balance",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "user",
+            "type": {
+              "kind": "REF",
+              "ref": "java:io.github.jhipster.sample.domain.User",
+              "provenance": {
+                "language": "JAVA",
+                "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+                "line": 5,
+                "astIdentity": "io.github.jhipster.sample.domain.User",
+                "evidenceClassification": "IMPLEMENTATION_DERIVED"
+              }
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+              "line": 41,
+              "astIdentity": "io.github.jhipster.sample.domain.BankAccount.user",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "operations",
+            "type": {
+              "kind": "ARRAY",
+              "elementType": {
+                "kind": "REF",
+                "ref": "java:io.github.jhipster.sample.domain.Operation",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+                  "line": 5,
+                  "astIdentity": "io.github.jhipster.sample.domain.Operation",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "isStreamOrFlux": false
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+              "line": 46,
+              "astIdentity": "io.github.jhipster.sample.domain.BankAccount.operations",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.domain.Label": {
+        "kind": "OBJECT",
+        "name": "Label",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+              "line": 29,
+              "astIdentity": "io.github.jhipster.sample.domain.Label.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "label",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+              "line": 34,
+              "astIdentity": "io.github.jhipster.sample.domain.Label.label",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "operations",
+            "type": {
+              "kind": "ARRAY",
+              "elementType": {
+                "kind": "REF",
+                "ref": "java:io.github.jhipster.sample.domain.Operation",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+                  "line": 5,
+                  "astIdentity": "io.github.jhipster.sample.domain.Operation",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "isStreamOrFlux": false
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+              "line": 39,
+              "astIdentity": "io.github.jhipster.sample.domain.Label.operations",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.domain.Label",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.domain.Operation": {
+        "kind": "OBJECT",
+        "name": "Operation",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+              "line": 31,
+              "astIdentity": "io.github.jhipster.sample.domain.Operation.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "date",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+              "line": 35,
+              "astIdentity": "io.github.jhipster.sample.domain.Operation.date",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "description",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+              "line": 38,
+              "astIdentity": "io.github.jhipster.sample.domain.Operation.description",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "amount",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+              "line": 42,
+              "astIdentity": "io.github.jhipster.sample.domain.Operation.amount",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "bankAccount",
+            "type": {
+              "kind": "REF",
+              "ref": "java:io.github.jhipster.sample.domain.BankAccount",
+              "provenance": {
+                "language": "JAVA",
+                "file": "src/main/java/io/github/jhipster/sample/domain/BankAccount.java",
+                "line": 5,
+                "astIdentity": "io.github.jhipster.sample.domain.BankAccount",
+                "evidenceClassification": "IMPLEMENTATION_DERIVED"
+              }
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+              "line": 46,
+              "astIdentity": "io.github.jhipster.sample.domain.Operation.bankAccount",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "labels",
+            "type": {
+              "kind": "ARRAY",
+              "elementType": {
+                "kind": "REF",
+                "ref": "java:io.github.jhipster.sample.domain.Label",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/github/jhipster/sample/domain/Label.java",
+                  "line": 5,
+                  "astIdentity": "io.github.jhipster.sample.domain.Label",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "isStreamOrFlux": false
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+              "line": 56,
+              "astIdentity": "io.github.jhipster.sample.domain.Operation.labels",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/domain/Operation.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.domain.Operation",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.domain.User": {
+        "kind": "OBJECT",
+        "name": "User",
+        "properties": [
+          {
+            "wireName": "createdBy",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 32,
+              "astIdentity": "io.github.jhipster.sample.domain.User.createdBy",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "createdDate",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 36,
+              "astIdentity": "io.github.jhipster.sample.domain.User.createdDate",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastModifiedBy",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 40,
+              "astIdentity": "io.github.jhipster.sample.domain.User.lastModifiedBy",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastModifiedDate",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 44,
+              "astIdentity": "io.github.jhipster.sample.domain.User.lastModifiedDate",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 36,
+              "astIdentity": "io.github.jhipster.sample.domain.User.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 42,
+              "astIdentity": "io.github.jhipster.sample.domain.User.login",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "firstName",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 52,
+              "astIdentity": "io.github.jhipster.sample.domain.User.firstName",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastName",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 56,
+              "astIdentity": "io.github.jhipster.sample.domain.User.lastName",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "email",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 61,
+              "astIdentity": "io.github.jhipster.sample.domain.User.email",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "activated",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 65,
+              "astIdentity": "io.github.jhipster.sample.domain.User.activated",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "langKey",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 69,
+              "astIdentity": "io.github.jhipster.sample.domain.User.langKey",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "imageUrl",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 73,
+              "astIdentity": "io.github.jhipster.sample.domain.User.imageUrl",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "resetDate",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+              "line": 86,
+              "astIdentity": "io.github.jhipster.sample.domain.User.resetDate",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/domain/User.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.domain.User",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.service.dto.AdminUserDTO": {
+        "kind": "OBJECT",
+        "name": "AdminUserDTO",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 21,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 26,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.login",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "firstName",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 29,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.firstName",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastName",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 32,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.lastName",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "email",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 36,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.email",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "imageUrl",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 39,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.imageUrl",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "activated",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 41,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.activated",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "langKey",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 44,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.langKey",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "createdBy",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 46,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.createdBy",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "createdDate",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 48,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.createdDate",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastModifiedBy",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 50,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.lastModifiedBy",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastModifiedDate",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 52,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.lastModifiedDate",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "authorities",
+            "type": {
+              "kind": "ARRAY",
+              "elementType": {
+                "kind": "PRIMITIVE",
+                "scalar": "string"
+              },
+              "isStreamOrFlux": false
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+              "line": 54,
+              "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO.authorities",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.service.dto.AdminUserDTO",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.service.dto.PasswordChangeDTO": {
+        "kind": "OBJECT",
+        "name": "PasswordChangeDTO",
+        "properties": [
+          {
+            "wireName": "currentPassword",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/PasswordChangeDTO.java",
+              "line": 14,
+              "astIdentity": "io.github.jhipster.sample.service.dto.PasswordChangeDTO.currentPassword",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "newPassword",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/PasswordChangeDTO.java",
+              "line": 15,
+              "astIdentity": "io.github.jhipster.sample.service.dto.PasswordChangeDTO.newPassword",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/service/dto/PasswordChangeDTO.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.service.dto.PasswordChangeDTO",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.service.dto.UserDTO": {
+        "kind": "OBJECT",
+        "name": "UserDTO",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/UserDTO.java",
+              "line": 16,
+              "astIdentity": "io.github.jhipster.sample.service.dto.UserDTO.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/service/dto/UserDTO.java",
+              "line": 18,
+              "astIdentity": "io.github.jhipster.sample.service.dto.UserDTO.login",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/service/dto/UserDTO.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.service.dto.UserDTO",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.web.rest.AuthenticateController.JWTToken": {
+        "kind": "OBJECT",
+        "name": "JWTToken",
+        "properties": [
+          {
+            "wireName": "id_token",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthenticateController.java",
+              "line": 110,
+              "astIdentity": "io.github.jhipster.sample.web.rest.AuthenticateController.JWTToken.idToken",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthenticateController.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.web.rest.AuthenticateController.JWTToken",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.web.rest.vm.KeyAndPasswordVM": {
+        "kind": "OBJECT",
+        "name": "KeyAndPasswordVM",
+        "properties": [
+          {
+            "wireName": "key",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/KeyAndPasswordVM.java",
+              "line": 8,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.KeyAndPasswordVM.key",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "newPassword",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/KeyAndPasswordVM.java",
+              "line": 10,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.KeyAndPasswordVM.newPassword",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/KeyAndPasswordVM.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.web.rest.vm.KeyAndPasswordVM",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.web.rest.vm.LoginVM": {
+        "kind": "OBJECT",
+        "name": "LoginVM",
+        "properties": [
+          {
+            "wireName": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/LoginVM.java",
+              "line": 13,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.LoginVM.username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "password",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/LoginVM.java",
+              "line": 17,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.LoginVM.password",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "rememberMe",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/LoginVM.java",
+              "line": 19,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.LoginVM.rememberMe",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/LoginVM.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.web.rest.vm.LoginVM",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.github.jhipster.sample.web.rest.vm.ManagedUserVM": {
+        "kind": "OBJECT",
+        "name": "ManagedUserVM",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 21,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "login",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 26,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.login",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "firstName",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 29,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.firstName",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastName",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 32,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.lastName",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "email",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 36,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.email",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "imageUrl",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 39,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.imageUrl",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "activated",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 41,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.activated",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "langKey",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 44,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.langKey",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "createdBy",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 46,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.createdBy",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "createdDate",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 48,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.createdDate",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastModifiedBy",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 50,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.lastModifiedBy",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "lastModifiedDate",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 52,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.lastModifiedDate",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "authorities",
+            "type": {
+              "kind": "ARRAY",
+              "elementType": {
+                "kind": "PRIMITIVE",
+                "scalar": "string"
+              },
+              "isStreamOrFlux": false
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 54,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.authorities",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "password",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+              "line": 16,
+              "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM.password",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java",
+          "line": 5,
+          "astIdentity": "io.github.jhipster.sample.web.rest.vm.ManagedUserVM",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      }
+    }
+  }
+}

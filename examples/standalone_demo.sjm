@@ -1,0 +1,18 @@
+# -------------------------------------------------------------------------
+# Sajimora v1.0 - Standalone Application Example (.sjm)
+# Demonstrates top-level pure functions and standalone entry point
+# -------------------------------------------------------------------------
+
+to calculate tax with amount as Int, rate as Int -> returns Int:
+    return amount
+
+to greet:
+    return
+
+to public write_log with msg as Text requires io.fs.write:
+    return
+
+# Standalone Entry Point (Zero HTTP server bloat, zero RequestArena)
+to start application with permission to read files:
+    read secret "APP_NAME" into app_name
+

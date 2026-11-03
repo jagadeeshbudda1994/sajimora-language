@@ -1,0 +1,29 @@
+# -------------------------------------------------------------------------
+# Sajimora Language (.sjm) - Intent Expansion Demo
+# -------------------------------------------------------------------------
+
+define choices for Role:
+    Admin, Member, Guest
+
+define choices for AccountStatus:
+    Active, Suspended, PendingVerification
+
+define schema User version 2:
+    id is UUID
+    email is Email
+    display_name is Text
+    role is Role, default Member
+    status is AccountStatus, default Active
+    created_at is Timestamp
+
+define error ApiError:
+    NotFound(message is Text) with status 404
+    Conflict(message is Text) with status 409
+
+define service UserService using database as db (read, write):
+
+    to get user from GET "/api/users/{id: UUID}" -> returns User or ApiError:
+        find record in db.users where id is id into found_user
+            otherwise fail with ApiError.NotFound("User not found")
+
+        return found_user

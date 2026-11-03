@@ -1,0 +1,322 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "FRONTEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:realworld-react",
+    "serviceId": "realworld-react",
+    "apiVersion": null,
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "profile": {
+    "toolVersion": "0.1.0",
+    "clientProfile": "STATIC_FETCH_V1",
+    "configFingerprint": "native-ts-fast"
+  },
+  "completeness": {
+    "complete": false,
+    "unresolvedEndpoints": [
+      "DELETE /api:param",
+      "GET /api:param",
+      "POST /api:param",
+      "PUT /api:param"
+    ],
+    "blockers": []
+  },
+  "integrity": {
+    "sha256": "4ef34056b45a5e659b86b53f5c964d4c91814f4433e14b3d974bd2809feba7a4"
+  },
+  "payload": {
+    "clientContracts": [
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "DELETE",
+        "normalizedRoute": "/api:param",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 20
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 20,
+            "usage": "superagent.del(`${API_ROOT}${url}`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 20
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "GET",
+        "normalizedRoute": "/api:param",
+        "requestBody": null,
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 22
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 22,
+            "usage": "superagent.get(`${API_ROOT}${url}`)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 22
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "POST",
+        "normalizedRoute": "/api:param",
+        "requestBody": {
+          "kind": "UNKNOWN",
+          "reason": "Request body expression: body",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 26,
+            "astIdentity": "body"
+          }
+        },
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 26
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 26,
+            "usage": "superagent.post(`${API_ROOT}${url}`, body)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "observedRequestBody": {
+          "reason": "call site sends no request body (null/undefined); request body expression could not be followed to a caller literal",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 26
+          }
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 26
+      },
+      {
+        "targetServiceId": "realworld-api",
+        "consumerTraversalComplete": false,
+        "httpMethod": "PUT",
+        "normalizedRoute": "/api:param",
+        "requestBody": {
+          "kind": "UNKNOWN",
+          "reason": "Request body expression: body",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 24,
+            "astIdentity": "body"
+          }
+        },
+        "expectedResponse": {
+          "kind": "UNKNOWN",
+          "reason": "Response type could not be resolved from call context",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 24
+          }
+        },
+        "decoderKind": "UNKNOWN",
+        "consumers": [
+          {
+            "file": "src/agent.js",
+            "line": 24,
+            "usage": "superagent.put(`${API_ROOT}${url}`, body)"
+          }
+        ],
+        "unresolvedEvidence": [
+          "Response return from untyped client call requires type annotation or reconciliation"
+        ],
+        "observedResponse": {
+          "status": "INCONCLUSIVE",
+          "reason": "response is used, but its value cannot be followed to a property read"
+        },
+        "observedRequestBody": {
+          "reason": "call site sends no request body (null/undefined); request body expression could not be followed to a caller literal",
+          "provenance": {
+            "language": "TYPESCRIPT",
+            "file": "src/agent.js",
+            "line": 24
+          }
+        },
+        "sourceFile": "src/agent.js",
+        "sourceLine": 24
+      }
+    ],
+    "type_pool": {
+      "ts:src/components/App.js#App": {
+        "kind": "UNKNOWN",
+        "reason": "`App` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/App.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Article/CommentInput.js#CommentInput": {
+        "kind": "UNKNOWN",
+        "reason": "`CommentInput` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Article/CommentInput.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Article/index.js#Article": {
+        "kind": "UNKNOWN",
+        "reason": "`Article` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Article/index.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Editor.js#Editor": {
+        "kind": "UNKNOWN",
+        "reason": "`Editor` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Editor.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Header.js#Header": {
+        "kind": "UNKNOWN",
+        "reason": "`Header` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Header.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Home/index.js#Home": {
+        "kind": "UNKNOWN",
+        "reason": "`Home` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Home/index.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/ListErrors.js#ListErrors": {
+        "kind": "UNKNOWN",
+        "reason": "`ListErrors` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/ListErrors.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Login.js#Login": {
+        "kind": "UNKNOWN",
+        "reason": "`Login` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Login.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Profile.js#Profile": {
+        "kind": "UNKNOWN",
+        "reason": "`Profile` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Profile.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/ProfileFavorites.js#ProfileFavorites": {
+        "kind": "UNKNOWN",
+        "reason": "`ProfileFavorites` extends `Profile`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/ProfileFavorites.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Register.js#Register": {
+        "kind": "UNKNOWN",
+        "reason": "`Register` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Register.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Settings.js#Settings": {
+        "kind": "UNKNOWN",
+        "reason": "`Settings` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Settings.js",
+          "line": 0
+        }
+      },
+      "ts:src/components/Settings.js#SettingsForm": {
+        "kind": "UNKNOWN",
+        "reason": "`SettingsForm` extends `React.Component`, which does not resolve to a declared object",
+        "provenance": {
+          "language": "TYPESCRIPT",
+          "file": "src/components/Settings.js",
+          "line": 0
+        }
+      }
+    },
+    "path_pool": [
+      "src/agent.js"
+    ]
+  }
+}

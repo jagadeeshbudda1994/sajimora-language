@@ -1,0 +1,5 @@
+[build]
+rustflags = [
+  "--remap-path-prefix=/e/sajimora=/.sajimora-build",
+  "--remap-path-prefix=E:/sajimora=/.sajimora-build",
+]

@@ -1,0 +1,8 @@
+to get_elem with idx as Int -> returns Int:
+    let nums be [10, 20, 30]
+    let val be nums[idx]
+    return val
+
+to start application:
+    let out be get_elem(99)
+    return out

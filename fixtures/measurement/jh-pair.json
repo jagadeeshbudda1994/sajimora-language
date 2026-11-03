@@ -1,0 +1,359 @@
+{
+  "delta": {
+    "newFindings": [],
+    "existingFindings": [],
+    "resolvedFindings": []
+  },
+  "schemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "assurance": "ADVISORY_ONLY",
+  "verdict": "INCONCLUSIVE",
+  "property": "JAVA_JSON_TS_RESPONSE_COMPATIBILITY",
+  "verdictScope": "Static Compatibility Supported",
+  "repository": {
+    "repositoryId": "git-root:native",
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "scope": {
+    "framework": "SPRING_MVC",
+    "codec": "JACKSON_DEFAULT_V1",
+    "client": "STATIC_FETCH_V1",
+    "complete": false
+  },
+  "completeness": {
+    "endpointResolved": false,
+    "javaWireResolved": false,
+    "tsContractResolved": false,
+    "requestResolved": false,
+    "responseResolved": false,
+    "consumerTraversalComplete": false,
+    "unresolvedEvidence": [
+      "Target artifact HEAD is incomplete.",
+      "src/main/webapp/app/core/auth/account.service.ts: target service mismatch",
+      "src/main/webapp/app/account/activate/activate.service.ts: target service mismatch",
+      "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts: target service mismatch",
+      "src/main/webapp/app/entities/admin/authority/service/authority.service.ts: target service mismatch",
+      "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts: target service mismatch",
+      "src/main/webapp/app/entities/label/service/label.service.ts: target service mismatch",
+      "src/main/webapp/app/entities/operation/service/operation.service.ts: target service mismatch",
+      "src/main/webapp/app/entities/user/service/user.service.ts: target service mismatch",
+      "src/main/webapp/app/admin/configuration/configuration.service.ts: target service mismatch",
+      "src/main/webapp/app/admin/health/health.service.ts: target service mismatch",
+      "src/main/webapp/app/layouts/profiles/profile.service.ts: target service mismatch",
+      "src/main/webapp/app/admin/metrics/metrics.service.ts: target service mismatch",
+      "src/main/webapp/app/admin/logs/logs.service.ts: target service mismatch",
+      "src/main/webapp/app/account/password/password.service.ts: target service mismatch",
+      "src/main/webapp/app/account/password-reset/finish/password-reset-finish.service.ts: target service mismatch",
+      "src/main/webapp/app/account/password-reset/init/password-reset-init.service.ts: target service mismatch",
+      "src/main/webapp/app/core/auth/auth-jwt.service.ts: target service mismatch",
+      "src/main/webapp/app/account/register/register.service.ts: target service mismatch"
+    ]
+  },
+  "findings": [],
+  "blockers": [
+    {
+      "code": "UNMATCHED_TARGET_SERVICE_ID",
+      "message": "46 consumer contract(s) declare target service id(s) [backend-service] but the compared backend is service id 'jhipster-sample-app'; no consumer can link, so an empty finding set is a configuration mismatch, not evidence of compatibility"
+    }
+  ],
+  "counts": {
+    "changedEndpoints": 0,
+    "linkedEndpoints": 0,
+    "affectedConsumers": 0,
+    "unresolvedLinks": 18,
+    "abstentionsByCode": {
+      "UNCLASSIFIED": 18
+    }
+  },
+  "artifacts": {
+    "base": {
+      "repositoryId": "git-root:native",
+      "serviceId": "jhipster-sample-app",
+      "snapshot": "HEAD",
+      "digest": "68dbfa94c28ee19ddd3cc339ced3084f87a52d6f0b586cb3e76acfe34a89547c"
+    },
+    "candidate": {
+      "repositoryId": "git-root:native",
+      "serviceId": "jhipster-sample-app",
+      "snapshot": "HEAD",
+      "digest": "68dbfa94c28ee19ddd3cc339ced3084f87a52d6f0b586cb3e76acfe34a89547c"
+    },
+    "targets": [
+      {
+        "repositoryId": "git-root:jhipster-webapp",
+        "serviceId": "jhipster-webapp",
+        "snapshot": "HEAD",
+        "digest": "99899085db3c9b615c465a0d7a3979e6fae5f6eb224a9f3e220a63829b86ab6c"
+      }
+    ]
+  },
+  "shapeCoverage": {
+    "base": {
+      "serviceId": "jhipster-sample-app",
+      "lane": "backend",
+      "roots": 70,
+      "fullyShapedRoots": 70,
+      "positionsTotal": 687,
+      "positionsResolved": 687,
+      "resolvedRatePercent": 100.0,
+      "fullyShapedRatePercent": 100.0,
+      "distanceToComplete": 0,
+      "untypedSourceDebt": {
+        "untypedSource": 0,
+        "runtimeDecided": 0,
+        "extractorGap": 0,
+        "unclassified": 0
+      },
+      "distanceHistogram": [
+        {
+          "distance": 0,
+          "roots": 70
+        }
+      ],
+      "nearestRoutes": []
+    },
+    "candidate": {
+      "serviceId": "jhipster-sample-app",
+      "lane": "backend",
+      "roots": 70,
+      "fullyShapedRoots": 70,
+      "positionsTotal": 687,
+      "positionsResolved": 687,
+      "resolvedRatePercent": 100.0,
+      "fullyShapedRatePercent": 100.0,
+      "distanceToComplete": 0,
+      "untypedSourceDebt": {
+        "untypedSource": 0,
+        "runtimeDecided": 0,
+        "extractorGap": 0,
+        "unclassified": 0
+      },
+      "distanceHistogram": [
+        {
+          "distance": 0,
+          "roots": 70
+        }
+      ],
+      "nearestRoutes": []
+    },
+    "targets": [
+      {
+        "serviceId": "jhipster-webapp",
+        "lane": "frontend",
+        "roots": 46,
+        "fullyShapedRoots": 13,
+        "positionsTotal": 439,
+        "positionsResolved": 368,
+        "resolvedRatePercent": 83.8,
+        "fullyShapedRatePercent": 28.3,
+        "distanceToComplete": 71,
+        "untypedSourceDebt": {
+          "untypedSource": 9,
+          "runtimeDecided": 0,
+          "extractorGap": 59,
+          "unclassified": 3
+        },
+        "distanceHistogram": [
+          {
+            "distance": 0,
+            "roots": 13
+          },
+          {
+            "distance": 1,
+            "roots": 12
+          },
+          {
+            "distance": 2,
+            "roots": 12
+          },
+          {
+            "distance": 3,
+            "roots": 2
+          },
+          {
+            "distance": 4,
+            "roots": 6
+          },
+          {
+            "distance": 5,
+            "roots": 1
+          }
+        ],
+        "nearestRoutes": [
+          {
+            "route": "POST api/register",
+            "direction": "CONSUMER",
+            "positionsTotal": 5,
+            "positionsResolved": 4,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "untypedSource": 1
+            }
+          },
+          {
+            "route": "POST api/account/reset-password/init",
+            "direction": "CONSUMER",
+            "positionsTotal": 2,
+            "positionsResolved": 1,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "untypedSource": 1
+            }
+          },
+          {
+            "route": "POST api/account",
+            "direction": "CONSUMER",
+            "positionsTotal": 9,
+            "positionsResolved": 8,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "untypedSource": 1
+            }
+          },
+          {
+            "route": "GET management/loggers",
+            "direction": "CONSUMER",
+            "positionsTotal": 2,
+            "positionsResolved": 1,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET management/health",
+            "direction": "CONSUMER",
+            "positionsTotal": 2,
+            "positionsResolved": 1,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET management/env",
+            "direction": "CONSUMER",
+            "positionsTotal": 3,
+            "positionsResolved": 2,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "unclassified": 1
+            }
+          },
+          {
+            "route": "GET management/configprops",
+            "direction": "CONSUMER",
+            "positionsTotal": 1,
+            "positionsResolved": 0,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "unclassified": 1
+            }
+          },
+          {
+            "route": "GET api/bank-accounts/*",
+            "direction": "CONSUMER",
+            "positionsTotal": 4,
+            "positionsResolved": 3,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET api/bank-accounts",
+            "direction": "CONSUMER",
+            "positionsTotal": 4,
+            "positionsResolved": 3,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          },
+          {
+            "route": "GET api/admin/users/*",
+            "direction": "CONSUMER",
+            "positionsTotal": 13,
+            "positionsResolved": 12,
+            "distanceToComplete": 1,
+            "fullyShaped": false,
+            "debtByClass": {
+              "extractorGap": 1
+            }
+          }
+        ],
+        "topDebtReasons": [
+          {
+            "class": "extractorGap",
+            "reason": "Non-identifier or unresolvable type expression: Pick<IUser, 'id' | 'login'>",
+            "positions": 26
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Non-identifier or unresolvable type expression: dayjs.Dayjs",
+            "positions": 13
+          },
+          {
+            "class": "untypedSource",
+            "reason": "Empty object type `X` accepts any non-null value and carries no wire shape",
+            "positions": 7
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Request body expression: copy",
+            "positions": 6
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Non-identifier or unresolvable type expression: (typeof LANGUAGES)[number]",
+            "positions": 5
+          },
+          {
+            "class": "unclassified",
+            "reason": "Generic type `X` is not expanded",
+            "positions": 3
+          },
+          {
+            "class": "untypedSource",
+            "reason": "Non-identifier or unresolvable type expression: any",
+            "positions": 2
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Non-identifier or unresolvable type expression: Partial<Record<HealthKey, HealthDetails>>",
+            "positions": 1
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Non-identifier or unresolvable type expression: Record<string, CacheMetrics>",
+            "positions": 1
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Non-identifier or unresolvable type expression: Record<string, JvmMetrics>",
+            "positions": 1
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Non-identifier or unresolvable type expression: Record<string, Logger>",
+            "positions": 1
+          },
+          {
+            "class": "extractorGap",
+            "reason": "Non-identifier or unresolvable type expression: Record<string, MaxMeanCount>",
+            "positions": 1
+          }
+        ]
+      }
+    ]
+  }
+}

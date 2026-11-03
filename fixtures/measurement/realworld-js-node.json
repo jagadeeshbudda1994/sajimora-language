@@ -1,0 +1,37 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "FRONTEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:ee72eba4056392c95a27bc48d385d3f54ba38a18",
+    "serviceId": "realworld-react-node",
+    "apiVersion": null,
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "working-tree:30caeaacc8fe0859"
+  },
+  "profile": {
+    "toolVersion": "0.0.0-dev",
+    "clientProfile": "MULTI_CLIENT_V1",
+    "configFingerprint": "326194cac8632e1b245ec7ffc6b15cda"
+  },
+  "completeness": {
+    "complete": true,
+    "unresolvedEndpoints": [],
+    "blockers": []
+  },
+  "payload": {
+    "dependencyContext": {
+      "version": "SAJIMORA_DEPENDENCY_CONTEXT_V1",
+      "compilerVersion": "5.9.3",
+      "projects": [],
+      "standardLibraries": [],
+      "packages": [],
+      "requests": []
+    },
+    "clientContracts": [],
+    "path_pool": []
+  },
+  "integrity": {
+    "sha256": "c207d7624594c71e0f7b4d4f1c09699c348764a477d796b5b47bbc6690a212a1"
+  }
+}

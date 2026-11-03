@@ -1,0 +1,282 @@
+{
+  "artifacts": [
+    {
+      "file": "backend-contract.json",
+      "kind": "BACKEND_CONTRACT",
+      "serviceId": "thingsboard",
+      "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+      "toolVersion": "0.1.0",
+      "configFingerprint": "e3b0c44298fc1c149afbf4c8996fb924",
+      "integritySha256": "8226f20cb152a70872f4c86c420665a4d1bc88a0aba07a7e23186626e34480db",
+      "lane": "backend",
+      "roots": 1665,
+      "directions": {
+        "RESPONSE": {
+          "roots": 887,
+          "fullyShaped": 504,
+          "resolvedLeaves": 9482,
+          "unknownLeaves": 626,
+          "unresolvedLeafPositions": 626,
+          "leafPositions": 10108,
+          "fieldsTotal": 12045,
+          "fieldsUnknown": 516
+        },
+        "REQUEST": {
+          "roots": 778,
+          "fullyShaped": 711,
+          "resolvedLeaves": 1839,
+          "unknownLeaves": 110,
+          "unresolvedLeafPositions": 110,
+          "leafPositions": 1949,
+          "fieldsTotal": 2297,
+          "fieldsUnknown": 87
+        }
+      },
+      "traversalComplete": null,
+      "incomplete": null,
+      "rootUnknown": 39,
+      "fullyShapedRoots": 1215,
+      "parameterNamesPreserved": true,
+      "pool": {
+        "nodes": 456,
+        "unknownNodes": 0,
+        "emptyObjects": 1,
+        "refsIntoPool": 0
+      },
+      "completenessBlockers": 21,
+      "unresolvedEndpoints": 0,
+      "aggregate": {
+        "resolvedLeaves": 11321,
+        "unknownLeaves": 736,
+        "structuralNodes": 22321,
+        "fieldsTotal": 14342,
+        "fieldsUnknown": 603,
+        "danglingRefs": 0,
+        "hollowRefs": 0,
+        "emptyObjectTargets": 3,
+        "guardTruncatedRefs": 0,
+        "reasons": {},
+        "rawReasons": {}
+      },
+      "distribution": [
+        [
+          "org.thingsboard.server.common.data.id.EntityId declares @JsonSerialize; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          414
+        ],
+        [
+          "Unresolved Java type: ResponseEntity",
+          29
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.config.AgentAppConfig declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          25
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.step.AgentAppStep declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          20
+        ],
+        [
+          "org.thingsboard.server.common.data.query.KeyFilterPredicate declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          16
+        ],
+        [
+          "org.thingsboard.server.common.data.device.data.DeviceConfiguration declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          15
+        ],
+        [
+          "org.thingsboard.server.common.data.device.data.DeviceTransportConfiguration declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          15
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.step.state.AgentAppStepState declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          12
+        ],
+        [
+          "org.thingsboard.server.common.data.alarm.rule.condition.AlarmCondition declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.device.profile.AlarmConditionSpec declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.device.profile.AlarmSchedule declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.notification.template.DeliveryMethodNotificationTemplate declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.notification.targets.NotificationTargetConfig declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          9
+        ],
+        [
+          "org.thingsboard.server.common.data.selfregistration.CaptchaParams declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          8
+        ]
+      ],
+      "statusCodeFamilies": [
+        [
+          "SUCCESS_2XX",
+          1664
+        ],
+        [
+          "ERROR_4XX_5XX",
+          1
+        ]
+      ],
+      "evidenceClasses": [
+        [
+          "IMPLEMENTATION_DERIVED",
+          1652
+        ],
+        [
+          "DECLARED_SPECIFICATION",
+          13
+        ]
+      ],
+      "decoderKinds": [],
+      "parameterFields": 3798
+    },
+    {
+      "file": "jackson-tb-be.json",
+      "kind": "BACKEND_CONTRACT",
+      "serviceId": "thingsboard",
+      "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+      "toolVersion": "0.1.0",
+      "configFingerprint": "e3b0c44298fc1c149afbf4c8996fb924",
+      "integritySha256": "5bf2a1841d951174381e4ca9ed7c9e8270a24d84cf1abf3f806bc5fcb0176b36",
+      "lane": "backend",
+      "roots": 1730,
+      "directions": {
+        "RESPONSE": {
+          "roots": 920,
+          "fullyShaped": 506,
+          "resolvedLeaves": 9482,
+          "unknownLeaves": 657,
+          "unresolvedLeafPositions": 657,
+          "leafPositions": 10139,
+          "fieldsTotal": 12045,
+          "fieldsUnknown": 516
+        },
+        "REQUEST": {
+          "roots": 810,
+          "fullyShaped": 743,
+          "resolvedLeaves": 1858,
+          "unknownLeaves": 110,
+          "unresolvedLeafPositions": 110,
+          "leafPositions": 1968,
+          "fieldsTotal": 2297,
+          "fieldsUnknown": 87
+        }
+      },
+      "traversalComplete": null,
+      "incomplete": null,
+      "rootUnknown": 70,
+      "fullyShapedRoots": 1249,
+      "parameterNamesPreserved": true,
+      "pool": {
+        "nodes": 456,
+        "unknownNodes": 0,
+        "emptyObjects": 1,
+        "refsIntoPool": 0
+      },
+      "completenessBlockers": 18,
+      "unresolvedEndpoints": 0,
+      "aggregate": {
+        "resolvedLeaves": 11340,
+        "unknownLeaves": 767,
+        "structuralNodes": 22371,
+        "fieldsTotal": 14342,
+        "fieldsUnknown": 603,
+        "danglingRefs": 0,
+        "hollowRefs": 0,
+        "emptyObjectTargets": 3,
+        "guardTruncatedRefs": 0,
+        "reasons": {},
+        "rawReasons": {}
+      },
+      "distribution": [
+        [
+          "org.thingsboard.server.common.data.id.EntityId declares @JsonSerialize; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          414
+        ],
+        [
+          "Unresolved Java type: ResponseEntity",
+          60
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.config.AgentAppConfig declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          25
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.step.AgentAppStep declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          20
+        ],
+        [
+          "org.thingsboard.server.common.data.query.KeyFilterPredicate declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          16
+        ],
+        [
+          "org.thingsboard.server.common.data.device.data.DeviceConfiguration declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          15
+        ],
+        [
+          "org.thingsboard.server.common.data.device.data.DeviceTransportConfiguration declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          15
+        ],
+        [
+          "org.thingsboard.server.common.data.agent.step.state.AgentAppStepState declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          12
+        ],
+        [
+          "org.thingsboard.server.common.data.alarm.rule.condition.AlarmCondition declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.device.profile.AlarmConditionSpec declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.device.profile.AlarmSchedule declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.notification.template.DeliveryMethodNotificationTemplate declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          10
+        ],
+        [
+          "org.thingsboard.server.common.data.notification.targets.NotificationTargetConfig declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          9
+        ],
+        [
+          "org.thingsboard.server.common.data.selfregistration.CaptchaParams declares @JsonTypeInfo; runtime serialization decides the wire shape, so its static properties are inconclusive",
+          8
+        ]
+      ],
+      "statusCodeFamilies": [
+        [
+          "SUCCESS_2XX",
+          1729
+        ],
+        [
+          "ERROR_4XX_5XX",
+          1
+        ]
+      ],
+      "evidenceClasses": [
+        [
+          "IMPLEMENTATION_DERIVED",
+          1717
+        ],
+        [
+          "DECLARED_SPECIFICATION",
+          13
+        ]
+      ],
+      "decoderKinds": [],
+      "parameterFields": 3958
+    }
+  ]
+}

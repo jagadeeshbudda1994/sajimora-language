@@ -1,0 +1,1570 @@
+{
+  "source_repository": "E:\\sajimora-lang",
+  "read_only_verified": true,
+  "crates_discovered": 11,
+  "crates": {
+    "sajimora-ai": {
+      "crate_name": "sajimora-ai",
+      "files": [
+        "src\\expand.rs",
+        "src\\gate.rs",
+        "src\\grounding.rs",
+        "src\\lib.rs",
+        "src\\slot_tagger.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\expand.rs",
+          "name": "ExpandEngine"
+        },
+        {
+          "file": "src\\gate.rs",
+          "name": "TruthGate"
+        },
+        {
+          "file": "src\\grounding.rs",
+          "name": "Grounder"
+        },
+        {
+          "file": "src\\slot_tagger.rs",
+          "name": "IntentSlots"
+        },
+        {
+          "file": "src\\slot_tagger.rs",
+          "name": "SlotTagger"
+        }
+      ],
+      "public_enums": [
+        {
+          "file": "src\\slot_tagger.rs",
+          "name": "IntentAction"
+        }
+      ],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\expand.rs",
+          "name": "expand_source",
+          "args": "source: &str, file_name: &str",
+          "returns": "Result<(String, usize), String>"
+        },
+        {
+          "file": "src\\expand.rs",
+          "name": "find_unexpanded_intents",
+          "args": "source: &str",
+          "returns": "Vec<(usize, String)>"
+        },
+        {
+          "file": "src\\gate.rs",
+          "name": "verify_candidate",
+          "args": "candidate_full_source: &str",
+          "returns": "Result<(), String>"
+        },
+        {
+          "file": "src\\grounding.rs",
+          "name": "ground_and_synthesize",
+          "args": "slots: &IntentSlots, table: &SymbolTable",
+          "returns": "Result<String, String>"
+        },
+        {
+          "file": "src\\slot_tagger.rs",
+          "name": "extract_slots",
+          "args": "prompt: &str",
+          "returns": "IntentSlots"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    },
+    "sajimora-cli": {
+      "crate_name": "sajimora-cli",
+      "files": [
+        "src\\main.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\main.rs",
+          "name": "RequestArena"
+        }
+      ],
+      "public_enums": [],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\main.rs",
+          "name": "new",
+          "args": "capacity: usize",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\main.rs",
+          "name": "alloc",
+          "args": "&mut self, size: usize, align: usize",
+          "returns": "*mut u8"
+        },
+        {
+          "file": "src\\main.rs",
+          "name": "reset",
+          "args": "&mut self",
+          "returns": "()"
+        },
+        {
+          "file": "src\\main.rs",
+          "name": "used_bytes",
+          "args": "&self",
+          "returns": "usize"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": [
+        {
+          "command": "parse",
+          "doc": "Parse a .sjm file and display the lossless Rowan CST"
+        },
+        {
+          "command": "check",
+          "doc": "Check syntax, semantic types, capabilities, unexpanded intents, and wire contracts"
+        },
+        {
+          "command": "symbols",
+          "doc": "Inspect HIR symbols and inferred capabilities"
+        },
+        {
+          "command": "lock",
+          "doc": "Generate or update the .sajimora/contract.lock baseline"
+        },
+        {
+          "command": "run",
+          "doc": "Compile and execute an endpoint natively in-process using Cranelift JIT"
+        },
+        {
+          "command": "expand",
+          "doc": "Expand all inline '?>' intent blocks in-place into grounded, verified Sajimora code"
+        },
+        {
+          "command": "serve",
+          "doc": "Start the native HTTP/1.1 server and bind service routes to a TCP port"
+        },
+        {
+          "command": "build",
+          "doc": "Compile a .sjm program into an independent native binary executable"
+        },
+        {
+          "command": "exportc",
+          "doc": "Export standard ANSI C99 / C++ compatible C-ABI header file (.h)"
+        },
+        {
+          "command": "verifynative",
+          "doc": "Verify two-tier native library isolation (InProcess vs SubprocessWorker) and capabilities"
+        },
+        {
+          "command": "graph",
+          "doc": "Analyze inter-service dependencies, shared wire schemas, and capability graph"
+        },
+        {
+          "command": "bench",
+          "doc": "Run automated performance benchmark suite measuring compiler, JIT, and arena latency"
+        }
+      ]
+    },
+    "sajimora-codegen": {
+      "crate_name": "sajimora-codegen",
+      "files": [
+        "src\\aot.rs",
+        "src\\arena.rs",
+        "src\\jit.rs",
+        "src\\lib.rs",
+        "src\\standalone.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\aot.rs",
+          "name": "StandaloneAotEmitter"
+        },
+        {
+          "file": "src\\arena.rs",
+          "name": "RequestArena"
+        },
+        {
+          "file": "src\\jit.rs",
+          "name": "RouteResponse"
+        },
+        {
+          "file": "src\\jit.rs",
+          "name": "CraneliftCompiler"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "SjmList"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "StandaloneCompiler"
+        }
+      ],
+      "public_enums": [],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\aot.rs",
+          "name": "emit_source",
+          "args": "table: &SymbolTable, app_name: &str",
+          "returns": "String"
+        },
+        {
+          "file": "src\\arena.rs",
+          "name": "new",
+          "args": "capacity: usize",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\arena.rs",
+          "name": "allocate",
+          "args": "&mut self, size: usize, align: usize",
+          "returns": "*mut u8"
+        },
+        {
+          "file": "src\\arena.rs",
+          "name": "reset",
+          "args": "&mut self",
+          "returns": "()"
+        },
+        {
+          "file": "src\\arena.rs",
+          "name": "used_bytes",
+          "args": "&self",
+          "returns": "usize"
+        },
+        {
+          "file": "src\\jit.rs",
+          "name": "new",
+          "args": "",
+          "returns": "Result<Self, String>"
+        },
+        {
+          "file": "src\\jit.rs",
+          "name": "compile_get_user_route",
+          "args": "&mut self, route_name: &str",
+          "returns": "Result<CompiledRouteFn, String>"
+        },
+        {
+          "file": "src\\jit.rs",
+          "name": "compile_create_user_route",
+          "args": "&mut self, route_name: &str",
+          "returns": "Result<CompiledRouteFn, String>"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "set_panic_abort",
+          "args": "abort: bool",
+          "returns": "()"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "is_panic_abort",
+          "args": "",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "has_panic_occurred",
+          "args": "",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "reset_panic_occurred",
+          "args": "",
+          "returns": "()"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "new",
+          "args": "",
+          "returns": "Result<Self, String>"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "compile_symbol_table",
+          "args": "&mut self, table: &SymbolTable",
+          "returns": "Result<(), String>"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "compile_function",
+          "args": "&mut self, name: &str, func: &FunctionDef",
+          "returns": "Result<FuncId, String>"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "compile_startup",
+          "args": "&mut self, startup: &StartDeclDef",
+          "returns": "Result<FuncId, String>"
+        },
+        {
+          "file": "src\\standalone.rs",
+          "name": "execute_startup",
+          "args": "&mut self",
+          "returns": "Result<i64, String>"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    },
+    "sajimora-contract": {
+      "crate_name": "sajimora-contract",
+      "files": [
+        "src\\admission.rs",
+        "src\\authority.rs",
+        "src\\canonical.rs",
+        "src\\envelope.rs",
+        "src\\graph.rs",
+        "src\\lib.rs",
+        "src\\verdict.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\authority.rs",
+          "name": "VerdictAuthority"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "FieldSnapshot"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "SchemaSnapshot"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "EndpointSnapshot"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "ServiceSnapshot"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "ManifestContent"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "ArtifactIntegrity"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "ContractArtifactEnvelope"
+        },
+        {
+          "file": "src\\graph.rs",
+          "name": "ServiceNode"
+        },
+        {
+          "file": "src\\graph.rs",
+          "name": "DependencyEdge"
+        },
+        {
+          "file": "src\\graph.rs",
+          "name": "ServiceGraph"
+        },
+        {
+          "file": "src\\graph.rs",
+          "name": "GraphEngine"
+        }
+      ],
+      "public_enums": [
+        {
+          "file": "src\\verdict.rs",
+          "name": "ContractViolation"
+        },
+        {
+          "file": "src\\verdict.rs",
+          "name": "Verdict"
+        }
+      ],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\admission.rs",
+          "name": "sign_envelope",
+          "args": "signing_key: &SigningKey, envelope: &mut ContractArtifactEnvelope",
+          "returns": "Result<String, String>"
+        },
+        {
+          "file": "src\\admission.rs",
+          "name": "verify_envelope_signature",
+          "args": "verifying_key: &VerifyingKey, envelope: &ContractArtifactEnvelope",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\authority.rs",
+          "name": "evaluate_evolution",
+          "args": "table: &SymbolTable, previous_envelope: Option<&ContractArtifactEnvelope>",
+          "returns": "Verdict"
+        },
+        {
+          "file": "src\\authority.rs",
+          "name": "create_envelope",
+          "args": "table: &SymbolTable,         repository_id: impl Into<String>,         service_id: impl Into<String>,         deployment_seq: u64,",
+          "returns": "ContractArtifactEnvelope"
+        },
+        {
+          "file": "src\\canonical.rs",
+          "name": "js_key_cmp",
+          "args": "a: &str, b: &str",
+          "returns": "std::cmp::Ordering"
+        },
+        {
+          "file": "src\\canonical.rs",
+          "name": "format_ecmascript_number",
+          "args": "n: &serde_json::Number",
+          "returns": "String"
+        },
+        {
+          "file": "src\\canonical.rs",
+          "name": "canonical_json",
+          "args": "value: &Value",
+          "returns": "String"
+        },
+        {
+          "file": "src\\canonical.rs",
+          "name": "compute_canonical_digest",
+          "args": "value: &Value",
+          "returns": "String"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "new",
+          "args": "repository_id: impl Into<String>,         service_id: impl Into<String>,         deployment_seq: u64,         manifest: ManifestContent,",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "seal",
+          "args": "&mut self",
+          "returns": "Result<(), serde_json::Error>"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "verify_integrity",
+          "args": "&self",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\envelope.rs",
+          "name": "to_canonical_json",
+          "args": "&self",
+          "returns": "String"
+        },
+        {
+          "file": "src\\graph.rs",
+          "name": "build_graph",
+          "args": "services: &[(String, &SymbolTable",
+          "returns": "()"
+        },
+        {
+          "file": "src\\graph.rs",
+          "name": "verify_mesh_evolution",
+          "args": "services: &[(String, &SymbolTable",
+          "returns": "()"
+        },
+        {
+          "file": "src\\verdict.rs",
+          "name": "is_pass",
+          "args": "&self",
+          "returns": "bool"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    },
+    "sajimora-ffi": {
+      "crate_name": "sajimora-ffi",
+      "files": [
+        "src\\c_header.rs",
+        "src\\isolation.rs",
+        "src\\lib.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\c_header.rs",
+          "name": "CHeaderGenerator"
+        },
+        {
+          "file": "src\\isolation.rs",
+          "name": "NativeLibraryManager"
+        }
+      ],
+      "public_enums": [
+        {
+          "file": "src\\isolation.rs",
+          "name": "NativeExecutionPlan"
+        }
+      ],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\c_header.rs",
+          "name": "generate_header",
+          "args": "table: &SymbolTable, guard_name: &str",
+          "returns": "String"
+        },
+        {
+          "file": "src\\isolation.rs",
+          "name": "plan_native_libraries",
+          "args": "table: &SymbolTable,         granted_capabilities: &HashSet<String>,",
+          "returns": "Result<Vec<NativeExecutionPlan>, String>"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    },
+    "sajimora-hir": {
+      "crate_name": "sajimora-hir",
+      "files": [
+        "src\\db.rs",
+        "src\\hir.rs",
+        "src\\lib.rs",
+        "src\\lower.rs"
+      ],
+      "salsa_items": [
+        {
+          "file": "src\\db.rs",
+          "item": "#[salsa::input]\npub struct SourceFile"
+        },
+        {
+          "file": "src\\db.rs",
+          "item": "#[salsa::tracked]\npub fn lower_hir_query"
+        },
+        {
+          "file": "src\\db.rs",
+          "item": "#[salsa::db]\npub trait HirDb"
+        }
+      ],
+      "public_structs": [
+        {
+          "file": "src\\db.rs",
+          "name": "SourceFile"
+        },
+        {
+          "file": "src\\db.rs",
+          "name": "Database"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "AliasDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "FieldDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "UpcastDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "DowncastDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "SchemaDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "RecordDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "ChoiceDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "ErrorVariantDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "ErrorDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "CapabilitySpecDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "NativeLibDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "RouteDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "ServiceDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "FunctionDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "BlockDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "StartDeclDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "SymbolTable"
+        }
+      ],
+      "public_enums": [
+        {
+          "file": "src\\hir.rs",
+          "name": "PrimitiveType"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "HirType"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "IsolationKind"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "StmtDef"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "BinaryOp"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "ExprDef"
+        }
+      ],
+      "public_traits": [
+        {
+          "file": "src\\db.rs",
+          "name": "HirDb"
+        }
+      ],
+      "public_functions": [
+        {
+          "file": "src\\db.rs",
+          "name": "lower_hir_query",
+          "args": "db: &dyn HirDb, file: SourceFile",
+          "returns": "SymbolTable"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "from_name",
+          "args": "name: &str",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\hir.rs",
+          "name": "is_copy",
+          "args": "&self, records: &HashMap<String, RecordDef>",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\lower.rs",
+          "name": "lower_source_file",
+          "args": "root: &SyntaxNode",
+          "returns": "SymbolTable"
+        },
+        {
+          "file": "src\\lower.rs",
+          "name": "normalize_permission",
+          "args": "p: &str",
+          "returns": "String"
+        },
+        {
+          "file": "src\\lower.rs",
+          "name": "strip_trailing_comment",
+          "args": "s: &str",
+          "returns": "String"
+        },
+        {
+          "file": "src\\lower.rs",
+          "name": "parse_expr_str",
+          "args": "s: &str",
+          "returns": "ExprDef"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    },
+    "sajimora-lsp": {
+      "crate_name": "sajimora-lsp",
+      "files": [
+        "src\\analysis.rs",
+        "src\\diagnostics.rs",
+        "src\\lib.rs",
+        "src\\protocol.rs",
+        "src\\server.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\analysis.rs",
+          "name": "AnalysisEngine"
+        },
+        {
+          "file": "src\\diagnostics.rs",
+          "name": "DiagnosticEngine"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "Position"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "Range"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "Diagnostic"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "MarkupContent"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "Hover"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "TextEdit"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "WorkspaceEdit"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "CodeAction"
+        },
+        {
+          "file": "src\\server.rs",
+          "name": "LspServer"
+        }
+      ],
+      "public_enums": [],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\analysis.rs",
+          "name": "compute_hover",
+          "args": "source: &str, uri: &str, pos: Position",
+          "returns": "Option<Hover>"
+        },
+        {
+          "file": "src\\analysis.rs",
+          "name": "compute_code_actions",
+          "args": "source: &str, uri: &str, range: Range",
+          "returns": "Vec<CodeAction>"
+        },
+        {
+          "file": "src\\diagnostics.rs",
+          "name": "compute_diagnostics",
+          "args": "source: &str, uri: &str",
+          "returns": "Vec<Diagnostic>"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "new",
+          "args": "start_line: u32, start_char: u32, end_line: u32, end_char: u32",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\protocol.rs",
+          "name": "entire_line",
+          "args": "line: u32, length: u32",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\server.rs",
+          "name": "new",
+          "args": "",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\server.rs",
+          "name": "run",
+          "args": "&mut self",
+          "returns": "io::Result<()>"
+        },
+        {
+          "file": "src\\server.rs",
+          "name": "handle_message",
+          "args": "&mut self, msg: &Value",
+          "returns": "Option<Value>"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    },
+    "sajimora-parser": {
+      "crate_name": "sajimora-parser",
+      "files": [
+        "src\\error.rs",
+        "src\\lib.rs",
+        "src\\parser.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\parser.rs",
+          "name": "Parser"
+        }
+      ],
+      "public_enums": [
+        {
+          "file": "src\\error.rs",
+          "name": "ParseError"
+        }
+      ],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\lib.rs",
+          "name": "parse",
+          "args": "source: &str",
+          "returns": "(SyntaxNode, Vec<ParseError>)"
+        },
+        {
+          "file": "src\\parser.rs",
+          "name": "is_ident_like",
+          "args": "kind: SyntaxKind",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\parser.rs",
+          "name": "new",
+          "args": "tokens: &'a [Token<'a>]",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\parser.rs",
+          "name": "parse",
+          "args": "mut self",
+          "returns": "(rowan::GreenNode, Vec<ParseError>)"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    },
+    "sajimora-runtime": {
+      "crate_name": "sajimora-runtime",
+      "files": [
+        "src\\http.rs",
+        "src\\lib.rs",
+        "src\\mailer.rs",
+        "src\\sandbox.rs",
+        "src\\store.rs",
+        "src\\task.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\http.rs",
+          "name": "HttpRequest"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "HttpResponse"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "UserServiceRuntime"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "HttpServer"
+        },
+        {
+          "file": "src\\mailer.rs",
+          "name": "SentEmail"
+        },
+        {
+          "file": "src\\mailer.rs",
+          "name": "MailerDriver"
+        },
+        {
+          "file": "src\\sandbox.rs",
+          "name": "SandboxedFs"
+        },
+        {
+          "file": "src\\store.rs",
+          "name": "DatabaseDriver"
+        },
+        {
+          "file": "src\\store.rs",
+          "name": "TableStore"
+        },
+        {
+          "file": "src\\task.rs",
+          "name": "ScopedTaskGroup"
+        }
+      ],
+      "public_enums": [
+        {
+          "file": "src\\sandbox.rs",
+          "name": "SandboxFsError"
+        }
+      ],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\http.rs",
+          "name": "ok_json",
+          "args": "body: Value, duration: u64",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "created_json",
+          "args": "body: Value, duration: u64",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "not_found",
+          "args": "message: &str, duration: u64",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "conflict",
+          "args": "message: &str, duration: u64",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "internal_server_error",
+          "args": "message: &str, duration: u64",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "to_http_bytes",
+          "args": "&self",
+          "returns": "Vec<u8>"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "new",
+          "args": "db: DatabaseDriver, mail: MailerDriver",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "with_cranelift_jit",
+          "args": "mut self",
+          "returns": "Result<Self, String>"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "dispatch",
+          "args": "&self, req: &HttpRequest, arena: &mut RequestArena",
+          "returns": "HttpResponse"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "new",
+          "args": "runtime: UserServiceRuntime",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "handle_client",
+          "args": "runtime: &UserServiceRuntime, mut stream: TcpStream",
+          "returns": "()"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "listen",
+          "args": "&self, port: u16",
+          "returns": "Result<u16, String>"
+        },
+        {
+          "file": "src\\http.rs",
+          "name": "stop",
+          "args": "&self",
+          "returns": "()"
+        },
+        {
+          "file": "src\\mailer.rs",
+          "name": "new",
+          "args": "",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\mailer.rs",
+          "name": "send",
+          "args": "&self, template: &str, recipient: &str",
+          "returns": "()"
+        },
+        {
+          "file": "src\\mailer.rs",
+          "name": "sent_count",
+          "args": "&self",
+          "returns": "usize"
+        },
+        {
+          "file": "src\\mailer.rs",
+          "name": "last_recipient",
+          "args": "&self",
+          "returns": "Option<String>"
+        },
+        {
+          "file": "src\\sandbox.rs",
+          "name": "root",
+          "args": "&self",
+          "returns": "&Path"
+        },
+        {
+          "file": "src\\store.rs",
+          "name": "new",
+          "args": "",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\store.rs",
+          "name": "has_record",
+          "args": "&self, table: &str, key: &str, value: &str",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\store.rs",
+          "name": "find_record",
+          "args": "&self, table: &str, key: &str, value: &str",
+          "returns": "Option<Value>"
+        },
+        {
+          "file": "src\\store.rs",
+          "name": "save_record",
+          "args": "&self, table: &str, mut record: Value",
+          "returns": "Result<Value, String>"
+        },
+        {
+          "file": "src\\store.rs",
+          "name": "count",
+          "args": "&self, table: &str",
+          "returns": "usize"
+        },
+        {
+          "file": "src\\task.rs",
+          "name": "new",
+          "args": "",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\task.rs",
+          "name": "join_all",
+          "args": "self",
+          "returns": "()"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    },
+    "sajimora-syntax": {
+      "crate_name": "sajimora-syntax",
+      "files": [
+        "src\\lexer.rs",
+        "src\\lib.rs",
+        "src\\raw_token.rs",
+        "src\\syntax_kind.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\lexer.rs",
+          "name": "Token"
+        },
+        {
+          "file": "src\\lexer.rs",
+          "name": "Lexer"
+        }
+      ],
+      "public_enums": [
+        {
+          "file": "src\\raw_token.rs",
+          "name": "RawToken"
+        },
+        {
+          "file": "src\\syntax_kind.rs",
+          "name": "SyntaxKind"
+        },
+        {
+          "file": "src\\syntax_kind.rs",
+          "name": "SajimoraLanguage"
+        }
+      ],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\lexer.rs",
+          "name": "new",
+          "args": "source: &'a str",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\lexer.rs",
+          "name": "tokens",
+          "args": "&self",
+          "returns": "&[Token<'a>]"
+        },
+        {
+          "file": "src\\lexer.rs",
+          "name": "tokenize",
+          "args": "source: &str",
+          "returns": "Vec<Token<'_>>"
+        },
+        {
+          "file": "src\\raw_token.rs",
+          "name": "to_syntax_kind",
+          "args": "self",
+          "returns": "SyntaxKind"
+        }
+      ],
+      "syntax_kinds": [
+        "Whitespace",
+        "Newline",
+        "Comment",
+        "Indent",
+        "Dedent",
+        "Error",
+        "IntentPrompt",
+        "KwDefine",
+        "KwChoices",
+        "KwFor",
+        "KwSchema",
+        "KwVersion",
+        "KwIs",
+        "KwDefault",
+        "KwPreviously",
+        "KwIn",
+        "KwUpcast",
+        "KwFrom",
+        "KwAs",
+        "KwSet",
+        "KwTo",
+        "KwDowncast",
+        "KwError",
+        "KwWith",
+        "KwStatus",
+        "KwNative",
+        "KwLibrary",
+        "KwSource",
+        "KwIsolation",
+        "KwRequires",
+        "KwCapabilities",
+        "KwInProcess",
+        "KwSubprocessWorker",
+        "KwService",
+        "KwUsing",
+        "KwReturns",
+        "KwOr",
+        "KwAnd",
+        "KwNot",
+        "KwBody",
+        "KwIf",
+        "KwOtherwise",
+        "KwFail",
+        "KwReturn",
+        "KwHas",
+        "KwRecord",
+        "KwWhere",
+        "KwSave",
+        "KwInto",
+        "KwFind",
+        "KwRun",
+        "KwConcurrently",
+        "KwSend",
+        "KwVia",
+        "KwRead",
+        "KwStart",
+        "KwApplication",
+        "KwSecret",
+        "KwEnv",
+        "KwConnect",
+        "KwDatabase",
+        "KwMailer",
+        "KwAt",
+        "KwPassword",
+        "KwServer",
+        "KwOn",
+        "KwPort",
+        "KwMount",
+        "KwDetach",
+        "KwSelf",
+        "KwTrue",
+        "KwFalse",
+        "KwNull",
+        "KwPublic",
+        "KwPermission",
+        "KwEach",
+        "KwOf",
+        "KwBreak",
+        "KwContinue",
+        "KwGet",
+        "KwPost",
+        "KwPut",
+        "KwPatch",
+        "KwDelete",
+        "Ident",
+        "StringLit",
+        "IntLit",
+        "FloatLit",
+        "Colon",
+        "Comma",
+        "Dot",
+        "LParen",
+        "RParen",
+        "LBracket",
+        "RBracket",
+        "LBrace",
+        "RBrace",
+        "Arrow",
+        "EqEq",
+        "BangEq",
+        "Lt",
+        "LtEq",
+        "Gt",
+        "GtEq",
+        "Plus",
+        "Minus",
+        "Star",
+        "Slash",
+        "Amp",
+        "SourceFile",
+        "ChoicesDecl",
+        "SchemaDecl",
+        "RecordDecl",
+        "FieldDecl",
+        "AliasClause",
+        "UpcastBlock",
+        "DowncastBlock",
+        "ErrorDecl",
+        "ErrorVariant",
+        "NativeLibDecl",
+        "NativeProperty",
+        "ServiceDecl",
+        "CapabilityList",
+        "CapabilitySpec",
+        "CapabilityArg",
+        "RouteDecl",
+        "ParamList",
+        "Param",
+        "FunctionDecl",
+        "StartDecl",
+        "MountClause",
+        "PermissionClause",
+        "RequiresClause",
+        "ReturnClause",
+        "Block",
+        "LetStmt",
+        "IfStmt",
+        "ForInStmt",
+        "ForRangeStmt",
+        "BreakStmt",
+        "ContinueStmt",
+        "FindStmt",
+        "SaveStmt",
+        "SendStmt",
+        "ConcurrentStmt",
+        "FailStmt",
+        "ReturnStmt",
+        "AssignStmt",
+        "ReadSecretStmt",
+        "ReadEnvStmt",
+        "ConnectDbStmt",
+        "ConnectMailerStmt",
+        "StartServerStmt",
+        "MountStmt",
+        "ExprStmt",
+        "IntentStmt",
+        "BinaryExpr",
+        "UnaryExpr",
+        "CallExpr",
+        "MemberExpr",
+        "IndexExpr",
+        "ListLitExpr",
+        "MapLitExpr",
+        "RecordQueryExpr",
+        "DetachExpr",
+        "SelfExpr",
+        "LiteralExpr",
+        "ParenExpr",
+        "PathExpr",
+        "IdentExpr",
+        "NamedType",
+        "GenericType",
+        "UnionType"
+      ],
+      "cli_commands": []
+    },
+    "sajimora-types": {
+      "crate_name": "sajimora-types",
+      "files": [
+        "src\\capability.rs",
+        "src\\checker.rs",
+        "src\\diagnostic.rs",
+        "src\\lib.rs",
+        "src\\memory.rs",
+        "src\\ownership.rs",
+        "src\\scope.rs"
+      ],
+      "salsa_items": [],
+      "public_structs": [
+        {
+          "file": "src\\capability.rs",
+          "name": "CapabilityChecker"
+        },
+        {
+          "file": "src\\checker.rs",
+          "name": "TypeChecker"
+        },
+        {
+          "file": "src\\memory.rs",
+          "name": "MemoryScopeTracker"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "BorrowRecord"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "OwnershipTracker"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "VariableBinding"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "Scope"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "ScopeManager"
+        }
+      ],
+      "public_enums": [
+        {
+          "file": "src\\diagnostic.rs",
+          "name": "TypeError"
+        },
+        {
+          "file": "src\\diagnostic.rs",
+          "name": "TypeWarning"
+        },
+        {
+          "file": "src\\memory.rs",
+          "name": "MemoryRegion"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "OwnershipState"
+        }
+      ],
+      "public_traits": [],
+      "public_functions": [
+        {
+          "file": "src\\capability.rs",
+          "name": "new",
+          "args": "table: &'a SymbolTable",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\capability.rs",
+          "name": "check_all",
+          "args": "mut self",
+          "returns": "Vec<TypeError>"
+        },
+        {
+          "file": "src\\capability.rs",
+          "name": "is_capability_satisfied",
+          "args": "required: &str, declared: &HashSet<String>",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\capability.rs",
+          "name": "verify_sandbox_path",
+          "args": "root: &Path, requested: &str",
+          "returns": "Result<PathBuf, TypeError>"
+        },
+        {
+          "file": "src\\capability.rs",
+          "name": "verify_sandbox_operation",
+          "args": "root: &Path,     requested: &str,     is_write: bool,     granted_caps: &HashSet<String>,",
+          "returns": "Result<PathBuf, TypeError>"
+        },
+        {
+          "file": "src\\checker.rs",
+          "name": "new",
+          "args": "table: &'a SymbolTable",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\checker.rs",
+          "name": "check_all",
+          "args": "mut self",
+          "returns": "Vec<TypeError>"
+        },
+        {
+          "file": "src\\checker.rs",
+          "name": "check_with_warnings",
+          "args": "mut self",
+          "returns": "(Vec<TypeError>, Vec<TypeWarning>)"
+        },
+        {
+          "file": "src\\checker.rs",
+          "name": "check_types",
+          "args": "table: &SymbolTable",
+          "returns": "Vec<TypeError>"
+        },
+        {
+          "file": "src\\memory.rs",
+          "name": "new",
+          "args": "",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\memory.rs",
+          "name": "bind",
+          "args": "&mut self, var_name: impl Into<String>, region: MemoryRegion",
+          "returns": "()"
+        },
+        {
+          "file": "src\\memory.rs",
+          "name": "get_region",
+          "args": "&self, var_name: &str",
+          "returns": "Option<MemoryRegion>"
+        },
+        {
+          "file": "src\\memory.rs",
+          "name": "verify_assignment",
+          "args": "&self,         var_name: &str,         target_region: MemoryRegion,         is_detached: bool,",
+          "returns": "Result<(), TypeError>"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "new",
+          "args": "records: &'a HashMap<String, RecordDef>",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "init_variable",
+          "args": "&mut self, name: &str",
+          "returns": "()"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "on_access",
+          "args": "&self, name: &str",
+          "returns": "Result<(), TypeError>"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "on_move",
+          "args": "&mut self, name: &str, ty: &HirType",
+          "returns": "Result<(), TypeError>"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "on_borrow",
+          "args": "&mut self,         name: &str,         is_mutable: bool,         is_binding_mut: bool,         scope_id: usize,",
+          "returns": "Result<(), TypeError>"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "on_mutate",
+          "args": "&mut self, name: &str, is_binding_mut: bool",
+          "returns": "Result<(), TypeError>"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "pop_scope",
+          "args": "&mut self, scope_id: usize",
+          "returns": "()"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "is_borrowed",
+          "args": "&self, name: &str",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "is_mutably_borrowed",
+          "args": "&self, name: &str",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\ownership.rs",
+          "name": "has_immutable_borrows",
+          "args": "&self, name: &str",
+          "returns": "bool"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "new",
+          "args": "",
+          "returns": "Self"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "push_scope",
+          "args": "&mut self",
+          "returns": "usize"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "pop_scope",
+          "args": "&mut self",
+          "returns": "usize"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "current_scope_id",
+          "args": "&self",
+          "returns": "usize"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "declare_variable",
+          "args": "&mut self,         name: &str,         ty: HirType,         is_mutable: bool,         is_local_stack: bool,",
+          "returns": "Result<Option<TypeWarning>, TypeError>"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "lookup",
+          "args": "&self, name: &str",
+          "returns": "Option<&VariableBinding>"
+        },
+        {
+          "file": "src\\scope.rs",
+          "name": "lookup_from_scope",
+          "args": "&self, name: &str, mut scope_id: usize",
+          "returns": "Option<&VariableBinding>"
+        }
+      ],
+      "syntax_kinds": [],
+      "cli_commands": []
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "SAJIMORA_M0_BASELINE_V1",
+  "generatedAt": "2026-10-31T09:26:24Z",
+  "commits": [
+    "4a6b2edf6597ae41ef5306399ff054e39110b8d6 2026-10-31 docs: document the new provider and consumer lanes",
+    "25517b046518381eb72982c16d2211a413a5d5fb 2026-10-31 feat(ts): broaden consumer and provider lanes from real-repo gaps",
+    "a03d9defc4b8464e00f128c0cdceda411e138ccf 2026-10-31 feat(java): harden provider lanes, wrappers and imperative clients",
+    "a0587b161b7773a6bf71e2447bacc71cddd6948b 2026-10-31 feat(query): add contracts.db query engine and what-if simulation",
+    "e8cbcfeb31494e8782e85937e3228d1354710f7b 2026-10-31 fix(discovery): skip the sibling scan at a drive root",
+    "1dde129cd94f0275b01d41aeb86ed62282039405 2026-10-30 docs: document new provider and consumer lanes"
+  ],
+  "corporaHeads": {
+    "jhipster": "6b000b5",
+    "eladmin": "55fbf70",
+    "eladmin-web": "6e20207",
+    "thingsboard": "0439df09f31"
+  },
+  "seals": {
+    "jhipster-backend": "97d05dca60641fbbed7192f86db59eb2ad830d8bad4249a37d1ceeed4c3259e7",
+    "jhipster-frontend": "14011b70eb74459b3df9c62e2113583228a97acb438e0f331ecce6db3a995831",
+    "eladmin-backend": "6cf97c05e976e01374adec8d9d4cff8af4260f151e453f370ad96db2d0ea506d",
+    "eladmin-frontend": "74646e51ea624a1411ea7be222b93253688c2c3362409b43464ccf371f985e4e",
+    "tb-backend": "fa617f15b4c9c225940fabf9f40016ff6a388c2ee9af0335c85a6c7542f26893",
+    "tb-frontend": "45863cef9123259e6fd15875284910ddd01226ac3c6231b8919f851d3fc6d5d0"
+  },
+  "determinism": {
+    "jhipster-backend": true,
+    "jhipster-frontend": true,
+    "eladmin-backend": true,
+    "eladmin-frontend": true,
+    "tb-backend": true,
+    "tb-frontend": true
+  },
+  "pairs": {
+    "jhipster": {
+      "findings": 56,
+      "linkedEndpoints": 36,
+      "unresolvedLinks": 100,
+      "newFindings": 0
+    },
+    "eladmin": {
+      "findings": 57,
+      "linkedEndpoints": 91,
+      "unresolvedLinks": 137,
+      "newFindings": 0
+    },
+    "tb": {
+      "findings": 8703,
+      "linkedEndpoints": 662,
+      "unresolvedLinks": 1766,
+      "newFindings": 0
+    }
+  },
+  "thingsboardBackend": {
+    "routes": 902,
+    "records": 1737,
+    "javaRoot": "application/src/main/java",
+    "note": "8,703 is the pair-findings count, not a route count"
+  },
+  "tests": {
+    "binaries": 85,
+    "testsPassed": 955,
+    "note": "85 test targets / 955 individual tests, exit 0"
+  },
+  "realRepos": "docs/m0-real-repos.json (condensed from scratch/real/summary.json)"
+}

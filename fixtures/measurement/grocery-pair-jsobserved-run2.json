@@ -1,0 +1,1497 @@
+{
+  "delta": {
+    "newFindings": [],
+    "existingFindings": [
+      {
+        "id": "cd43f504ca751d46",
+        "idV2": "53aaee66daba77dc30d1ba0014a9a8243b5aed78bf87823951b4e607dedb03bf",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.buyAgain",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "688e664d05fc543d",
+        "idV2": "059d434cdeb94842261a68ef0b5bc0f0c24e0920014465849d6f2dd3ace46e19",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.buyAgain[].lastOrderedAt",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "dcc8a6db7e8b92f1",
+        "idV2": "67ab972e3dda736e77811f91cf50fba240bcbf676258b0da98a1cd65ae6535c2",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.buyAgain[].orderCount",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "ea0b6457c2605d19",
+        "idV2": "95edb71ad046f5786be7ae1d7e1098d9e582f2bea90ed50a7bc47db274c742b5",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.buyAgain[].productVariantId",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "659bed6dd473e3d9",
+        "idV2": "8b200df5bd08ced3b326a15dff3d150f29b725aabb5f99bd4f5718893ad623f9",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.lowStock",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "ec70a96911ea3592",
+        "idV2": "85a5d277f6ac567058540bc70faedc23f82b6e041f9598dab8a8c76e3851c3d4",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.lowStock[].productVariantId",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "324bd5d5037ae3d2",
+        "idV2": "98a7d6d82499e10a01d897ea1945de5f498319597fb72d1837999f184f53f9f9",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.lowStock[].stock",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "c08bc0695ff723af",
+        "idV2": "c5f86983a9a23cd6b4ee348041e5ae567d983c00ef70cd5e51c20933fb776043",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.lowStock[].threshold",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "1f36f840e0c101b5",
+        "idV2": "3fb3f379b1c2ced6fe893d778acad1470e03af9316e9581fb03c0d5a7f40872d",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.monthlyStock",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "b34aa808c735211e",
+        "idV2": "372484a195cf1b40628cf775f12f3bc0fa3036bbcc86d4711ed7ab07444e5197",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.monthlyStock[].monthlyUsage",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "8c5ee89ccfa90a72",
+        "idV2": "3c7f825739e1a5161fb88f6e89b96a276e33028e0d3f76f0a36f9a40e2451bce",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/home-dashboard",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "line": 25
+        },
+        "wirePath": "$.monthlyStock[].productVariantId",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "expectation": "GET /api/home-dashboard",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/homeDashboardApi.ts",
+            "line": 22,
+            "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+            "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+            "line": 25
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+      },
+      {
+        "id": "b76f41111ff3c674",
+        "idV2": "fcf88cf0762cb58e161f174cef0c2d773ef47eb8f2620f149bed99db5ab724c7",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "POST",
+          "path": "/api/orders",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "line": 27
+        },
+        "wirePath": "$.status",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 21,
+          "expectation": "POST /api/orders",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/ordersApi.ts",
+            "line": 21,
+            "usage": "api.post(\"/orders\", undefined, { withCredentials: true })"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+            "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+            "line": 27
+          }
+        ],
+        "repairHint": "consumer does not accept null for POST /api/orders"
+      },
+      {
+        "id": "36cbfde76bcf30aa",
+        "idV2": "c5d2f64a70a4ae7e41e508960c0b43ec56d052813952c6a7a15670ea3aede1d5",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "POST",
+          "path": "/api/orders",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "line": 27
+        },
+        "wirePath": "$.totalAmount",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 21,
+          "expectation": "POST /api/orders",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/ordersApi.ts",
+            "line": 21,
+            "usage": "api.post(\"/orders\", undefined, { withCredentials: true })"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+            "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+            "line": 27
+          }
+        ],
+        "repairHint": "consumer does not accept null for POST /api/orders"
+      },
+      {
+        "id": "a8c5a6e7daf76557",
+        "idV2": "354097e0766a8a03dc1910691613433155466d70c5cde09c11d1518504fa98cb",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/orders/me",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "line": 45
+        },
+        "wirePath": "$[].createdAt",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 30,
+          "expectation": "GET /api/orders/me",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/ordersApi.ts",
+            "line": 30,
+            "usage": "api.get(\"/orders/me\", { withCredentials: true })"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+            "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+            "line": 45
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/orders/me"
+      },
+      {
+        "id": "99a57de87e125a17",
+        "idV2": "2a904413ba5791bfecf9443a41b1c6731e32cfe649b2555a44ab4aee02424f0b",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/orders/me",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "line": 45
+        },
+        "wirePath": "$[].status",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 30,
+          "expectation": "GET /api/orders/me",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/ordersApi.ts",
+            "line": 30,
+            "usage": "api.get(\"/orders/me\", { withCredentials: true })"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+            "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+            "line": 45
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/orders/me"
+      },
+      {
+        "id": "3d759df07e94bcb7",
+        "idV2": "a37d5f5520753ad7ed8ef745a0691dec796848c729c46d169f602dcc0bb70aad",
+        "classification": "FROZEN_LEGACY_DEBT",
+        "endpoint": {
+          "method": "GET",
+          "path": "/api/orders/me",
+          "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "line": 45
+        },
+        "wirePath": "$[].totalAmount",
+        "change": {
+          "before": "non-null",
+          "after": "nullable"
+        },
+        "typescriptClient": {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 30,
+          "expectation": "GET /api/orders/me",
+          "expectationKind": "INFERRED_TYPE"
+        },
+        "consumers": [
+          {
+            "file": "frontend/src/api/ordersApi.ts",
+            "line": 30,
+            "usage": "api.get(\"/orders/me\", { withCredentials: true })"
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "MANIFEST",
+            "file": "artifact:git-root:grocery-fe@HEAD",
+            "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+          },
+          {
+            "kind": "JAVA_SOURCE",
+            "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+            "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+            "line": 45
+          }
+        ],
+        "repairHint": "consumer does not accept null for GET /api/orders/me"
+      }
+    ],
+    "resolvedFindings": []
+  },
+  "schemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "assurance": "ADVISORY_ONLY",
+  "verdict": "LIKELY_VIOLATED",
+  "property": "JAVA_JSON_TS_RESPONSE_COMPATIBILITY",
+  "verdictScope": "Static Compatibility Supported",
+  "repository": {
+    "repositoryId": "git-root:native",
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "scope": {
+    "framework": "SPRING_MVC",
+    "codec": "JACKSON_DEFAULT_V1",
+    "client": "STATIC_FETCH_V1",
+    "complete": false
+  },
+  "completeness": {
+    "endpointResolved": false,
+    "javaWireResolved": false,
+    "tsContractResolved": false,
+    "requestResolved": false,
+    "responseResolved": false,
+    "consumerTraversalComplete": false,
+    "unresolvedEvidence": [
+      "Target artifact HEAD is incomplete.",
+      "Response return from untyped client call requires type annotation or reconciliation",
+      "frontend/src/services/adminapi.js: consumer traversal incomplete or unqualified",
+      "frontend/src/services/adminapi.js:24 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:24 request.$: wire contract is unresolved",
+      "DELETE /api/admin/categories/{id}: path parameter id requires unqualified consumer evidence",
+      "PUT /api/admin/categories/{id}: path parameter id requires unqualified consumer evidence",
+      "frontend/src/services/adminapi.js:29 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:29 request.$: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:12 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:110 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:91 $: wire contract is unresolved",
+      "GET /api/admin/orders/{id}: path parameter id requires unqualified consumer evidence",
+      "frontend/src/services/adminapi.js:96 $: wire contract is unresolved",
+      "PATCH /api/admin/orders/{orderId}/status: path parameter orderId requires unqualified consumer evidence",
+      "frontend/src/services/adminapi.js:101 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:101 request.$: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:45 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:55 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:55 request.$: wire contract is unresolved",
+      "DELETE /api/admin/products/variants/{variantId}: path parameter variantId requires unqualified consumer evidence",
+      "PUT /api/admin/products/variants/{variantId}: path parameter variantId requires unqualified consumer evidence",
+      "frontend/src/services/adminapi.js:74 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:74 request.$: wire contract is unresolved",
+      "DELETE /api/admin/products/{productId}: path parameter productId requires unqualified consumer evidence",
+      "GET /api/admin/products/{productId}: path parameter productId requires unqualified consumer evidence",
+      "frontend/src/services/adminapi.js:50 $: wire contract is unresolved",
+      "PUT /api/admin/products/{productId}: path parameter productId requires unqualified consumer evidence",
+      "frontend/src/services/adminapi.js:60 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:60 request.$: wire contract is unresolved",
+      "POST /api/admin/products/{productId}/variants: path parameter productId requires unqualified consumer evidence",
+      "frontend/src/services/adminapi.js:69 $: wire contract is unresolved",
+      "frontend/src/services/adminapi.js:69 request.$: wire contract is unresolved",
+      "Route begins with `API_BASE_URL`, which is not resolvable from source and is treated as an authority/base-URL prefix; matching uses the remaining path",
+      "frontend/src/context/AuthContext.jsx: consumer traversal incomplete or unqualified",
+      "frontend/src/context/AuthContext.jsx:30 $: wire contract is unresolved",
+      "frontend/src/context/AuthContext.jsx:30 request.$: wire contract is unresolved",
+      "frontend/src/context/AuthContext.jsx:42 $: wire contract is unresolved",
+      "frontend/src/pages/Register.jsx: consumer traversal incomplete or unqualified",
+      "frontend/src/pages/Register.jsx:20 $: wire contract is unresolved",
+      "frontend/src/pages/Register.jsx:20 request.$: wire contract is unresolved",
+      "frontend/src/context/CartContext.jsx: consumer traversal incomplete or unqualified",
+      "GET /api/cart/{userId}: path parameter userId requires unqualified consumer evidence",
+      "frontend/src/context/CartContext.jsx:152 $: wire contract is unresolved",
+      "POST /api/cart/{userId}/add: path parameter userId requires unqualified consumer evidence",
+      "POST /api/cart/{userId}/add: query parameter variantId requires unqualified consumer evidence",
+      "frontend/src/context/CartContext.jsx:240 $: wire contract is unresolved",
+      "DELETE /api/cart/{userId}/clear: path parameter userId requires unqualified consumer evidence",
+      "PUT /api/cart/{userId}/update: path parameter userId requires unqualified consumer evidence",
+      "PUT /api/cart/{userId}/update: query parameter variantId requires unqualified consumer evidence",
+      "PUT /api/cart/{userId}/update: query parameter delta requires unqualified consumer evidence",
+      "frontend/src/context/CartContext.jsx:57 $: wire contract is unresolved",
+      "frontend/src/api/ordersApi.ts:21 $.orderId: wire contract is unresolved",
+      "frontend/src/api/ordersApi.ts:30 $[].orderId: wire contract is unresolved",
+      "frontend/src/pages/Products.jsx: consumer traversal incomplete or unqualified",
+      "frontend/src/pages/Products.jsx:27 $: wire contract is unresolved",
+      "frontend/src/pages/ProductDetailPage.jsx: consumer traversal incomplete or unqualified",
+      "GET /api/products/{id}: path parameter id requires unqualified consumer evidence",
+      "frontend/src/pages/ProductDetailPage.jsx:171 $: wire contract is unresolved",
+      "frontend/src/context/AuthContext.jsx:13 $: wire contract is unresolved",
+      "frontend/src/services/groceryApi.js:18: client expectation DELETE /products/:param has no linked candidate backend endpoint (consumer route contains an unresolved interpolation placeholder). Deletion is not established.",
+      "frontend/src/utils/locationTime.js:126: client expectation GET /api/TimeZone/coordinate has no linked candidate backend endpoint (no candidate route match). Deletion is not established.",
+      "frontend/src/services/adminapi.js:19: client expectation GET /categories has no linked candidate backend endpoint (no candidate route match). Deletion is not established.",
+      "frontend/src/utils/locationTime.js:101: client expectation GET /data/reverse-geocode-client has no linked candidate backend endpoint (no candidate route match). Deletion is not established.",
+      "frontend/src/services/groceryApi.js:14: client expectation POST /products has no linked candidate backend endpoint (no candidate route match). Deletion is not established.",
+      "frontend/src/services/groceryApi.js:22: client expectation PUT /products/:param has no linked candidate backend endpoint (consumer route contains an unresolved interpolation placeholder). Deletion is not established."
+    ]
+  },
+  "findings": [
+    {
+      "id": "cd43f504ca751d46",
+      "idV2": "53aaee66daba77dc30d1ba0014a9a8243b5aed78bf87823951b4e607dedb03bf",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.buyAgain",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "688e664d05fc543d",
+      "idV2": "059d434cdeb94842261a68ef0b5bc0f0c24e0920014465849d6f2dd3ace46e19",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.buyAgain[].lastOrderedAt",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "dcc8a6db7e8b92f1",
+      "idV2": "67ab972e3dda736e77811f91cf50fba240bcbf676258b0da98a1cd65ae6535c2",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.buyAgain[].orderCount",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "ea0b6457c2605d19",
+      "idV2": "95edb71ad046f5786be7ae1d7e1098d9e582f2bea90ed50a7bc47db274c742b5",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.buyAgain[].productVariantId",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "659bed6dd473e3d9",
+      "idV2": "8b200df5bd08ced3b326a15dff3d150f29b725aabb5f99bd4f5718893ad623f9",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.lowStock",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "ec70a96911ea3592",
+      "idV2": "85a5d277f6ac567058540bc70faedc23f82b6e041f9598dab8a8c76e3851c3d4",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.lowStock[].productVariantId",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "324bd5d5037ae3d2",
+      "idV2": "98a7d6d82499e10a01d897ea1945de5f498319597fb72d1837999f184f53f9f9",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.lowStock[].stock",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "c08bc0695ff723af",
+      "idV2": "c5f86983a9a23cd6b4ee348041e5ae567d983c00ef70cd5e51c20933fb776043",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.lowStock[].threshold",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "1f36f840e0c101b5",
+      "idV2": "3fb3f379b1c2ced6fe893d778acad1470e03af9316e9581fb03c0d5a7f40872d",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.monthlyStock",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "b34aa808c735211e",
+      "idV2": "372484a195cf1b40628cf775f12f3bc0fa3036bbcc86d4711ed7ab07444e5197",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.monthlyStock[].monthlyUsage",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "8c5ee89ccfa90a72",
+      "idV2": "3c7f825739e1a5161fb88f6e89b96a276e33028e0d3f76f0a36f9a40e2451bce",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/home-dashboard",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+        "line": 25
+      },
+      "wirePath": "$.monthlyStock[].productVariantId",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/homeDashboardApi.ts",
+        "line": 22,
+        "expectation": "GET /api/home-dashboard",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/homeDashboardApi.ts",
+          "line": 22,
+          "usage": "await api.get<HomeDashboard>(\"/home-dashboard\")"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/HomeDashboardController.java",
+          "sha256": "a4d9a9d47520d3850f0d674dd9d079c75a587fd8e92d61c658d8a5658f8de40c",
+          "line": 25
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/home-dashboard"
+    },
+    {
+      "id": "b76f41111ff3c674",
+      "idV2": "fcf88cf0762cb58e161f174cef0c2d773ef47eb8f2620f149bed99db5ab724c7",
+      "endpoint": {
+        "method": "POST",
+        "path": "/api/orders",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+        "line": 27
+      },
+      "wirePath": "$.status",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/ordersApi.ts",
+        "line": 21,
+        "expectation": "POST /api/orders",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 21,
+          "usage": "api.post(\"/orders\", undefined, { withCredentials: true })"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+          "line": 27
+        }
+      ],
+      "repairHint": "consumer does not accept null for POST /api/orders"
+    },
+    {
+      "id": "36cbfde76bcf30aa",
+      "idV2": "c5d2f64a70a4ae7e41e508960c0b43ec56d052813952c6a7a15670ea3aede1d5",
+      "endpoint": {
+        "method": "POST",
+        "path": "/api/orders",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+        "line": 27
+      },
+      "wirePath": "$.totalAmount",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/ordersApi.ts",
+        "line": 21,
+        "expectation": "POST /api/orders",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 21,
+          "usage": "api.post(\"/orders\", undefined, { withCredentials: true })"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+          "line": 27
+        }
+      ],
+      "repairHint": "consumer does not accept null for POST /api/orders"
+    },
+    {
+      "id": "a8c5a6e7daf76557",
+      "idV2": "354097e0766a8a03dc1910691613433155466d70c5cde09c11d1518504fa98cb",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/orders/me",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+        "line": 45
+      },
+      "wirePath": "$[].createdAt",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/ordersApi.ts",
+        "line": 30,
+        "expectation": "GET /api/orders/me",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 30,
+          "usage": "api.get(\"/orders/me\", { withCredentials: true })"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+          "line": 45
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/orders/me"
+    },
+    {
+      "id": "99a57de87e125a17",
+      "idV2": "2a904413ba5791bfecf9443a41b1c6731e32cfe649b2555a44ab4aee02424f0b",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/orders/me",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+        "line": 45
+      },
+      "wirePath": "$[].status",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/ordersApi.ts",
+        "line": 30,
+        "expectation": "GET /api/orders/me",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 30,
+          "usage": "api.get(\"/orders/me\", { withCredentials: true })"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+          "line": 45
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/orders/me"
+    },
+    {
+      "id": "3d759df07e94bcb7",
+      "idV2": "a37d5f5520753ad7ed8ef745a0691dec796848c729c46d169f602dcc0bb70aad",
+      "endpoint": {
+        "method": "GET",
+        "path": "/api/orders/me",
+        "javaFile": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+        "line": 45
+      },
+      "wirePath": "$[].totalAmount",
+      "change": {
+        "before": "non-null",
+        "after": "nullable"
+      },
+      "typescriptClient": {
+        "file": "frontend/src/api/ordersApi.ts",
+        "line": 30,
+        "expectation": "GET /api/orders/me",
+        "expectationKind": "INFERRED_TYPE"
+      },
+      "consumers": [
+        {
+          "file": "frontend/src/api/ordersApi.ts",
+          "line": 30,
+          "usage": "api.get(\"/orders/me\", { withCredentials: true })"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "MANIFEST",
+          "file": "artifact:git-root:grocery-fe@HEAD",
+          "sha256": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+        },
+        {
+          "kind": "JAVA_SOURCE",
+          "file": "springboot-groceries/src/main/java/com/example/groceries/controller/OrderController.java",
+          "sha256": "eeea40f60f2139f3fb6bafe72b352f8222ad5431028efef1688f4e9a849c0569",
+          "line": 45
+        }
+      ],
+      "repairHint": "consumer does not accept null for GET /api/orders/me"
+    }
+  ],
+  "blockers": [
+    {
+      "code": "UNRESOLVED_TS_CLIENT",
+      "message": "1 HTTP client call(s) (GET at line 12) do not expose a statically resolvable endpoint; their routes are absent from this artifact",
+      "file": "frontend/src/utils/fetchHelper.js"
+    }
+  ],
+  "counts": {
+    "changedEndpoints": 0,
+    "linkedEndpoints": 29,
+    "affectedConsumers": 16,
+    "unresolvedLinks": 65
+  },
+  "artifacts": {
+    "base": {
+      "repositoryId": "git-root:native",
+      "serviceId": "grocery-backend",
+      "snapshot": "HEAD",
+      "digest": "f028ebc8f907cc6eddce67156c29aa04623cfce58080de997049430d3419c2a0"
+    },
+    "candidate": {
+      "repositoryId": "git-root:native",
+      "serviceId": "grocery-backend",
+      "snapshot": "HEAD",
+      "digest": "f028ebc8f907cc6eddce67156c29aa04623cfce58080de997049430d3419c2a0"
+    },
+    "targets": [
+      {
+        "repositoryId": "git-root:grocery-fe",
+        "serviceId": "grocery-fe",
+        "snapshot": "HEAD",
+        "digest": "217cbdb6bb5141f3291ab9ba1037db3f373789b994b645ab776167e2febb713f"
+      }
+    ]
+  }
+}

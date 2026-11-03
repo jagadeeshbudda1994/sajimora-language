@@ -1,0 +1,27 @@
+[package]
+name = "sajimora-lang-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "sjm"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+rowan.workspace = true
+salsa.workspace = true
+sajimora-syntax.workspace = true
+sajimora-parser.workspace = true
+sajimora-hir.workspace = true
+sajimora-types.workspace = true
+sajimora-contract.workspace = true
+sajimora-codegen.workspace = true
+sajimora-ai.workspace = true
+sajimora-runtime.workspace = true
+sajimora-lsp.workspace = true
+sajimora-ffi.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+miette.workspace = true
