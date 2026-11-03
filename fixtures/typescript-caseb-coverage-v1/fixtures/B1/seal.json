@@ -1,0 +1,21 @@
+{
+  "rowId": "B1",
+  "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+  "fixtureKind": "BARREL",
+  "parentSha": "f01250e291ca39cbf2d7d80d7f9ddcad082e9aa4",
+  "candidateSha": "1ae7576b00907ae1ee07e21b4432258f8c8e3ead",
+  "targetFile": "lib/provider.ts",
+  "targetSymbol": "calc",
+  "consumerFile": "consumer.ts",
+  "expected": "PRESERVED",
+  "parentSourceSha256": "a226ffecf9164c232e7f3aa66096559b03868d110a1a2e91c8948542e74bb4b4",
+  "candidateOverlaySha256": "d26a3387cdacaece7d071f41ade5aeac183014e2f0756661e191e92baa6b1915",
+  "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+  "typescriptVersion": "5.9.3",
+  "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+  "resourceBudget": {
+    "profile": "INITIAL_RESOURCE_PROFILE",
+    "campaignTimeoutMs": 120000
+  },
+  "sealedBeforeInvocation": true
+}

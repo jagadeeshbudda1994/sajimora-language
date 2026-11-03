@@ -1,0 +1,29 @@
+{
+  "seal": {
+    "rowId": "AG14",
+    "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+    "fixtureKind": "FAIL_CLOSED",
+    "parentSha": "f71f5888209a625e6b0970f42ef82ab4ae05db11",
+    "candidateSha": "8193160e4573e590619cd8208091eea5d32353e6",
+    "targetFile": "provider.ts",
+    "targetSymbol": "calc",
+    "consumerFile": "consumer.ts",
+    "expected": "UNKNOWN",
+    "parentSourceSha256": "0d179fe37a98c2806a0add07513cd44832ffab53b0279f8171fc855b1f60474b",
+    "candidateOverlaySha256": "6102fd9d14dee0d293b81520e055708bfc83480cbd0ee56f6f6bcca0853152cd",
+    "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+    "typescriptVersion": "5.9.3",
+    "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+    "resourceBudget": {
+      "profile": "INITIAL_RESOURCE_PROFILE",
+      "campaignTimeoutMs": 120000
+    },
+    "sealedBeforeInvocation": true
+  },
+  "oracle": {
+    "status": "ORACLE_RESOLVED",
+    "verdict": "UNKNOWN",
+    "method": "predeclared unsupported fail-closed condition; not derived from Sajimora"
+  },
+  "preExecutionSha256": "6268661dc44ccef83b5ec5cb16df8074422098606900afaf43959fc4ff4d9627"
+}

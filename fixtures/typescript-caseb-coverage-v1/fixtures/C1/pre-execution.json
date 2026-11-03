@@ -1,0 +1,31 @@
+{
+  "seal": {
+    "rowId": "C1",
+    "generatorVersion": "TS_CASEB_COVERAGE_CAMPAIGN_V1",
+    "fixtureKind": "ALIAS",
+    "parentSha": "05dcc3a9c8dd8545c7f02e483c33865a3d63b062",
+    "candidateSha": "b1bde6e1f64f13424a271d63f2608076607a77b6",
+    "targetFile": "lib/provider.ts",
+    "targetSymbol": "calc",
+    "consumerFile": "consumer.ts",
+    "expected": "PRESERVED",
+    "parentSourceSha256": "9c3fce377813d5fdb10c04e691049fb414b4c6fdb2786f56175397439daa0fd8",
+    "candidateOverlaySha256": "d26a3387cdacaece7d071f41ade5aeac183014e2f0756661e191e92baa6b1915",
+    "effectiveTsconfigSha256": "7f32e942ec22ca41012aeda1b1b0d1d719aca4df9db5702ff763b16042c51c5c",
+    "typescriptVersion": "5.9.3",
+    "dependencyLockSha256": "8f9177e5f2f470a8abb796f594ad8e99d12ff08f645dda7812f90059c80f6667",
+    "resourceBudget": {
+      "profile": "INITIAL_RESOURCE_PROFILE",
+      "campaignTimeoutMs": 120000
+    },
+    "sealedBeforeInvocation": true
+  },
+  "oracle": {
+    "status": "ORACLE_RESOLVED",
+    "verdict": "PRESERVED",
+    "method": "pinned TypeScript compiler diagnostic on sealed candidate tree",
+    "compilerExit": 0,
+    "diagnosticsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "preExecutionSha256": "5891dec05ce4505001580da0c0bd38c732b824458ac886bea19f84c11562f5c1"
+}
