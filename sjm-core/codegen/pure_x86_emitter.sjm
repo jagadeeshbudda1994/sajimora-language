@@ -73,8 +73,9 @@ define choices for MachineOpcode:
     MAddRsp,    # 22: add rsp, imm
     MCqo,       # 23: cqo
     MIdiv,      # 24: idiv reg
-    MMovRspRbp, # 25: mov rsp, rbp
-    MMovRbpRsp  # 26: mov rbp, rsp
+    MMovMRSP,   # 25: reserved (stack-arg stores use [rbp-off])
+    MMovRMSP,   # 26: reserved (stack-arg loads use [rbp+off])
+    MMovRbpRsp  # 27: mov rbp, rsp
 
 define record MachineInst:
     inst_id as Int
@@ -464,6 +465,12 @@ to encode_call with rel32 as Int -> returns EncodedInst:
 to encode_ret -> returns EncodedInst:
     return make_inst1(195)
 
+# 16b. Return with source move: mov rax, src; ret (4 bytes)
+to encode_mov_rr_ret with src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, 0)
+    let modrm be encode_modrm(3, src_hw, 0)
+    return make_inst4(rex, 137, modrm, 195)
+
 # 17. push reg: 0x50+rd (or 0x41 0x50+rd for R8-R15)
 to encode_push with reg_hw as Int -> returns EncodedInst:
     if reg_hw >= 8:
@@ -574,23 +581,26 @@ to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
 
     # MJmp (14): jmp label/rel
     if inst.opcode == 14:
-        return encode_jmp(inst.imm_val)
+        return encode_jmp(inst.target_label)
 
     # MJe (15): je label/rel
     if inst.opcode == 15:
-        return encode_je(inst.imm_val)
+        return encode_je(inst.target_label)
 
     # MJne (16): jne label/rel
     if inst.opcode == 16:
-        return encode_jne(inst.imm_val)
+        return encode_jne(inst.target_label)
 
     # MCall (17): call func_id/rel
     if inst.opcode == 17:
-        return encode_call(inst.imm_val)
+        return encode_call(inst.target_label)
 
-    # MRet (18): ret
+    # MRet (18): mov rax, src_reg (unless already RAX); ret
     if inst.opcode == 18:
-        return encode_ret()
+        if inst.src_reg == 0:
+            return encode_ret()
+        otherwise:
+            return encode_mov_rr_ret(hw_src)
 
     # MPush (19): push reg
     if inst.opcode == 19:
@@ -616,12 +626,8 @@ to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
     if inst.opcode == 24:
         return encode_idiv(hw_src)
 
-    # MMovRspRbp (25): mov rsp, rbp
-    if inst.opcode == 25:
-        return encode_mov_rsp_rbp()
-
-    # MMovRbpRsp (26): mov rbp, rsp
-    if inst.opcode == 26:
+    # MMovRbpRsp (27): mov rbp, rsp
+    if inst.opcode == 27:
         return encode_mov_rbp_rsp()
 
     return encode_ret()
@@ -679,11 +685,47 @@ to append_inst with buf as CodeBuffer, inst as EncodedInst -> returns CodeBuffer
 # Verification Entry Point (Target Exit Code: 213)
 # -------------------------------------------------------------------------
 
+to encoder_field_tests -> returns Int:
+    # Jmp must use target_label, not imm_val.
+    let j be make_machine_inst(1, 14, 0, 0, 0, 0, 123, 1, 1)
+    let ej be encode_machine_inst(j)
+    if ej.len != 5:
+        return 1
+    if ej.b1 != 123:
+        return 2
+    # Call must use target_label as well.
+    let c be make_machine_inst(2, 17, 0, 0, 0, 0, 77, 1, 1)
+    let ec be encode_machine_inst(c)
+    if ec.len != 5:
+        return 3
+    if ec.b1 != 77:
+        return 4
+    # Ret with a source register must encode mov rax, src; ret.
+    let r be make_machine_inst(3, 18, 0, 7, 0, 0, 0, 1, 1)
+    let er be encode_machine_inst(r)
+    if er.len != 4:
+        return 5
+    if er.b3 != 195:
+        return 6
+    if er.b1 != 137:
+        return 7
+    # Ret from RAX stays a single byte.
+    let r0 be make_machine_inst(4, 18, 0, 0, 0, 0, 0, 1, 1)
+    let er0 be encode_machine_inst(r0)
+    if er0.len != 1:
+        return 8
+    if er0.b0 != 195:
+        return 9
+    return 0
+
 to start application -> returns Int:
     # ---------------------------------------------------------------------
     # Test 1: Stack & Control Flow Core Encodings
     # ---------------------------------------------------------------------
     # ret -> 0xC3
+    let field_rc be encoder_field_tests()
+    if field_rc != 0:
+        return 300 + field_rc
     let enc_ret be encode_ret()
 
     # push rbp -> 0x55
@@ -778,7 +820,7 @@ to start application -> returns Int:
     # ---------------------------------------------------------------------
     # Lower prologue: push rbp; mov rbp, rsp; sub rsp, 48
     let m_push be make_machine_inst(1, 19, 0, 15, 0, 0, 0, 1, 1) # MPush RegRbp (15 -> hw 5)
-    let m_copy be make_machine_inst(2, 26, 0, 0, 0, 0, 0, 1, 1)  # MMovRbpRsp
+    let m_copy be make_machine_inst(2, 27, 0, 0, 0, 0, 0, 1, 1)  # MMovRbpRsp
     let m_frame be make_machine_inst(3, 21, 14, 0, 48, 0, 0, 1, 1) # MSubRsp 48
 
     let d_push be encode_machine_inst(m_push)

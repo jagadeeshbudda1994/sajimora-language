@@ -1197,6 +1197,10 @@ to code_set_aux with c as Code, idx as Int, val as Int -> returns Code:
     let na be vset(c.auxes, idx, val)
     return Code { code_count: n, code_valid: ok, ops: o, dsts: d, srcs: s, auxes: na }
 
+to code_word with c as Code, idx as Int -> returns Int:
+    let v be c.ops
+    return v.xs[idx]
+
 to code_op with c as Code, idx as Int -> returns Int:
     let v be c.ops
     let w be v.xs[idx]
@@ -1238,6 +1242,14 @@ to spill_off with a as Alloc, v as Int -> returns Int:
     let cc be a.callee_count
     let sl be alloc_slot(a, v)
     return cc * 8 + sl * 8
+
+to call_stack_off with a as Alloc, k as Int -> returns Int:
+    let cb be a.callee_count * 8
+    let fr be a.frame_size
+    let base be cb + fr
+    let base2 be base - 32
+    let back be (k - 4) * 8
+    return base2 - back
 
 to emit_epilogue with a as Alloc, c as Code -> returns Code:
     let mutable cc be c
@@ -1447,14 +1459,14 @@ to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
                     if p != ab:
                         set cc to emit(cc, 0, ab, p, 0)
             otherwise:
-                let soff be 32 + (k - 4) * 8
+                let rbp_off be call_stack_off(a, k)
                 if alloc_spill(a, av) == 1:
                     let off be spill_off(a, av)
                     set cc to emit(cc, 2, 6, 0, off)
-                    set cc to emit(cc, 25, 0, 6, soff)
+                    set cc to emit(cc, 3, 0, 6, rbp_off)
                 otherwise:
                     let p be alloc_phys(a, av)
-                    set cc to emit(cc, 25, 0, p, soff)
+                    set cc to emit(cc, 3, 0, p, rbp_off)
         set cc to emit(cc, 17, 0, argc, callee)
         if d != 99:
             if alloc_spill(a, d) == 1:
@@ -1750,8 +1762,7 @@ to machine_step with m as Machine -> returns Machine:
     let f0 be m.fn0
     let f1 be m.fn1
 
-    let wv be code.ops
-    let w0 be wv.xs[pc0]
+    let w0 be code_word(code, pc0)
     let opx be w0 / 4096
     let rem1 be w0 - opx * 4096
     let dest be rem1 / 256
@@ -2294,7 +2305,7 @@ to start application -> returns Int:
     let r_call be run_program(c_c0, c_c1, 0, args6(), 6)
     if r_call == 21:
         set mask to mask + 2048
-    if count_op(c_c0, 25) >= 2:
+    if count_op(c_c0, 3) >= 2:
         set mask to mask + 4096
     if callee_loads_stack(c_c1) == 1:
         set mask to mask + 8192
