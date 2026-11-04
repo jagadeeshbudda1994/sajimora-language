@@ -1,14 +1,14 @@
 {
   "module": "sjm-core/codegen/bootstrap.sjm",
-  "rust_reference": "crates/compiler/sajimora-bootstrap/src/lib.rs",
-  "l1_status": "PASS",
-  "l2_status": "PASS",
-  "l3_status": "PASS",
+  "rust_reference": null,
+  "l1_status": "UNKNOWN",
+  "l2_status": "UNKNOWN",
+  "l3_status": "UNKNOWN",
   "l4_status": "N/A",
   "l4_blocker": null,
   "l5_status": "UNKNOWN",
   "l5_contract": "pipeline",
   "verdict": "UNKNOWN",
-  "last_verified": "2026-11-04T07:42:19Z"
+  "last_verified": "2026-11-04T07:42:19Z",
+  "blocker": "L3 behavioral parity and bootstrap success are not evidenced; see verification/REMEDIATION-2026-11-04.md"
 }
-

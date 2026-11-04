@@ -1,6 +1,14 @@
 # =========================================================================
 # Sajimora Compiler Core (sjm-core) - Codegen: Bootstrap Pipeline
-# Phase 8: Codegen & Self-Hosting Pipeline Mirror
+# Phase 8: Bootstrap state machine (REMEDIATED 2026-11-04)
+#
+# IMPORTANT: No genuine Stage 1/2/3 compiler exists in this repository.
+# The previous version of this module returned a synthetic success (805)
+# based on fixed integers. That was removed after the independent audit.
+#
+# advance_bootstrap now requires transcript_verified == 1 in addition to
+# digests. Without an independently recorded Stage 0 -> Stage 1 -> Stage 2
+# -> Stage 3 compilation transcript, every certificate is BLOCKED (422).
 # =========================================================================
 
 define choices for BootstrapStageKind:
@@ -23,37 +31,42 @@ define record SelfHostingCertificate:
     is_rust_independent as Int
     status_code as Int
 
-to advance_bootstrap with stage as Int, d1 as Int, d2 as Int, rustc_calls as Int -> returns SelfHostingCertificate:
-    # 1. Rust independence: Self-hosted stages (Stage 2 & 3) must have ZERO rustc invocations
+to blocked_certificate with code as Int -> returns SelfHostingCertificate:
+    return SelfHostingCertificate { is_certified: 0, is_reproducible: 0, is_rust_independent: 0, status_code: code }
+
+to advance_bootstrap with stage as Int, d1 as Int, d2 as Int, rustc_calls as Int, transcript_verified as Int -> returns SelfHostingCertificate:
+    # A hash comparison alone is never sufficient bootstrap evidence.
+    if transcript_verified == 0:
+        return blocked_certificate(422)
+
+    # Self-hosted stages must have zero rustc invocations.
     if stage >= 2:
         if rustc_calls > 0:
-            let reject_dep be SelfHostingCertificate { is_certified: 0, is_reproducible: 0, is_rust_independent: 0, status_code: 403 }
-            return reject_dep
+            return blocked_certificate(403)
 
-    # 2. Reproducibility check: Stage 2 and Stage 3 must produce bitwise identical output
+    # Reproducibility requires two independently produced, non-zero outputs.
     if d1 == d2:
         if d1 > 0:
             let cert be SelfHostingCertificate { is_certified: 1, is_reproducible: 1, is_rust_independent: 1, status_code: 200 }
             return cert
 
-    let reject be SelfHostingCertificate { is_certified: 0, is_reproducible: 0, is_rust_independent: 0, status_code: 422 }
-    return reject
+    return blocked_certificate(422)
 
 to start application -> returns Int:
-    # Stage 0 -> Stage 1 -> Stage 2 -> Stage 3
-    let pipeline be BootstrapPipeline { active_stage: 3, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 3003, rustc_invoked: 0 }
-    let cert be advance_bootstrap(pipeline.active_stage, pipeline.stage2_digest, pipeline.stage3_digest, pipeline.rustc_invoked)
+    # Synthetic digests without a real compilation transcript must be rejected.
+    let synthetic be BootstrapPipeline { active_stage: 3, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 3003, rustc_invoked: 0 }
+    let synthetic_cert be advance_bootstrap(synthetic.active_stage, synthetic.stage2_digest, synthetic.stage3_digest, synthetic.rustc_invoked, 0)
 
-    let dirty_pipeline be BootstrapPipeline { active_stage: 2, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 3003, rustc_invoked: 1 }
-    let dirty_cert be advance_bootstrap(dirty_pipeline.active_stage, dirty_pipeline.stage2_digest, dirty_pipeline.stage3_digest, dirty_pipeline.rustc_invoked)
+    let rustc_dep be BootstrapPipeline { active_stage: 2, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 3003, rustc_invoked: 1 }
+    let rustc_cert be advance_bootstrap(rustc_dep.active_stage, rustc_dep.stage2_digest, rustc_dep.stage3_digest, rustc_dep.rustc_invoked, 1)
 
-    let bad_pipeline be BootstrapPipeline { active_stage: 3, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 9999, rustc_invoked: 0 }
-    let bad_cert be advance_bootstrap(bad_pipeline.active_stage, bad_pipeline.stage2_digest, bad_pipeline.stage3_digest, bad_pipeline.rustc_invoked)
+    let mismatched be BootstrapPipeline { active_stage: 3, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 9999, rustc_invoked: 0 }
+    let mismatch_cert be advance_bootstrap(mismatched.active_stage, mismatched.stage2_digest, mismatched.stage3_digest, mismatched.rustc_invoked, 1)
 
-    if cert.is_certified == 1:
-        if cert.is_reproducible == 1:
-            if cert.is_rust_independent == 1:
-                if dirty_cert.is_rust_independent == 0:
-                    if bad_cert.is_reproducible == 0:
-                        return 805
+    if synthetic_cert.status_code == 422:
+        if rustc_cert.status_code == 403:
+            if mismatch_cert.status_code == 422:
+                # All synthetic/unproven inputs are rejected. There is no
+                # genuine Stage 1 compiler, so this module fails closed.
+                return 905
     return 1

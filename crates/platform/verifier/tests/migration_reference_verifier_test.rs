@@ -1,3 +1,7 @@
+// Unit tests for the payload comparison utility. Identical literals exercise
+// the equality path of the comparator; they are not bootstrap evidence and
+// must never be cited as Stage 1/2/3 proof.
+
 use verifier::{EquivalenceStatus, ReferenceVerifier};
 
 #[test]

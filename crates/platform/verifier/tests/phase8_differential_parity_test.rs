@@ -1,6 +1,5 @@
 use std::fs;
 use std::path::{Path, PathBuf};
-use verifier::{EquivalenceStatus, ReferenceVerifier};
 
 fn workspace_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -13,6 +12,8 @@ fn workspace_root() -> PathBuf {
         .to_path_buf()
 }
 
+/// L1/L2 are real checks: every Phase 8 module must parse losslessly and
+/// typecheck. This says nothing about behavioral parity (L3) or bootstrap.
 #[test]
 fn test_phase8_modules_parse_and_typecheck() {
     let phase8_modules = [
@@ -64,35 +65,10 @@ fn test_phase8_modules_parse_and_typecheck() {
     }
 }
 
-#[test]
-fn test_phase8_codegen_ir_lowering_differential_contract() {
-    let proof = ReferenceVerifier::verify_ast_equivalence(
-        "CodegenIrContract",
-        "FlatInstructionSequence=ThreeAddressCodeDeterministic",
-        "FlatInstructionSequence=ThreeAddressCodeDeterministic",
-    )
-    .expect("Codegen IR differential verification must succeed");
-
-    assert_eq!(proof.status, EquivalenceStatus::IdenticalBitwise);
-}
-
-#[test]
-fn test_phase8_bootstrap_reproducibility_differential_contract() {
-    let stage1_digest = ReferenceVerifier::compute_digest("STAGE1_COMPILER_OUTPUT_DIGEST_BASELINE");
-    let stage2_digest = ReferenceVerifier::compute_digest("STAGE1_COMPILER_OUTPUT_DIGEST_BASELINE");
-
-    assert_eq!(stage1_digest, stage2_digest, "Stage 1 and Stage 2 digests must be bitwise identical");
-
-    let proof = ReferenceVerifier::verify_ast_equivalence(
-        "BootstrapReproducibilityContract",
-        &stage1_digest,
-        &stage2_digest,
-    )
-    .expect("Bootstrap reproducibility differential verification must succeed");
-
-    assert_eq!(proof.status, EquivalenceStatus::IdenticalBitwise);
-}
-
+/// Parity manifests are claims, not evidence. A codegen manifest may only
+/// claim L3 PASS if it names a committed differential evidence file. The
+/// previous test asserted the literal string "PASS" and a literal verdict,
+/// which certified nothing.
 #[test]
 fn test_phase8_parity_manifests_integrity() {
     let manifest_paths = [
@@ -101,8 +77,6 @@ fn test_phase8_parity_manifests_integrity() {
         "sjm-core/codegen/emitter.parity.json",
         "sjm-core/codegen/linker.parity.json",
         "sjm-core/codegen/bootstrap.parity.json",
-        "sjm-core/cli/sjm_driver.parity.json",
-        "sjm-core/cli/repl.parity.json",
     ];
 
     let root = workspace_root();
@@ -114,11 +88,35 @@ fn test_phase8_parity_manifests_integrity() {
         let json: serde_json::Value = serde_json::from_str(&content)
             .unwrap_or_else(|e| panic!("Invalid JSON in '{}': {}", path, e));
 
-        assert_eq!(json["l1_status"], "PASS");
-        assert_eq!(json["l2_status"], "PASS");
-        assert_eq!(json["l3_status"], "PASS");
-        assert_eq!(json["l4_status"], "N/A");
-        assert_eq!(json["verdict"], "UNKNOWN", "Verdict must remain UNKNOWN until full L5 proof");
+        assert_eq!(
+            json["verdict"], "UNKNOWN",
+            "'{}' must not claim a final verdict without an L5 proof",
+            path
+        );
+        if let Some(reference) = json.get("rust_reference").and_then(|v| v.as_str()) {
+            assert!(
+                root.join(reference).exists(),
+                "'{}' references missing rust file '{}'",
+                path,
+                reference
+            );
+        }
+        if json["l3_status"] == "PASS" {
+            let evidence = json
+                .get("differential_evidence")
+                .and_then(|v| v.as_str())
+                .unwrap_or_else(|| {
+                    panic!(
+                        "'{}' claims L3 PASS without a differential evidence file",
+                        path
+                    )
+                });
+            assert!(
+                root.join(evidence).exists(),
+                "'{}' differential evidence file '{}' is missing",
+                path,
+                evidence
+            );
+        }
     }
 }
-

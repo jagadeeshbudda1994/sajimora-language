@@ -1,8 +1,9 @@
-//! reference_verifier.rs — Stand-alone Independent Rust Reference Verifier.
+//! reference_verifier.rs — Stand-alone Rust comparison utility.
 //!
-//! Provides the external, non-circular verification oracle for the Sajimora-to-Rust migration (M1-M3.5).
-//! Guarantees that the self-hosted `.sjm` compiler produces bitwise or bisimulation-equivalent
-//! output to the authoritative Rust compiler.
+//! Compares two supplied payloads. It does NOT establish bootstrap evidence:
+//! feeding the same literal string twice always produces equal digests. Real
+//! Stage 1/2/3 acceptance requires a recorded compilation transcript and a
+//! functional compiler, not a hash comparison (see audit 2026-11-04).
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

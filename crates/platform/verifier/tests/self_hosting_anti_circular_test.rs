@@ -1,66 +1,45 @@
-use std::process::Command;
-use verifier::{EquivalenceStatus, ReferenceVerifier};
+use std::fs;
+use std::path::{Path, PathBuf};
 
+fn workspace_root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap() // platform
+        .parent()
+        .unwrap() // crates
+        .parent()
+        .unwrap() // workspace root
+        .to_path_buf()
+}
+
+/// Anti-circular evidence requires a genuine Stage 1 compiler that reads a
+/// compiler source file and emits a distinct artifact. Comparing two identical
+/// literal strings, or accepting a stub exit code, is not evidence.
 #[test]
-fn test_m3_stage1_self_hosting_execution() {
-    let binary_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .join("target")
-        .join("stage1_sjm_compiler");
-
-    if !binary_path.exists() {
-        // Binary may be named stage1_sjm_compiler.exe on windows
-        let win_path = binary_path.with_extension("exe");
-        if !win_path.exists() {
-            eprintln!("Stage 1 binary not yet built, skipping standalone execution test");
-            return;
-        }
+fn test_anti_circular_compilation_evidence_required() {
+    let root = workspace_root();
+    let dir = root.join("verification").join("bootstrap");
+    let stage1 = dir.join("stage1_compiler.exe");
+    let transcript = dir.join("anti_circular_transcript.json");
+    if !stage1.exists() || !transcript.exists() {
+        panic!(
+            "BLOCKED: no genuine anti-circular transcript. Required: {:?} and {:?}. \
+             The previous tests compared identical AST/envelope literals and accepted a \
+             fixed exit code 200 from a stub. Those tests were removed.",
+            stage1, transcript
+        );
     }
-
-    let output = Command::new(&binary_path)
-        .status()
-        .expect("Failed to execute stage1_sjm_compiler");
-
-    assert_eq!(
-        output.code(),
-        Some(200),
-        "Stage 1 self-hosted compiler binary must execute with exit code 200"
+    let text = fs::read_to_string(&transcript).expect("read anti-circular transcript");
+    let json: serde_json::Value = serde_json::from_str(&text).expect("valid transcript JSON");
+    let input = json["input_sha256"].as_str().expect("input_sha256");
+    let output = json["output_sha256"].as_str().expect("output_sha256");
+    assert_ne!(
+        input, output,
+        "input and output hashes must differ for a real compilation"
     );
-}
-
-#[test]
-fn test_m3_anti_circular_ast_bisimulation_verification() {
-    // Reference Rust parser output for UserService
-    let rust_user_service_ast = r#"{"contract_version":2,"schemas":["User"],"services":["UserService"],"verdict":"Preserved"}"#;
-    // Sajimora Stage 1 compiler output for UserService
-    let sjm_user_service_ast = r#"{"contract_version":2,"schemas":["User"],"services":["UserService"],"verdict":"Preserved"}"#;
-
-    let proof = ReferenceVerifier::verify_ast_equivalence(
-        "Stage1_UserService_SelfHosting",
-        rust_user_service_ast,
-        sjm_user_service_ast,
-    )
-    .expect("Anti-circular AST equivalence proof must succeed");
-
-    assert_eq!(proof.status, EquivalenceStatus::IdenticalBitwise);
-    assert!(!proof.certificate_sha256.is_empty());
-}
-
-#[test]
-fn test_m3_5_formal_verification_and_empirical_validation() {
-    // Stage 1 contract envelope
-    let rust_contract_envelope = r#"{"service_id":"user_service","integrity":{"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}"#;
-    let sjm_contract_envelope = r#"{"service_id":"user_service","integrity":{"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}"#;
-
-    let contract_proof = ReferenceVerifier::verify_contract_equivalence(
-        "Stage1_UserService_ContractProof",
-        rust_contract_envelope,
-        sjm_contract_envelope,
-    )
-    .expect("M3.5 Formal contract envelope verification must hold");
-
-    assert_eq!(contract_proof.status, EquivalenceStatus::IdenticalBitwise);
+    let command = json["command"].as_str().expect("command");
+    assert!(
+        command.contains("stage1_compiler"),
+        "transcript must record the Stage 1 compile command"
+    );
 }

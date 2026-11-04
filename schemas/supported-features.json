@@ -1,0 +1,93 @@
+{
+  "$schema": "./supported_features_schema.json",
+  "version": "1.0.0",
+  "last_updated_utc": "2026-11-04T00:44:00Z",
+  "status_definitions": {
+    "implemented": "Passing automated regression and test suites in current codebase",
+    "partially_implemented": "Component under active development with partial test coverage",
+    "proposed": "Formally specified in master architecture; implementation pending"
+  },
+  "features": [
+    {
+      "id": "LANG-CST-01",
+      "name": "Lossless Rowan Concrete Syntax Tree",
+      "category": "compiler",
+      "status": "implemented",
+      "crate": "crates/compiler/sajimora-syntax",
+      "test_reference": "crates/compiler/sajimora-syntax/tests/golden_v05_regression.rs"
+    },
+    {
+      "id": "LANG-PARSER-01",
+      "name": "Resilient Recursive Descent Parser",
+      "category": "compiler",
+      "status": "implemented",
+      "crate": "crates/compiler/sajimora-parser",
+      "test_reference": "crates/compiler/sajimora-parser/src/lib.rs"
+    },
+    {
+      "id": "LANG-TYPES-01",
+      "name": "Bidirectional Type Checker & Borrowing Governor",
+      "category": "compiler",
+      "status": "implemented",
+      "crate": "crates/compiler/sajimora-types",
+      "test_reference": "crates/compiler/sajimora-types/src/lib.rs"
+    },
+    {
+      "id": "LANG-JIT-01",
+      "name": "Cranelift Standalone JIT & AOT Engine",
+      "category": "codegen",
+      "status": "implemented",
+      "crate": "crates/compiler/sajimora-codegen",
+      "test_reference": "crates/compiler/sajimora-runtime/src/lib.rs"
+    },
+    {
+      "id": "CONTRACT-ALGEBRA-01",
+      "name": "Canonical RFC 8785 JSON & Ed25519 Sealing",
+      "category": "contracts",
+      "status": "implemented",
+      "crate": "crates/compiler/sajimora-contract",
+      "test_reference": "crates/compiler/sajimora-contract/src/lib.rs"
+    },
+    {
+      "id": "PLATFORM-VERIFIER-01",
+      "name": "Formal Bisimulation & Presburger SMT Solver",
+      "category": "verifier",
+      "status": "implemented",
+      "crate": "crates/platform/verifier",
+      "test_reference": "crates/platform/verifier/tests/verifier_tests.rs"
+    },
+    {
+      "id": "AI-GROUNDING-01",
+      "name": "Compiler Intent Gating & Macro-Free Expansion",
+      "category": "ai",
+      "status": "implemented",
+      "crate": "crates/compiler/sajimora-ai",
+      "test_reference": "crates/compiler/sajimora-ai/src/lib.rs"
+    },
+    {
+      "id": "SELF-HOSTING-01",
+      "name": "Stage 1 Self-Hosted Sajimora Binary",
+      "category": "bootstrap",
+      "status": "BLOCKED",
+      "crate": "crates/compiler/sajimora-bootstrap",
+      "test_reference": "crates/platform/verifier/tests/self_hosting_anti_circular_test.rs",
+      "evidence": "No Stage 1 compiler; audit 2026-11-04"
+    },
+    {
+      "id": "MCP-SERVER-01",
+      "name": "Sajimora Language MCP Server (10 Tools)",
+      "category": "mcp",
+      "status": "partially_implemented",
+      "crate": "crates/platform/sajimora-mcp",
+      "test_reference": "crates/platform/sajimora-mcp/src/lib.rs"
+    },
+    {
+      "id": "SECURITY-STRIPPING-01",
+      "name": "Deterministic Symbol Stripping & W^X Enforcement",
+      "category": "security",
+      "status": "partially_implemented",
+      "crate": "crates/cli/sjm-cli",
+      "test_reference": "tests/golden_v05_regression.rs"
+    }
+  ]
+}

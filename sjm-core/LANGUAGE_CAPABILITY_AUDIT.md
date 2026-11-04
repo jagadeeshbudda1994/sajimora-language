@@ -1,3 +1,10 @@
+> **REMEDIATION STATUS (2026-11-04): Stage 1, Stage 2 and Stage 3 are NOT
+> achieved.** The Stage 1 binaries previously cited were 2.5 KB ExitProcess
+> stubs produced by rustc, not compilers. The architecture in section 4 is a
+> target, not evidence. The authoritative Component 7 implementation now passes
+> JIT, AOT and mutation tests; sequential bootstrap remains blocked. See
+> `verification/REMEDIATION-2026-11-04.md`.
+
 # Sajimora Language Capability & Compiler Readiness Audit
 **Document ID:** `SJM-AUDIT-2026-P0`  
 **Phase:** Phase 0 (Mandatory Compiler Baseline & Readiness Assessment)  

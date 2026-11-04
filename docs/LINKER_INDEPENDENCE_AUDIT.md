@@ -1,3 +1,10 @@
+> **STATUS (2026-11-04): NOT INDEPENDENTLY CERTIFIED.** The independent audit
+> found that the Stage 0 AOT backend miscompiled list literals/indexing (fixed)
+> and that the pure `.sjm` COFF/PE modules have no file-output channel, so no
+> externally validated object/executable has been produced. Exit code 215 is an
+> in-module self-check, not independent PE acceptance. See
+> `verification/REMEDIATION-2026-11-04.md`.
+
 # Linker Independence Audit & Native PE32+ Linker Specification
 
 **Workstream**: WS4 — Linker Independence  

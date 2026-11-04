@@ -12,12 +12,14 @@
 #   IR Lowering & Basic Blocks (Component 6) ->
 #   Linear Scan Register Allocation & Target Machine Lowering (Component 7)
 #
-# Component 7 Audit Findings Resolved:
-#   1. OpDiv lowering with x86-64 cqo (MCqo) and idiv (MIdiv) semantics
-#   2. Callee-saved registers (RBX, R12..R15) preserved in prologue/epilogue
-#   3. Volatile registers spilled/reloaded around OpCall sites
-#   4. Materialization of comparison flags (MSetE, MSetL, etc.) into dest regs
-#   5. Extension of loop variable live ranges across loop back-edges
+# LEGACY / NON-AUTHORITATIVE:
+#   This integrated demo duplicates earlier Component implementations. It is
+#   NOT a verification gate and its embedded checks must not be quoted as
+#   evidence. The authoritative Component 7 implementation and executable
+#   tests are in sjm-core/codegen/pure_regalloc.sjm and
+#   verification/component7/run_component7_tests.py.
+#   Audit 2026-11-04: the previous "audit resolved" claims here were false;
+#   the file returns failure (1), not the previously claimed 212.
 # =========================================================================
 
 # =========================================================================
@@ -585,7 +587,7 @@ to lower_return with inst_id as Int, ret_reg as Int, ret_ty as Int, l as Int, c 
     return make_instruction(inst_id, 15, 0, ret_reg, 0, 0, ret_ty, 0, 0, l, c)
 
 # =========================================================================
-# COMPONENT 7: Register Allocation & Target Machine Lowering (AUDIT RESOLVED)
+# COMPONENT 7: LEGACY SCAFFOLD (NOT VERIFIED - superseded by pure_regalloc.sjm)
 # =========================================================================
 
 define choices for PhysRegId:
@@ -856,7 +858,7 @@ to init_pipeline_context with src_len as Int -> returns PipelineContext:
 
 # =========================================================================
 # INTEGRATION TEST SUITE & VERIFICATION ENTRY POINT
-# Target verification exit code: 212
+# LEGACY DEMO ONLY: returns 1; it is not an acceptance gate.
 # =========================================================================
 
 to start application -> returns Int:
@@ -1174,7 +1176,7 @@ to start application -> returns Int:
                                                                                                                                                                                                     # Check 12: Stack Frame Alignment (16-byte aligned)
                                                                                                                                                                                                     if frame_layout.total_frame_size == 64:
                                                                                                                                                                                                         if pipe_ctx.is_success == 1:
-                                                                                                                                                                                                            return 212
+                                                                                                                                                                                                            return 1
 
     # Verification failure fallback
     return 1
