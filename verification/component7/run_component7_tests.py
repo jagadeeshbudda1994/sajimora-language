@@ -76,8 +76,8 @@ MUTATIONS = [
     ),
     (
         "liveness drops live-out",
-        "let inm be mask_union(um, diff, n)",
-        "let inm be um",
+        "if live_in(lv, s1, v) == 1:\n                            set ovv to 1",
+        "if live_in(lv, s1, v) == 2:\n                            set ovv to 1",
     ),
     (
         "prologue pushes rsp instead of rbp",

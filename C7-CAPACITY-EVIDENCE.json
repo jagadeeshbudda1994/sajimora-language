@@ -1,0 +1,79 @@
+{
+  "schema": "sajimora-c7-capacity-evidence-v1",
+  "source": "sjm-core/codegen/pure_regalloc.sjm",
+  "probes": [
+    {
+      "name": "insns_64",
+      "expected": 79,
+      "actual": 79,
+      "ok": true
+    },
+    {
+      "name": "insns_65",
+      "expected": 127,
+      "actual": 127,
+      "ok": true
+    },
+    {
+      "name": "insns_128",
+      "expected": 127,
+      "actual": 127,
+      "ok": true
+    },
+    {
+      "name": "insns_256",
+      "expected": 127,
+      "actual": 127,
+      "ok": true
+    },
+    {
+      "name": "insns_1000",
+      "expected": 127,
+      "actual": 127,
+      "ok": true
+    },
+    {
+      "name": "vregs_64",
+      "expected": 255,
+      "actual": 255,
+      "ok": true
+    },
+    {
+      "name": "vregs_65",
+      "expected": 255,
+      "actual": 255,
+      "ok": true
+    },
+    {
+      "name": "vregs_128",
+      "expected": 255,
+      "actual": 255,
+      "ok": true
+    },
+    {
+      "name": "vregs_256",
+      "expected": 255,
+      "actual": 255,
+      "ok": true
+    },
+    {
+      "name": "blocks_64",
+      "expected": 63,
+      "actual": 63,
+      "ok": true
+    },
+    {
+      "name": "blocks_65",
+      "expected": 63,
+      "actual": 63,
+      "ok": true
+    },
+    {
+      "name": "blocks_128",
+      "expected": 63,
+      "actual": 63,
+      "ok": true
+    }
+  ],
+  "all_pass": true
+}

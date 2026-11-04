@@ -1246,9 +1246,7 @@ to cs_find with cs as CS, name_tok as Int -> returns Int:
 
 to cs_fresh with cs as CS -> returns CV:
     let n be cs.c_vregs
-    let mutable ok be cs.c_ok
-    if n >= 64:
-        set ok to 0
+    let ok be cs.c_ok
     let out be CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_vregs: (n + 1), c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ok: ok, c_done: cs.c_done }
     return CV { cv_cs: out, cv_reg: n }
 
@@ -1260,9 +1258,7 @@ to cs_bind with cs as CS, name_tok as Int, reg as Int -> returns CS:
 to cs_emit with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int -> returns CS:
     let mutable b be cs.c_body
     let vals be host_buf_new()
-    let mutable ok be cs.c_ok
-    if cs.c_insts >= 64:
-        set ok to 0
+    let ok be cs.c_ok
     set b to append_int(b, op)
     set b to host_buf_push(b, 32)
     set b to append_int(b, d)
@@ -1348,7 +1344,7 @@ to lower_call with cs as CS, fenv as ENV, node as Int -> returns CV:
     let a3 be host_buf_get(regs, 3)
     let a4 be host_buf_get(regs, 4)
     let a5 be host_buf_get(regs, 5)
-    let cs4 be cs_emit(cs3, 14, d.cv_reg, a0, a1, args.ca_cnt, a2, a3, a4, a5, 1)
+    let cs4 be cs_emit(cs3, 14, d.cv_reg, a0, a1, args.ca_cnt, a2, a3, a4, a5, 0)
     return CV { cv_cs: cs4, cv_reg: d.cv_reg }
 
 to lower_expr with cs as CS, fenv as ENV, node as Int -> returns CV:
@@ -1562,7 +1558,6 @@ to start application with permission to read files, write files -> returns Int:
     let mutable module be host_buf_new()
     set module to append_int(module, hcount + 1)
     set module to host_buf_push(module, 10)
-    set module to cat_buf(module, lfs.lf_buf)
     if hcount == 1:
         let hret be ast_d(ast, helper_node)
         if hret < 0:
@@ -1577,6 +1572,7 @@ to start application with permission to read files, write files -> returns Int:
             let dg be write_c7_diag(0)
             return 9
         set module to cat_buf(module, hf.lf_buf)
+    set module to cat_buf(module, lfs.lf_buf)
     let wr be host_write_file(path_c7ir(), module)
     let dg be write_c7_diag(1)
     if wr != 0:

@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""Executable evidence for the fixed 64-slot vector capacity.
+"""Executable boundary evidence for dynamically sized Component 7 storage.
 
-Composes two probes against the frozen Component 7 source:
-  A) 65 func_inst calls -> inst_count grows to 65 but the 65th instruction is
-     not stored (expected result 3).
-  B) vset at indices 0, 31, 32 and 63 -> all four writes are preserved
-     (expected result 15), proving the nominal 64-slot behavior works and the
-     limit is the absent index 64.
-No Component 7 source is modified; the probe is generated in target/.
+Each probe composes the Component 7 library with a generated driver, builds a
+native executable through the Stage 0 host compiler, and returns a bitmask of
+independent checks. The probes cross the former 64-slot boundary at 64, 65,
+128, 256 and 1,000 instructions and also exercise dynamic vregs and blocks.
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -19,68 +17,184 @@ ROOT = Path(__file__).resolve().parents[2]
 SJM = ROOT / "target" / "debug" / "sjm.exe"
 SRC = ROOT / "sjm-core" / "codegen" / "pure_regalloc.sjm"
 OUT = ROOT / "target" / "pure_backend"
+EVIDENCE = ROOT / "C7-CAPACITY-EVIDENCE.json"
 
 
-PROBE_A = """to start application -> returns Int:
-    let mutable f be make_empty_func()
-    for k from 0 to 65:
-        set f to func_inst(f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0)
-    let iv be f.imms
-    let xs be iv.xs
-    let last be xs[63]
-    let ic be f.inst_count
-    let mutable r be 0
-    if ic == 65:
-        set r to r + 2
-    if last == 63:
-        set r to r + 1
-    return r
-"""
-
-PROBE_B = """to start application -> returns Int:
-    let v0 be vset(zero_vec(), 0, 7)
-    let v1 be vset(zero_vec(), 31, 31)
-    let v2 be vset(zero_vec(), 32, 32)
-    let v3 be vset(zero_vec(), 63, 63)
-    let x0 be v0.xs
-    let x1 be v1.xs
-    let x2 be v2.xs
-    let x3 be v3.xs
-    let mutable r be 0
-    if x0[0] == 7:
-        set r to r + 1
-    if x1[31] == 31:
-        set r to r + 2
-    if x2[32] == 32:
-        set r to r + 4
-    if x3[63] == 63:
-        set r to r + 8
-    return r
-"""
+def compose(body: str) -> str:
+    source = SRC.read_text(encoding="utf-8")
+    i = source.index("# -------------------------------------------------------------------------\n# Assertions.")
+    return source[:i] + body
 
 
 def run_probe(name: str, body: str, expected: int) -> dict:
-    source = SRC.read_text()
-    i = source.rfind("to start application -> returns Int:")
-    if i <= 0:
-        raise SystemExit("Component 7 driver not found")
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{name}.sjm"
-    path.write_text(source[:i] + body)
+    path.write_text(compose(body), encoding="utf-8")
     exe = OUT / f"{name}.exe"
-    b = subprocess.run([str(SJM), "build", str(path), "--output", str(exe), "--target", "standalone"], cwd=str(ROOT), capture_output=True, text=True)
+    b = subprocess.run(
+        [str(SJM), "build", str(path), "--output", str(exe), "--target", "standalone"],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=600,
+    )
     if b.returncode != 0:
-        return {"name": name, "build_exit": b.returncode, "expected": expected, "actual": None, "ok": False}
-    r = subprocess.run([str(exe)], cwd=str(ROOT))
-    return {"name": name, "build_exit": 0, "expected": expected, "actual": r.returncode, "ok": r.returncode == expected}
+        return {"name": name, "expected": expected, "actual": None, "ok": False,
+                "error": ((b.stdout or "") + (b.stderr or ""))[-500:]}
+    r = subprocess.run([str(exe)], cwd=str(ROOT), capture_output=True, text=True, timeout=600)
+    return {"name": name, "expected": expected, "actual": r.returncode, "ok": r.returncode == expected}
+
+
+INSNS_PROBE = """to start application -> returns Int:
+    let n be {n}
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 1)
+    for k from 0 to n:
+        set f to func_inst(f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, n + 1, 0 - 1, 0 - 1)
+    let mutable r be 0
+    if f.inst_count == n + 1:
+        set r to r + 1
+    if vec_len(f.ops) == n + 1:
+        set r to r + 2
+    if vec_get(f.imms, 0) == 0:
+        set r to r + 4
+    if vec_get(f.imms, n - 1) == n - 1:
+        set r to r + 8
+    if n > 64:
+        if vec_get(f.imms, 63) == 63:
+            set r to r + 16
+        if vec_get(f.imms, 64) == 64:
+            set r to r + 32
+    let lv be compute_liveness(f)
+    let a0 be allocate_func(f, lv)
+    let a be compute_frame(f, a0)
+    let c be lower_func(f, a)
+    if lv.is_valid == 1:
+        if a.is_valid == 1:
+            if c.code_valid == 1:
+                let got be run_program(c, make_empty_code(), 0, zero_vec(), 0)
+                if got == n - 1:
+                    set r to r + 64
+    return r
+"""
+
+VREG_PROBE = """to frame_ok_n with a as Alloc, n as Int -> returns Int:
+    let callee be a.callee_count
+    let spills be a.spill_count
+    let frame be a.frame_size
+    let pushes be 1 + callee
+    let x be (8 - pushes * 8) - frame
+    let q be x / 16
+    let mutable r be x - q * 16
+    if r < 0:
+        set r to r + 16
+    let need be spills * 8 + 32
+    if r == 0:
+        if frame >= need:
+            return 1
+    return 0
+
+to unique_slots with a as Alloc, n as Int -> returns Int:
+    let mutable ok be 1
+    for v from 0 to n:
+        if alloc_spill(a, v) == 1:
+            for w from 0 to n:
+                if w != v:
+                    if alloc_spill(a, w) == 1:
+                        if alloc_slot(a, v) == alloc_slot(a, w):
+                            set ok to 0
+    return ok
+
+to start application -> returns Int:
+    let n be {n}
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, n + 1)
+    for k from 0 to n:
+        set f to func_inst(f, 0, k, 0, 0, k, 0, 0, 0, 0, 0)
+    for k from 0 to n:
+        if k == 0:
+            set f to func_inst(f, 1, n, 0, 0, 0, 0, 0, 0, 0, 0)
+        otherwise:
+            set f to func_inst(f, 2, n, n, k, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, n, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 2 * n + 1, 0 - 1, 0 - 1)
+    let lv be compute_liveness(f)
+    let a0 be allocate_func(f, lv)
+    let a be compute_frame(f, a0)
+    let c be lower_func(f, a)
+    let want be (n * (n - 1)) / 2
+    let mutable r be 0
+    if f.vreg_count == n + 1:
+        set r to r + 1
+    if vec_len(f.ops) == 2 * n + 1:
+        set r to r + 2
+    if lv.is_valid == 1:
+        set r to r + 4
+    if a.is_valid == 1:
+        set r to r + 8
+    if a.spill_count > 0:
+        set r to r + 16
+    if unique_slots(a, n + 1) == 1:
+        set r to r + 32
+    if frame_ok_n(a, n) == 1:
+        set r to r + 64
+    if c.code_valid == 1:
+        let got be run_program(c, make_empty_code(), 0, zero_vec(), 0)
+        if got == want:
+            set r to r + 128
+    return r
+"""
+
+BLOCK_PROBE = """to start application -> returns Int:
+    let nb be {n}
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 1)
+    for b from 0 to nb:
+        set f to func_inst(f, 0, 0, 0, 0, b, 0, 0, 0, 0, 0)
+        if b < nb - 1:
+            set f to func_inst(f, 12, 0, 0, 0, b + 1, 0, 0, 0, 0, 0)
+        otherwise:
+            set f to func_inst(f, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        set f to func_block(f, b * 2, 2, -1, -1)
+    let lv be compute_liveness(f)
+    let a0 be allocate_func(f, lv)
+    let a be compute_frame(f, a0)
+    let c be lower_func(f, a)
+    let mutable r be 0
+    if f.block_count == nb:
+        set r to r + 1
+    if lv.is_valid == 1:
+        set r to r + 2
+    if a.is_valid == 1:
+        set r to r + 4
+    if c.code_valid == 1:
+        set r to r + 8
+    if has_back_edge(c) == 0:
+        set r to r + 16
+    let got be run_program(c, make_empty_code(), 0, zero_vec(), 0)
+    if got == nb - 1:
+        set r to r + 32
+    return r
+"""
 
 
 def main() -> int:
-    a = run_probe("capacity_64", PROBE_A, 3)
-    b = run_probe("vset_high", PROBE_B, 15)
-    print("capacity_64:", a)
-    print("vset_high:", b)
-    ok = a["ok"] and b["ok"]
+    results = []
+    for n in (64, 65, 128, 256, 1000):
+        expected = 79 if n == 64 else 127
+        results.append(run_probe(f"insns_{n}", INSNS_PROBE.format(n=n), expected))
+    for n in (64, 65, 128, 256):
+        results.append(run_probe(f"vregs_{n}", VREG_PROBE.format(n=n), 255))
+    for nb in (64, 65, 128):
+        results.append(run_probe(f"blocks_{nb}", BLOCK_PROBE.format(n=nb), 63))
+    for r in results:
+        print(r)
+    ok = all(r["ok"] for r in results)
+    EVIDENCE.write_text(json.dumps({
+        "schema": "sajimora-c7-capacity-evidence-v1",
+        "source": str(SRC.relative_to(ROOT)).replace("\\", "/"),
+        "probes": results,
+        "all_pass": ok,
+    }, indent=2), encoding="utf-8")
     print("STATUS:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

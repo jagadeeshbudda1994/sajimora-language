@@ -66,10 +66,11 @@ define record Func:
     block_succ2 as Vec
 
 define record Liveness:
-    in_masks as Vec
-    out_masks as Vec
-    use_masks as Vec
-    def_masks as Vec
+    n as Int
+    in_bits as Vec
+    out_bits as Vec
+    use_bits as Vec
+    def_bits as Vec
     is_valid as Int
 
 define record Alloc:
@@ -116,8 +117,9 @@ define record RegFile:
     cmp_b as Int
 
 define record Machine:
-    fn0 as Code
-    fn1 as Code
+    code as Code
+    fn_first as Vec
+    fn_count as Vec
     mem as Vec
     rf as RegFile
     cur_fn as Int
@@ -127,265 +129,51 @@ define record Machine:
     depth as Int
     ret_fn as Vec
     ret_pc as Vec
+    steps as Int
 
 # -------------------------------------------------------------------------
-# 64-slot vector helpers. Lists are immutable in Revision 3, so an update
-# rebuilds the 64-element list from locals. All vectors share this capacity.
+# Dynamically sized integer vectors. Revision 3 lists are immutable, so
+# growth uses the host buffer ABI (host_buf_new/push/len/get/set), the same
+# dynamic storage the frontend uses. Reads past the current length return 0;
+# writes grow with zero fill. No Component 7 storage is fixed-capacity.
 # -------------------------------------------------------------------------
+
+to vec_empty -> returns Vec:
+    return Vec { xs: host_buf_new() }
+
+to vec_len with v as Vec -> returns Int:
+    return host_buf_len(v.xs)
+
+to vec_get with v as Vec, idx as Int -> returns Int:
+    if idx < 0:
+        return 0
+    return host_buf_get(v.xs, idx)
+
+to vec_set with v as Vec, idx as Int, val as Int -> returns Vec:
+    if idx < 0:
+        return v
+    let n be host_buf_len(v.xs)
+    if idx < n:
+        let st be host_buf_set(v.xs, idx, val)
+        return v
+    let mutable b be v.xs
+    for k from n to idx:
+        set b to host_buf_push(b, 0)
+    set b to host_buf_push(b, val)
+    return Vec { xs: b }
 
 to vset with v as Vec, idx as Int, val as Int -> returns Vec:
-    let xs be v.xs
-    let mutable y0 be xs[0]
-    let mutable y1 be xs[1]
-    let mutable y2 be xs[2]
-    let mutable y3 be xs[3]
-    let mutable y4 be xs[4]
-    let mutable y5 be xs[5]
-    let mutable y6 be xs[6]
-    let mutable y7 be xs[7]
-    let mutable y8 be xs[8]
-    let mutable y9 be xs[9]
-    let mutable y10 be xs[10]
-    let mutable y11 be xs[11]
-    let mutable y12 be xs[12]
-    let mutable y13 be xs[13]
-    let mutable y14 be xs[14]
-    let mutable y15 be xs[15]
-    let mutable y16 be xs[16]
-    let mutable y17 be xs[17]
-    let mutable y18 be xs[18]
-    let mutable y19 be xs[19]
-    let mutable y20 be xs[20]
-    let mutable y21 be xs[21]
-    let mutable y22 be xs[22]
-    let mutable y23 be xs[23]
-    let mutable y24 be xs[24]
-    let mutable y25 be xs[25]
-    let mutable y26 be xs[26]
-    let mutable y27 be xs[27]
-    let mutable y28 be xs[28]
-    let mutable y29 be xs[29]
-    let mutable y30 be xs[30]
-    let mutable y31 be xs[31]
-    let mutable y32 be xs[32]
-    let mutable y33 be xs[33]
-    let mutable y34 be xs[34]
-    let mutable y35 be xs[35]
-    let mutable y36 be xs[36]
-    let mutable y37 be xs[37]
-    let mutable y38 be xs[38]
-    let mutable y39 be xs[39]
-    let mutable y40 be xs[40]
-    let mutable y41 be xs[41]
-    let mutable y42 be xs[42]
-    let mutable y43 be xs[43]
-    let mutable y44 be xs[44]
-    let mutable y45 be xs[45]
-    let mutable y46 be xs[46]
-    let mutable y47 be xs[47]
-    let mutable y48 be xs[48]
-    let mutable y49 be xs[49]
-    let mutable y50 be xs[50]
-    let mutable y51 be xs[51]
-    let mutable y52 be xs[52]
-    let mutable y53 be xs[53]
-    let mutable y54 be xs[54]
-    let mutable y55 be xs[55]
-    let mutable y56 be xs[56]
-    let mutable y57 be xs[57]
-    let mutable y58 be xs[58]
-    let mutable y59 be xs[59]
-    let mutable y60 be xs[60]
-    let mutable y61 be xs[61]
-    let mutable y62 be xs[62]
-    let mutable y63 be xs[63]
-    if idx == 0:
-        set y0 to val
-    if idx == 1:
-        set y1 to val
-    if idx == 2:
-        set y2 to val
-    if idx == 3:
-        set y3 to val
-    if idx == 4:
-        set y4 to val
-    if idx == 5:
-        set y5 to val
-    if idx == 6:
-        set y6 to val
-    if idx == 7:
-        set y7 to val
-    if idx == 8:
-        set y8 to val
-    if idx == 9:
-        set y9 to val
-    if idx == 10:
-        set y10 to val
-    if idx == 11:
-        set y11 to val
-    if idx == 12:
-        set y12 to val
-    if idx == 13:
-        set y13 to val
-    if idx == 14:
-        set y14 to val
-    if idx == 15:
-        set y15 to val
-    if idx == 16:
-        set y16 to val
-    if idx == 17:
-        set y17 to val
-    if idx == 18:
-        set y18 to val
-    if idx == 19:
-        set y19 to val
-    if idx == 20:
-        set y20 to val
-    if idx == 21:
-        set y21 to val
-    if idx == 22:
-        set y22 to val
-    if idx == 23:
-        set y23 to val
-    if idx == 24:
-        set y24 to val
-    if idx == 25:
-        set y25 to val
-    if idx == 26:
-        set y26 to val
-    if idx == 27:
-        set y27 to val
-    if idx == 28:
-        set y28 to val
-    if idx == 29:
-        set y29 to val
-    if idx == 30:
-        set y30 to val
-    if idx == 31:
-        set y31 to val
-    if idx == 32:
-        set y32 to val
-    if idx == 33:
-        set y33 to val
-    if idx == 34:
-        set y34 to val
-    if idx == 35:
-        set y35 to val
-    if idx == 36:
-        set y36 to val
-    if idx == 37:
-        set y37 to val
-    if idx == 38:
-        set y38 to val
-    if idx == 39:
-        set y39 to val
-    if idx == 40:
-        set y40 to val
-    if idx == 41:
-        set y41 to val
-    if idx == 42:
-        set y42 to val
-    if idx == 43:
-        set y43 to val
-    if idx == 44:
-        set y44 to val
-    if idx == 45:
-        set y45 to val
-    if idx == 46:
-        set y46 to val
-    if idx == 47:
-        set y47 to val
-    if idx == 48:
-        set y48 to val
-    if idx == 49:
-        set y49 to val
-    if idx == 50:
-        set y50 to val
-    if idx == 51:
-        set y51 to val
-    if idx == 52:
-        set y52 to val
-    if idx == 53:
-        set y53 to val
-    if idx == 54:
-        set y54 to val
-    if idx == 55:
-        set y55 to val
-    if idx == 56:
-        set y56 to val
-    if idx == 57:
-        set y57 to val
-    if idx == 58:
-        set y58 to val
-    if idx == 59:
-        set y59 to val
-    if idx == 60:
-        set y60 to val
-    if idx == 61:
-        set y61 to val
-    if idx == 62:
-        set y62 to val
-    if idx == 63:
-        set y63 to val
-    let ny be List of Int [y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11, y12, y13, y14, y15, y16, y17, y18, y19, y20, y21, y22, y23, y24, y25, y26, y27, y28, y29, y30, y31, y32, y33, y34, y35, y36, y37, y38, y39, y40, y41, y42, y43, y44, y45, y46, y47, y48, y49, y50, y51, y52, y53, y54, y55, y56, y57, y58, y59, y60, y61, y62, y63]
-    return Vec { xs: ny }
+    return vec_set(v, idx, val)
 
 to zero_vec -> returns Vec:
-    let z be List of Int [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-    return Vec { xs: z }
-
-# -------------------------------------------------------------------------
-# Live-set masks. Up to 16 vregs: bit k is worth 2^k. Revision 3 has no
-# bitwise operators, so set operations are expressed with division/remainder
-# arithmetic (x - (x/2)*2) and power-of-two values.
-# -------------------------------------------------------------------------
-
-to pow2 with k as Int -> returns Int:
-    let mutable p be 1
-    for i from 0 to k:
-        set p to p * 2
-    return p
-
-to mask_has with mask as Int, k as Int -> returns Int:
-    let p be pow2(k)
-    let q be mask / p
-    let q2 be q / 2
-    let bit be q - q2 * 2
-    return bit
-
-to mask_add with mask as Int, k as Int -> returns Int:
-    if mask_has(mask, k) == 1:
-        return mask
-    let p be pow2(k)
-    return mask + p
-
-to mask_remove with mask as Int, k as Int -> returns Int:
-    if mask_has(mask, k) == 0:
-        return mask
-    let p be pow2(k)
-    return mask - p
-
-to mask_union with a as Int, b as Int, n as Int -> returns Int:
-    let mutable r be a
-    for k from 0 to n:
-        if mask_has(b, k) == 1:
-            set r to mask_add(r, k)
-    return r
-
-to mask_diff with a as Int, b as Int, n as Int -> returns Int:
-    let mutable r be a
-    for k from 0 to n:
-        if mask_has(b, k) == 1:
-            set r to mask_remove(r, k)
-    return r
+    return vec_empty()
 
 # -------------------------------------------------------------------------
 # Func builders (used by the executable test suite).
 # -------------------------------------------------------------------------
 
 to make_empty_func -> returns Func:
-    let zv be zero_vec()
-    return Func { vreg_count: 0, inst_count: 0, block_count: 0, param_count: 0, ops: zv, dsts: zv, src1s: zv, src2s: zv, imms: zv, a3s: zv, a4s: zv, a5s: zv, a6s: zv, callees: zv, params: zv, block_first: zv, block_len: zv, block_succ1: zv, block_succ2: zv }
+    return Func { vreg_count: 0, inst_count: 0, block_count: 0, param_count: 0, ops: zero_vec(), dsts: zero_vec(), src1s: zero_vec(), src2s: zero_vec(), imms: zero_vec(), a3s: zero_vec(), a4s: zero_vec(), a5s: zero_vec(), a6s: zero_vec(), callees: zero_vec(), params: zero_vec(), block_first: zero_vec(), block_len: zero_vec(), block_succ1: zero_vec(), block_succ2: zero_vec() }
 
 to func_vregs with f as Func, n as Int -> returns Func:
     let vc be f.vreg_count
@@ -494,64 +282,71 @@ to func_block with f as Func, first as Int, len as Int, succ1 as Int, succ2 as I
     return Func { vreg_count: vc, inst_count: ic, block_count: nbc, param_count: pc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, params: pv, block_first: bfv1, block_len: blv1, block_succ1: bs1v1, block_succ2: bs2v1 }
 
 # -------------------------------------------------------------------------
-# Liveness
+# Liveness over dynamically sized per-block live sets. Each set has one
+# integer entry per vreg; entry (block * n + vreg) is 0 or 1. The dataflow is
+# the same backward fixed point as before: out = union of successor live-ins,
+# in = use | (out - def). Only the representation is dynamic.
 # -------------------------------------------------------------------------
 
-to make_liveness -> returns Liveness:
-    let zv be zero_vec()
-    return Liveness { in_masks: zv, out_masks: zv, use_masks: zv, def_masks: zv, is_valid: 1 }
+to make_liveness with n as Int -> returns Liveness:
+    return Liveness { n: n, in_bits: zero_vec(), out_bits: zero_vec(), use_bits: zero_vec(), def_bits: zero_vec(), is_valid: 1 }
 
-to liveness_set_in with lv as Liveness, idx as Int, val as Int -> returns Liveness:
-    let nim be vset(lv.in_masks, idx, val)
-    let om be lv.out_masks
-    let um be lv.use_masks
-    let dm be lv.def_masks
-    let ok be lv.is_valid
-    return Liveness { in_masks: nim, out_masks: om, use_masks: um, def_masks: dm, is_valid: ok }
-
-to liveness_set_out with lv as Liveness, idx as Int, val as Int -> returns Liveness:
-    let im be lv.in_masks
-    let nom be vset(lv.out_masks, idx, val)
-    let um be lv.use_masks
-    let dm be lv.def_masks
-    let ok be lv.is_valid
-    return Liveness { in_masks: im, out_masks: nom, use_masks: um, def_masks: dm, is_valid: ok }
-
-to liveness_set_use with lv as Liveness, idx as Int, val as Int -> returns Liveness:
-    let im be lv.in_masks
-    let om be lv.out_masks
-    let num be vset(lv.use_masks, idx, val)
-    let dm be lv.def_masks
-    let ok be lv.is_valid
-    return Liveness { in_masks: im, out_masks: om, use_masks: num, def_masks: dm, is_valid: ok }
-
-to liveness_set_def with lv as Liveness, idx as Int, val as Int -> returns Liveness:
-    let im be lv.in_masks
-    let om be lv.out_masks
-    let um be lv.use_masks
-    let ndm be vset(lv.def_masks, idx, val)
-    let ok be lv.is_valid
-    return Liveness { in_masks: im, out_masks: om, use_masks: um, def_masks: ndm, is_valid: ok }
-
-to liveness_in with lv as Liveness, idx as Int -> returns Int:
-    let imv be lv.in_masks
-    return imv.xs[idx]
-
-to liveness_use with lv as Liveness, idx as Int -> returns Int:
-    let umv be lv.use_masks
-    return umv.xs[idx]
-
-to liveness_def with lv as Liveness, idx as Int -> returns Int:
-    let dmv be lv.def_masks
-    return dmv.xs[idx]
-
-# Mark a use: only if the vreg has not been defined earlier in this block.
-to use_mark with use_m as Int, defined as Int, v as Int -> returns Int:
+to live_in with lv as Liveness, b as Int, v as Int -> returns Int:
     if v < 0:
-        return use_m
-    if mask_has(defined, v) == 1:
-        return use_m
-    return mask_add(use_m, v)
+        return 0
+    let ib be lv.in_bits
+    return host_buf_get(ib.xs, b * lv.n + v)
+
+to live_out with lv as Liveness, b as Int, v as Int -> returns Int:
+    if v < 0:
+        return 0
+    let ob be lv.out_bits
+    return host_buf_get(ob.xs, b * lv.n + v)
+
+to live_use with lv as Liveness, b as Int, v as Int -> returns Int:
+    if v < 0:
+        return 0
+    let ub be lv.use_bits
+    return host_buf_get(ub.xs, b * lv.n + v)
+
+to live_def with lv as Liveness, b as Int, v as Int -> returns Int:
+    if v < 0:
+        return 0
+    let db be lv.def_bits
+    return host_buf_get(db.xs, b * lv.n + v)
+
+to live_set_in with lv as Liveness, b as Int, v as Int, val as Int -> returns Liveness:
+    let nb be vec_set(lv.in_bits, b * lv.n + v, val)
+    return Liveness { n: lv.n, in_bits: nb, out_bits: lv.out_bits, use_bits: lv.use_bits, def_bits: lv.def_bits, is_valid: lv.is_valid }
+
+to live_set_out with lv as Liveness, b as Int, v as Int, val as Int -> returns Liveness:
+    let nb be vec_set(lv.out_bits, b * lv.n + v, val)
+    return Liveness { n: lv.n, in_bits: lv.in_bits, out_bits: nb, use_bits: lv.use_bits, def_bits: lv.def_bits, is_valid: lv.is_valid }
+
+to live_set_use with lv as Liveness, b as Int, v as Int, val as Int -> returns Liveness:
+    let nb be vec_set(lv.use_bits, b * lv.n + v, val)
+    return Liveness { n: lv.n, in_bits: lv.in_bits, out_bits: lv.out_bits, use_bits: nb, def_bits: lv.def_bits, is_valid: lv.is_valid }
+
+to live_set_def with lv as Liveness, b as Int, v as Int, val as Int -> returns Liveness:
+    let nb be vec_set(lv.def_bits, b * lv.n + v, val)
+    return Liveness { n: lv.n, in_bits: lv.in_bits, out_bits: lv.out_bits, use_bits: lv.use_bits, def_bits: nb, is_valid: lv.is_valid }
+
+to live_invalid with lv as Liveness -> returns Liveness:
+    return Liveness { n: lv.n, in_bits: lv.in_bits, out_bits: lv.out_bits, use_bits: lv.use_bits, def_bits: lv.def_bits, is_valid: 0 }
+
+# A use is recorded only if the vreg has not been defined earlier in the
+# block; def_bits doubles as the running defined set of that block.
+to live_mark_use with lv as Liveness, b as Int, v as Int -> returns Liveness:
+    if v < 0:
+        return lv
+    if live_def(lv, b, v) == 1:
+        return lv
+    return live_set_use(lv, b, v, 1)
+
+to live_mark_def with lv as Liveness, b as Int, v as Int -> returns Liveness:
+    if v < 0:
+        return lv
+    return live_set_def(lv, b, v, 1)
 
 to compute_liveness with f as Func -> returns Liveness:
     let n be f.vreg_count
@@ -569,97 +364,98 @@ to compute_liveness with f as Func -> returns Liveness:
     let blv be f.block_len
     let bs1v be f.block_succ1
     let bs2v be f.block_succ2
-    let mutable lv be make_liveness()
+    let mutable lv be make_liveness(n)
 
     # Local use/def sets per block.
     for b from 0 to nb:
-        let first be bfv.xs[b]
-        let blen be blv.xs[b]
-        let mutable used be 0
-        let mutable defined be 0
-        let mutable use_m be 0
-        let mutable def_m be 0
+        let first be vec_get(bfv, b)
+        let blen be vec_get(blv, b)
         for k from 0 to blen:
             let i be first + k
-            let op be ov.xs[i]
-            let d be dv.xs[i]
-            let s1 be s1v.xs[i]
-            let s2 be s2v.xs[i]
+            let op be vec_get(ov, i)
+            let d be vec_get(dv, i)
+            let s1 be vec_get(s1v, i)
+            let s2 be vec_get(s2v, i)
             if op == 0:
-                set use_m to use_m
-                set defined to mask_add(defined, d)
-                set def_m to mask_add(def_m, d)
+                set lv to live_mark_def(lv, b, d)
             if op == 1:
-                set use_m to use_mark(use_m, defined, s1)
-                set defined to mask_add(defined, d)
-                set def_m to mask_add(def_m, d)
+                set lv to live_mark_use(lv, b, s1)
+                set lv to live_mark_def(lv, b, d)
             if op >= 2:
                 if op <= 5:
-                    set use_m to use_mark(use_m, defined, s1)
-                    set use_m to use_mark(use_m, defined, s2)
-                    set defined to mask_add(defined, d)
-                    set def_m to mask_add(def_m, d)
+                    set lv to live_mark_use(lv, b, s1)
+                    set lv to live_mark_use(lv, b, s2)
+                    set lv to live_mark_def(lv, b, d)
             if op >= 6:
                 if op <= 11:
-                    set use_m to use_mark(use_m, defined, s1)
-                    set use_m to use_mark(use_m, defined, s2)
-                    set defined to mask_add(defined, d)
-                    set def_m to mask_add(def_m, d)
+                    set lv to live_mark_use(lv, b, s1)
+                    set lv to live_mark_use(lv, b, s2)
+                    set lv to live_mark_def(lv, b, d)
             if op == 13:
-                set use_m to use_mark(use_m, defined, s1)
+                set lv to live_mark_use(lv, b, s1)
             if op == 14:
-                let argc be iv.xs[i]
-                set use_m to use_mark(use_m, defined, s1)
+                let argc be vec_get(iv, i)
+                set lv to live_mark_use(lv, b, s1)
                 if argc >= 2:
-                    set use_m to use_mark(use_m, defined, s2)
+                    set lv to live_mark_use(lv, b, s2)
                 if argc >= 3:
-                    set use_m to use_mark(use_m, defined, a3v.xs[i])
+                    set lv to live_mark_use(lv, b, vec_get(a3v, i))
                 if argc >= 4:
-                    set use_m to use_mark(use_m, defined, a4v.xs[i])
+                    set lv to live_mark_use(lv, b, vec_get(a4v, i))
                 if argc >= 5:
-                    set use_m to use_mark(use_m, defined, a5v.xs[i])
+                    set lv to live_mark_use(lv, b, vec_get(a5v, i))
                 if argc >= 6:
-                    set use_m to use_mark(use_m, defined, a6v.xs[i])
+                    set lv to live_mark_use(lv, b, vec_get(a6v, i))
                 if d != 99:
-                    set defined to mask_add(defined, d)
-                    set def_m to mask_add(def_m, d)
+                    set lv to live_mark_def(lv, b, d)
             if op == 15:
-                set use_m to use_mark(use_m, defined, s1)
+                set lv to live_mark_use(lv, b, s1)
             if op == 16:
-                set defined to mask_add(defined, d)
-                set def_m to mask_add(def_m, d)
+                set lv to live_mark_def(lv, b, d)
             if op == 17:
-                set use_m to use_mark(use_m, defined, s1)
-                set use_m to use_mark(use_m, defined, s2)
+                set lv to live_mark_use(lv, b, s1)
+                set lv to live_mark_use(lv, b, s2)
             if op == 18:
-                set use_m to use_mark(use_m, defined, s1)
-                set defined to mask_add(defined, d)
-                set def_m to mask_add(def_m, d)
-        let mutable lv1 be lv
-        set lv1 to liveness_set_use(lv1, b, use_m)
-        set lv1 to liveness_set_def(lv1, b, def_m)
-        set lv to lv1
+                set lv to live_mark_use(lv, b, s1)
+                set lv to live_mark_def(lv, b, d)
 
     # Fixed point: out[b] = union(in[succ]); in[b] = use | (out - def).
-    for pass from 0 to nb + 12:
-        for b from 0 to nb:
-            let s1 be bs1v.xs[b]
-            let s2 be bs2v.xs[b]
-            let mutable om be 0
-            if s1 >= 0:
-                let im1 be liveness_in(lv, s1)
-                set om to mask_union(om, im1, n)
-            if s2 >= 0:
-                let im2 be liveness_in(lv, s2)
-                set om to mask_union(om, im2, n)
-            let um be liveness_use(lv, b)
-            let dm be liveness_def(lv, b)
-            let diff be mask_diff(om, dm, n)
-            let inm be mask_union(um, diff, n)
-            let mutable lv2 be lv
-            set lv2 to liveness_set_out(lv2, b, om)
-            set lv2 to liveness_set_in(lv2, b, inm)
-            set lv to lv2
+    # Round-robin with change detection; failure to converge marks the
+    # result invalid rather than returning a silently wrong allocation.
+    let bound be (nb + 1) * (nb + 1) + 16
+    let mutable conv be 0
+    for pass from 0 to bound:
+        if conv == 0:
+            let mutable changed be 0
+            for b from 0 to nb:
+                let s1 be vec_get(bs1v, b)
+                let s2 be vec_get(bs2v, b)
+                for v from 0 to n:
+                    let mutable ovv be 0
+                    if s1 >= 0:
+                        if live_in(lv, s1, v) == 1:
+                            set ovv to 1
+                    if s2 >= 0:
+                        if live_in(lv, s2, v) == 1:
+                            set ovv to 1
+                    if live_out(lv, b, v) != ovv:
+                        set lv to live_set_out(lv, b, v, ovv)
+                        set changed to 1
+                for v from 0 to n:
+                    let u be live_use(lv, b, v)
+                    let o be live_out(lv, b, v)
+                    let d be live_def(lv, b, v)
+                    let mutable ivv be u
+                    if d == 0:
+                        if o == 1:
+                            set ivv to 1
+                    if live_in(lv, b, v) != ivv:
+                        set lv to live_set_in(lv, b, v, ivv)
+                        set changed to 1
+            if changed == 0:
+                set conv to 1
+    if conv == 0:
+        return live_invalid(lv)
 
     return lv
 
@@ -837,39 +633,39 @@ to alloc_finish with a as Alloc, callee as Int, spills as Int, frame as Int, ok 
 
 to alloc_start with a as Alloc, idx as Int -> returns Int:
     let v be a.starts
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to alloc_end with a as Alloc, idx as Int -> returns Int:
     let v be a.ends
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to alloc_phys with a as Alloc, idx as Int -> returns Int:
     let v be a.phys
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to alloc_spill with a as Alloc, idx as Int -> returns Int:
     let v be a.spill
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to alloc_slot with a as Alloc, idx as Int -> returns Int:
     let v be a.slots
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to alloc_cross with a as Alloc, idx as Int -> returns Int:
     let v be a.crosses
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to alloc_active with a as Alloc, idx as Int -> returns Int:
     let v be a.active
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to alloc_processed with a as Alloc, idx as Int -> returns Int:
     let v be a.processed
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to alloc_used with a as Alloc, idx as Int -> returns Int:
     let v be a.used_regs
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to pool_reg with r as Int -> returns Int:
     return 7 + r
@@ -926,15 +722,15 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
         set a to alloc_set_start(a, v, 999)
         set a to alloc_set_end(a, v, 0 - 1)
     for p from 0 to f.param_count:
-        let pvreg be pv.xs[p]
+        let pvreg be vec_get(pv, p)
         set a to alloc_set_start(a, pvreg, 0 - 1)
         set a to alloc_set_end(a, pvreg, 0 - 1)
 
     for i from 0 to m:
-        let op be ov.xs[i]
-        let d be dv.xs[i]
-        let s1 be s1v.xs[i]
-        let s2 be s2v.xs[i]
+        let op be vec_get(ov, i)
+        let d be vec_get(dv, i)
+        let s1 be vec_get(s1v, i)
+        let s2 be vec_get(s2v, i)
         if op == 0:
             set a to interval_def(a, i, d)
         if op == 1:
@@ -953,18 +749,18 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
         if op == 13:
             set a to interval_use(a, i, s1)
         if op == 14:
-            let argc be iv.xs[i]
+            let argc be vec_get(iv, i)
             set a to interval_use(a, i, s1)
             if argc >= 2:
                 set a to interval_use(a, i, s2)
             if argc >= 3:
-                set a to interval_use(a, i, a3v.xs[i])
+                set a to interval_use(a, i, vec_get(a3v, i))
             if argc >= 4:
-                set a to interval_use(a, i, a4v.xs[i])
+                set a to interval_use(a, i, vec_get(a4v, i))
             if argc >= 5:
-                set a to interval_use(a, i, a5v.xs[i])
+                set a to interval_use(a, i, vec_get(a5v, i))
             if argc >= 6:
-                set a to interval_use(a, i, a6v.xs[i])
+                set a to interval_use(a, i, vec_get(a6v, i))
             if d != 99:
                 set a to interval_def(a, i, d)
         if op == 15:
@@ -980,11 +776,11 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
 
     # Extend intervals to cover blocks where liveness says the vreg is live-in.
     for b from 0 to nb:
-        let first be bfv.xs[b]
-        let blen be blv.xs[b]
+        let first be vec_get(bfv, b)
+        let blen be vec_get(blv, b)
         let last be first + blen - 1
         for v from 0 to n:
-            if mask_has(liveness_in(lv, b), v) == 1:
+            if live_in(lv, b, v) == 1:
                 let s be alloc_start(a, v)
                 if s > first:
                     set a to alloc_set_start(a, v, first)
@@ -994,7 +790,7 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
 
     # Record intervals that span a call instruction.
     for i from 0 to m:
-        if ov.xs[i] == 14:
+        if vec_get(ov, i) == 14:
             for v from 0 to n:
                 let s be alloc_start(a, v)
                 let e be alloc_end(a, v)
@@ -1012,6 +808,8 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
 to allocate_func with f as Func, lv as Liveness -> returns Alloc:
     let n be f.vreg_count
     let a0 be build_intervals(f, lv)
+    if lv.is_valid == 0:
+        return alloc_finish(a0, 0, 0, 0, 0)
     let mutable bad be 0
     for v from 0 to n:
         if alloc_start(a0, v) == 999:
@@ -1123,8 +921,8 @@ to compute_frame with f as Func, a as Alloc -> returns Alloc:
     let iv be f.imms
     let mutable max_args be 0
     for i from 0 to m:
-        if ov.xs[i] == 14:
-            let ac be iv.xs[i]
+        if vec_get(ov, i) == 14:
+            let ac be vec_get(iv, i)
             if ac > max_args:
                 set max_args to ac
     let callee be a.callee_count
@@ -1174,8 +972,6 @@ to emit with c as Code, op as Int, d as Int, s as Int, aux as Int -> returns Cod
     if c.code_valid == 0:
         return c
     let count be c.code_count
-    if count >= 64:
-        return code_invalid(c)
     let o0 be c.ops
     let d0 be c.dsts
     let s0 be c.srcs
@@ -1199,17 +995,17 @@ to code_set_aux with c as Code, idx as Int, val as Int -> returns Code:
 
 to code_word with c as Code, idx as Int -> returns Int:
     let v be c.ops
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to code_op with c as Code, idx as Int -> returns Int:
     let v be c.ops
-    let w be v.xs[idx]
+    let w be vec_get(v, idx)
     let q be w / 4096
     return q
 
 to code_dest with c as Code, idx as Int -> returns Int:
     let v be c.ops
-    let w be v.xs[idx]
+    let w be vec_get(v, idx)
     let q be w / 4096
     let rem be w - q * 4096
     let d be rem / 256
@@ -1217,7 +1013,7 @@ to code_dest with c as Code, idx as Int -> returns Int:
 
 to code_src with c as Code, idx as Int -> returns Int:
     let v be c.ops
-    let w be v.xs[idx]
+    let w be vec_get(v, idx)
     let q be w / 4096
     let rem be w - q * 4096
     let d be rem / 256
@@ -1225,7 +1021,7 @@ to code_src with c as Code, idx as Int -> returns Int:
 
 to code_aux with c as Code, idx as Int -> returns Int:
     let v be c.auxes
-    return v.xs[idx]
+    return vec_get(v, idx)
 
 to abi_reg with k as Int -> returns Int:
     if k == 0:
@@ -1277,16 +1073,16 @@ to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
     let a5v be f.a5s
     let a6v be f.a6s
     let clv be f.callees
-    let op be ov.xs[i]
-    let d be dv.xs[i]
-    let s1 be s1v.xs[i]
-    let s2 be s2v.xs[i]
-    let imm be iv.xs[i]
-    let a3 be a3v.xs[i]
-    let a4 be a4v.xs[i]
-    let a5 be a5v.xs[i]
-    let a6 be a6v.xs[i]
-    let callee be clv.xs[i]
+    let op be vec_get(ov, i)
+    let d be vec_get(dv, i)
+    let s1 be vec_get(s1v, i)
+    let s2 be vec_get(s2v, i)
+    let imm be vec_get(iv, i)
+    let a3 be vec_get(a3v, i)
+    let a4 be vec_get(a4v, i)
+    let a5 be vec_get(a5v, i)
+    let a6 be vec_get(a6v, i)
+    let callee be vec_get(clv, i)
     let mutable cc be c
 
     if op == 0:
@@ -1522,7 +1318,7 @@ to lower_func with f as Func, a as Alloc -> returns Code:
     set c to emit(c, 21, 0, 0, fs)
 
     for p from 0 to f.param_count:
-        let pvreg be pv.xs[p]
+        let pvreg be vec_get(pv, p)
         if p < 4:
             let ab be abi_reg(p)
             if alloc_spill(a, pvreg) == 1:
@@ -1544,8 +1340,8 @@ to lower_func with f as Func, a as Alloc -> returns Code:
     let mutable starts be zero_vec()
     for b from 0 to f.block_count:
         set starts to vset(starts, b, c.code_count)
-        let first be bfv.xs[b]
-        let blen be blv.xs[b]
+        let first be vec_get(bfv, b)
+        let blen be vec_get(blv, b)
         for k from 0 to blen:
             let ii be first + k
             set c to lower_ir(f, a, c, ii)
@@ -1578,17 +1374,16 @@ to lower_func with f as Func, a as Alloc -> returns Code:
 
 # -------------------------------------------------------------------------
 # In-language x86-64 subset interpreter. It executes the lowered machine
-# instruction stream (encoded into a packed word) with real ABI stack frames.
-# Memory covers addresses 512..1023; rsp starts at 760 (8 mod 16) so the
-# Windows x64 entry invariant is modeled.
+# instruction stream with real ABI stack frames. Memory is dynamically sized
+# and grows on demand; rsp starts at 65536 so recursive frames have room.
+# Addresses below 512 are reserved.
 # -------------------------------------------------------------------------
 
 to copy_vec with v as Vec -> returns Vec:
-    let xs be v.xs
-    return Vec { xs: xs }
+    return Vec { xs: v.xs }
 
 to make_rf -> returns RegFile:
-    let sp be 760
+    let sp be 65536
     return RegFile { rax: 0, rcx: 0, rdx: 0, rbx: 0, rsp: sp, rbp: 0, rsi: 0, rdi: 0, r8: 0, r9: 0, r10: 0, r11: 0, r12: 0, r13: 0, r14: 0, r15: 0, cmp_a: 0, cmp_b: 0 }
 
 to reg_get with rf as RegFile, id as Int -> returns Int:
@@ -1701,73 +1496,61 @@ to rf_cmp with rf as RegFile, a as Int, b as Int -> returns RegFile:
 to mem_get with mem as Vec, addr as Int -> returns Int:
     if addr < 512:
         return 0
-    if addr >= 1024:
-        return 0
     let q be addr - 512
     let idx be q / 8
-    let xs be mem.xs
-    return xs[idx]
+    return vec_get(mem, idx)
 
 to mem_set with mem as Vec, addr as Int, val as Int -> returns Vec:
     if addr < 512:
         return mem
-    if addr >= 1024:
-        return mem
     let q be addr - 512
     let idx be q / 8
-    return vset(mem, idx, val)
+    return vec_set(mem, idx, val)
 
-to make_machine with f0 as Code, f1 as Code -> returns Machine:
-    let mem be zero_vec()
-    let rf be make_rf()
-    let rfn be zero_vec()
-    let rpc be zero_vec()
-    return Machine { fn0: f0, fn1: f1, mem: mem, rf: rf, cur_fn: 0, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: rfn, ret_pc: rpc }
+to make_machine_with with code as Code, first as Vec, count as Vec -> returns Machine:
+    return Machine { code: code, fn_first: first, fn_count: count, mem: zero_vec(), rf: make_rf(), cur_fn: 0, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: zero_vec(), ret_pc: zero_vec(), steps: 0 }
 
 to machine_halt with m as Machine -> returns Machine:
-    let f0 be m.fn0
-    let f1 be m.fn1
-    let mem be m.mem
-    let rf be m.rf
-    let fnv be m.cur_fn
-    let pcv be m.pc
-    let bad be m.bad_op
-    let dep be m.depth
-    let rfn be m.ret_fn
-    let rpc be m.ret_pc
-    return Machine { fn0: f0, fn1: f1, mem: mem, rf: rf, cur_fn: fnv, pc: pcv, halted: 1, bad_op: bad, depth: dep, ret_fn: rfn, ret_pc: rpc }
+    return Machine { code: m.code, fn_first: m.fn_first, fn_count: m.fn_count, mem: m.mem, rf: m.rf, cur_fn: m.cur_fn, pc: m.pc, halted: 1, bad_op: m.bad_op, depth: m.depth, ret_fn: m.ret_fn, ret_pc: m.ret_pc, steps: m.steps }
+
+to machine_bad with m as Machine -> returns Machine:
+    return Machine { code: m.code, fn_first: m.fn_first, fn_count: m.fn_count, mem: m.mem, rf: m.rf, cur_fn: m.cur_fn, pc: m.pc, halted: 1, bad_op: 1, depth: m.depth, ret_fn: m.ret_fn, ret_pc: m.ret_pc, steps: m.steps }
 
 to machine_step with m as Machine -> returns Machine:
     if m.halted == 1:
         return m
-    let mutable code be m.fn0
-    if m.cur_fn == 1:
-        set code to m.fn1
+    let fcount be vec_len(m.fn_count)
+    let fnv0 be m.cur_fn
+    if fnv0 < 0:
+        return machine_bad(m)
+    if fnv0 >= fcount:
+        return machine_bad(m)
+    let base be vec_get(m.fn_first, fnv0)
+    let flen be vec_get(m.fn_count, fnv0)
     let pc0 be m.pc
-    let ccnt be code.code_count
     if pc0 < 0:
         return machine_halt(m)
-    if pc0 >= ccnt:
+    if pc0 >= flen:
         return machine_halt(m)
 
+    let code be m.code
     let mutable rf be m.rf
     let mutable mem be m.mem
-    let mutable fnv be m.cur_fn
+    let mutable fnv be fnv0
     let mutable pcv be m.pc
     let mutable halted be 0
     let mutable bad be 0
     let mutable depth be m.depth
     let mutable rfn be m.ret_fn
     let mutable rpc be m.ret_pc
-    let f0 be m.fn0
-    let f1 be m.fn1
+    let nsteps be m.steps + 1
 
-    let w0 be code_word(code, pc0)
+    let w0 be code_word(code, base + pc0)
     let opx be w0 / 4096
     let rem1 be w0 - opx * 4096
     let dest be rem1 / 256
     let src be rem1 - dest * 256
-    let aux be code_aux(code, pc0)
+    let aux be code_aux(code, base + pc0)
     let nextpc be pc0 + 1
     let mutable newpc be nextpc
 
@@ -1777,13 +1560,13 @@ to machine_step with m as Machine -> returns Machine:
     if opx == 1:
         set rf to reg_set(rf, dest, aux)
     if opx == 2:
-        let base be reg_get(rf, 15)
-        let addr be base - aux
+        let basep be reg_get(rf, 15)
+        let addr be basep - aux
         let v be mem_get(mem, addr)
         set rf to reg_set(rf, dest, v)
     if opx == 3:
-        let base be reg_get(rf, 15)
-        let addr be base - aux
+        let basep be reg_get(rf, 15)
+        let addr be basep - aux
         let v be reg_get(rf, src)
         set mem to mem_set(mem, addr, v)
     if opx == 4:
@@ -1842,28 +1625,33 @@ to machine_step with m as Machine -> returns Machine:
         if a != b:
             set newpc to aux
     if opx == 17:
-        set rfn to vset(rfn, depth, fnv)
-        set rpc to vset(rpc, depth, nextpc)
-        let nd be depth + 1
-        set depth to nd
-        let sp be reg_get(rf, 14)
-        let nsp be sp - 8
-        set rf to reg_set(rf, 14, nsp)
-        set fnv to aux
-        set newpc to 0
+        if aux < 0:
+            set bad to 1
+            set halted to 1
+        otherwise:
+            if aux >= fcount:
+                set bad to 1
+                set halted to 1
+            otherwise:
+                set rfn to vset(rfn, depth, fnv)
+                set rpc to vset(rpc, depth, nextpc)
+                set depth to depth + 1
+                let sp be reg_get(rf, 14)
+                set rf to reg_set(rf, 14, sp - 8)
+                set fnv to aux
+                set newpc to 0
     if opx == 18:
         if depth <= 0:
             set halted to 1
         otherwise:
             let nd be depth - 1
             set depth to nd
-            let backfn be rfn.xs[nd]
-            let backpc be rpc.xs[nd]
+            let backfn be vec_get(rfn, nd)
+            let backpc be vec_get(rpc, nd)
             set fnv to backfn
             set newpc to backpc
             let sp be reg_get(rf, 14)
-            let nsp be sp + 8
-            set rf to reg_set(rf, 14, nsp)
+            set rf to reg_set(rf, 14, sp + 8)
     if opx == 19:
         let sp0 be reg_get(rf, 14)
         let sp be sp0 - 8
@@ -1923,14 +1711,20 @@ to machine_step with m as Machine -> returns Machine:
 
     if halted == 0:
         set pcv to newpc
-    return Machine { fn0: f0, fn1: f1, mem: mem, rf: rf, cur_fn: fnv, pc: pcv, halted: halted, bad_op: bad, depth: depth, ret_fn: rfn, ret_pc: rpc }
+    return Machine { code: code, fn_first: m.fn_first, fn_count: m.fn_count, mem: mem, rf: rf, cur_fn: fnv, pc: pcv, halted: halted, bad_op: bad, depth: depth, ret_fn: rfn, ret_pc: rpc, steps: nsteps }
 
-to run_program with f0 as Code, f1 as Code, entry as Int, args as Vec, argc as Int -> returns Int:
-    let m0 be make_machine(f0, f1)
+define record RunOut:
+    ro_value as Int
+    ro_ok as Int
+    ro_bad as Int
+    ro_steps as Int
+
+to run_out with code as Code, first as Vec, count as Vec, entry as Int, args as Vec, argc as Int, max_steps as Int -> returns RunOut:
+    let m0 be make_machine_with(code, first, count)
     let mutable rf be m0.rf
     let mutable mem be m0.mem
     for i from 0 to argc:
-        let av be args.xs[i]
+        let av be vec_get(args, i)
         if i < 4:
             let ab be abi_reg(i)
             set rf to reg_set(rf, ab, av)
@@ -1938,16 +1732,36 @@ to run_program with f0 as Code, f1 as Code, entry as Int, args as Vec, argc as I
             let sp be reg_get(rf, 14)
             let addr be sp + 40 + (i - 4) * 8
             set mem to mem_set(mem, addr, av)
-    let f0b be m0.fn0
-    let f1b be m0.fn1
-    let rfn be m0.ret_fn
-    let rpc be m0.ret_pc
-    let mutable m be Machine { fn0: f0b, fn1: f1b, mem: mem, rf: rf, cur_fn: entry, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: rfn, ret_pc: rpc }
-    for step from 0 to 640:
-        if m.halted == 0:
-            set m to machine_step(m)
+    let mutable m be Machine { code: code, fn_first: first, fn_count: count, mem: mem, rf: rf, cur_fn: entry, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: m0.ret_fn, ret_pc: m0.ret_pc, steps: 0 }
+    let mutable steps be 0
+    for step from 0 to max_steps:
+        if m.halted == 1:
+            break
+        set m to machine_step(m)
+        set steps to steps + 1
+    if m.halted == 0:
+        return RunOut { ro_value: 0, ro_ok: 0, ro_bad: 0, ro_steps: steps }
     let out be m.rf
-    return out.rax
+    if m.bad_op == 1:
+        return RunOut { ro_value: out.rax, ro_ok: 0, ro_bad: 1, ro_steps: steps }
+    return RunOut { ro_value: out.rax, ro_ok: 1, ro_bad: 0, ro_steps: steps }
+
+to code_append with a as Code, b as Code -> returns Code:
+    let mutable c be a
+    for i from 0 to b.code_count:
+        set c to emit(c, code_op(b, i), code_dest(b, i), code_src(b, i), code_aux(b, i))
+    return c
+
+to run_program with f0 as Code, f1 as Code, entry as Int, args as Vec, argc as Int -> returns Int:
+    let code be code_append(f0, f1)
+    let mutable first be zero_vec()
+    let mutable count be zero_vec()
+    set first to vset(first, 0, 0)
+    set first to vset(first, 1, f0.code_count)
+    set count to vset(count, 0, f0.code_count)
+    set count to vset(count, 1, f1.code_count)
+    let r be run_out(code, first, count, entry, args, argc, 4000000)
+    return r.ro_value
 
 # -------------------------------------------------------------------------
 # Executable test programs (real CFGs and real lowered execution).
@@ -2146,7 +1960,7 @@ to return_rax with c as Code -> returns Int:
             let mut_l be 0
             let mutable local_ok be mut_l
             for k from 0 to 12:
-                let idx be i - 1 - k
+                let idx be (i - 1) - k
                 if idx >= 0:
                     if code_op(c, idx) == 0:
                         if code_dest(c, idx) == 0:
@@ -2212,7 +2026,7 @@ to frame_ok with a as Alloc -> returns Int:
     let spills be a.spill_count
     let frame be a.frame_size
     let pushes be 1 + callee
-    let x be 8 - pushes * 8 - frame
+    let x be (8 - pushes * 8) - frame
     let q be x / 16
     let mut_r be 0
     let mutable r be mut_r
@@ -2286,9 +2100,9 @@ to start application -> returns Int:
         set mask to mask + 128
     if has_back_edge(c_lp) == 1:
         set mask to mask + 256
-    if mask_has(liveness_in(lv_lp, 1), 0) == 1:
+    if live_in(lv_lp, 1, 0) == 1:
         set mask to mask + 512
-    if mask_has(liveness_in(lv_lp, 1), 4) == 1:
+    if live_in(lv_lp, 1, 4) == 1:
         set mask to mask + 1024
 
     # 5. Call with six arguments (two stack args) and multiple functions.
