@@ -1977,22 +1977,6 @@ to path_ast -> returns List of Int:
 to path_head -> returns List of Int:
     return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 97, 115, 116, 95, 104, 101, 97, 100, 46, 116, 120, 116, 0]
 
-to path_debug -> returns List of Int:
-    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 100, 98, 103, 46, 116, 120, 116, 0]
-
-to dbg4 with c as Int, a as Int, b as Int, d as Int -> returns Int:
-    let cur be host_read_file(path_debug())
-    let n0 be host_buf_len(cur)
-    let mutable x be host_buf_new()
-    if n0 > 1:
-        for i from 1 to n0:
-            set x to host_buf_push(x, item_at(cur, i))
-    set x to host_buf_push(x, c)
-    set x to host_buf_push(x, a)
-    set x to host_buf_push(x, b)
-    set x to host_buf_push(x, d)
-    return host_write_file(path_debug(), x)
-
 to ir_skip_ws with src as List of Int, p as Int, n as Int -> returns Int:
     let mutable q be p
     let mutable go be 1
