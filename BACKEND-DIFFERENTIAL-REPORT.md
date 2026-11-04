@@ -19,7 +19,10 @@ stages exit 0, both diagnostics files report `STATUS 0`, and the encoder
 reports `byte_count > 0`.
 
 Malformed programs must be rejected by the parser, checker or lowerer; the
-executor must never produce a result.
+executor must never produce a result. The frontend checker does not reject
+`break`/`continue` outside a loop (Stage 0 does); the C7 lowerer rejects them
+with `STATUS 1` and exit 9, so the malformed gate credits rejection at any
+stage. This gap is recorded in the evidence under `known_frontend_gaps`.
 
 ## 2. Corpus
 

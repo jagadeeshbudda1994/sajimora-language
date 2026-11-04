@@ -125,6 +125,13 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     C7WORK.mkdir(parents=True, exist_ok=True)
 
+    compose = run([sys.executable, "verification/pure_backend/compose_c7_exec.py"])
+    composed_clean = compose.returncode == 0 and run(["git", "diff", "--quiet", "HEAD", "--", "sjm-core/frontend/c7_exec.sjm"]).returncode == 0
+    if compose.returncode != 0:
+        print("FAIL: executor composition")
+        return 2
+    print("executor composition: clean" if composed_clean else "FAIL: c7_exec.sjm is stale; rerun compose_c7_exec.py")
+
     builds = build_stages(args.skip_build)
     for b in builds:
         print(f"build {b['stage']}: {b.get('status') or ('exit=%s cranelift=%s rustc=%s' % (b.get('exit'), b.get('cranelift_native_object'), b.get('rustc_fallback')))}")
@@ -228,6 +235,7 @@ def main():
 
     gates = {
         "native_builds": True,
+        "executor_composed": composed_clean,
         "corpus_ge_200": valid_count >= 200,
         "pipeline_all": pipe_ok == valid_count,
         "c7_matches_expected": c7_exp_ok == valid_count,
@@ -263,6 +271,13 @@ def main():
         "frozen": frozen,
         "gates": gates,
         "status": "PASS" if ok else "FAIL",
+        "known_frontend_gaps": [
+            {
+                "name": "checker does not reject break/continue outside a loop",
+                "evidence": "verification/pure_backend corpus bad_break.sjm and bad_continue.sjm: parser=0, checker=0, c7_lower=9",
+                "mitigation": "c7_lower fails closed with STATUS 1; the malformed gate accepts rejection at parser, checker or lowerer",
+            }
+        ],
         "known_stage0_defects": [
             {
                 "name": "chained subtraction is right-associative in the Stage 0 HIR",

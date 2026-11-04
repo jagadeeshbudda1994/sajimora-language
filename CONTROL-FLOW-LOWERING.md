@@ -65,7 +65,9 @@ Nested conditionals recurse through the same rule.
 
 `break` emits `Jump(exit)`, closes the block with `succ = exit`, and marks the
 path terminated. `continue` does the same with `step`. Nested loops use the
-top of the target stacks.
+top of the target stacks. A `break`/`continue` with no enclosing loop fails
+closed (`STATUS 1`, exit 9). The frontend checker currently accepts that
+malformed form; the lowerer is the enforcing stage.
 
 ## 4. Liveness and allocation across blocks
 
