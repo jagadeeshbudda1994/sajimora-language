@@ -1211,7 +1211,7 @@ to tc_exit with tc as TC -> returns TC:
                 set n to n - 1
             otherwise:
                 set go to 0
-    return tc_truncate(tc, n, tc.t_scope - 1)
+    return tc_with_scope(tc, tc.t_scope - 1, n)
 
 to tc_reset_vars with tc as TC -> returns TC:
     return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: host_buf_new(), t_v_code: host_buf_new(), t_v_mut: host_buf_new(), t_v_scope: host_buf_new(), t_vcount: 0, t_scope: 0, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
@@ -1228,11 +1228,17 @@ to tc_truncate with tc as TC, n as Int, scope as Int -> returns TC:
         set s to host_buf_push(s, host_buf_get(tc.t_v_scope, i))
     return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: a, t_v_code: c, t_v_mut: m, t_v_scope: s, t_vcount: n, t_scope: scope, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
 
+to tc_store with xs as List of Int, idx as Int, val as Int -> returns List of Int:
+    if idx < host_buf_len(xs):
+        let st be host_buf_set(xs, idx, val)
+        return xs
+    return host_buf_push(xs, val)
+
 to tc_bind with tc as TC, name_tok as Int, code as Int, is_mut as Int -> returns TC:
-    let nt be host_buf_push(tc.t_v_tok, name_tok)
-    let nc be host_buf_push(tc.t_v_code, code)
-    let nm be host_buf_push(tc.t_v_mut, is_mut)
-    let ns be host_buf_push(tc.t_v_scope, tc.t_scope)
+    let nt be tc_store(tc.t_v_tok, tc.t_vcount, name_tok)
+    let nc be tc_store(tc.t_v_code, tc.t_vcount, code)
+    let nm be tc_store(tc.t_v_mut, tc.t_vcount, is_mut)
+    let ns be tc_store(tc.t_v_scope, tc.t_vcount, tc.t_scope)
     return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: nt, t_v_code: nc, t_v_mut: nm, t_v_scope: ns, t_vcount: (tc.t_vcount + 1), t_scope: tc.t_scope, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
 
 to tok_same with src as List of Int, t as Toks, i as Int, j as Int -> returns Int:
@@ -1990,17 +1996,14 @@ to path_head -> returns List of Int:
 
 to ir_skip_ws with src as List of Int, p as Int, n as Int -> returns Int:
     let mutable q be p
-    let mutable go be 1
     for k from 0 to n:
-        if go == 1:
-            if q < n:
-                let c be item_at(src, q + 1)
-                if c == 32 or c == 10 or c == 13 or c == 9:
-                    set q to q + 1
-                otherwise:
-                    set go to 0
-            otherwise:
-                set go to 0
+        if q >= n:
+            break
+        let c be item_at(src, q + 1)
+        if c == 32 or c == 10 or c == 13 or c == 9:
+            set q to q + 1
+        otherwise:
+            break
     return q
 
 to ir_int with src as List of Int, p as Int, n as Int -> returns IR:
@@ -2012,18 +2015,14 @@ to ir_int with src as List of Int, p as Int, n as Int -> returns IR:
             set sign to -1
             set i to i + 1
     let mutable v be 0
-    let mutable go be 1
     for k from 0 to n:
-        if go == 1:
-            if i < n:
-                let c be item_at(src, i + 1)
-                if c >= 48 and c <= 57:
-                    set v to v * 10 + c - 48
-                    set i to i + 1
-                otherwise:
-                    set go to 0
-            otherwise:
-                set go to 0
+        if i >= n:
+            break
+        let c be item_at(src, i + 1)
+        if c < 48 or c > 57:
+            break
+        set v to v * 10 + c - 48
+        set i to i + 1
     return IR { v: (sign * v), p: i }
 
 to ast_push_raw with ast as Ast, kind as Int, a as Int, b as Int, c as Int, d as Int, nx as Int, tp as Int -> returns Ast:

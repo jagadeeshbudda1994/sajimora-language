@@ -1,0 +1,5 @@
+to g -> returns Int:
+    return true
+
+to start application -> returns Int:
+    return g()

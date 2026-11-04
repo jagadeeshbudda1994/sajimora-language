@@ -1,0 +1,9 @@
+to fib with n as Int -> returns Int:
+    if n <= 1:
+        return n
+    let a be fib(n - 1)
+    let b be fib(n - 2)
+    return a + b
+
+to start application -> returns Int:
+    return fib(10)

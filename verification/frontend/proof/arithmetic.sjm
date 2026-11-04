@@ -1,0 +1,13 @@
+to accumulate with n as Int -> returns Int:
+    let mutable total be 0
+    for i from 0 to n:
+        if (i / 2) * 2 == i:
+            set total to total + i
+        otherwise:
+            set total to total + 2 * i
+    return total
+
+to start application -> returns Int:
+    let a be accumulate(10)
+    let b be (3 * 4) + 6 / 2
+    return a + b

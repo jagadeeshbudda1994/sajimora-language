@@ -1,0 +1,30 @@
+to gcd with a as Int, b as Int -> returns Int:
+    let mutable x be a
+    let mutable y be b
+    for i from 0 to 64:
+        if y == 0:
+            return x
+        otherwise:
+            let t be y
+            set y to x - (x / y) * y
+            set x to t
+    return x
+
+to collatz with n as Int -> returns Int:
+    let mutable x be n
+    let mutable steps be 0
+    for i from 0 to 1000:
+        if x == 1:
+            return steps
+        otherwise:
+            if (x / 2) * 2 == x:
+                set x to x / 2
+            otherwise:
+                set x to 3 * x + 1
+            set steps to steps + 1
+    return steps
+
+to start application -> returns Int:
+    let a be gcd(48, 18)
+    let b be collatz(27)
+    return a + b

@@ -1,0 +1,4 @@
+to start application -> returns Int:
+    let a be 1
+    set a to 2
+    return a

@@ -1,0 +1,5 @@
+to f with a as Int -> returns Int:
+    return a
+
+to start application -> returns Int:
+    return f("text")

@@ -1,0 +1,19 @@
+to is_prime with n as Int -> returns Int:
+    if n < 2:
+        return 0
+    let mutable i be 2
+    for step from 0 to 64:
+        if i * i <= n:
+            if (n / i) * i == n:
+                return 0
+            set i to i + 1
+    return 1
+
+to count_primes with limit as Int -> returns Int:
+    let mutable count be 0
+    for n from 0 to limit:
+        set count to count + is_prime(n)
+    return count
+
+to start application -> returns Int:
+    return count_primes(50)

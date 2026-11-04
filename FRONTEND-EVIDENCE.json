@@ -1,0 +1,159 @@
+{
+  "schema": "sajimora-frontend-evidence-v1",
+  "generated_at_utc": "2026-11-04T16:40:02Z",
+  "git_commit": "b81e3cd18f30026e36e727d9b57abad969414b57",
+  "builds": [
+    {
+      "stage": "parser",
+      "exit": 0,
+      "cranelift_native_object": true,
+      "rustc_fallback": false,
+      "seconds": 2.251,
+      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\frontend.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\parser.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\parser.exe' in 1.6789863s.\n",
+      "binary_sha256": "24245d1ea6b47ca8465391aa693bc41abedbd93c647fff07208b38451fc922d7",
+      "binary_bytes": 73216
+    },
+    {
+      "stage": "checker",
+      "exit": 0,
+      "cranelift_native_object": true,
+      "rustc_fallback": false,
+      "seconds": 1.874,
+      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\checker.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\checker.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\checker.exe' in 1.4452055s.\n",
+      "binary_sha256": "36b7bc382f86f22c0f893e72e18fff1557e33caad9c7e63581f509d9329f3e4f",
+      "binary_bytes": 67072
+    },
+    {
+      "stage": "lowerer",
+      "exit": 0,
+      "cranelift_native_object": true,
+      "rustc_fallback": false,
+      "seconds": 1.657,
+      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\lowerer.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\lowerer.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\lowerer.exe' in 1.2825772s.\n",
+      "binary_sha256": "87747cc37093d1580f95375f42527349bb9ce2d75f9009334b6e658868848258",
+      "binary_bytes": 54272
+    }
+  ],
+  "corpus": {
+    "seed": 20261104,
+    "count": 100,
+    "tokens_passed": 100,
+    "acceptance_agreement": 100,
+    "ast_structure_passed": 60,
+    "lex_rejected": 10,
+    "ast_mismatches": []
+  },
+  "self_checks": [
+    {
+      "source": "frontend.sjm",
+      "parser_exit": 0,
+      "parse_errors": 0,
+      "checker_exit": null,
+      "type_errors": -1
+    },
+    {
+      "source": "checker.sjm",
+      "parser_exit": 0,
+      "parse_errors": 0,
+      "checker_exit": 0,
+      "type_errors": 0
+    },
+    {
+      "source": "lowerer.sjm",
+      "parser_exit": 0,
+      "parse_errors": 0,
+      "checker_exit": null,
+      "type_errors": -1
+    }
+  ],
+  "proofs": [
+    {
+      "program": "service.sjm",
+      "expected": 117,
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "lowerer_exit": 0,
+      "artifact_exit": 117,
+      "reference_exit": 117,
+      "ok": true
+    },
+    {
+      "program": "arithmetic.sjm",
+      "expected": 85,
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "lowerer_exit": 0,
+      "artifact_exit": 85,
+      "reference_exit": 85,
+      "ok": true
+    },
+    {
+      "program": "fib.sjm",
+      "expected": 55,
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "lowerer_exit": 0,
+      "artifact_exit": 55,
+      "reference_exit": 55,
+      "ok": true
+    },
+    {
+      "program": "primes.sjm",
+      "expected": 15,
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "lowerer_exit": 0,
+      "artifact_exit": 15,
+      "reference_exit": 15,
+      "ok": true
+    }
+  ],
+  "type_error_checks": [
+    {
+      "file": "immutable.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "type_errors": 1,
+      "ok": true
+    },
+    {
+      "file": "return_type.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "type_errors": 1,
+      "ok": true
+    },
+    {
+      "file": "wrong_args.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "type_errors": 1,
+      "ok": true
+    },
+    {
+      "file": "wrong_type.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "type_errors": 1,
+      "ok": true
+    }
+  ],
+  "gates": {
+    "native_builds": true,
+    "tokens": true,
+    "acceptance": true,
+    "ast_structure": true,
+    "lex_diagnostics": true,
+    "self_check": true,
+    "proofs": true,
+    "type_errors": true
+  },
+  "status": "PASS",
+  "limitations": [
+    "AST differential is declaration-level (functions, params, records), not full CST tree equality.",
+    "Runtime differential covers the Int-core proof programs; records/lists/text are typechecked but not lowered.",
+    "Lowering targets Stage 0's AOT backend; Component 7/x86 executable integration remains BLOCKED.",
+    "Stage 1 remains BLOCKED: the frontend does not yet compile its own source end-to-end.",
+    "Function names are single-token identifiers; multiword declarations are parsed but not callable/lowered."
+  ]
+}
