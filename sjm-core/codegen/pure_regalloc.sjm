@@ -1,319 +1,2331 @@
 # =========================================================================
-# Sajimora Compiler Core (sjm-core) - Codegen: Register Allocation & Machine Lowering
-# Component 7: Linear Scan Register Allocator & Target Machine Lowering in Pure .sjm
-# Consumes validated Component 6 IR; performs lifetime analysis, physical
-# register assignment, spill slot layout, and x86-64 machine instruction lowering.
+# Sajimora Compiler Core (sjm-core) - Codegen: Register Allocation & Lowering
+# Component 7 - REAL implementation (Revision 3, pure .sjm).
+#
+# This module is deliberately self-contained: Revision 3 has no import
+# mechanism, so the IR record definitions below mirror pure_ir.sjm. Tests at
+# the bottom build real CFGs, run CFG liveness, allocate intervals, lower to
+# machine instructions, and execute the lowered program on an in-language
+# x86-64 subset interpreter.
+#
+# Design constraints (all ABI decisions are explicit):
+#   * Allocatable pool: RBX, RSI, RDI, R12-R15 (callee-saved only).
+#     Caller-saved RAX/RDX are reserved (return / div / arg2), RCX/R8/R9 are
+#     ABI argument registers, R10/R11 are spill scratch. Because no user value
+#     is held in a caller-saved register across an instruction, calls cannot
+#     clobber user values; every used callee-saved register is pushed in the
+#     prologue and popped in the epilogue.
+#   * Windows x64: RCX,RDX,R8,R9 arguments, RAX return, RDX:RAX idiv,
+#     32-byte shadow space, 16-byte call-site alignment, args 5+ on the stack.
+#   * Non-SSA vregs: one conservative interval per vreg from first def to last
+#     use. A variable redefined in a loop keeps one physical location for its
+#     whole lifetime; this is correct for imperative IR (no phi nodes).
 # =========================================================================
 
-define choices for PhysRegId:
-    RegRax,     # 0: Return value / scratch
-    RegRcx,     # 1: Arg 1 / scratch
-    RegRdx,     # 2: Arg 2 / scratch
-    RegR8,      # 3: Arg 3 / scratch
-    RegR9,      # 4: Arg 4 / scratch
-    RegR10,     # 5: Scratch / reload
-    RegR11,     # 6: Scratch / spill
-    RegRbx,     # 7: Callee-saved
-    RegRsi,     # 8: Callee-saved
-    RegRdi,     # 9: Callee-saved
-    RegR12,     # 10: Callee-saved
-    RegR13,     # 11: Callee-saved
-    RegR14,     # 12: Callee-saved
-    RegR15,     # 13: Callee-saved
-    RegRsp,     # 14: Stack pointer
-    RegRbp,     # 15: Frame pointer
-    RegSpilled  # 99: Spilled to stack slot
+# IR opcodes (mirror pure_ir.sjm)
+# 0 Const, 1 Copy, 2 Add, 3 Sub, 4 Mul, 5 Div, 6 CmpEq, 7 CmpNe,
+# 8 CmpLt, 9 CmpLe, 10 CmpGt, 11 CmpGe, 12 Jump, 13 BranchIf,
+# 14 Call, 15 Return, 16 RecordAlloc, 17 FieldStore, 18 FieldLoad,
+# 19 Trap, 99 Invalid.
 
-define choices for MachineOpcode:
-    MMovRR,     # 0: mov reg_d, reg_s
-    MMovRI,     # 1: mov reg_d, imm
-    MMovRM,     # 2: mov reg_d, [rbp - offset] (Reload from stack)
-    MMovMR,     # 3: mov [rbp - offset], reg_s (Spill to stack)
-    MAddRR,     # 4: add reg_d, reg_s
-    MSubRR,     # 5: sub reg_d, reg_s
-    MImulRR,    # 6: imul reg_d, reg_s
-    MCmpRR,     # 7: cmp reg_1, reg_2
-    MSetE,      # 8: sete reg_d
-    MSetNE,     # 9: setne reg_d
-    MSetL,      # 10: setl reg_d
-    MSetLE,     # 11: setle reg_d
-    MSetG,      # 12: setg reg_d
-    MSetGE,     # 13: setge reg_d
-    MJmp,       # 14: jmp label
-    MJe,        # 15: je label
-    MJne,       # 16: jne label
-    MCall,      # 17: call func_id
-    MRet,       # 18: ret
-    MPush,      # 19: push reg
-    MPop,       # 20: pop reg
-    MSubRsp,    # 21: sub rsp, imm
-    MAddRsp     # 22: add rsp, imm
+# Machine opcodes
+# 0 MovRR(dest,src), 1 MovRI(dest,imm), 2 MovRM(dest,[rbp-off]),
+# 3 MovMR([rbp-off],src), 4 AddRR, 5 SubRR, 6 ImulRR, 7 CmpRR(left,right),
+# 8 SetE, 9 SetNE, 10 SetL, 11 SetLE, 12 SetG, 13 SetGE,
+# 14 Jmp(target), 15 Je(target), 16 Jne(target), 17 Call(callee),
+# 18 Ret, 19 Push(src), 20 Pop(dest), 21 SubRsp(imm), 22 AddRsp(imm),
+# 23 Cqo, 24 Idiv(src), 25 MovMRSP([rsp+off],src),
+# 26 MovRMSP(dest,[rsp+off]), 27 MovRbpRsp.
 
-define record LiveInterval:
-    vreg_id as Int
-    start_inst as Int
-    end_inst as Int
-    assigned_phys as Int
-    spill_slot as Int
-    is_spilled as Int
-    is_valid as Int
+# Physical registers
+# 0 RAX, 1 RCX, 2 RDX, 3 R8, 4 R9, 5 R10, 6 R11, 7 RBX,
+# 8 RSI, 9 RDI, 10 R12, 11 R13, 12 R14, 13 R15, 14 RSP, 15 RBP.
 
-define record StackFrameLayout:
-    total_frame_size as Int
-    spill_bytes as Int
-    shadow_space as Int
-    is_valid as Int
+define record Vec:
+    xs as List of Int
 
-define record MachineInst:
-    inst_id as Int
-    opcode as Int
-    dest_reg as Int
-    src_reg as Int
-    imm_val as Int
-    stack_offset as Int
-    target_label as Int
-    line as Int
-    col as Int
-    is_valid as Int
-
-define record LoweredFunction:
-    func_id as Int
+define record Func:
     vreg_count as Int
+    inst_count as Int
+    block_count as Int
+    param_count as Int
+    ops as Vec
+    dsts as Vec
+    src1s as Vec
+    src2s as Vec
+    imms as Vec
+    a3s as Vec
+    a4s as Vec
+    a5s as Vec
+    a6s as Vec
+    callees as Vec
+    params as Vec
+    block_first as Vec
+    block_len as Vec
+    block_succ1 as Vec
+    block_succ2 as Vec
+
+define record Liveness:
+    in_masks as Vec
+    out_masks as Vec
+    use_masks as Vec
+    def_masks as Vec
+    is_valid as Int
+
+define record Alloc:
+    starts as Vec
+    ends as Vec
+    phys as Vec
+    spill as Vec
+    slots as Vec
+    crosses as Vec
+    active as Vec
+    processed as Vec
+    used_regs as Vec
+    callee_count as Int
     spill_count as Int
     frame_size as Int
-    inst_count as Int
     is_valid as Int
 
-define record RegAllocDiag:
-    error_code as Int
-    vreg_id as Int
-    line as Int
-    col as Int
-    is_error as Int
+define record Code:
+    code_count as Int
+    code_valid as Int
+    ops as Vec
+    dsts as Vec
+    srcs as Vec
+    auxes as Vec
+
+define record RegFile:
+    rax as Int
+    rcx as Int
+    rdx as Int
+    rbx as Int
+    rsp as Int
+    rbp as Int
+    rsi as Int
+    rdi as Int
+    r8 as Int
+    r9 as Int
+    r10 as Int
+    r11 as Int
+    r12 as Int
+    r13 as Int
+    r14 as Int
+    r15 as Int
+    cmp_a as Int
+    cmp_b as Int
+
+define record Machine:
+    fn0 as Code
+    fn1 as Code
+    mem as Vec
+    rf as RegFile
+    cur_fn as Int
+    pc as Int
+    halted as Int
+    bad_op as Int
+    depth as Int
+    ret_fn as Vec
+    ret_pc as Vec
 
 # -------------------------------------------------------------------------
-# Helper Constructors
+# 64-slot vector helpers. Lists are immutable in Revision 3, so an update
+# rebuilds the 64-element list from locals. All vectors share this capacity.
 # -------------------------------------------------------------------------
 
-to make_live_interval with v as Int, s as Int, e as Int -> returns LiveInterval:
-    let item be LiveInterval { vreg_id: v, start_inst: s, end_inst: e, assigned_phys: 99, spill_slot: 0, is_spilled: 0, is_valid: 1 }
-    return item
+to vset with v as Vec, idx as Int, val as Int -> returns Vec:
+    let xs be v.xs
+    let mutable y0 be xs[0]
+    let mutable y1 be xs[1]
+    let mutable y2 be xs[2]
+    let mutable y3 be xs[3]
+    let mutable y4 be xs[4]
+    let mutable y5 be xs[5]
+    let mutable y6 be xs[6]
+    let mutable y7 be xs[7]
+    let mutable y8 be xs[8]
+    let mutable y9 be xs[9]
+    let mutable y10 be xs[10]
+    let mutable y11 be xs[11]
+    let mutable y12 be xs[12]
+    let mutable y13 be xs[13]
+    let mutable y14 be xs[14]
+    let mutable y15 be xs[15]
+    let mutable y16 be xs[16]
+    let mutable y17 be xs[17]
+    let mutable y18 be xs[18]
+    let mutable y19 be xs[19]
+    let mutable y20 be xs[20]
+    let mutable y21 be xs[21]
+    let mutable y22 be xs[22]
+    let mutable y23 be xs[23]
+    let mutable y24 be xs[24]
+    let mutable y25 be xs[25]
+    let mutable y26 be xs[26]
+    let mutable y27 be xs[27]
+    let mutable y28 be xs[28]
+    let mutable y29 be xs[29]
+    let mutable y30 be xs[30]
+    let mutable y31 be xs[31]
+    let mutable y32 be xs[32]
+    let mutable y33 be xs[33]
+    let mutable y34 be xs[34]
+    let mutable y35 be xs[35]
+    let mutable y36 be xs[36]
+    let mutable y37 be xs[37]
+    let mutable y38 be xs[38]
+    let mutable y39 be xs[39]
+    let mutable y40 be xs[40]
+    let mutable y41 be xs[41]
+    let mutable y42 be xs[42]
+    let mutable y43 be xs[43]
+    let mutable y44 be xs[44]
+    let mutable y45 be xs[45]
+    let mutable y46 be xs[46]
+    let mutable y47 be xs[47]
+    let mutable y48 be xs[48]
+    let mutable y49 be xs[49]
+    let mutable y50 be xs[50]
+    let mutable y51 be xs[51]
+    let mutable y52 be xs[52]
+    let mutable y53 be xs[53]
+    let mutable y54 be xs[54]
+    let mutable y55 be xs[55]
+    let mutable y56 be xs[56]
+    let mutable y57 be xs[57]
+    let mutable y58 be xs[58]
+    let mutable y59 be xs[59]
+    let mutable y60 be xs[60]
+    let mutable y61 be xs[61]
+    let mutable y62 be xs[62]
+    let mutable y63 be xs[63]
+    if idx == 0:
+        set y0 to val
+    if idx == 1:
+        set y1 to val
+    if idx == 2:
+        set y2 to val
+    if idx == 3:
+        set y3 to val
+    if idx == 4:
+        set y4 to val
+    if idx == 5:
+        set y5 to val
+    if idx == 6:
+        set y6 to val
+    if idx == 7:
+        set y7 to val
+    if idx == 8:
+        set y8 to val
+    if idx == 9:
+        set y9 to val
+    if idx == 10:
+        set y10 to val
+    if idx == 11:
+        set y11 to val
+    if idx == 12:
+        set y12 to val
+    if idx == 13:
+        set y13 to val
+    if idx == 14:
+        set y14 to val
+    if idx == 15:
+        set y15 to val
+    if idx == 16:
+        set y16 to val
+    if idx == 17:
+        set y17 to val
+    if idx == 18:
+        set y18 to val
+    if idx == 19:
+        set y19 to val
+    if idx == 20:
+        set y20 to val
+    if idx == 21:
+        set y21 to val
+    if idx == 22:
+        set y22 to val
+    if idx == 23:
+        set y23 to val
+    if idx == 24:
+        set y24 to val
+    if idx == 25:
+        set y25 to val
+    if idx == 26:
+        set y26 to val
+    if idx == 27:
+        set y27 to val
+    if idx == 28:
+        set y28 to val
+    if idx == 29:
+        set y29 to val
+    if idx == 30:
+        set y30 to val
+    if idx == 31:
+        set y31 to val
+    if idx == 32:
+        set y32 to val
+    if idx == 33:
+        set y33 to val
+    if idx == 34:
+        set y34 to val
+    if idx == 35:
+        set y35 to val
+    if idx == 36:
+        set y36 to val
+    if idx == 37:
+        set y37 to val
+    if idx == 38:
+        set y38 to val
+    if idx == 39:
+        set y39 to val
+    if idx == 40:
+        set y40 to val
+    if idx == 41:
+        set y41 to val
+    if idx == 42:
+        set y42 to val
+    if idx == 43:
+        set y43 to val
+    if idx == 44:
+        set y44 to val
+    if idx == 45:
+        set y45 to val
+    if idx == 46:
+        set y46 to val
+    if idx == 47:
+        set y47 to val
+    if idx == 48:
+        set y48 to val
+    if idx == 49:
+        set y49 to val
+    if idx == 50:
+        set y50 to val
+    if idx == 51:
+        set y51 to val
+    if idx == 52:
+        set y52 to val
+    if idx == 53:
+        set y53 to val
+    if idx == 54:
+        set y54 to val
+    if idx == 55:
+        set y55 to val
+    if idx == 56:
+        set y56 to val
+    if idx == 57:
+        set y57 to val
+    if idx == 58:
+        set y58 to val
+    if idx == 59:
+        set y59 to val
+    if idx == 60:
+        set y60 to val
+    if idx == 61:
+        set y61 to val
+    if idx == 62:
+        set y62 to val
+    if idx == 63:
+        set y63 to val
+    let ny be List of Int [y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11, y12, y13, y14, y15, y16, y17, y18, y19, y20, y21, y22, y23, y24, y25, y26, y27, y28, y29, y30, y31, y32, y33, y34, y35, y36, y37, y38, y39, y40, y41, y42, y43, y44, y45, y46, y47, y48, y49, y50, y51, y52, y53, y54, y55, y56, y57, y58, y59, y60, y61, y62, y63]
+    return Vec { xs: ny }
 
-to make_machine_inst with id as Int, op as Int, dest as Int, src as Int, imm as Int, off as Int, lbl as Int, l as Int, c as Int -> returns MachineInst:
-    let inst be MachineInst { inst_id: id, opcode: op, dest_reg: dest, src_reg: src, imm_val: imm, stack_offset: off, target_label: lbl, line: l, col: c, is_valid: 1 }
-    return inst
-
-to compute_stack_layout with spill_count as Int, has_calls as Int -> returns StackFrameLayout:
-    let spill_b be spill_count * 8
-    let mutable shadow be 0
-    if has_calls == 1:
-        set shadow to 32
-    let raw_sum be spill_b + shadow
-    # Align to 16 bytes for Windows x64 ABI
-    let mutable aligned be raw_sum
-    if raw_sum > 0:
-        let div be raw_sum / 16
-        let rem be raw_sum - (div * 16)
-        if rem != 0:
-            set aligned to raw_sum + (16 - rem)
-    let layout be StackFrameLayout { total_frame_size: aligned, spill_bytes: spill_b, shadow_space: shadow, is_valid: 1 }
-    return layout
+to zero_vec -> returns Vec:
+    let z be List of Int [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    return Vec { xs: z }
 
 # -------------------------------------------------------------------------
-# Linear Scan Register Allocation Algorithm
-# Allocates virtual registers to physical registers from a configurable pool.
-# When the pool is exhausted, registers with longest remaining lifetime spill.
+# Live-set masks. Up to 16 vregs: bit k is worth 2^k. Revision 3 has no
+# bitwise operators, so set operations are expressed with division/remainder
+# arithmetic (x - (x/2)*2) and power-of-two values.
 # -------------------------------------------------------------------------
 
-to allocate_interval with cur_v as LiveInterval, reg_pool_cap as Int, active_count as Int, next_free_phys as Int, current_spill_idx as Int -> returns LiveInterval:
-    # 1. If physical register pool has capacity, assign next physical register
-    if active_count < reg_pool_cap:
-        let assigned be LiveInterval { vreg_id: cur_v.vreg_id, start_inst: cur_v.start_inst, end_inst: cur_v.end_inst, assigned_phys: next_free_phys, spill_slot: 0, is_spilled: 0, is_valid: 1 }
-        return assigned
+to pow2 with k as Int -> returns Int:
+    let mutable p be 1
+    for i from 0 to k:
+        set p to p * 2
+    return p
 
-    # 2. Pool exhausted: Spill to stack frame slot [rbp - 8*(spill_idx + 1)]
-    let slot_off be (current_spill_idx + 1) * 8
-    let spilled be LiveInterval { vreg_id: cur_v.vreg_id, start_inst: cur_v.start_inst, end_inst: cur_v.end_inst, assigned_phys: 99, spill_slot: slot_off, is_spilled: 1, is_valid: 1 }
-    return spilled
+to mask_has with mask as Int, k as Int -> returns Int:
+    let p be pow2(k)
+    let q be mask / p
+    let q2 be q / 2
+    let bit be q - q2 * 2
+    return bit
 
-# -------------------------------------------------------------------------
-# Machine Instruction Lowering Rules
-# -------------------------------------------------------------------------
+to mask_add with mask as Int, k as Int -> returns Int:
+    if mask_has(mask, k) == 1:
+        return mask
+    let p be pow2(k)
+    return mask + p
 
-# 1. Lower Immediate Constant: OpConst -> MMovRI
-to lower_m_const with inst_id as Int, phys_dest as Int, imm as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 1, phys_dest, 0, imm, 0, 0, l, c)
+to mask_remove with mask as Int, k as Int -> returns Int:
+    if mask_has(mask, k) == 0:
+        return mask
+    let p be pow2(k)
+    return mask - p
 
-# 2. Lower Register Copy: OpCopy -> MMovRR
-to lower_m_copy with inst_id as Int, phys_dest as Int, phys_src as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 0, phys_dest, phys_src, 0, 0, 0, l, c)
+to mask_union with a as Int, b as Int, n as Int -> returns Int:
+    let mutable r be a
+    for k from 0 to n:
+        if mask_has(b, k) == 1:
+            set r to mask_add(r, k)
+    return r
 
-# 3. Lower Arithmetic Operation: OpAdd / OpSub / OpMul
-to lower_m_arith with inst_id as Int, ir_opcode as Int, phys_dest as Int, phys_src as Int, l as Int, c as Int -> returns MachineInst:
-    # OpAdd (2) -> MAddRR (4)
-    if ir_opcode == 2:
-        return make_machine_inst(inst_id, 4, phys_dest, phys_src, 0, 0, 0, l, c)
-    # OpSub (3) -> MSubRR (5)
-    if ir_opcode == 3:
-        return make_machine_inst(inst_id, 5, phys_dest, phys_src, 0, 0, 0, l, c)
-    # OpMul (4) -> MImulRR (6)
-    if ir_opcode == 4:
-        return make_machine_inst(inst_id, 6, phys_dest, phys_src, 0, 0, 0, l, c)
-    return make_machine_inst(inst_id, 0, phys_dest, phys_src, 0, 0, 0, l, c)
-
-# 4. Lower Comparison: OpCmp* -> MCmpRR + MSet*
-to lower_m_cmp with inst_id as Int, phys_1 as Int, phys_2 as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 7, phys_1, phys_2, 0, 0, 0, l, c)
-
-# 5. Lower Conditional Branch: OpBranchIf -> MJne / MJe
-to lower_m_branch with inst_id as Int, label_true as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 16, 0, 0, 0, 0, label_true, l, c)
-
-# 6. Lower Unconditional Jump: OpJump -> MJmp
-to lower_m_jump with inst_id as Int, label_target as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 14, 0, 0, 0, 0, label_target, l, c)
-
-# 7. Lower Function Call: OpCall -> MCall
-to lower_m_call with inst_id as Int, func_id as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 17, 0, 0, 0, 0, func_id, l, c)
-
-# 8. Lower Return Statement: OpReturn -> MMovRR(rax, src) + MRet
-to lower_m_ret with inst_id as Int, phys_ret as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 18, 0, phys_ret, 0, 0, 0, l, c)
-
-# 9. Lower Spill Store: MMovMR [rbp - offset], reg_s
-to lower_m_spill_store with inst_id as Int, offset as Int, phys_src as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 3, 0, phys_src, 0, offset, 0, l, c)
-
-# 10. Lower Spill Reload: MMovRM reg_d, [rbp - offset]
-to lower_m_spill_reload with inst_id as Int, phys_dest as Int, offset as Int, l as Int, c as Int -> returns MachineInst:
-    return make_machine_inst(inst_id, 2, phys_dest, 0, 0, offset, 0, l, c)
-
-# 11. Function Prologue: push rbp; mov rbp, rsp; sub rsp, frame_size
-to lower_m_prologue with frame_size as Int -> returns MachineInst:
-    return make_machine_inst(1, 21, 14, 0, frame_size, 0, 0, 1, 1) # sub rsp, frame_size
-
-# 12. Function Epilogue: mov rsp, rbp; pop rbp; ret
-to lower_m_epilogue -> returns MachineInst:
-    return make_machine_inst(99, 18, 0, 0, 0, 0, 0, 1, 1) # ret
+to mask_diff with a as Int, b as Int, n as Int -> returns Int:
+    let mutable r be a
+    for k from 0 to n:
+        if mask_has(b, k) == 1:
+            set r to mask_remove(r, k)
+    return r
 
 # -------------------------------------------------------------------------
-# Integration Verification Entry Point
+# Func builders (used by the executable test suite).
+# -------------------------------------------------------------------------
+
+to make_empty_func -> returns Func:
+    let zv be zero_vec()
+    return Func { vreg_count: 0, inst_count: 0, block_count: 0, param_count: 0, ops: zv, dsts: zv, src1s: zv, src2s: zv, imms: zv, a3s: zv, a4s: zv, a5s: zv, a6s: zv, callees: zv, params: zv, block_first: zv, block_len: zv, block_succ1: zv, block_succ2: zv }
+
+to func_vregs with f as Func, n as Int -> returns Func:
+    let vc be f.vreg_count
+    let ic be f.inst_count
+    let bc be f.block_count
+    let pc be f.param_count
+    let ov be f.ops
+    let dv be f.dsts
+    let s1v be f.src1s
+    let s2v be f.src2s
+    let iv be f.imms
+    let a3v be f.a3s
+    let a4v be f.a4s
+    let a5v be f.a5s
+    let a6v be f.a6s
+    let clv be f.callees
+    let pv be f.params
+    let bfv be f.block_first
+    let blv be f.block_len
+    let bs1v be f.block_succ1
+    let bs2v be f.block_succ2
+    return Func { vreg_count: n, inst_count: ic, block_count: bc, param_count: pc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, params: pv, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
+
+to func_inst with f as Func, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int -> returns Func:
+    let vc be f.vreg_count
+    let ic be f.inst_count
+    let bc be f.block_count
+    let pc be f.param_count
+    let ov0 be f.ops
+    let dv0 be f.dsts
+    let s1v0 be f.src1s
+    let s2v0 be f.src2s
+    let iv0 be f.imms
+    let a3v0 be f.a3s
+    let a4v0 be f.a4s
+    let a5v0 be f.a5s
+    let a6v0 be f.a6s
+    let clv0 be f.callees
+    let pv be f.params
+    let bfv be f.block_first
+    let blv be f.block_len
+    let bs1v be f.block_succ1
+    let bs2v be f.block_succ2
+    let ov1 be vset(ov0, ic, op)
+    let dv1 be vset(dv0, ic, d)
+    let s1v1 be vset(s1v0, ic, s1)
+    let s2v1 be vset(s2v0, ic, s2)
+    let iv1 be vset(iv0, ic, imm)
+    let a3v1 be vset(a3v0, ic, a3)
+    let a4v1 be vset(a4v0, ic, a4)
+    let a5v1 be vset(a5v0, ic, a5)
+    let a6v1 be vset(a6v0, ic, a6)
+    let clv1 be vset(clv0, ic, callee)
+    let nic be ic + 1
+    return Func { vreg_count: vc, inst_count: nic, block_count: bc, param_count: pc, ops: ov1, dsts: dv1, src1s: s1v1, src2s: s2v1, imms: iv1, a3s: a3v1, a4s: a4v1, a5s: a5v1, a6s: a6v1, callees: clv1, params: pv, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
+
+to func_param with f as Func, v as Int -> returns Func:
+    let vc be f.vreg_count
+    let ic be f.inst_count
+    let bc be f.block_count
+    let pc be f.param_count
+    let ov be f.ops
+    let dv be f.dsts
+    let s1v be f.src1s
+    let s2v be f.src2s
+    let iv be f.imms
+    let a3v be f.a3s
+    let a4v be f.a4s
+    let a5v be f.a5s
+    let a6v be f.a6s
+    let clv be f.callees
+    let pv0 be f.params
+    let bfv be f.block_first
+    let blv be f.block_len
+    let bs1v be f.block_succ1
+    let bs2v be f.block_succ2
+    let pv1 be vset(pv0, pc, v)
+    let npc be pc + 1
+    return Func { vreg_count: vc, inst_count: ic, block_count: bc, param_count: npc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, params: pv1, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
+
+to func_block with f as Func, first as Int, len as Int, succ1 as Int, succ2 as Int -> returns Func:
+    let vc be f.vreg_count
+    let ic be f.inst_count
+    let bc be f.block_count
+    let pc be f.param_count
+    let ov be f.ops
+    let dv be f.dsts
+    let s1v be f.src1s
+    let s2v be f.src2s
+    let iv be f.imms
+    let a3v be f.a3s
+    let a4v be f.a4s
+    let a5v be f.a5s
+    let a6v be f.a6s
+    let clv be f.callees
+    let pv be f.params
+    let bfv0 be f.block_first
+    let blv0 be f.block_len
+    let bs1v0 be f.block_succ1
+    let bs2v0 be f.block_succ2
+    let bfv1 be vset(bfv0, bc, first)
+    let blv1 be vset(blv0, bc, len)
+    let bs1v1 be vset(bs1v0, bc, succ1)
+    let bs2v1 be vset(bs2v0, bc, succ2)
+    let nbc be bc + 1
+    return Func { vreg_count: vc, inst_count: ic, block_count: nbc, param_count: pc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, params: pv, block_first: bfv1, block_len: blv1, block_succ1: bs1v1, block_succ2: bs2v1 }
+
+# -------------------------------------------------------------------------
+# Liveness
+# -------------------------------------------------------------------------
+
+to make_liveness -> returns Liveness:
+    let zv be zero_vec()
+    return Liveness { in_masks: zv, out_masks: zv, use_masks: zv, def_masks: zv, is_valid: 1 }
+
+to liveness_set_in with lv as Liveness, idx as Int, val as Int -> returns Liveness:
+    let nim be vset(lv.in_masks, idx, val)
+    let om be lv.out_masks
+    let um be lv.use_masks
+    let dm be lv.def_masks
+    let ok be lv.is_valid
+    return Liveness { in_masks: nim, out_masks: om, use_masks: um, def_masks: dm, is_valid: ok }
+
+to liveness_set_out with lv as Liveness, idx as Int, val as Int -> returns Liveness:
+    let im be lv.in_masks
+    let nom be vset(lv.out_masks, idx, val)
+    let um be lv.use_masks
+    let dm be lv.def_masks
+    let ok be lv.is_valid
+    return Liveness { in_masks: im, out_masks: nom, use_masks: um, def_masks: dm, is_valid: ok }
+
+to liveness_set_use with lv as Liveness, idx as Int, val as Int -> returns Liveness:
+    let im be lv.in_masks
+    let om be lv.out_masks
+    let num be vset(lv.use_masks, idx, val)
+    let dm be lv.def_masks
+    let ok be lv.is_valid
+    return Liveness { in_masks: im, out_masks: om, use_masks: num, def_masks: dm, is_valid: ok }
+
+to liveness_set_def with lv as Liveness, idx as Int, val as Int -> returns Liveness:
+    let im be lv.in_masks
+    let om be lv.out_masks
+    let um be lv.use_masks
+    let ndm be vset(lv.def_masks, idx, val)
+    let ok be lv.is_valid
+    return Liveness { in_masks: im, out_masks: om, use_masks: um, def_masks: ndm, is_valid: ok }
+
+to liveness_in with lv as Liveness, idx as Int -> returns Int:
+    let imv be lv.in_masks
+    return imv.xs[idx]
+
+to liveness_use with lv as Liveness, idx as Int -> returns Int:
+    let umv be lv.use_masks
+    return umv.xs[idx]
+
+to liveness_def with lv as Liveness, idx as Int -> returns Int:
+    let dmv be lv.def_masks
+    return dmv.xs[idx]
+
+# Mark a use: only if the vreg has not been defined earlier in this block.
+to use_mark with use_m as Int, defined as Int, v as Int -> returns Int:
+    if v < 0:
+        return use_m
+    if mask_has(defined, v) == 1:
+        return use_m
+    return mask_add(use_m, v)
+
+to compute_liveness with f as Func -> returns Liveness:
+    let n be f.vreg_count
+    let nb be f.block_count
+    let ov be f.ops
+    let dv be f.dsts
+    let s1v be f.src1s
+    let s2v be f.src2s
+    let iv be f.imms
+    let a3v be f.a3s
+    let a4v be f.a4s
+    let a5v be f.a5s
+    let a6v be f.a6s
+    let bfv be f.block_first
+    let blv be f.block_len
+    let bs1v be f.block_succ1
+    let bs2v be f.block_succ2
+    let mutable lv be make_liveness()
+
+    # Local use/def sets per block.
+    for b from 0 to nb:
+        let first be bfv.xs[b]
+        let blen be blv.xs[b]
+        let mutable used be 0
+        let mutable defined be 0
+        let mutable use_m be 0
+        let mutable def_m be 0
+        for k from 0 to blen:
+            let i be first + k
+            let op be ov.xs[i]
+            let d be dv.xs[i]
+            let s1 be s1v.xs[i]
+            let s2 be s2v.xs[i]
+            if op == 0:
+                set use_m to use_m
+                set defined to mask_add(defined, d)
+                set def_m to mask_add(def_m, d)
+            if op == 1:
+                set use_m to use_mark(use_m, defined, s1)
+                set defined to mask_add(defined, d)
+                set def_m to mask_add(def_m, d)
+            if op >= 2:
+                if op <= 5:
+                    set use_m to use_mark(use_m, defined, s1)
+                    set use_m to use_mark(use_m, defined, s2)
+                    set defined to mask_add(defined, d)
+                    set def_m to mask_add(def_m, d)
+            if op >= 6:
+                if op <= 11:
+                    set use_m to use_mark(use_m, defined, s1)
+                    set use_m to use_mark(use_m, defined, s2)
+                    set defined to mask_add(defined, d)
+                    set def_m to mask_add(def_m, d)
+            if op == 13:
+                set use_m to use_mark(use_m, defined, s1)
+            if op == 14:
+                let argc be iv.xs[i]
+                set use_m to use_mark(use_m, defined, s1)
+                if argc >= 2:
+                    set use_m to use_mark(use_m, defined, s2)
+                if argc >= 3:
+                    set use_m to use_mark(use_m, defined, a3v.xs[i])
+                if argc >= 4:
+                    set use_m to use_mark(use_m, defined, a4v.xs[i])
+                if argc >= 5:
+                    set use_m to use_mark(use_m, defined, a5v.xs[i])
+                if argc >= 6:
+                    set use_m to use_mark(use_m, defined, a6v.xs[i])
+                if d != 99:
+                    set defined to mask_add(defined, d)
+                    set def_m to mask_add(def_m, d)
+            if op == 15:
+                set use_m to use_mark(use_m, defined, s1)
+            if op == 16:
+                set defined to mask_add(defined, d)
+                set def_m to mask_add(def_m, d)
+            if op == 17:
+                set use_m to use_mark(use_m, defined, s1)
+                set use_m to use_mark(use_m, defined, s2)
+            if op == 18:
+                set use_m to use_mark(use_m, defined, s1)
+                set defined to mask_add(defined, d)
+                set def_m to mask_add(def_m, d)
+        let mutable lv1 be lv
+        set lv1 to liveness_set_use(lv1, b, use_m)
+        set lv1 to liveness_set_def(lv1, b, def_m)
+        set lv to lv1
+
+    # Fixed point: out[b] = union(in[succ]); in[b] = use | (out - def).
+    for pass from 0 to nb + 12:
+        for b from 0 to nb:
+            let s1 be bs1v.xs[b]
+            let s2 be bs2v.xs[b]
+            let mutable om be 0
+            if s1 >= 0:
+                let im1 be liveness_in(lv, s1)
+                set om to mask_union(om, im1, n)
+            if s2 >= 0:
+                let im2 be liveness_in(lv, s2)
+                set om to mask_union(om, im2, n)
+            let um be liveness_use(lv, b)
+            let dm be liveness_def(lv, b)
+            let diff be mask_diff(om, dm, n)
+            let inm be mask_union(um, diff, n)
+            let mutable lv2 be lv
+            set lv2 to liveness_set_out(lv2, b, om)
+            set lv2 to liveness_set_in(lv2, b, inm)
+            set lv to lv2
+
+    return lv
+
+# -------------------------------------------------------------------------
+# Allocation state helpers.
+# -------------------------------------------------------------------------
+
+to make_alloc -> returns Alloc:
+    let z1 be zero_vec()
+    let z2 be zero_vec()
+    let z3 be zero_vec()
+    let z4 be zero_vec()
+    let z5 be zero_vec()
+    let z6 be zero_vec()
+    let z7 be zero_vec()
+    let z8 be zero_vec()
+    let z9 be zero_vec()
+    return Alloc { starts: z1, ends: z2, phys: z3, spill: z4, slots: z5, crosses: z6, active: z7, processed: z8, used_regs: z9, callee_count: 0, spill_count: 0, frame_size: 0, is_valid: 1 }
+
+to alloc_set_start with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let ns be vset(a.starts, idx, val)
+    let e be a.ends
+    let p be a.phys
+    let sp be a.spill
+    let sl be a.slots
+    let cr be a.crosses
+    let ac be a.active
+    let pr be a.processed
+    let ur be a.used_regs
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: ns, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_set_end with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let s be a.starts
+    let ne be vset(a.ends, idx, val)
+    let p be a.phys
+    let sp be a.spill
+    let sl be a.slots
+    let cr be a.crosses
+    let ac be a.active
+    let pr be a.processed
+    let ur be a.used_regs
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: s, ends: ne, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_set_phys with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let s be a.starts
+    let e be a.ends
+    let np be vset(a.phys, idx, val)
+    let sp be a.spill
+    let sl be a.slots
+    let cr be a.crosses
+    let ac be a.active
+    let pr be a.processed
+    let ur be a.used_regs
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: s, ends: e, phys: np, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_set_spill with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let s be a.starts
+    let e be a.ends
+    let p be a.phys
+    let ns be vset(a.spill, idx, val)
+    let sl be a.slots
+    let cr be a.crosses
+    let ac be a.active
+    let pr be a.processed
+    let ur be a.used_regs
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: s, ends: e, phys: p, spill: ns, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_set_slot with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let s be a.starts
+    let e be a.ends
+    let p be a.phys
+    let sp be a.spill
+    let ns be vset(a.slots, idx, val)
+    let cr be a.crosses
+    let ac be a.active
+    let pr be a.processed
+    let ur be a.used_regs
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: ns, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_set_cross with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let s be a.starts
+    let e be a.ends
+    let p be a.phys
+    let sp be a.spill
+    let sl be a.slots
+    let nc be vset(a.crosses, idx, val)
+    let ac be a.active
+    let pr be a.processed
+    let ur be a.used_regs
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: nc, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_set_active with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let s be a.starts
+    let e be a.ends
+    let p be a.phys
+    let sp be a.spill
+    let sl be a.slots
+    let cr be a.crosses
+    let na be vset(a.active, idx, val)
+    let pr be a.processed
+    let ur be a.used_regs
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: na, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_set_processed with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let s be a.starts
+    let e be a.ends
+    let p be a.phys
+    let sp be a.spill
+    let sl be a.slots
+    let cr be a.crosses
+    let ac be a.active
+    let np be vset(a.processed, idx, val)
+    let ur be a.used_regs
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: np, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_set_used with a as Alloc, idx as Int, val as Int -> returns Alloc:
+    let s be a.starts
+    let e be a.ends
+    let p be a.phys
+    let sp be a.spill
+    let sl be a.slots
+    let cr be a.crosses
+    let ac be a.active
+    let pr be a.processed
+    let nu be vset(a.used_regs, idx, val)
+    let cc be a.callee_count
+    let sc be a.spill_count
+    let fs be a.frame_size
+    let ok be a.is_valid
+    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: nu, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+
+to alloc_finish with a as Alloc, callee as Int, spills as Int, frame as Int, ok as Int -> returns Alloc:
+    let s be a.starts
+    let e be a.ends
+    let p be a.phys
+    let sp be a.spill
+    let sl be a.slots
+    let cr be a.crosses
+    let ac be a.active
+    let pr be a.processed
+    let ur be a.used_regs
+    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: callee, spill_count: spills, frame_size: frame, is_valid: ok }
+
+to alloc_start with a as Alloc, idx as Int -> returns Int:
+    let v be a.starts
+    return v.xs[idx]
+
+to alloc_end with a as Alloc, idx as Int -> returns Int:
+    let v be a.ends
+    return v.xs[idx]
+
+to alloc_phys with a as Alloc, idx as Int -> returns Int:
+    let v be a.phys
+    return v.xs[idx]
+
+to alloc_spill with a as Alloc, idx as Int -> returns Int:
+    let v be a.spill
+    return v.xs[idx]
+
+to alloc_slot with a as Alloc, idx as Int -> returns Int:
+    let v be a.slots
+    return v.xs[idx]
+
+to alloc_cross with a as Alloc, idx as Int -> returns Int:
+    let v be a.crosses
+    return v.xs[idx]
+
+to alloc_active with a as Alloc, idx as Int -> returns Int:
+    let v be a.active
+    return v.xs[idx]
+
+to alloc_processed with a as Alloc, idx as Int -> returns Int:
+    let v be a.processed
+    return v.xs[idx]
+
+to alloc_used with a as Alloc, idx as Int -> returns Int:
+    let v be a.used_regs
+    return v.xs[idx]
+
+to pool_reg with r as Int -> returns Int:
+    return 7 + r
+
+# -------------------------------------------------------------------------
+# Interval construction. Liveness is used to extend loop-carried intervals:
+# a vreg live-in at a block starts at that block's first instruction, even if
+# its lexically first definition is inside the loop body.
+# -------------------------------------------------------------------------
+
+to interval_def with a as Alloc, i as Int, v as Int -> returns Alloc:
+    if v < 0:
+        return a
+    let mutable a1 be a
+    let s be alloc_start(a1, v)
+    if s == 999:
+        set a1 to alloc_set_start(a1, v, i)
+    let e be alloc_end(a1, v)
+    if e < i:
+        set a1 to alloc_set_end(a1, v, i)
+    return a1
+
+to interval_use with a as Alloc, i as Int, v as Int -> returns Alloc:
+    if v < 0:
+        return a
+    let mutable a1 be a
+    let s be alloc_start(a1, v)
+    if s == 999:
+        set a1 to alloc_set_start(a1, v, 0)
+    let e be alloc_end(a1, v)
+    if e < i:
+        set a1 to alloc_set_end(a1, v, i)
+    return a1
+
+to build_intervals with f as Func, lv as Liveness -> returns Alloc:
+    let n be f.vreg_count
+    let m be f.inst_count
+    let nb be f.block_count
+    let ov be f.ops
+    let dv be f.dsts
+    let s1v be f.src1s
+    let s2v be f.src2s
+    let iv be f.imms
+    let a3v be f.a3s
+    let a4v be f.a4s
+    let a5v be f.a5s
+    let a6v be f.a6s
+    let pv be f.params
+    let bfv be f.block_first
+    let blv be f.block_len
+    let mutable a be make_alloc()
+
+    for v from 0 to n:
+        set a to alloc_set_start(a, v, 999)
+        set a to alloc_set_end(a, v, 0 - 1)
+    for p from 0 to f.param_count:
+        let pvreg be pv.xs[p]
+        set a to alloc_set_start(a, pvreg, 0 - 1)
+        set a to alloc_set_end(a, pvreg, 0 - 1)
+
+    for i from 0 to m:
+        let op be ov.xs[i]
+        let d be dv.xs[i]
+        let s1 be s1v.xs[i]
+        let s2 be s2v.xs[i]
+        if op == 0:
+            set a to interval_def(a, i, d)
+        if op == 1:
+            set a to interval_use(a, i, s1)
+            set a to interval_def(a, i, d)
+        if op >= 2:
+            if op <= 5:
+                set a to interval_use(a, i, s1)
+                set a to interval_use(a, i, s2)
+                set a to interval_def(a, i, d)
+        if op >= 6:
+            if op <= 11:
+                set a to interval_use(a, i, s1)
+                set a to interval_use(a, i, s2)
+                set a to interval_def(a, i, d)
+        if op == 13:
+            set a to interval_use(a, i, s1)
+        if op == 14:
+            let argc be iv.xs[i]
+            set a to interval_use(a, i, s1)
+            if argc >= 2:
+                set a to interval_use(a, i, s2)
+            if argc >= 3:
+                set a to interval_use(a, i, a3v.xs[i])
+            if argc >= 4:
+                set a to interval_use(a, i, a4v.xs[i])
+            if argc >= 5:
+                set a to interval_use(a, i, a5v.xs[i])
+            if argc >= 6:
+                set a to interval_use(a, i, a6v.xs[i])
+            if d != 99:
+                set a to interval_def(a, i, d)
+        if op == 15:
+            set a to interval_use(a, i, s1)
+        if op == 16:
+            set a to interval_def(a, i, d)
+        if op == 17:
+            set a to interval_use(a, i, s1)
+            set a to interval_use(a, i, s2)
+        if op == 18:
+            set a to interval_use(a, i, s1)
+            set a to interval_def(a, i, d)
+
+    # Extend intervals to cover blocks where liveness says the vreg is live-in.
+    for b from 0 to nb:
+        let first be bfv.xs[b]
+        let blen be blv.xs[b]
+        let last be first + blen - 1
+        for v from 0 to n:
+            if mask_has(liveness_in(lv, b), v) == 1:
+                let s be alloc_start(a, v)
+                if s > first:
+                    set a to alloc_set_start(a, v, first)
+                let e be alloc_end(a, v)
+                if e < last:
+                    set a to alloc_set_end(a, v, last)
+
+    # Record intervals that span a call instruction.
+    for i from 0 to m:
+        if ov.xs[i] == 14:
+            for v from 0 to n:
+                let s be alloc_start(a, v)
+                let e be alloc_end(a, v)
+                if s <= i:
+                    if e >= i:
+                        set a to alloc_set_cross(a, v, 1)
+
+    return a
+
+# -------------------------------------------------------------------------
+# Linear scan with expiry, register reuse, and spilling of the interval with
+# the farthest end. Spill slots are allocated exactly once per spilled vreg.
+# -------------------------------------------------------------------------
+
+to allocate_func with f as Func, lv as Liveness -> returns Alloc:
+    let n be f.vreg_count
+    let a0 be build_intervals(f, lv)
+    let mutable bad be 0
+    for v from 0 to n:
+        if alloc_start(a0, v) == 999:
+            set bad to 1
+    if bad == 1:
+        return alloc_finish(a0, 0, 0, 0, 0)
+
+    let mutable a be a0
+    let mutable next_slot be 0
+
+    for step from 0 to n:
+        let mutable best be 0 - 1
+        let mutable best_start be 100000
+        for v from 0 to n:
+            if alloc_processed(a, v) == 0:
+                let s be alloc_start(a, v)
+                if s < best_start:
+                    set best_start to s
+                    set best to v
+        if best >= 0:
+            # Expire intervals whose end is strictly before the new start.
+            for w from 0 to n:
+                if alloc_active(a, w) == 1:
+                    if alloc_end(a, w) < best_start:
+                        set a to alloc_set_active(a, w, 0)
+
+            # Find a free pool register by scanning active assignments.
+            let mutable free_idx be 0 - 1
+            for r from 0 to 7:
+                if free_idx < 0:
+                    let mutable in_use be 0
+                    let pr be pool_reg(r)
+                    for w from 0 to n:
+                        if alloc_active(a, w) == 1:
+                            if alloc_phys(a, w) == pr:
+                                set in_use to 1
+                    if in_use == 0:
+                        set free_idx to r
+
+            let best_end be alloc_end(a, best)
+            if free_idx >= 0:
+                let reg be pool_reg(free_idx)
+                set a to alloc_set_phys(a, best, reg)
+                set a to alloc_set_active(a, best, 1)
+                set a to alloc_set_processed(a, best, 1)
+            otherwise:
+                # No free register: choose the active interval with the
+                # farthest end and spill whichever ends later.
+                let mutable victim be 0 - 1
+                let mutable vend be 0 - 1
+                for w from 0 to n:
+                    if alloc_active(a, w) == 1:
+                        let e be alloc_end(a, w)
+                        if e > vend:
+                            set vend to e
+                            set victim to w
+                if victim >= 0:
+                    if vend > best_end:
+                        let reg be alloc_phys(a, victim)
+                        let slot be next_slot + 1
+                        set next_slot to slot
+                        set a to alloc_set_spill(a, victim, 1)
+                        set a to alloc_set_phys(a, victim, 99)
+                        set a to alloc_set_slot(a, victim, slot)
+                        set a to alloc_set_active(a, victim, 0)
+                        set a to alloc_set_phys(a, best, reg)
+                        set a to alloc_set_active(a, best, 1)
+                        set a to alloc_set_processed(a, best, 1)
+                    otherwise:
+                        let slot be next_slot + 1
+                        set next_slot to slot
+                        set a to alloc_set_spill(a, best, 1)
+                        set a to alloc_set_phys(a, best, 99)
+                        set a to alloc_set_slot(a, best, slot)
+                        set a to alloc_set_processed(a, best, 1)
+                otherwise:
+                    let slot be next_slot + 1
+                    set next_slot to slot
+                    set a to alloc_set_spill(a, best, 1)
+                    set a to alloc_set_phys(a, best, 99)
+                    set a to alloc_set_slot(a, best, slot)
+                    set a to alloc_set_processed(a, best, 1)
+
+    # Recompute which callee-saved registers are actually used.
+    let mutable used_count be 0
+    for r from 0 to 7:
+        set a to alloc_set_used(a, r, 0)
+    for v from 0 to n:
+        if alloc_spill(a, v) == 0:
+            let p be alloc_phys(a, v)
+            for r from 0 to 7:
+                if p == pool_reg(r):
+                    set a to alloc_set_used(a, r, 1)
+    for r from 0 to 7:
+        if alloc_used(a, r) == 1:
+            set used_count to used_count + 1
+
+    return alloc_finish(a, used_count, next_slot, 0, 1)
+
+# -------------------------------------------------------------------------
+# Windows x64 frame layout.
+# Entry rsp % 16 == 8. After push rbp and the callee-saved pushes, choose a
+# frame size whose residue makes rsp 16-byte aligned at every call.
+# -------------------------------------------------------------------------
+
+to compute_frame with f as Func, a as Alloc -> returns Alloc:
+    let m be f.inst_count
+    let ov be f.ops
+    let iv be f.imms
+    let mutable max_args be 0
+    for i from 0 to m:
+        if ov.xs[i] == 14:
+            let ac be iv.xs[i]
+            if ac > max_args:
+                set max_args to ac
+    let callee be a.callee_count
+    let spills be a.spill_count
+    let mut_out be max_args - 4
+    let mutable out_args be mut_out
+    if out_args < 0:
+        set out_args to 0
+    let local be 32 + out_args * 8 + spills * 8
+    let pushes be 1 + callee
+    let x be 8 - pushes * 8
+    let qx be x / 16
+    let mut_r be x - qx * 16
+    let mutable r be mut_r
+    if r < 0:
+        set r to r + 16
+    let ql be local / 16
+    let lb be local - ql * 16
+    let mut_pad be r - lb
+    let mutable pad be mut_pad
+    if pad < 0:
+        set pad to pad + 16
+    let frame be local + pad
+    let ok be a.is_valid
+    return alloc_finish(a, callee, spills, frame, ok)
+
+# -------------------------------------------------------------------------
+# Machine instruction buffer and lowering.
+# -------------------------------------------------------------------------
+
+to make_empty_code -> returns Code:
+    let z1 be zero_vec()
+    let z2 be zero_vec()
+    let z3 be zero_vec()
+    let z4 be zero_vec()
+    return Code { code_count: 0, code_valid: 1, ops: z1, dsts: z2, srcs: z3, auxes: z4 }
+
+to code_invalid with c as Code -> returns Code:
+    let n be c.code_count
+    let o be c.ops
+    let d be c.dsts
+    let s be c.srcs
+    let a be c.auxes
+    return Code { code_count: n, code_valid: 0, ops: o, dsts: d, srcs: s, auxes: a }
+
+to emit with c as Code, op as Int, d as Int, s as Int, aux as Int -> returns Code:
+    if c.code_valid == 0:
+        return c
+    let count be c.code_count
+    if count >= 64:
+        return code_invalid(c)
+    let o0 be c.ops
+    let d0 be c.dsts
+    let s0 be c.srcs
+    let a0 be c.auxes
+    let w0 be op * 4096 + d * 256 + s
+    let o1 be vset(o0, count, w0)
+    let d1 be vset(d0, count, d)
+    let s1 be vset(s0, count, s)
+    let a1 be vset(a0, count, aux)
+    let nc be count + 1
+    return Code { code_count: nc, code_valid: 1, ops: o1, dsts: d1, srcs: s1, auxes: a1 }
+
+to code_set_aux with c as Code, idx as Int, val as Int -> returns Code:
+    let n be c.code_count
+    let ok be c.code_valid
+    let o be c.ops
+    let d be c.dsts
+    let s be c.srcs
+    let na be vset(c.auxes, idx, val)
+    return Code { code_count: n, code_valid: ok, ops: o, dsts: d, srcs: s, auxes: na }
+
+to code_op with c as Code, idx as Int -> returns Int:
+    let v be c.ops
+    let w be v.xs[idx]
+    let q be w / 4096
+    return q
+
+to code_dest with c as Code, idx as Int -> returns Int:
+    let v be c.ops
+    let w be v.xs[idx]
+    let q be w / 4096
+    let rem be w - q * 4096
+    let d be rem / 256
+    return d
+
+to code_src with c as Code, idx as Int -> returns Int:
+    let v be c.ops
+    let w be v.xs[idx]
+    let q be w / 4096
+    let rem be w - q * 4096
+    let d be rem / 256
+    return rem - d * 256
+
+to code_aux with c as Code, idx as Int -> returns Int:
+    let v be c.auxes
+    return v.xs[idx]
+
+to abi_reg with k as Int -> returns Int:
+    if k == 0:
+        return 1
+    if k == 1:
+        return 2
+    if k == 2:
+        return 3
+    if k == 3:
+        return 4
+    return 99
+
+to spill_off with a as Alloc, v as Int -> returns Int:
+    let cc be a.callee_count
+    let sl be alloc_slot(a, v)
+    return cc * 8 + sl * 8
+
+to emit_epilogue with a as Alloc, c as Code -> returns Code:
+    let mutable cc be c
+    let fs be a.frame_size
+    set cc to emit(cc, 22, 0, 0, fs)
+    for k from 0 to 7:
+        let r be 6 - k
+        if alloc_used(a, r) == 1:
+            let pr be pool_reg(r)
+            set cc to emit(cc, 20, pr, 0, 0)
+    set cc to emit(cc, 20, 15, 0, 0)
+    set cc to emit(cc, 18, 0, 0, 0)
+    return cc
+
+# Lower one IR instruction. Every unsupported opcode invalidates the code;
+# there is no silent MOV fallback.
+to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
+    let ov be f.ops
+    let dv be f.dsts
+    let s1v be f.src1s
+    let s2v be f.src2s
+    let iv be f.imms
+    let a3v be f.a3s
+    let a4v be f.a4s
+    let a5v be f.a5s
+    let a6v be f.a6s
+    let clv be f.callees
+    let op be ov.xs[i]
+    let d be dv.xs[i]
+    let s1 be s1v.xs[i]
+    let s2 be s2v.xs[i]
+    let imm be iv.xs[i]
+    let a3 be a3v.xs[i]
+    let a4 be a4v.xs[i]
+    let a5 be a5v.xs[i]
+    let a6 be a6v.xs[i]
+    let callee be clv.xs[i]
+    let mutable cc be c
+
+    if op == 0:
+        if alloc_spill(a, d) == 1:
+            set cc to emit(cc, 1, 6, 0, imm)
+            let off be spill_off(a, d)
+            set cc to emit(cc, 3, 0, 6, off)
+        otherwise:
+            let p be alloc_phys(a, d)
+            set cc to emit(cc, 1, p, 0, imm)
+
+    if op == 1:
+        let sd be alloc_spill(a, d)
+        let ss be alloc_spill(a, s1)
+        if sd == 1:
+            if ss == 1:
+                let offs be spill_off(a, s1)
+                set cc to emit(cc, 2, 5, 0, offs)
+                let offd be spill_off(a, d)
+                set cc to emit(cc, 3, 0, 5, offd)
+            otherwise:
+                let ps be alloc_phys(a, s1)
+                let offd be spill_off(a, d)
+                set cc to emit(cc, 3, 0, ps, offd)
+        otherwise:
+            if ss == 1:
+                let pd be alloc_phys(a, d)
+                let offs be spill_off(a, s1)
+                set cc to emit(cc, 2, pd, 0, offs)
+            otherwise:
+                let pd be alloc_phys(a, d)
+                let ps be alloc_phys(a, s1)
+                if pd != ps:
+                    set cc to emit(cc, 0, pd, ps, 0)
+
+    if op >= 2:
+        if op <= 4:
+            let sp_d be alloc_spill(a, d)
+            let sp_1 be alloc_spill(a, s1)
+            let sp_2 be alloc_spill(a, s2)
+            let mutable s1r be 0
+            if sp_1 == 1:
+                set s1r to 5
+                let off be spill_off(a, s1)
+                set cc to emit(cc, 2, 5, 0, off)
+            otherwise:
+                set s1r to alloc_phys(a, s1)
+            let mutable s2r be 0
+            if sp_2 == 1:
+                set s2r to 6
+                let off be spill_off(a, s2)
+                set cc to emit(cc, 2, 6, 0, off)
+            otherwise:
+                set s2r to alloc_phys(a, s2)
+            let mutable rr be alloc_phys(a, d)
+            let mutable need_store be 0
+            if sp_d == 1:
+                set rr to 0
+                set need_store to 1
+            if rr == s2r:
+                if rr != s1r:
+                    set rr to 0
+                    set need_store to 1
+            if rr != s1r:
+                set cc to emit(cc, 0, rr, s1r, 0)
+            let mop be op + 2
+            set cc to emit(cc, mop, rr, s2r, 0)
+            if need_store == 1:
+                if sp_d == 1:
+                    let off be spill_off(a, d)
+                    set cc to emit(cc, 3, 0, rr, off)
+                otherwise:
+                    set cc to emit(cc, 0, d, rr, 0)
+
+    if op == 5:
+        if alloc_spill(a, s1) == 1:
+            let off be spill_off(a, s1)
+            set cc to emit(cc, 2, 0, 0, off)
+        otherwise:
+            let p be alloc_phys(a, s1)
+            if p != 0:
+                set cc to emit(cc, 0, 0, p, 0)
+        let mutable dr be 0
+        if alloc_spill(a, s2) == 1:
+            let off be spill_off(a, s2)
+            set cc to emit(cc, 2, 6, 0, off)
+            set dr to 6
+        otherwise:
+            let p be alloc_phys(a, s2)
+            set dr to p
+            if dr == 2:
+                set cc to emit(cc, 0, 5, 2, 0)
+                set dr to 5
+        set cc to emit(cc, 23, 0, 0, 0)
+        set cc to emit(cc, 24, 0, dr, 0)
+        if alloc_spill(a, d) == 1:
+            let off be spill_off(a, d)
+            set cc to emit(cc, 3, 0, 0, off)
+        otherwise:
+            let p be alloc_phys(a, d)
+            if p != 0:
+                set cc to emit(cc, 0, p, 0, 0)
+
+    if op >= 6:
+        if op <= 11:
+            let sp_1 be alloc_spill(a, s1)
+            let sp_2 be alloc_spill(a, s2)
+            let mutable lr be 0
+            if sp_1 == 1:
+                set lr to 5
+                let off be spill_off(a, s1)
+                set cc to emit(cc, 2, 5, 0, off)
+            otherwise:
+                set lr to alloc_phys(a, s1)
+            let mutable rr2 be 0
+            if sp_2 == 1:
+                set rr2 to 6
+                let off be spill_off(a, s2)
+                set cc to emit(cc, 2, 6, 0, off)
+            otherwise:
+                set rr2 to alloc_phys(a, s2)
+            set cc to emit(cc, 7, lr, rr2, 0)
+            let sop be op + 2
+            if alloc_spill(a, d) == 1:
+                set cc to emit(cc, sop, 6, 0, 0)
+                let off be spill_off(a, d)
+                set cc to emit(cc, 3, 0, 6, off)
+            otherwise:
+                let p be alloc_phys(a, d)
+                set cc to emit(cc, sop, p, 0, 0)
+
+    if op == 12:
+        set cc to emit(cc, 14, 0, 0, imm)
+
+    if op == 13:
+        let mutable cr be 0
+        if alloc_spill(a, s1) == 1:
+            set cr to 5
+            let off be spill_off(a, s1)
+            set cc to emit(cc, 2, 5, 0, off)
+        otherwise:
+            set cr to alloc_phys(a, s1)
+        set cc to emit(cc, 1, 6, 0, 0)
+        set cc to emit(cc, 7, cr, 6, 0)
+        set cc to emit(cc, 16, 0, 0, imm)
+        set cc to emit(cc, 14, 0, 0, a3)
+
+    if op == 14:
+        let argc be imm
+        for k from 0 to argc:
+            let mutable av be s1
+            if k == 1:
+                set av to s2
+            if k == 2:
+                set av to a3
+            if k == 3:
+                set av to a4
+            if k == 4:
+                set av to a5
+            if k == 5:
+                set av to a6
+            if k < 4:
+                let ab be abi_reg(k)
+                if alloc_spill(a, av) == 1:
+                    let off be spill_off(a, av)
+                    set cc to emit(cc, 2, 6, 0, off)
+                    set cc to emit(cc, 0, ab, 6, 0)
+                otherwise:
+                    let p be alloc_phys(a, av)
+                    if p != ab:
+                        set cc to emit(cc, 0, ab, p, 0)
+            otherwise:
+                let soff be 32 + (k - 4) * 8
+                if alloc_spill(a, av) == 1:
+                    let off be spill_off(a, av)
+                    set cc to emit(cc, 2, 6, 0, off)
+                    set cc to emit(cc, 25, 0, 6, soff)
+                otherwise:
+                    let p be alloc_phys(a, av)
+                    set cc to emit(cc, 25, 0, p, soff)
+        set cc to emit(cc, 17, 0, argc, callee)
+        if d != 99:
+            if alloc_spill(a, d) == 1:
+                let off be spill_off(a, d)
+                set cc to emit(cc, 3, 0, 0, off)
+            otherwise:
+                let p be alloc_phys(a, d)
+                if p != 0:
+                    set cc to emit(cc, 0, p, 0, 0)
+
+    if op == 15:
+        if alloc_spill(a, s1) == 1:
+            let off be spill_off(a, s1)
+            set cc to emit(cc, 2, 0, 0, off)
+        otherwise:
+            let p be alloc_phys(a, s1)
+            if p != 0:
+                set cc to emit(cc, 0, 0, p, 0)
+        set cc to emit_epilogue(a, cc)
+
+    if op == 16:
+        set cc to code_invalid(cc)
+    if op == 17:
+        set cc to code_invalid(cc)
+    if op == 18:
+        set cc to code_invalid(cc)
+    if op == 19:
+        set cc to code_invalid(cc)
+    if op == 99:
+        set cc to code_invalid(cc)
+    if op < 0:
+        set cc to code_invalid(cc)
+
+    return cc
+
+# -------------------------------------------------------------------------
+# Function lowering: prologue, parameter moves, all blocks, label fixup,
+# default return.
+# -------------------------------------------------------------------------
+
+to lower_func with f as Func, a as Alloc -> returns Code:
+    let pv be f.params
+    let bfv be f.block_first
+    let blv be f.block_len
+    let mutable c be make_empty_code()
+
+    set c to emit(c, 19, 0, 15, 0)
+    set c to emit(c, 27, 0, 0, 0)
+    for r from 0 to 7:
+        if alloc_used(a, r) == 1:
+            set c to emit(c, 19, 0, pool_reg(r), 0)
+    let fs be a.frame_size
+    set c to emit(c, 21, 0, 0, fs)
+
+    for p from 0 to f.param_count:
+        let pvreg be pv.xs[p]
+        if p < 4:
+            let ab be abi_reg(p)
+            if alloc_spill(a, pvreg) == 1:
+                let off be spill_off(a, pvreg)
+                set c to emit(c, 3, 0, ab, off)
+            otherwise:
+                let pr be alloc_phys(a, pvreg)
+                set c to emit(c, 0, pr, ab, 0)
+        otherwise:
+            let pos be 48 + (p - 4) * 8
+            set c to emit(c, 2, 6, 0, 0 - pos)
+            if alloc_spill(a, pvreg) == 1:
+                let off be spill_off(a, pvreg)
+                set c to emit(c, 3, 0, 6, off)
+            otherwise:
+                let pr be alloc_phys(a, pvreg)
+                set c to emit(c, 0, pr, 6, 0)
+
+    let mutable starts be zero_vec()
+    for b from 0 to f.block_count:
+        set starts to vset(starts, b, c.code_count)
+        let first be bfv.xs[b]
+        let blen be blv.xs[b]
+        for k from 0 to blen:
+            let ii be first + k
+            set c to lower_ir(f, a, c, ii)
+            if c.code_valid == 0:
+                return c
+
+    # Resolve block labels stored in branch/jump aux fields.
+    let total be c.code_count
+    for idx from 0 to total:
+        let op be code_op(c, idx)
+        if op == 14:
+            let tgt be code_aux(c, idx)
+            let sx be starts.xs
+            let resolved be sx[tgt]
+            set c to code_set_aux(c, idx, resolved)
+        if op == 15:
+            let tgt be code_aux(c, idx)
+            let sx be starts.xs
+            let resolved be sx[tgt]
+            set c to code_set_aux(c, idx, resolved)
+        if op == 16:
+            let tgt be code_aux(c, idx)
+            let sx be starts.xs
+            let resolved be sx[tgt]
+            set c to code_set_aux(c, idx, resolved)
+
+    set c to emit(c, 1, 0, 0, 0)
+    set c to emit_epilogue(a, c)
+    return c
+
+# -------------------------------------------------------------------------
+# In-language x86-64 subset interpreter. It executes the lowered machine
+# instruction stream (encoded into a packed word) with real ABI stack frames.
+# Memory covers addresses 512..1023; rsp starts at 760 (8 mod 16) so the
+# Windows x64 entry invariant is modeled.
+# -------------------------------------------------------------------------
+
+to copy_vec with v as Vec -> returns Vec:
+    let xs be v.xs
+    return Vec { xs: xs }
+
+to make_rf -> returns RegFile:
+    let sp be 760
+    return RegFile { rax: 0, rcx: 0, rdx: 0, rbx: 0, rsp: sp, rbp: 0, rsi: 0, rdi: 0, r8: 0, r9: 0, r10: 0, r11: 0, r12: 0, r13: 0, r14: 0, r15: 0, cmp_a: 0, cmp_b: 0 }
+
+to reg_get with rf as RegFile, id as Int -> returns Int:
+    if id == 0:
+        return rf.rax
+    if id == 1:
+        return rf.rcx
+    if id == 2:
+        return rf.rdx
+    if id == 3:
+        return rf.r8
+    if id == 4:
+        return rf.r9
+    if id == 5:
+        return rf.r10
+    if id == 6:
+        return rf.r11
+    if id == 7:
+        return rf.rbx
+    if id == 8:
+        return rf.rsi
+    if id == 9:
+        return rf.rdi
+    if id == 10:
+        return rf.r12
+    if id == 11:
+        return rf.r13
+    if id == 12:
+        return rf.r14
+    if id == 13:
+        return rf.r15
+    if id == 14:
+        return rf.rsp
+    if id == 15:
+        return rf.rbp
+    return 0
+
+to reg_set with rf as RegFile, id as Int, val as Int -> returns RegFile:
+    let mutable rax be rf.rax
+    let mutable rcx be rf.rcx
+    let mutable rdx be rf.rdx
+    let mutable rbx be rf.rbx
+    let mutable rsp be rf.rsp
+    let mutable rbp be rf.rbp
+    let mutable rsi be rf.rsi
+    let mutable rdi be rf.rdi
+    let mutable r8 be rf.r8
+    let mutable r9 be rf.r9
+    let mutable r10 be rf.r10
+    let mutable r11 be rf.r11
+    let mutable r12 be rf.r12
+    let mutable r13 be rf.r13
+    let mutable r14 be rf.r14
+    let mutable r15 be rf.r15
+    let ca be rf.cmp_a
+    let cb be rf.cmp_b
+    if id == 0:
+        set rax to val
+    if id == 1:
+        set rcx to val
+    if id == 2:
+        set rdx to val
+    if id == 3:
+        set r8 to val
+    if id == 4:
+        set r9 to val
+    if id == 5:
+        set r10 to val
+    if id == 6:
+        set r11 to val
+    if id == 7:
+        set rbx to val
+    if id == 8:
+        set rsi to val
+    if id == 9:
+        set rdi to val
+    if id == 10:
+        set r12 to val
+    if id == 11:
+        set r13 to val
+    if id == 12:
+        set r14 to val
+    if id == 13:
+        set r15 to val
+    if id == 14:
+        set rsp to val
+    if id == 15:
+        set rbp to val
+    return RegFile { rax: rax, rcx: rcx, rdx: rdx, rbx: rbx, rsp: rsp, rbp: rbp, rsi: rsi, rdi: rdi, r8: r8, r9: r9, r10: r10, r11: r11, r12: r12, r13: r13, r14: r14, r15: r15, cmp_a: ca, cmp_b: cb }
+
+to rf_cmp with rf as RegFile, a as Int, b as Int -> returns RegFile:
+    let rax be rf.rax
+    let rcx be rf.rcx
+    let rdx be rf.rdx
+    let rbx be rf.rbx
+    let rsp be rf.rsp
+    let rbp be rf.rbp
+    let rsi be rf.rsi
+    let rdi be rf.rdi
+    let r8 be rf.r8
+    let r9 be rf.r9
+    let r10 be rf.r10
+    let r11 be rf.r11
+    let r12 be rf.r12
+    let r13 be rf.r13
+    let r14 be rf.r14
+    let r15 be rf.r15
+    return RegFile { rax: rax, rcx: rcx, rdx: rdx, rbx: rbx, rsp: rsp, rbp: rbp, rsi: rsi, rdi: rdi, r8: r8, r9: r9, r10: r10, r11: r11, r12: r12, r13: r13, r14: r14, r15: r15, cmp_a: a, cmp_b: b }
+
+to mem_get with mem as Vec, addr as Int -> returns Int:
+    if addr < 512:
+        return 0
+    if addr >= 1024:
+        return 0
+    let q be addr - 512
+    let idx be q / 8
+    let xs be mem.xs
+    return xs[idx]
+
+to mem_set with mem as Vec, addr as Int, val as Int -> returns Vec:
+    if addr < 512:
+        return mem
+    if addr >= 1024:
+        return mem
+    let q be addr - 512
+    let idx be q / 8
+    return vset(mem, idx, val)
+
+to make_machine with f0 as Code, f1 as Code -> returns Machine:
+    let mem be zero_vec()
+    let rf be make_rf()
+    let rfn be zero_vec()
+    let rpc be zero_vec()
+    return Machine { fn0: f0, fn1: f1, mem: mem, rf: rf, cur_fn: 0, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: rfn, ret_pc: rpc }
+
+to machine_halt with m as Machine -> returns Machine:
+    let f0 be m.fn0
+    let f1 be m.fn1
+    let mem be m.mem
+    let rf be m.rf
+    let fnv be m.cur_fn
+    let pcv be m.pc
+    let bad be m.bad_op
+    let dep be m.depth
+    let rfn be m.ret_fn
+    let rpc be m.ret_pc
+    return Machine { fn0: f0, fn1: f1, mem: mem, rf: rf, cur_fn: fnv, pc: pcv, halted: 1, bad_op: bad, depth: dep, ret_fn: rfn, ret_pc: rpc }
+
+to machine_step with m as Machine -> returns Machine:
+    if m.halted == 1:
+        return m
+    let mutable code be m.fn0
+    if m.cur_fn == 1:
+        set code to m.fn1
+    let pc0 be m.pc
+    let ccnt be code.code_count
+    if pc0 < 0:
+        return machine_halt(m)
+    if pc0 >= ccnt:
+        return machine_halt(m)
+
+    let mutable rf be m.rf
+    let mutable mem be m.mem
+    let mutable fnv be m.cur_fn
+    let mutable pcv be m.pc
+    let mutable halted be 0
+    let mutable bad be 0
+    let mutable depth be m.depth
+    let mutable rfn be m.ret_fn
+    let mutable rpc be m.ret_pc
+    let f0 be m.fn0
+    let f1 be m.fn1
+
+    let wv be code.ops
+    let w0 be wv.xs[pc0]
+    let opx be w0 / 4096
+    let rem1 be w0 - opx * 4096
+    let dest be rem1 / 256
+    let src be rem1 - dest * 256
+    let aux be code_aux(code, pc0)
+    let nextpc be pc0 + 1
+    let mutable newpc be nextpc
+
+    if opx == 0:
+        let v be reg_get(rf, src)
+        set rf to reg_set(rf, dest, v)
+    if opx == 1:
+        set rf to reg_set(rf, dest, aux)
+    if opx == 2:
+        let base be reg_get(rf, 15)
+        let addr be base - aux
+        let v be mem_get(mem, addr)
+        set rf to reg_set(rf, dest, v)
+    if opx == 3:
+        let base be reg_get(rf, 15)
+        let addr be base - aux
+        let v be reg_get(rf, src)
+        set mem to mem_set(mem, addr, v)
+    if opx == 4:
+        let a be reg_get(rf, dest)
+        let b be reg_get(rf, src)
+        let r be a + b
+        set rf to reg_set(rf, dest, r)
+    if opx == 5:
+        let a be reg_get(rf, dest)
+        let b be reg_get(rf, src)
+        let r be a - b
+        set rf to reg_set(rf, dest, r)
+    if opx == 6:
+        let a be reg_get(rf, dest)
+        let b be reg_get(rf, src)
+        let r be a * b
+        set rf to reg_set(rf, dest, r)
+    if opx == 7:
+        let a be reg_get(rf, dest)
+        let b be reg_get(rf, src)
+        set rf to rf_cmp(rf, a, b)
+    if opx >= 8:
+        if opx <= 13:
+            let a be rf.cmp_a
+            let b be rf.cmp_b
+            let mutable v be 0
+            if opx == 8:
+                if a == b:
+                    set v to 1
+            if opx == 9:
+                if a != b:
+                    set v to 1
+            if opx == 10:
+                if a < b:
+                    set v to 1
+            if opx == 11:
+                if a <= b:
+                    set v to 1
+            if opx == 12:
+                if a > b:
+                    set v to 1
+            if opx == 13:
+                if a >= b:
+                    set v to 1
+            set rf to reg_set(rf, dest, v)
+    if opx == 14:
+        set newpc to aux
+    if opx == 15:
+        let a be rf.cmp_a
+        let b be rf.cmp_b
+        if a == b:
+            set newpc to aux
+    if opx == 16:
+        let a be rf.cmp_a
+        let b be rf.cmp_b
+        if a != b:
+            set newpc to aux
+    if opx == 17:
+        set rfn to vset(rfn, depth, fnv)
+        set rpc to vset(rpc, depth, nextpc)
+        let nd be depth + 1
+        set depth to nd
+        let sp be reg_get(rf, 14)
+        let nsp be sp - 8
+        set rf to reg_set(rf, 14, nsp)
+        set fnv to aux
+        set newpc to 0
+    if opx == 18:
+        if depth <= 0:
+            set halted to 1
+        otherwise:
+            let nd be depth - 1
+            set depth to nd
+            let backfn be rfn.xs[nd]
+            let backpc be rpc.xs[nd]
+            set fnv to backfn
+            set newpc to backpc
+            let sp be reg_get(rf, 14)
+            let nsp be sp + 8
+            set rf to reg_set(rf, 14, nsp)
+    if opx == 19:
+        let sp0 be reg_get(rf, 14)
+        let sp be sp0 - 8
+        set rf to reg_set(rf, 14, sp)
+        let v be reg_get(rf, src)
+        set mem to mem_set(mem, sp, v)
+    if opx == 20:
+        let sp be reg_get(rf, 14)
+        let v be mem_get(mem, sp)
+        let nsp be sp + 8
+        set rf to reg_set(rf, 14, nsp)
+        set rf to reg_set(rf, dest, v)
+    if opx == 21:
+        let sp be reg_get(rf, 14)
+        let nsp be sp - aux
+        set rf to reg_set(rf, 14, nsp)
+    if opx == 22:
+        let sp be reg_get(rf, 14)
+        let nsp be sp + aux
+        set rf to reg_set(rf, 14, nsp)
+    if opx == 23:
+        let a be reg_get(rf, 0)
+        if a < 0:
+            set rf to reg_set(rf, 2, 0 - 1)
+        otherwise:
+            set rf to reg_set(rf, 2, 0)
+    if opx == 24:
+        let div be reg_get(rf, src)
+        if div == 0:
+            set bad to 1
+            set halted to 1
+        otherwise:
+            let a be reg_get(rf, 0)
+            let q be a / div
+            let r be a - q * div
+            set rf to reg_set(rf, 0, q)
+            set rf to reg_set(rf, 2, r)
+    if opx == 25:
+        let sp be reg_get(rf, 14)
+        let addr be sp + aux
+        let v be reg_get(rf, src)
+        set mem to mem_set(mem, addr, v)
+    if opx == 26:
+        let sp be reg_get(rf, 14)
+        let addr be sp + aux
+        let v be mem_get(mem, addr)
+        set rf to reg_set(rf, dest, v)
+    if opx == 27:
+        let sp be reg_get(rf, 14)
+        set rf to reg_set(rf, 15, sp)
+    if opx < 0:
+        set bad to 1
+        set halted to 1
+    if opx >= 28:
+        set bad to 1
+        set halted to 1
+
+    if halted == 0:
+        set pcv to newpc
+    return Machine { fn0: f0, fn1: f1, mem: mem, rf: rf, cur_fn: fnv, pc: pcv, halted: halted, bad_op: bad, depth: depth, ret_fn: rfn, ret_pc: rpc }
+
+to run_program with f0 as Code, f1 as Code, entry as Int, args as Vec, argc as Int -> returns Int:
+    let m0 be make_machine(f0, f1)
+    let mutable rf be m0.rf
+    let mutable mem be m0.mem
+    for i from 0 to argc:
+        let av be args.xs[i]
+        if i < 4:
+            let ab be abi_reg(i)
+            set rf to reg_set(rf, ab, av)
+        otherwise:
+            let sp be reg_get(rf, 14)
+            let addr be sp + 40 + (i - 4) * 8
+            set mem to mem_set(mem, addr, av)
+    let f0b be m0.fn0
+    let f1b be m0.fn1
+    let rfn be m0.ret_fn
+    let rpc be m0.ret_pc
+    let mutable m be Machine { fn0: f0b, fn1: f1b, mem: mem, rf: rf, cur_fn: entry, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: rfn, ret_pc: rpc }
+    for step from 0 to 640:
+        if m.halted == 0:
+            set m to machine_step(m)
+    let out be m.rf
+    return out.rax
+
+# -------------------------------------------------------------------------
+# Executable test programs (real CFGs and real lowered execution).
+# -------------------------------------------------------------------------
+
+to build_arith -> returns Func:
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 5)
+    set f to func_inst(f, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 2, 0, 1, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 3, 4, 3, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, 4, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 6, 0 - 1, 0 - 1)
+    return f
+
+to build_div -> returns Func:
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 6)
+    set f to func_inst(f, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 1, 0, 0, 7, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 5, 2, 0, 1, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 3, 4, 0, 3, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 5, 2, 4, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, 5, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 7, 0 - 1, 0 - 1)
+    return f
+
+to build_branch -> returns Func:
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 5)
+    set f to func_param(f, 0)
+    set f to func_inst(f, 0, 1, 0, 0, 5, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 10, 2, 0, 1, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 13, 0, 2, 0, 1, 2, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 3, 0, 0, 100, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, 3, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 4, 0, 0, 200, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, 4, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 3, 1, 2)
+    set f to func_block(f, 3, 2, 0 - 1, 0 - 1)
+    set f to func_block(f, 5, 2, 0 - 1, 0 - 1)
+    return f
+
+to build_loop -> returns Func:
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 5)
+    set f to func_inst(f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 2, 0, 0, 6, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 4, 0, 0, 1, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 12, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 8, 3, 1, 2, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 13, 0, 3, 0, 2, 3, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 1, 1, 4, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 12, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 5, 1, 0 - 1)
+    set f to func_block(f, 5, 2, 2, 3)
+    set f to func_block(f, 7, 3, 1, 0 - 1)
+    set f to func_block(f, 10, 1, 0 - 1, 0 - 1)
+    return f
+
+to build_call0 -> returns Func:
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 7)
+    set f to func_param(f, 0)
+    set f to func_param(f, 1)
+    set f to func_param(f, 2)
+    set f to func_param(f, 3)
+    set f to func_param(f, 4)
+    set f to func_param(f, 5)
+    set f to func_inst(f, 14, 6, 0, 1, 6, 2, 3, 4, 5, 1)
+    set f to func_inst(f, 15, 0, 6, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 2, 0 - 1, 0 - 1)
+    return f
+
+to build_call1 -> returns Func:
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 11)
+    set f to func_param(f, 0)
+    set f to func_param(f, 1)
+    set f to func_param(f, 2)
+    set f to func_param(f, 3)
+    set f to func_param(f, 4)
+    set f to func_param(f, 5)
+    set f to func_inst(f, 2, 6, 0, 1, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 7, 2, 3, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 8, 4, 5, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 9, 6, 7, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 9, 8, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, 10, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 6, 0 - 1, 0 - 1)
+    return f
+
+to build_spill -> returns Func:
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 11)
+    set f to func_inst(f, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 2, 0, 0, 3, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 3, 0, 0, 4, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 4, 0, 0, 5, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 5, 0, 0, 6, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 6, 0, 0, 7, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 7, 0, 0, 8, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 8, 0, 0, 9, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 0, 9, 0, 0, 10, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 0, 1, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 10, 2, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 10, 3, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 10, 4, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 10, 5, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 10, 6, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 10, 7, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 10, 8, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 2, 10, 10, 9, 0, 0, 0, 0, 0, 0)
+    set f to func_inst(f, 15, 0, 10, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 20, 0 - 1, 0 - 1)
+    return f
+
+to build_unsupported -> returns Func:
+    let mutable f be make_empty_func()
+    set f to func_vregs(f, 1)
+    set f to func_inst(f, 99, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    set f to func_block(f, 0, 1, 0 - 1, 0 - 1)
+    return f
+
+to args1 with v as Int -> returns Vec:
+    let mutable a be zero_vec()
+    set a to vset(a, 0, v)
+    return a
+
+to args6 -> returns Vec:
+    let mutable a be zero_vec()
+    set a to vset(a, 0, 1)
+    set a to vset(a, 1, 2)
+    set a to vset(a, 2, 3)
+    set a to vset(a, 3, 4)
+    set a to vset(a, 4, 5)
+    set a to vset(a, 5, 6)
+    return a
+
+# -------------------------------------------------------------------------
+# Code/alloc inspection helpers used by the assertions.
+# -------------------------------------------------------------------------
+
+to count_op with c as Code, opcode as Int -> returns Int:
+    let n be c.code_count
+    let mut_c be 0
+    let mutable cnt be mut_c
+    for i from 0 to n:
+        if code_op(c, i) == opcode:
+            set cnt to cnt + 1
+    return cnt
+
+to has_back_edge with c as Code -> returns Int:
+    let n be c.code_count
+    let mut_f be 0
+    let mutable found be mut_f
+    for i from 0 to n:
+        if code_op(c, i) == 14:
+            let tgt be code_aux(c, i)
+            if tgt < i:
+                set found to 1
+    return found
+
+to divisor_safe with c as Code -> returns Int:
+    let n be c.code_count
+    let mut_f be 0
+    let mutable found be mut_f
+    let mut_o be 0
+    let mutable ok be mut_o
+    for i from 0 to n:
+        if code_op(c, i) == 24:
+            set found to 1
+            let sr be code_src(c, i)
+            if sr != 2:
+                set ok to 1
+    if found == 1:
+        return ok
+    return 0
+
+to return_rax with c as Code -> returns Int:
+    let n be c.code_count
+    let mut_f be 0
+    let mutable found be mut_f
+    let mut_a be 1
+    let mutable all_ok be mut_a
+    for i from 0 to n:
+        if code_op(c, i) == 18:
+            set found to 1
+            let mut_l be 0
+            let mutable local_ok be mut_l
+            for k from 0 to 12:
+                let idx be i - 1 - k
+                if idx >= 0:
+                    if code_op(c, idx) == 0:
+                        if code_dest(c, idx) == 0:
+                            set local_ok to 1
+            if local_ok == 0:
+                set all_ok to 0
+    if found == 1:
+        return all_ok
+    return 0
+
+to prologue_ok with c as Code -> returns Int:
+    if c.code_count < 3:
+        return 0
+    let op0 be code_op(c, 0)
+    let s0 be code_src(c, 0)
+    let op1 be code_op(c, 1)
+    if op0 == 19:
+        if s0 == 15:
+            if op1 == 27:
+                return 1
+    return 0
+
+to callee_loads_stack with c as Code -> returns Int:
+    let n be c.code_count
+    let mut_f be 0
+    let mutable found be mut_f
+    for i from 0 to n:
+        if code_op(c, i) == 2:
+            let off be code_aux(c, i)
+            if off <= 0 - 48:
+                set found to 1
+    return found
+
+to all_callee with a as Alloc, n as Int -> returns Int:
+    let mut_o be 1
+    let mutable ok be mut_o
+    for v from 0 to n:
+        if alloc_spill(a, v) == 0:
+            let p be alloc_phys(a, v)
+            let mut_i be 0
+            let mutable in_pool be mut_i
+            for r from 0 to 7:
+                if p == pool_reg(r):
+                    set in_pool to 1
+            if in_pool == 0:
+                set ok to 0
+    return ok
+
+to spill_unique with a as Alloc, n as Int -> returns Int:
+    let mut_o be 1
+    let mutable ok be mut_o
+    for v from 0 to n:
+        if alloc_spill(a, v) == 1:
+            for w from 0 to n:
+                if w != v:
+                    if alloc_spill(a, w) == 1:
+                        if alloc_slot(a, v) == alloc_slot(a, w):
+                            set ok to 0
+    return ok
+
+to frame_ok with a as Alloc -> returns Int:
+    let callee be a.callee_count
+    let spills be a.spill_count
+    let frame be a.frame_size
+    let pushes be 1 + callee
+    let x be 8 - pushes * 8 - frame
+    let q be x / 16
+    let mut_r be 0
+    let mutable r be mut_r
+    set r to x - q * 16
+    if r < 0:
+        set r to r + 16
+    let need be spills * 8 + 32
+    if r == 0:
+        if frame >= need:
+            return 1
+    return 0
+
+# -------------------------------------------------------------------------
+# Assertions. Each passed check sets one bit; the expected exit value is
+# 2^20 - 1 = 1048575. A failure leaves its bit clear, so the test is not a
+# single opaque success code.
 # -------------------------------------------------------------------------
 
 to start application -> returns Int:
-    # =====================================================================
-    # Real End-to-End Component 7 Verification Suite
-    # Tests linear scan allocation, lifetime expiration, register reuse,
-    # high-pressure spilling, stack layout, and machine-level lowering.
-    # =====================================================================
+    let mut_m be 0
+    let mutable mask be mut_m
 
-    # ---------------------------------------------------------------------
-    # Test 1: Lifetime Analysis and Register Reuse
-    #   v0: live [0..2] -> allocated RegRcx (1)
-    #   v1: live [0..1] -> allocated RegRdx (2)
-    #   v2: live [3..5] -> v1 expired at inst 1! Reuses RegRdx (2)!
-    # ---------------------------------------------------------------------
-    let int_v0 be make_live_interval(0, 0, 2)
-    let int_v1 be make_live_interval(1, 0, 1)
-    let int_v2 be make_live_interval(2, 3, 5)
+    # 1. Arithmetic and prologue.
+    let f_arith be build_arith()
+    let lv_arith be compute_liveness(f_arith)
+    let a_arith0 be allocate_func(f_arith, lv_arith)
+    let a_arith be compute_frame(f_arith, a_arith0)
+    let c_arith be lower_func(f_arith, a_arith)
+    let r_arith be run_program(c_arith, make_empty_code(), 0, zero_vec(), 0)
+    if r_arith == 29:
+        set mask to mask + 1
+    if prologue_ok(c_arith) == 1:
+        set mask to mask + 2
 
-    let alloc_v0 be allocate_interval(int_v0, 2, 0, 1, 0) # Assings Rcx (1)
-    let alloc_v1 be allocate_interval(int_v1, 2, 1, 2, 0) # Assigns Rdx (2)
-    # v1 expired, free register available:
-    let alloc_v2 be allocate_interval(int_v2, 2, 1, 2, 0) # Reuses Rdx (2)
+    # 2. Division and remainder.
+    let f_div be build_div()
+    let lv_div be compute_liveness(f_div)
+    let a_div0 be allocate_func(f_div, lv_div)
+    let a_div be compute_frame(f_div, a_div0)
+    let c_div be lower_func(f_div, a_div)
+    let r_div be run_program(c_div, make_empty_code(), 0, zero_vec(), 0)
+    if r_div == 16:
+        set mask to mask + 4
+    if divisor_safe(c_div) == 1:
+        set mask to mask + 8
 
-    # ---------------------------------------------------------------------
-    # Test 2: High Register Pressure & Spilling
-    #   Pool size = 2 physical registers (Rcx, Rdx).
-    #   Active count = 2 (both occupied).
-    #   v3 arrives: live [1..4] -> Must SPILL!
-    # ---------------------------------------------------------------------
-    let int_v3 be make_live_interval(3, 1, 4)
-    let alloc_v3 be allocate_interval(int_v3, 2, 2, 99, 0) # Spills to slot 8
+    # 3. Both branch outcomes and both edges in the lowering.
+    let f_br be build_branch()
+    let lv_br be compute_liveness(f_br)
+    let a_br0 be allocate_func(f_br, lv_br)
+    let a_br be compute_frame(f_br, a_br0)
+    let c_br be lower_func(f_br, a_br)
+    let r_br_t be run_program(c_br, make_empty_code(), 0, args1(10), 1)
+    let r_br_f be run_program(c_br, make_empty_code(), 0, args1(1), 1)
+    if r_br_t == 100:
+        set mask to mask + 16
+    if r_br_f == 200:
+        set mask to mask + 32
+    if count_op(c_br, 16) >= 1:
+        if count_op(c_br, 14) >= 1:
+            set mask to mask + 64
 
-    # ---------------------------------------------------------------------
-    # Test 3: Windows x64 Calling Convention Stack Frame Layout
-    #   Spills = 1 (8 bytes), has_calls = 1 (32 bytes shadow space).
-    #   Raw size = 8 + 32 = 40 bytes.
-    #   Aligned to 16 bytes: 48 bytes!
-    # ---------------------------------------------------------------------
-    let frame_layout be compute_stack_layout(1, 1)
+    # 4. Loop with back-edge, loop-carried liveness and execution.
+    let f_lp be build_loop()
+    let lv_lp be compute_liveness(f_lp)
+    let a_lp0 be allocate_func(f_lp, lv_lp)
+    let a_lp be compute_frame(f_lp, a_lp0)
+    let c_lp be lower_func(f_lp, a_lp)
+    let r_lp be run_program(c_lp, make_empty_code(), 0, zero_vec(), 0)
+    if r_lp == 15:
+        set mask to mask + 128
+    if has_back_edge(c_lp) == 1:
+        set mask to mask + 256
+    if mask_has(liveness_in(lv_lp, 1), 0) == 1:
+        set mask to mask + 512
+    if mask_has(liveness_in(lv_lp, 1), 4) == 1:
+        set mask to mask + 1024
 
-    # ---------------------------------------------------------------------
-    # Test 4: Machine Instructions Lowering for Arithmetic & Expressions
-    #   Lower:
-    #   inst 0: mov rdx, 10           (OpConst)
-    #   inst 1: add rcx, rdx          (OpAdd)
-    #   inst 2: imul rcx, rdx         (OpMul)
-    #   inst 3: mov [rbp - 8], rcx    (Spill store for v3)
-    #   inst 4: mov r10, [rbp - 8]    (Reload for use)
-    # ---------------------------------------------------------------------
-    let m0 be lower_m_const(0, 2, 10, 3, 14)
-    let m1 be lower_m_arith(1, 2, 1, 2, 3, 12)
-    let m2 be lower_m_arith(2, 4, 1, 2, 4, 15)
-    let m3 be lower_m_spill_store(3, alloc_v3.spill_slot, 1, 5, 5)
-    let m4 be lower_m_spill_reload(4, 5, alloc_v3.spill_slot, 6, 5)
+    # 5. Call with six arguments (two stack args) and multiple functions.
+    let f_c0 be build_call0()
+    let f_c1 be build_call1()
+    let lv_c0 be compute_liveness(f_c0)
+    let lv_c1 be compute_liveness(f_c1)
+    let a_c00 be allocate_func(f_c0, lv_c0)
+    let a_c10 be allocate_func(f_c1, lv_c1)
+    let a_c0 be compute_frame(f_c0, a_c00)
+    let a_c1 be compute_frame(f_c1, a_c10)
+    let c_c0 be lower_func(f_c0, a_c0)
+    let c_c1 be lower_func(f_c1, a_c1)
+    let r_call be run_program(c_c0, c_c1, 0, args6(), 6)
+    if r_call == 21:
+        set mask to mask + 2048
+    if count_op(c_c0, 25) >= 2:
+        set mask to mask + 4096
+    if callee_loads_stack(c_c1) == 1:
+        set mask to mask + 8192
 
-    # ---------------------------------------------------------------------
-    # Test 5: Control Flow, Comparison & Branches
-    #   inst 5: cmp rcx, rdx
-    #   inst 6: jne label_then (1)
-    #   inst 7: jmp label_exit (2)
-    # ---------------------------------------------------------------------
-    let m5 be lower_m_cmp(5, 1, 2, 7, 10)
-    let m6 be lower_m_branch(6, 1, 7, 5)
-    let m7 be lower_m_jump(7, 2, 8, 5)
+    # 6. Spills, unique slots, callee-saved-only allocation, frame alignment.
+    let f_sp be build_spill()
+    let lv_sp be compute_liveness(f_sp)
+    let a_sp0 be allocate_func(f_sp, lv_sp)
+    let a_sp be compute_frame(f_sp, a_sp0)
+    let c_sp be lower_func(f_sp, a_sp)
+    let r_sp be run_program(c_sp, make_empty_code(), 0, zero_vec(), 0)
+    if r_sp == 55:
+        set mask to mask + 16384
+    if a_sp.spill_count > 0:
+        if spill_unique(a_sp, 11) == 1:
+            set mask to mask + 32768
+    if all_callee(a_sp, 11) == 1:
+        set mask to mask + 65536
+    if frame_ok(a_sp) == 1:
+        set mask to mask + 131072
 
-    # ---------------------------------------------------------------------
-    # Test 6: Function Call & Return Value
-    #   inst 8: mov rcx, 42           (Windows x64 arg1 in RCX)
-    #   inst 9: call func_1
-    #   inst 10: mov rax, rcx         (Return value in RAX)
-    #   inst 11: ret
-    # ---------------------------------------------------------------------
-    let m8 be lower_m_const(8, 1, 42, 10, 18)
-    let m9 be lower_m_call(9, 1, 10, 10)
-    let m10 be lower_m_copy(10, 0, 1, 11, 5)
-    let m11 be lower_m_ret(11, 0, 11, 5)
+    # 7. Unsupported opcode is rejected, not turned into a move.
+    let f_bad be build_unsupported()
+    let lv_bad be compute_liveness(f_bad)
+    let a_bad0 be allocate_func(f_bad, lv_bad)
+    let a_bad be compute_frame(f_bad, a_bad0)
+    let c_bad be lower_func(f_bad, a_bad)
+    if c_bad.code_valid == 0:
+        set mask to mask + 262144
+    if c_bad.code_count < 10:
+        set mask to mask + 524288
 
-    # ---------------------------------------------------------------------
-    # Test 7: Loop Back-Edge Lowering (for i from 1 to 5)
-    #   Loop body: add rcx, 1; jmp label_hdr (3)
-    # ---------------------------------------------------------------------
-    let m12_hdr be lower_m_cmp(12, 1, 2, 13, 5)
-    let m13_jmp be lower_m_jump(13, 3, 14, 5)
+    return mask
 
-    # ---------------------------------------------------------------------
-    # Test 8: Multiple Functions with Distinct Frame Layouts
-    #   fn 1: 1 spill, calls = 1 -> frame size 48
-    #   fn 2: 0 spills, calls = 0 -> frame size 0
-    # ---------------------------------------------------------------------
-    let layout_fn2 be compute_stack_layout(0, 0)
-    let fn1 be LoweredFunction { func_id: 1, vreg_count: 4, spill_count: 1, frame_size: frame_layout.total_frame_size, inst_count: 12, is_valid: 1 }
-    let fn2 be LoweredFunction { func_id: 2, vreg_count: 2, spill_count: 0, frame_size: layout_fn2.total_frame_size, inst_count: 4, is_valid: 1 }
-
-    # ---------------------------------------------------------------------
-    # Assertions and Verdict
-    # ---------------------------------------------------------------------
-    if alloc_v0.assigned_phys == 1:                            # RegRcx
-        if alloc_v1.assigned_phys == 2:                        # RegRdx
-            if alloc_v2.assigned_phys == 2:                    # Reused RegRdx after v1 expired
-                if alloc_v3.is_spilled == 1:                   # Successfully spilled under pressure
-                    if alloc_v3.spill_slot == 8:               # Slot [rbp - 8]
-                        if frame_layout.total_frame_size == 48:# 16-byte aligned frame with shadow space
-                            if m0.opcode == 1:                 # MMovRI
-                                if m1.opcode == 4:             # MAddRR
-                                    if m2.opcode == 6:         # MImulRR
-                                        if m3.opcode == 3:     # MMovMR (Spill store)
-                                            if m4.opcode == 2: # MMovRM (Spill reload)
-                                                if m5.opcode == 7: # MCmpRR
-                                                    if m6.opcode == 16: # MJne
-                                                        if m9.opcode == 17: # MCall
-                                                            if m11.opcode == 18: # MRet
-                                                                if m13_jmp.opcode == 14: # MJmp
-                                                                    if fn1.frame_size == 48:
-                                                                        if fn2.frame_size == 0:
-                                                                            return 211
-
-    return 1
