@@ -78,7 +78,7 @@ to toks_push with t as Toks, cat as Int, st as Int, ln as Int, line as Int, col 
     let nli be host_buf_push(t.lines, line)
     let nco be host_buf_push(t.cols, col)
     let nk be host_buf_push(t.kwids, kw)
-    let cnt be t.count + 1
+    let cnt be host_buf_len(nc)
     return Toks { cats: nc, starts: ns, lens: nl, lines: nli, cols: nco, kwids: nk, count: cnt, end_line: t.end_line, end_col: t.end_col }
 
 to toks_cat with t as Toks, i as Int -> returns Int:
@@ -719,7 +719,7 @@ to raw_scan with src as List of Int -> returns Toks:
                                             set t to toks_push(t, cat, i, adv, line, col, 0)
                                             set col to col + adv
                                             set i to i + adv
-    return Toks { cats: t.cats, starts: t.starts, lens: t.lens, lines: t.lines, cols: t.cols, kwids: t.kwids, count: t.count, end_line: line, end_col: col }
+    return Toks { cats: t.cats, starts: t.starts, lens: t.lens, lines: t.lines, cols: t.cols, kwids: t.kwids, count: host_buf_len(t.cats), end_line: line, end_col: col }
 
 to stack_top with stack as List of Int -> returns Int:
     let ln be host_buf_len(stack)
@@ -743,7 +743,7 @@ to finalize with src as List of Int, raw as Toks -> returns Toks:
     let mutable act be 0
     let mutable code_off be 0
     let mutable consume be 1
-    let rc be raw.count
+    let rc be host_buf_len(raw.cats)
     let n0 be host_buf_len(src)
     let eof_off be n0 - 1
     for step from 0 to rc + rc + 4:
@@ -818,7 +818,7 @@ to finalize with src as List of Int, raw as Toks -> returns Toks:
                 set out to toks_push(out, 32, eof_off, 0, raw.end_line, raw.end_col, 0)
             otherwise:
                 set going2 to 0
-    return Toks { cats: out.cats, starts: out.starts, lens: out.lens, lines: out.lines, cols: out.cols, kwids: out.kwids, count: out.count, end_line: raw.end_line, end_col: raw.end_col }
+    return Toks { cats: out.cats, starts: out.starts, lens: out.lens, lines: out.lines, cols: out.cols, kwids: out.kwids, count: host_buf_len(out.cats), end_line: raw.end_line, end_col: raw.end_col }
 
 to append_char with out as List of Int, c as Int -> returns List of Int:
     return host_buf_push(out, c)
@@ -869,7 +869,7 @@ to write_tokens with src as List of Int, t as Toks -> returns Int:
     let lens be t.lens
     let lines be t.lines
     let cols be t.cols
-    for i from 0 to t.count:
+    for i from 0 to host_buf_len(t.cats):
         set out to append_int(out, cats[i])
         set out to host_buf_push(out, 32)
         set out to append_int(out, starts[i])
@@ -906,7 +906,7 @@ to write_diag with src as List of Int, t as Toks, lexn as Int -> returns Int:
     let lines be t.lines
     let cols be t.cols
     let mutable errs be 0
-    for i from 0 to t.count:
+    for i from 0 to host_buf_len(t.cats):
         if cats[i] == 33:
             set errs to errs + 1
             let st be starts[i]
@@ -932,24 +932,1685 @@ to write_diag with src as List of Int, t as Toks, lexn as Int -> returns Int:
     set out to host_buf_push(out, 10)
     return host_write_file(path_diag(), out)
 
+# =========================================================================
+# Parser and AST (source-driven, dynamically allocated nodes)
+# =========================================================================
+# AST node kinds:
+#   2 Int 3 Bool 4 String 5 Float 6 Null 7 Ident 8 List 9 RecordLit
+#   10 Map 11 FieldInit 12 Paren 13 Unary 14 Binary 15 Call 16 Member
+#   17 Index
+#   20 Let 21 Set 22 If 23 ForRange 24 ForEach 25 Return 26 ExprStmt
+#   27 Break 28 Continue 29 Unsupported
+#   30 Func 31 Param 32 Record 33 FieldDecl 34 Choices 35 Start
+#   50 Type (a=tag, b=name token or element type)
+# Type tags: 0 unknown, 1 Int, 2 Boolean, 3 Text, 4 Void, 5 Float,
+#            6 List, 7 Named, 9 Map
+
+define record Ast:
+    kinds as List of Int
+    a as List of Int
+    b as List of Int
+    c as List of Int
+    d as List of Int
+    nexts as List of Int
+    toks as List of Int
+    count as Int
+
+define record Node:
+    nast as Ast
+    id as Int
+
+define record Sig:
+    idxs as List of Int
+    brks as List of Int
+    count as Int
+
+define record P:
+    src as List of Int
+    sig as Sig
+    tok as Toks
+    ast as Ast
+    pos as Int
+    errors as Int
+    e_lines as List of Int
+    e_cols as List of Int
+    e_codes as List of Int
+
+define record PExpr:
+    p as P
+    node as Int
+
+define record PStmt:
+    p as P
+    node as Int
+
+define record PBlock:
+    p as P
+    head as Int
+
+define record POK:
+    p as P
+    ok as Int
+
+define record PType:
+    p as P
+    node as Int
+
+define record PName:
+    p as P
+    tok as Int
+    words as Int
+
+to ast_empty -> returns Ast:
+    return Ast { kinds: host_buf_new(), a: host_buf_new(), b: host_buf_new(), c: host_buf_new(), d: host_buf_new(), nexts: host_buf_new(), toks: host_buf_new(), count: 0 }
+
+to ast_add with ast as Ast, kind as Int, a as Int, b as Int, c as Int, d as Int, tp as Int -> returns Node:
+    let id be host_buf_len(ast.kinds)
+    let nk be host_buf_push(ast.kinds, kind)
+    let na be host_buf_push(ast.a, a)
+    let nb be host_buf_push(ast.b, b)
+    let nc be host_buf_push(ast.c, c)
+    let nd be host_buf_push(ast.d, d)
+    let nx be host_buf_push(ast.nexts, -1)
+    let nt be host_buf_push(ast.toks, tp)
+    let out be Ast { kinds: nk, a: na, b: nb, c: nc, d: nd, nexts: nx, toks: nt, count: (id + 1) }
+    return Node { nast: out, id: id }
+
+to ast_set_next with ast as Ast, id as Int, next as Int -> returns Ast:
+    let st be host_buf_set(ast.nexts, id, next)
+    return Ast { kinds: ast.kinds, a: ast.a, b: ast.b, c: ast.c, d: ast.d, nexts: ast.nexts, toks: ast.toks, count: host_buf_len(ast.kinds) }
+
+to ast_next with ast as Ast, id as Int -> returns Int:
+    let xs be ast.nexts
+    return xs[id]
+
+to ast_kind with ast as Ast, id as Int -> returns Int:
+    let xs be ast.kinds
+    return xs[id]
+
+to ast_a with ast as Ast, id as Int -> returns Int:
+    let xs be ast.a
+    return xs[id]
+
+to ast_b with ast as Ast, id as Int -> returns Int:
+    let xs be ast.b
+    return xs[id]
+
+to ast_c with ast as Ast, id as Int -> returns Int:
+    let xs be ast.c
+    return xs[id]
+
+to ast_d with ast as Ast, id as Int -> returns Int:
+    let xs be ast.d
+    return xs[id]
+
+to ast_tok with ast as Ast, id as Int -> returns Int:
+    let xs be ast.toks
+    return xs[id]
+
+to build_sig with t as Toks -> returns Sig:
+    let mutable idxs be host_buf_new()
+    let mutable brks be host_buf_new()
+    let mutable cnt be 0
+    let mutable pending be 0
+    let cats be t.cats
+    for i from 0 to host_buf_len(t.cats):
+        let c be cats[i]
+        if c == 2:
+            set pending to 1
+        otherwise:
+            if c == 1 or c == 3:
+                set pending to pending
+            otherwise:
+                set idxs to host_buf_push(idxs, i)
+                set brks to host_buf_push(brks, pending)
+                set cnt to cnt + 1
+                set pending to 0
+    return Sig { idxs: idxs, brks: brks, count: cnt }
+
+to sig_idx with s as Sig, p as Int -> returns Int:
+    let xs be s.idxs
+    return xs[p]
+
+to sig_brk with s as Sig, p as Int -> returns Int:
+    let xs be s.brks
+    return xs[p]
+
+to p_empty with src as List of Int, t as Toks -> returns P:
+    let s as Sig be build_sig(t)
+    return P { src: src, sig: s, tok: t, ast: ast_empty(), pos: 0, errors: 0, e_lines: host_buf_new(), e_cols: host_buf_new(), e_codes: host_buf_new() }
+
+to p_count with p as P -> returns Int:
+    let s as Sig be p.sig
+    return host_buf_len(s.idxs)
+
+to p_end_line with p as P -> returns Int:
+    let t as Toks be p.tok
+    return t.end_line
+
+to p_end_col with p as P -> returns Int:
+    let t as Toks be p.tok
+    return t.end_col
+
+to p_ast with p as P -> returns Ast:
+    return p.ast
+
+to p_set_pos with p as P, pos as Int -> returns P:
+    return P { src: p.src, sig: p.sig, tok: p.tok, ast: p.ast, pos: pos, errors: p.errors, e_lines: p.e_lines, e_cols: p.e_cols, e_codes: p.e_codes }
+
+to p_set_ast with p as P, ast as Ast -> returns P:
+    return P { src: p.src, sig: p.sig, tok: p.tok, ast: ast, pos: p.pos, errors: p.errors, e_lines: p.e_lines, e_cols: p.e_cols, e_codes: p.e_codes }
+
+to p_at_end with p as P -> returns Int:
+    if p.pos >= p_count(p):
+        return 1
+    return 0
+
+to p_orig with p as P -> returns Int:
+    if p.pos >= p_count(p):
+        return -1
+    return sig_idx(p.sig, p.pos)
+
+to p_cat with p as P -> returns Int:
+    if p.pos >= p_count(p):
+        return -1
+    let idx be sig_idx(p.sig, p.pos)
+    let t as Toks be p.tok
+    let xs be t.cats
+    return xs[idx]
+
+to p_kw with p as P -> returns Int:
+    if p.pos >= p_count(p):
+        return 0
+    let idx be sig_idx(p.sig, p.pos)
+    let t as Toks be p.tok
+    let xs be t.kwids
+    return xs[idx]
+
+to p_line with p as P -> returns Int:
+    if p.pos >= p_count(p):
+        return p_end_line(p)
+    let idx be sig_idx(p.sig, p.pos)
+    return toks_line(p.tok, idx)
+
+to p_col with p as P -> returns Int:
+    if p.pos >= p_count(p):
+        return p_end_col(p)
+    let idx be sig_idx(p.sig, p.pos)
+    return toks_col(p.tok, idx)
+
+to p_adv with p as P -> returns P:
+    return p_set_pos(p, p.pos + 1)
+
+to p_err with p as P, code as Int -> returns P:
+    let li be p_line(p)
+    let co be p_col(p)
+    let nl be host_buf_push(p.e_lines, li)
+    let nc be host_buf_push(p.e_cols, co)
+    let nd be host_buf_push(p.e_codes, code)
+    let ne be p.errors + 1
+    return P { src: p.src, sig: p.sig, tok: p.tok, ast: p.ast, pos: p.pos, errors: ne, e_lines: nl, e_cols: nc, e_codes: nd }
+
+to p_is_cat with p as P, cat as Int -> returns Int:
+    if p_cat(p) == cat:
+        return 1
+    return 0
+
+to p_is_kw with p as P, kw as Int -> returns Int:
+    if p_cat(p) == 5:
+        if p_kw(p) == kw:
+            return 1
+    return 0
+
+to p_word with p as P -> returns Int:
+    if p_cat(p) != 27:
+        return 0
+    let idx be p_orig(p)
+    let st be toks_start(p.tok, idx)
+    let ln be toks_len(p.tok, idx)
+    return word_code(p.src, st, ln)
+
+to p_is_word with p as P, w as Int -> returns Int:
+    if p_word(p) == w:
+        return 1
+    return 0
+
+to text_is_write with src as List of Int, st as Int, ln as Int -> returns Int:
+    if ln != 5:
+        return 0
+    if item_at(src, st + 1) != 119:
+        return 0
+    if item_at(src, st + 2) != 114:
+        return 0
+    if item_at(src, st + 3) != 105:
+        return 0
+    if item_at(src, st + 4) != 116:
+        return 0
+    if item_at(src, st + 5) != 101:
+        return 0
+    return 1
+
+to p_expect_cat with p as P, cat as Int, code as Int -> returns POK:
+    if p_cat(p) == cat:
+        return POK { p: p_adv(p), ok: 1 }
+    return POK { p: p_err(p, code), ok: 0 }
+
+to p_expect_kw with p as P, kw as Int, code as Int -> returns POK:
+    if p_is_kw(p, kw) == 1:
+        return POK { p: p_adv(p), ok: 1 }
+    return POK { p: p_err(p, code), ok: 0 }
+
+to p_expect_word with p as P, w as Int, code as Int -> returns POK:
+    if p_word(p) == w:
+        return POK { p: p_adv(p), ok: 1 }
+    return POK { p: p_err(p, code), ok: 0 }
+
+to p_ident_like with p as P -> returns Int:
+    let c be p_cat(p)
+    if c == 27:
+        return 1
+    if c == 5:
+        let kw be p_kw(p)
+        if kw == 18 or kw == 21 or kw == 22 or kw == 5 or kw == 7:
+            return 1
+        if kw == 11 or kw == 14 or kw == 12 or kw == 9 or kw == 56:
+            return 1
+        if kw == 59 or kw == 17 or kw == 40 or kw == 42 or kw == 38:
+            return 1
+        if kw == 39 or kw == 41 or kw == 44 or kw == 46 or kw == 47:
+            return 1
+        if kw == 54 or kw == 55 or kw == 51 or kw == 52 or kw == 58:
+            return 1
+        if kw == 50 or kw == 67 or kw == 68 or kw == 69 or kw == 70:
+            return 1
+        if kw == 71 or kw == 72 or kw == 48 or kw == 60:
+            return 1
+    return 0
+
+to p_expect_ident with p as P, code as Int -> returns POK:
+    if p_ident_like(p) == 1:
+        return POK { p: p_adv(p), ok: 1 }
+    return POK { p: p_err(p, code), ok: 0 }
+
+to p_skip_to_line with p as P -> returns P:
+    let mutable q as P be p
+    let mutable go be 1
+    for step from 0 to p_count(q):
+        if go == 1:
+            if q.pos < p_count(q):
+                let br be sig_brk(q.sig, q.pos)
+                if br == 1:
+                    set go to 0
+                otherwise:
+                    set q to p_adv(q)
+            otherwise:
+                set go to 0
+    return q
+
+to p_skip_block with p as P -> returns P:
+    let mutable q as P be p
+    if p_is_cat(q, 31) == 1:
+        set q to p_adv(q)
+        let mutable nest be 1
+        let mutable go be 1
+        for step from 0 to p_count(q) + p_count(q):
+            if go == 1:
+                if q.pos < p_count(q):
+                    let c be p_cat(q)
+                    if c == 31:
+                        set nest to nest + 1
+                    if c == 32:
+                        set nest to nest - 1
+                        if nest == 0:
+                            set go to 0
+                    set q to p_adv(q)
+                otherwise:
+                    set go to 0
+    return q
+
+to parse_type with p as P -> returns PType:
+    if p_ident_like(p) == 1:
+        let w be p_word(p)
+        if w == 4:
+            let after as P be p_adv(p)
+            if p_is_kw(after, 70) == 1:
+                let q0 as P be p_adv(after)
+                let elem as PType be parse_type(q0)
+                let tp0 be p_orig(p)
+                let nn as Node be ast_add(p_ast(elem.p), 50, 6, elem.node, -1, -1, tp0)
+                return PType { p: p_set_ast(elem.p, nn.nast), node: nn.id }
+        if w == 11:
+            let nn as Node be ast_add(p.ast, 50, 1, -1, -1, -1, p_orig(p))
+            return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if w == 12:
+            let nn as Node be ast_add(p.ast, 50, 2, -1, -1, -1, p_orig(p))
+            return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if w == 13:
+            let nn as Node be ast_add(p.ast, 50, 3, -1, -1, -1, p_orig(p))
+            return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if w == 14:
+            let nn as Node be ast_add(p.ast, 50, 4, -1, -1, -1, p_orig(p))
+            return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if w == 15:
+            let nn as Node be ast_add(p.ast, 50, 5, -1, -1, -1, p_orig(p))
+            return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if w == 5:
+            let nn as Node be ast_add(p.ast, 50, 9, -1, -1, -1, p_orig(p))
+            return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        let tp be p_orig(p)
+        let nn as Node be ast_add(p.ast, 50, 7, tp, -1, -1, tp)
+        return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+    if p_is_cat(p, 20) == 1:
+        let tp be p_orig(p)
+        let nn as Node be ast_add(p.ast, 50, 0, -1, -1, -1, tp)
+        return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+    let tp be p_orig(p)
+    let nn as Node be ast_add(p.ast, 50, 0, -1, -1, -1, tp)
+    return PType { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+
+to map_binop with cat as Int, kw as Int -> returns Int:
+    if cat == 22:
+        return 1
+    if cat == 23:
+        return 2
+    if cat == 24:
+        return 3
+    if cat == 25:
+        return 4
+    if cat == 16:
+        return 5
+    if cat == 17:
+        return 6
+    if cat == 20:
+        return 7
+    if cat == 18:
+        return 8
+    if cat == 21:
+        return 9
+    if cat == 19:
+        return 10
+    if cat == 5:
+        if kw == 30:
+            return 11
+        if kw == 31:
+            return 12
+        if kw == 6:
+            return 5
+    return 0
+
+to parse_primary with p as P -> returns PExpr:
+    let c be p_cat(p)
+    let tp be p_orig(p)
+    if c == 30:
+        let st be toks_start(p.tok, tp)
+        let ln be toks_len(p.tok, tp)
+        let mutable v be 0
+        for i from 0 to ln:
+            let b be item_at(p.src, st + i + 1)
+            let d be b - 48
+            set v to v * 10 + d
+        let nn as Node be ast_add(p.ast, 2, v, -1, -1, -1, tp)
+        return PExpr { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+    if c == 28:
+        let nn as Node be ast_add(p.ast, 4, tp, -1, -1, -1, tp)
+        return PExpr { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+    if c == 29:
+        let nn as Node be ast_add(p.ast, 5, tp, -1, -1, -1, tp)
+        return PExpr { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+    if c == 9:
+        let e as PExpr be parse_expr(p_adv(p))
+        let mutable q as P be e.p
+        let k1 as POK be p_expect_cat(q, 10, 1014)
+        set q to k1.p
+        let nn as Node be ast_add(q.ast, 12, e.node, -1, -1, -1, tp)
+        return PExpr { p: p_set_ast(q, nn.nast), node: nn.id }
+    if c == 11:
+        let mutable q as P be p_adv(p)
+        let mutable head be -1
+        let mutable last be -1
+        let mutable go be 1
+        for step from 0 to p_count(q):
+            if go == 1:
+                if q.pos >= p_count(q):
+                    set go to 0
+                otherwise:
+                    if p_is_cat(q, 12) == 1:
+                        set go to 0
+                    otherwise:
+                        let e as PExpr be parse_expr(q)
+                        set q to e.p
+                        if head < 0:
+                            set head to e.node
+                        otherwise:
+                            let na as Ast be ast_set_next(q.ast, last, e.node)
+                            set q to p_set_ast(q, na)
+                        set last to e.node
+                        if p_is_cat(q, 7) == 1:
+                            set q to p_adv(q)
+                        otherwise:
+                            set go to 0
+        let k1 as POK be p_expect_cat(q, 12, 1014)
+        set q to k1.p
+        let nn as Node be ast_add(q.ast, 8, head, -1, -1, -1, tp)
+        return PExpr { p: p_set_ast(q, nn.nast), node: nn.id }
+    if c == 5:
+        let kw be p_kw(p)
+        if kw == 64:
+            let nn as Node be ast_add(p.ast, 3, 1, -1, -1, -1, tp)
+            return PExpr { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if kw == 65:
+            let nn as Node be ast_add(p.ast, 3, 0, -1, -1, -1, tp)
+            return PExpr { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if kw == 66:
+            let nn as Node be ast_add(p.ast, 6, 0, -1, -1, -1, tp)
+            return PExpr { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+    if p_ident_like(p) == 1:
+        if p_word(p) == 4:
+            let q1 as P be p_adv(p)
+            if p_is_kw(q1, 70) == 1:
+                let ty as PType be parse_type(p_adv(q1))
+                let mutable q be ty.p
+                let k1 as POK be p_expect_cat(q, 11, 1014)
+                set q to k1.p
+                let mutable head be -1
+                let mutable last be -1
+                let mutable go be 1
+                for step from 0 to p_count(q):
+                    if go == 1:
+                        if q.pos >= p_count(q):
+                            set go to 0
+                        otherwise:
+                            if p_is_cat(q, 12) == 1:
+                                set go to 0
+                            otherwise:
+                                let e as PExpr be parse_expr(q)
+                                set q to e.p
+                                if head < 0:
+                                    set head to e.node
+                                otherwise:
+                                    let na as Ast be ast_set_next(q.ast, last, e.node)
+                                    set q to p_set_ast(q, na)
+                                set last to e.node
+                                if p_is_cat(q, 7) == 1:
+                                    set q to p_adv(q)
+                                otherwise:
+                                    set go to 0
+                let k2 as POK be p_expect_cat(q, 12, 1014)
+                set q to k2.p
+                let nn as Node be ast_add(q.ast, 8, head, ty.node, -1, -1, tp)
+                return PExpr { p: p_set_ast(q, nn.nast), node: nn.id }
+        let nn as Node be ast_add(p.ast, 7, tp, -1, -1, -1, tp)
+        return PExpr { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+    let nn as Node be ast_add(p.ast, 0, -1, -1, -1, -1, tp)
+    let q as P be p_err(p, 1015)
+    return PExpr { p: p_set_ast(p_adv(q), nn.nast), node: nn.id }
+
+to parse_postfix with p as P -> returns PExpr:
+    let e0 as PExpr be parse_primary(p)
+    let mutable q as P be e0.p
+    let mutable node be e0.node
+    let mutable go be 1
+    for step from 0 to p_count(q) + p_count(q):
+        if go == 1:
+            let c be p_cat(q)
+            if c == 8:
+                let tp be p_orig(q)
+                let q1 as P be p_adv(q)
+                if p_ident_like(q1) == 1:
+                    let ft be p_orig(q1)
+                    let nn as Node be ast_add(q1.ast, 16, node, ft, -1, -1, tp)
+                    set q to p_set_ast(p_adv(q1), nn.nast)
+                    set node to nn.id
+                otherwise:
+                    set q to p_err(q1, 1016)
+                    set go to 0
+            otherwise:
+                if c == 9:
+                    let tp be p_orig(q)
+                    let mutable r as P be p_adv(q)
+                    let mutable head be -1
+                    let mutable last be -1
+                    let mutable go2 be 1
+                    for st2 from 0 to p_count(r):
+                        if go2 == 1:
+                            if r.pos >= p_count(r):
+                                set go2 to 0
+                            otherwise:
+                                if p_is_cat(r, 10) == 1:
+                                    set go2 to 0
+                                otherwise:
+                                    let a1 as PExpr be parse_expr(r)
+                                    set r to a1.p
+                                    if head < 0:
+                                        set head to a1.node
+                                    otherwise:
+                                        let na as Ast be ast_set_next(r.ast, last, a1.node)
+                                        set r to p_set_ast(r, na)
+                                    set last to a1.node
+                                    if p_is_cat(r, 7) == 1:
+                                        set r to p_adv(r)
+                                    otherwise:
+                                        set go2 to 0
+                    let k1 as POK be p_expect_cat(r, 10, 1014)
+                    set r to k1.p
+                    let nn as Node be ast_add(r.ast, 15, node, head, -1, -1, tp)
+                    set q to p_set_ast(r, nn.nast)
+                    set node to nn.id
+                otherwise:
+                    if c == 11:
+                        let tp be p_orig(q)
+                        let e1 as PExpr be parse_expr(p_adv(q))
+                        let mutable r as P be e1.p
+                        let k1 as POK be p_expect_cat(r, 12, 1014)
+                        set r to k1.p
+                        let nn as Node be ast_add(r.ast, 17, node, e1.node, -1, -1, tp)
+                        set q to p_set_ast(r, nn.nast)
+                        set node to nn.id
+                    otherwise:
+                        if c == 13:
+                            let tp be p_orig(q)
+                            let is_rec be ast_kind(q.ast, node)
+                            let rec_name be ast_a(q.ast, node)
+                            let mutable r as P be p_adv(q)
+                            let mutable head be -1
+                            let mutable last be -1
+                            let mutable ismap be 0
+                            let mutable go2 be 1
+                            for st2 from 0 to p_count(r) + p_count(r):
+                                if go2 == 1:
+                                    if r.pos >= p_count(r):
+                                        set go2 to 0
+                                    otherwise:
+                                        if p_is_cat(r, 14) == 1:
+                                            set go2 to 0
+                                        otherwise:
+                                            if p_ident_like(r) == 1:
+                                                let key be p_orig(r)
+                                                let r1 as P be p_adv(r)
+                                                let kc as POK be p_expect_cat(r1, 6, 1017)
+                                                let e1 as PExpr be parse_expr(kc.p)
+                                                set r to e1.p
+                                                let nn2 as Node be ast_add(r.ast, 11, key, e1.node, -1, -1, key)
+                                                let mutable ast2 be nn2.nast
+                                                if head < 0:
+                                                    set head to nn2.id
+                                                otherwise:
+                                                    let na as Ast be ast_set_next(ast2, last, nn2.id)
+                                                    set ast2 to na
+                                                set r to p_set_ast(r, ast2)
+                                                set last to nn2.id
+                                                if p_is_cat(r, 7) == 1:
+                                                    set r to p_adv(r)
+                                                otherwise:
+                                                    set go2 to 0
+                                            otherwise:
+                                                let e1 as PExpr be parse_expr(r)
+                                                let mutable r1 as P be e1.p
+                                                let kc as POK be p_expect_cat(r1, 6, 1017)
+                                                let e2 as PExpr be parse_expr(kc.p)
+                                                set r to e2.p
+                                                let nn2 as Node be ast_add(r.ast, 11, -1, e2.node, -1, -1, p_orig(r))
+                                                let mutable ast2 be nn2.nast
+                                                if head < 0:
+                                                    set head to nn2.id
+                                                otherwise:
+                                                    let na as Ast be ast_set_next(ast2, last, nn2.id)
+                                                    set ast2 to na
+                                                set r to p_set_ast(r, ast2)
+                                                set last to nn2.id
+                                                set ismap to 1
+                                                if p_is_cat(r, 7) == 1:
+                                                    set r to p_adv(r)
+                                                otherwise:
+                                                    set go2 to 0
+                            let k1 as POK be p_expect_cat(r, 14, 1014)
+                            set r to k1.p
+                            let mutable kind be 10
+                            if is_rec == 7:
+                                if ismap == 0:
+                                    set kind to 9
+                            let mutable rn be -1
+                            if is_rec == 7:
+                                set rn to rec_name
+                            let nn as Node be ast_add(r.ast, kind, rn, head, -1, -1, tp)
+                            set q to p_set_ast(r, nn.nast)
+                            set node to nn.id
+                        otherwise:
+                            set go to 0
+    return PExpr { p: q, node: node }
+
+to parse_unary with p as P -> returns PExpr:
+    let c be p_cat(p)
+    if c == 23 or c == 26:
+        let mutable op be 1
+        if c == 26:
+            set op to 3
+        let tp be p_orig(p)
+        let e as PExpr be parse_postfix(p_adv(p))
+        let nn as Node be ast_add(p_ast(e.p), 13, op, e.node, -1, -1, tp)
+        return PExpr { p: p_set_ast(e.p, nn.nast), node: nn.id }
+    if p_is_kw(p, 32) == 1:
+        let tp be p_orig(p)
+        let e as PExpr be parse_postfix(p_adv(p))
+        let nn as Node be ast_add(p_ast(e.p), 13, 2, e.node, -1, -1, tp)
+        return PExpr { p: p_set_ast(e.p, nn.nast), node: nn.id }
+    return parse_postfix(p)
+
+to parse_mul with p as P -> returns PExpr:
+    let e0 as PExpr be parse_unary(p)
+    let mutable q as P be e0.p
+    let mutable left be e0.node
+    let mutable go be 1
+    for step from 0 to p_count(p):
+        if go == 1:
+            if p_is_cat(q, 24) == 1 or p_is_cat(q, 25) == 1:
+                let op be map_binop(p_cat(q), p_kw(q))
+                let tp be p_orig(q)
+                let q1 as P be p_adv(q)
+                let e1 as PExpr be parse_unary(q1)
+                let nn as Node be ast_add(p_ast(e1.p), 14, op, left, e1.node, -1, tp)
+                set q to p_set_ast(e1.p, nn.nast)
+                set left to nn.id
+            otherwise:
+                set go to 0
+    return PExpr { p: q, node: left }
+
+to parse_add with p as P -> returns PExpr:
+    let e0 as PExpr be parse_mul(p)
+    let mutable q as P be e0.p
+    let mutable left be e0.node
+    let mutable go be 1
+    for step from 0 to p_count(p):
+        if go == 1:
+            if p_is_cat(q, 22) == 1 or p_is_cat(q, 23) == 1:
+                let op be map_binop(p_cat(q), p_kw(q))
+                let tp be p_orig(q)
+                let q1 as P be p_adv(q)
+                let e1 as PExpr be parse_mul(q1)
+                let nn as Node be ast_add(p_ast(e1.p), 14, op, left, e1.node, -1, tp)
+                set q to p_set_ast(e1.p, nn.nast)
+                set left to nn.id
+            otherwise:
+                set go to 0
+    return PExpr { p: q, node: left }
+
+to parse_cmp with p as P -> returns PExpr:
+    let e0 as PExpr be parse_add(p)
+    let mutable q as P be e0.p
+    let mutable left be e0.node
+    let c be p_cat(q)
+    let kw be p_kw(q)
+    let op be map_binop(c, kw)
+    if op == 0:
+        return PExpr { p: q, node: left }
+    let tp be p_orig(q)
+    let q1 as P be p_adv(q)
+    let e1 as PExpr be parse_add(q1)
+    let nn as Node be ast_add(p_ast(e1.p), 14, op, left, e1.node, -1, tp)
+    return PExpr { p: p_set_ast(e1.p, nn.nast), node: nn.id }
+
+to parse_and with p as P -> returns PExpr:
+    let e0 as PExpr be parse_cmp(p)
+    let mutable q as P be e0.p
+    let mutable left be e0.node
+    let mutable go be 1
+    for step from 0 to p_count(p):
+        if go == 1:
+            if p_is_kw(q, 31) == 1:
+                let tp be p_orig(q)
+                let q1 as P be p_adv(q)
+                let e1 as PExpr be parse_cmp(q1)
+                let nn as Node be ast_add(p_ast(e1.p), 14, 12, left, e1.node, -1, tp)
+                set q to p_set_ast(e1.p, nn.nast)
+                set left to nn.id
+            otherwise:
+                set go to 0
+    return PExpr { p: q, node: left }
+
+to parse_or with p as P -> returns PExpr:
+    let e0 as PExpr be parse_and(p)
+    let mutable q as P be e0.p
+    let mutable left be e0.node
+    let mutable go be 1
+    for step from 0 to p_count(p):
+        if go == 1:
+            if p_is_kw(q, 30) == 1:
+                let tp be p_orig(q)
+                let q1 as P be p_adv(q)
+                let e1 as PExpr be parse_and(q1)
+                let nn as Node be ast_add(p_ast(e1.p), 14, 11, left, e1.node, -1, tp)
+                set q to p_set_ast(e1.p, nn.nast)
+                set left to nn.id
+            otherwise:
+                set go to 0
+    return PExpr { p: q, node: left }
+
+to parse_expr with p as P -> returns PExpr:
+    return parse_or(p)
+
+define record PDecl:
+    p as P
+    node as Int
+
+define record PProg:
+    p as P
+    head as Int
+
+to parse_field_block with p as P -> returns PBlock:
+    let k0 as POK be p_expect_cat(p, 31, 1004)
+    let mutable q be k0.p
+    let mutable head be -1
+    let mutable last be -1
+    let mutable done be 0
+    for step from 0 to p_count(q) + 2:
+        if done == 0:
+            if q.pos < p_count(q):
+                if p_is_cat(q, 32) == 1:
+                    set q to p_adv(q)
+                    set done to 1
+                otherwise:
+                    let old be q.pos
+                    let nm be p_orig(q)
+                    let np as POK be p_expect_ident(q, 1007)
+                    let mutable r be np.p
+                    if p_is_kw(r, 6) == 1 or p_is_kw(r, 12) == 1:
+                        set r to p_adv(r)
+                    otherwise:
+                        set r to p_err(r, 1003)
+                    let ty as PType be parse_type(r)
+                    set r to ty.p
+                    if p_is_cat(r, 7) == 1:
+                        set r to p_adv(r)
+                        if p_is_kw(r, 7) == 1:
+                            let d0 as PExpr be parse_expr(p_adv(r))
+                            set r to d0.p
+                    if p_is_cat(r, 9) == 1:
+                        let mutable go2 be 1
+                        let mutable nest be 0
+                        for s2 from 0 to p_count(r) + p_count(r):
+                            if go2 == 1:
+                                if r.pos < p_count(r):
+                                    if p_is_cat(r, 9) == 1:
+                                        set nest to nest + 1
+                                    if p_is_cat(r, 10) == 1:
+                                        set nest to nest - 1
+                                        if nest == 0:
+                                            set go2 to 0
+                                    set r to p_adv(r)
+                                otherwise:
+                                    set go2 to 0
+                    let nn as Node be ast_add(r.ast, 33, nm, ty.node, -1, -1, nm)
+                    let mutable ast2 be nn.nast
+                    if head < 0:
+                        set head to nn.id
+                    otherwise:
+                        let na as Ast be ast_set_next(ast2, last, nn.id)
+                        set ast2 to na
+                    if r.pos == old:
+                        set r to p_adv(r)
+                    set q to p_set_ast(r, ast2)
+                    set last to nn.id
+            otherwise:
+                set done to 1
+    return PBlock { p: q, head: head }
+
+to count_chain with ast as Ast, head as Int -> returns Int:
+    let mutable n be 0
+    let mutable cur be head
+    let mutable go be 1
+    for step from 0 to host_buf_len(ast.kinds) + 1:
+        if go == 1:
+            if cur >= 0:
+                set n to n + 1
+                set cur to ast_next(ast, cur)
+            otherwise:
+                set go to 0
+    return n
+
+to parse_record_decl with p as P -> returns PDecl:
+    let q0 as P be p_adv(p)
+    let q1 as P be p_adv(q0)
+    let nm be p_orig(q1)
+    let nk as POK be p_expect_cat(q1, 27, 1007)
+    let nc as POK be p_expect_cat(nk.p, 6, 1009)
+    let fb as PBlock be parse_field_block(nc.p)
+    let cnt be count_chain(p_ast(fb.p), fb.head)
+    let nn as Node be ast_add(p_ast(fb.p), 32, nm, fb.head, cnt, -1, nm)
+    return PDecl { p: p_set_ast(fb.p, nn.nast), node: nn.id }
+
+to parse_choices_decl with p as P -> returns PDecl:
+    let q0 as P be p_adv(p)
+    let q1 as P be p_adv(q0)
+    let q2 as P be p_adv(q1)
+    let nm be p_orig(q2)
+    let q3 as P be p_adv(q2)
+    let nc as POK be p_expect_cat(q3, 6, 1009)
+    let k0 as POK be p_expect_cat(nc.p, 31, 1004)
+    let mutable q be k0.p
+    let mutable cnt be 0
+    let mutable done be 0
+    for step from 0 to p_count(q) + 2:
+        if done == 0:
+            if q.pos < p_count(q):
+                if p_is_cat(q, 32) == 1:
+                    set q to p_adv(q)
+                    set done to 1
+                otherwise:
+                    if p_ident_like(q) == 1:
+                        set cnt to cnt + 1
+                        set q to p_adv(q)
+                        if p_is_cat(q, 7) == 1:
+                            set q to p_adv(q)
+                    otherwise:
+                        set q to p_adv(q)
+            otherwise:
+                set done to 1
+    let nn as Node be ast_add(q.ast, 34, nm, cnt, -1, -1, nm)
+    return PDecl { p: p_set_ast(q, nn.nast), node: nn.id }
+
+to parse_define_decl with p as P -> returns PDecl:
+    let q1 as P be p_adv(p)
+    if p_is_kw(q1, 39) == 1:
+        return parse_record_decl(p)
+    if p_is_kw(q1, 2) == 1:
+        return parse_choices_decl(p)
+    let q2 as P be p_err(q1, 1005)
+    let q3 as P be p_skip_to_line(q2)
+    return PDecl { p: p_skip_block(q3), node: -1 }
+
+to skip_requires with p as P -> returns P:
+    let mutable q as P be p
+    let mutable go be 1
+    for step from 0 to p_count(q):
+        if go == 1:
+            if q.pos < p_count(q):
+                if p_cat(q) == 15 or p_cat(q) == 6:
+                    set go to 0
+                otherwise:
+                    if p_is_kw(q, 17) == 1:
+                        set go to 0
+                    otherwise:
+                        set q to p_adv(q)
+            otherwise:
+                set go to 0
+    return q
+
+to parse_function_decl with p as P -> returns PDecl:
+    let mutable q as P be p_adv(p)
+    if p_is_kw(q, 67) == 1:
+        set q to p_adv(q)
+    let nm be p_orig(q)
+    let mutable words be 0
+    let mutable go be 1
+    for step from 0 to p_count(q):
+        if go == 1:
+            if q.pos < p_count(q):
+                let c be p_cat(q)
+                if c == 15 or c == 6:
+                    set go to 0
+                otherwise:
+                    if p_is_kw(q, 17) == 1 or p_is_kw(q, 23) == 1:
+                        set go to 0
+                    otherwise:
+                        if p_ident_like(q) == 1:
+                            set words to words + 1
+                            set q to p_adv(q)
+                        otherwise:
+                            set go to 0
+            otherwise:
+                set go to 0
+    if words == 0:
+        set q to p_err(q, 1007)
+    let mutable phead be -1
+    let mutable plast be -1
+    if p_is_kw(q, 17) == 1:
+        set q to p_adv(q)
+        let mutable go2 be 1
+        for s2 from 0 to p_count(q) + 1:
+            if go2 == 1:
+                if q.pos < p_count(q):
+                    let c be p_cat(q)
+                    if c == 6 or c == 15:
+                        set go2 to 0
+                    otherwise:
+                        if p_is_kw(q, 23) == 1:
+                            set go2 to 0
+                        otherwise:
+                            if p_is_kw(q, 33) == 1:
+                                let q1 as P be p_adv(q)
+                                let ka as POK be p_expect_kw(q1, 12, 1019)
+                                let ty as PType be parse_type(ka.p)
+                                set q to ty.p
+                            otherwise:
+                                let pnm be p_orig(q)
+                                let mutable r as P be q
+                                if p_ident_like(r) == 1:
+                                    set r to p_adv(r)
+                                otherwise:
+                                    set r to p_err(r, 1007)
+                                let mutable ptp be -1
+                                if p_is_kw(r, 6) == 1 or p_is_kw(r, 12) == 1:
+                                    let ty as PType be parse_type(p_adv(r))
+                                    set r to ty.p
+                                    set ptp to ty.node
+                                let nn2 as Node be ast_add(r.ast, 31, pnm, ptp, -1, -1, pnm)
+                                let mutable ast2 be nn2.nast
+                                if phead < 0:
+                                    set phead to nn2.id
+                                otherwise:
+                                    let na as Ast be ast_set_next(ast2, plast, nn2.id)
+                                    set ast2 to na
+                                set plast to nn2.id
+                                set q to p_set_ast(r, ast2)
+                            if p_is_cat(q, 7) == 1:
+                                set q to p_adv(q)
+                            otherwise:
+                                set go2 to 0
+                otherwise:
+                    set go2 to 0
+    if p_is_kw(q, 23) == 1:
+        set q to skip_requires(p_adv(q))
+    let mutable ret be -1
+    if p_cat(q) == 15:
+        set q to p_adv(q)
+        let kr as POK be p_expect_kw(q, 29, 1011)
+        let ty as PType be parse_type(kr.p)
+        set q to ty.p
+        set ret to ty.node
+        if p_is_kw(q, 30) == 1:
+            let ty2 as PType be parse_type(p_adv(q))
+            set q to ty2.p
+    if p_is_kw(q, 23) == 1:
+        set q to skip_requires(p_adv(q))
+    let kc as POK be p_expect_cat(q, 6, 1009)
+    let b1 as PBlock be parse_block(kc.p)
+    let nn as Node be ast_add(p_ast(b1.p), 30, nm, phead, b1.head, ret, nm)
+    return PDecl { p: p_set_ast(b1.p, nn.nast), node: nn.id }
+
+to parse_start_decl with p as P -> returns PDecl:
+    let mutable q as P be p_adv(p)
+    let k1 as POK be p_expect_kw(q, 49, 1010)
+    let k2 as POK be p_expect_kw(k1.p, 50, 1010)
+    set q to k2.p
+    let mutable ret be -1
+    let mutable pread be 0
+    let mutable pwrite be 0
+    let mutable go be 1
+    for step from 0 to p_count(q) + 2:
+        if go == 1:
+            if q.pos >= p_count(q):
+                set go to 0
+            otherwise:
+                if p_cat(q) == 6:
+                    set go to 0
+                otherwise:
+                    if p_cat(q) == 15:
+                        set q to p_adv(q)
+                        let kr as POK be p_expect_kw(q, 29, 1011)
+                        let ty as PType be parse_type(kr.p)
+                        set q to ty.p
+                        set ret to ty.node
+                    otherwise:
+                        if p_is_kw(q, 17) == 1:
+                            set q to p_adv(q)
+                            if p_is_kw(q, 68) == 1:
+                                set q to p_adv(q)
+                                let kt as POK be p_expect_kw(q, 14, 1012)
+                                set q to kt.p
+                                let mutable go2 be 1
+                                for s2 from 0 to p_count(q) + 2:
+                                    if go2 == 1:
+                                        if q.pos < p_count(q):
+                                            let cc be p_cat(q)
+                                            if cc == 15 or cc == 6 or p_is_kw(q, 17) == 1:
+                                                set go2 to 0
+                                            otherwise:
+                                                if p_is_kw(q, 48) == 1:
+                                                    set pread to 1
+                                                if cc == 27:
+                                                    let idx be p_orig(q)
+                                                    let st be toks_start(q.tok, idx)
+                                                    let ln be toks_len(q.tok, idx)
+                                                    if text_is_write(q.src, st, ln) == 1:
+                                                        set pwrite to 1
+                                                set q to p_adv(q)
+                                        otherwise:
+                                            set go2 to 0
+                            otherwise:
+                                if p_is_kw(q, 61) == 1:
+                                    let mutable go3 be 1
+                                    for s3 from 0 to p_count(q) + 2:
+                                        if go3 == 1:
+                                            if q.pos < p_count(q):
+                                                let cc be p_cat(q)
+                                                if cc == 15 or cc == 6 or p_is_kw(q, 17) == 1:
+                                                    set go3 to 0
+                                                otherwise:
+                                                    set q to p_adv(q)
+                                            otherwise:
+                                                set go3 to 0
+                                otherwise:
+                                    set q to p_err(q, 1018)
+                                    set q to p_adv(q)
+                        otherwise:
+                            set q to p_err(q, 1018)
+                            set q to p_adv(q)
+    let kc as POK be p_expect_cat(q, 6, 1009)
+    let b1 as PBlock be parse_block(kc.p)
+    let perm be pread + pwrite + pwrite
+    let nn as Node be ast_add(p_ast(b1.p), 35, b1.head, ret, perm, -1, p_orig(p))
+    return PDecl { p: p_set_ast(b1.p, nn.nast), node: nn.id }
+
+to parse_to_decl with p as P -> returns PDecl:
+    let q1 as P be p_adv(p)
+    if p_is_kw(q1, 49) == 1:
+        let a1 as P be p_adv(q1)
+        if p_is_kw(a1, 50) == 1:
+            return parse_start_decl(p)
+    return parse_function_decl(p)
+
+to parse_decl with p as P -> returns PDecl:
+    if p_is_kw(p, 1) == 1:
+        return parse_define_decl(p)
+    if p_is_kw(p, 14) == 1:
+        return parse_to_decl(p)
+    if p_cat(p) == 4:
+        return PDecl { p: p_skip_to_line(p_adv(p)), node: -1 }
+    let q as P be p_err(p, 1002)
+    let q2 as P be p_adv(q)
+    return PDecl { p: p_skip_to_line(q2), node: -1 }
+
+to parse_stmt with p as P -> returns PStmt:
+    let c be p_cat(p)
+    if c == 27:
+        if p_word(p) == 1:
+            return parse_let(p)
+    if c == 5:
+        let kw be p_kw(p)
+        if kw == 34:
+            return parse_if(p)
+        if kw == 3:
+            return parse_for(p)
+        if kw == 37:
+            return parse_return(p)
+        if kw == 13:
+            return parse_set(p)
+        if kw == 71:
+            let tp be p_orig(p)
+            let nn as Node be ast_add(p.ast, 27, -1, -1, -1, -1, tp)
+            return PStmt { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if kw == 72:
+            let tp be p_orig(p)
+            let nn as Node be ast_add(p.ast, 28, -1, -1, -1, -1, tp)
+            return PStmt { p: p_set_ast(p_adv(p), nn.nast), node: nn.id }
+        if kw == 48 or kw == 43 or kw == 41 or kw == 46 or kw == 44 or kw == 36 or kw == 53 or kw == 49 or kw == 61:
+            let q as P be p_err(p, 1005)
+            let q2 as P be p_skip_to_line(p_adv(q))
+            return PStmt { p: p_skip_block(q2), node: -1 }
+    let e as PExpr be parse_expr(p)
+    let nn as Node be ast_add(p_ast(e.p), 26, e.node, -1, -1, -1, p_orig(p))
+    return PStmt { p: p_set_ast(e.p, nn.nast), node: nn.id }
+
+to parse_let with p as P -> returns PStmt:
+    let p0 as P be p_adv(p)
+    let mutable q be p0
+    let mutable mutf be 0
+    if p_is_word(q, 3) == 1:
+        set mutf to 1
+        set q to p_adv(q)
+    let name_tok be p_orig(q)
+    let np as POK be p_expect_ident(q, 1007)
+    set q to np.p
+    let mutable tp be -1
+    if p_is_kw(q, 12) == 1:
+        let ty as PType be parse_type(p_adv(q))
+        set q to ty.p
+        set tp to ty.node
+    if p_is_word(q, 2) == 1:
+        set q to p_adv(q)
+    otherwise:
+        set q to p_err(q, 1008)
+    let ex as PExpr be parse_expr(q)
+    set q to ex.p
+    let nn as Node be ast_add(q.ast, 20, name_tok, mutf, tp, ex.node, p_orig(p))
+    return PStmt { p: p_set_ast(q, nn.nast), node: nn.id }
+
+to parse_if with p as P -> returns PStmt:
+    let p0 as P be p_adv(p)
+    let ce as PExpr be parse_expr(p0)
+    let mutable q be ce.p
+    let c1 as POK be p_expect_cat(q, 6, 1009)
+    set q to c1.p
+    let b1 as PBlock be parse_block(q)
+    set q to b1.p
+    let mutable els be -1
+    if p_is_kw(q, 35) == 1:
+        let q1 as P be p_adv(q)
+        let c2 as POK be p_expect_cat(q1, 6, 1009)
+        let b2 as PBlock be parse_block(c2.p)
+        set q to b2.p
+        set els to b2.head
+    let nn as Node be ast_add(q.ast, 22, ce.node, b1.head, els, -1, p_orig(p))
+    return PStmt { p: p_set_ast(q, nn.nast), node: nn.id }
+
+to parse_for with p as P -> returns PStmt:
+    let p0 as P be p_adv(p)
+    if p_is_kw(p0, 69) == 1:
+        let q0 as P be p_adv(p0)
+        let nm be p_orig(q0)
+        let q1 as P be p_adv(q0)
+        let k1 as POK be p_expect_kw(q1, 9, 1010)
+        let ex as PExpr be parse_expr(k1.p)
+        let mutable q be ex.p
+        let c1 as POK be p_expect_cat(q, 6, 1009)
+        set q to c1.p
+        let b1 as PBlock be parse_block(q)
+        set q to b1.p
+        let nn as Node be ast_add(q.ast, 24, nm, ex.node, b1.head, -1, nm)
+        return PStmt { p: p_set_ast(q, nn.nast), node: nn.id }
+    let nm be p_orig(p0)
+    let q0 as P be p_adv(p0)
+    let k1 as POK be p_expect_kw(q0, 11, 1011)
+    let s1 as PExpr be parse_expr(k1.p)
+    let mutable q be s1.p
+    let k2 as POK be p_expect_kw(q, 14, 1012)
+    set q to k2.p
+    let s2 as PExpr be parse_expr(q)
+    set q to s2.p
+    let c1 as POK be p_expect_cat(q, 6, 1009)
+    set q to c1.p
+    let b1 as PBlock be parse_block(q)
+    set q to b1.p
+    let nn as Node be ast_add(q.ast, 23, nm, s1.node, s2.node, b1.head, nm)
+    return PStmt { p: p_set_ast(q, nn.nast), node: nn.id }
+
+to parse_return with p as P -> returns PStmt:
+    let p0 as P be p_adv(p)
+    let mutable q be p0
+    let mutable ex be -1
+    if q.pos < p_count(q):
+        let br be sig_brk(q.sig, q.pos)
+        let c be p_cat(q)
+        if br == 0 and c != 32:
+            let e as PExpr be parse_expr(q)
+            set q to e.p
+            set ex to e.node
+    let nn as Node be ast_add(q.ast, 25, ex, -1, -1, -1, p_orig(p))
+    return PStmt { p: p_set_ast(q, nn.nast), node: nn.id }
+
+to parse_set with p as P -> returns PStmt:
+    let p0 as P be p_adv(p)
+    let nm be p_orig(p0)
+    let mutable q as P be p_adv(p0)
+    let mutable member be 0
+    let mutable go be 1
+    for step from 0 to p_count(p):
+        if go == 1:
+            if p_is_cat(q, 8) == 1:
+                set member to 1
+                set q to p_adv(q)
+                if p_ident_like(q) == 1:
+                    set q to p_adv(q)
+                otherwise:
+                    set go to 0
+            otherwise:
+                set go to 0
+    let k1 as POK be p_expect_kw(q, 14, 1013)
+    let ex as PExpr be parse_expr(k1.p)
+    set q to ex.p
+    let nn as Node be ast_add(q.ast, 21, nm, ex.node, member, -1, nm)
+    return PStmt { p: p_set_ast(q, nn.nast), node: nn.id }
+
+to parse_block with p as P -> returns PBlock:
+    let k0 as POK be p_expect_cat(p, 31, 1004)
+    let mutable q be k0.p
+    let mutable head be -1
+    let mutable last be -1
+    let mutable done be 0
+    for step from 0 to p_count(q) + 2:
+        if done == 0:
+            if q.pos < p_count(q):
+                if p_is_cat(q, 32) == 1:
+                    set q to p_adv(q)
+                    set done to 1
+                otherwise:
+                    let old be q.pos
+                    let st as PStmt be parse_stmt(q)
+                    set q to st.p
+                    if st.node >= 0:
+                        if head < 0:
+                            set head to st.node
+                        otherwise:
+                            let na as Ast be ast_set_next(q.ast, last, st.node)
+                            set q to p_set_ast(q, na)
+                        set last to st.node
+                    if q.pos == old:
+                        set q to p_adv(q)
+            otherwise:
+                set done to 1
+    return PBlock { p: q, head: head }
+
+to parse_program with p as P -> returns PProg:
+    let mutable q as P be p
+    let mutable head be -1
+    let mutable last be -1
+    let mutable done be 0
+    for step from 0 to p_count(q) + 4:
+        if done == 0:
+            if q.pos < p_count(q):
+                if p_is_cat(q, 32) == 1:
+                    set q to p_adv(q)
+                otherwise:
+                    let old be q.pos
+                    let d as PDecl be parse_decl(q)
+                    set q to d.p
+                    if d.node >= 0:
+                        if head < 0:
+                            set head to d.node
+                        otherwise:
+                            let na as Ast be ast_set_next(q.ast, last, d.node)
+                            set q to p_set_ast(q, na)
+                        set last to d.node
+                    if q.pos == old:
+                        set q to p_adv(q)
+            otherwise:
+                set done to 1
+    return PProg { p: q, head: head }
+
+define record TC:
+    t_ast as Ast
+    t_src as List of Int
+    t_tok as Toks
+    t_f_tok as List of Int
+    t_f_node as List of Int
+    t_f_ret as List of Int
+    t_f_cnt as List of Int
+    t_fcount as Int
+    t_r_tok as List of Int
+    t_r_first as List of Int
+    t_r_cnt as List of Int
+    t_rcount as Int
+    t_v_tok as List of Int
+    t_v_code as List of Int
+    t_v_mut as List of Int
+    t_v_scope as List of Int
+    t_vcount as Int
+    t_scope as Int
+    t_cur_ret as Int
+    t_perm as Int
+    t_errors as Int
+    t_e_lines as List of Int
+    t_e_cols as List of Int
+    t_e_codes as List of Int
+
+to path_types -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 116, 121, 112, 101, 115, 46, 116, 120, 116, 0]
+
+to tc_new with ast as Ast, src as List of Int, t as Toks -> returns TC:
+    return TC { t_ast: ast, t_src: src, t_tok: t, t_f_tok: host_buf_new(), t_f_node: host_buf_new(), t_f_ret: host_buf_new(), t_f_cnt: host_buf_new(), t_fcount: 0, t_r_tok: host_buf_new(), t_r_first: host_buf_new(), t_r_cnt: host_buf_new(), t_rcount: 0, t_v_tok: host_buf_new(), t_v_code: host_buf_new(), t_v_mut: host_buf_new(), t_v_scope: host_buf_new(), t_vcount: 0, t_scope: 0, t_cur_ret: 0, t_perm: 0, t_errors: 0, t_e_lines: host_buf_new(), t_e_cols: host_buf_new(), t_e_codes: host_buf_new() }
+
+to write_types with tc as TC -> returns Int:
+    return host_write_file(path_types(), List of Int [65])
+
+# =========================================================================
+# AST evidence writers
+# =========================================================================
+
+to path_head -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 97, 115, 116, 95, 104, 101, 97, 100, 46, 116, 120, 116, 0]
+
+to write_head with head as Int -> returns Int:
+    let b be host_buf_new()
+    let b2 be append_int(b, head)
+    return host_write_file(path_head(), b2)
+
+to path_ast -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 97, 115, 116, 46, 116, 120, 116, 0]
+
+to path_meta -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 97, 115, 116, 95, 109, 101, 116, 97, 46, 116, 120, 116, 0]
+
+to append_tok_text with out as List of Int, src as List of Int, t as Toks, idx as Int -> returns List of Int:
+    let mutable b be out
+    if idx >= 0:
+        let st be toks_start(t, idx)
+        let ln be toks_len(t, idx)
+        if ln > 0:
+            for j from 0 to ln:
+                set b to host_buf_push(b, item_at(src, st + j + 1))
+    return b
+
+to write_ast with t as Toks, ast as Ast -> returns Int:
+    let mutable out be host_buf_new()
+    set out to append_int(out, host_buf_len(ast.kinds))
+    set out to host_buf_push(out, 10)
+    for i from 0 to host_buf_len(ast.kinds):
+        let tp be ast_tok(ast, i)
+        let mutable li be 0
+        let mutable co be 0
+        if tp >= 0:
+            set li to toks_line(t, tp)
+            set co to toks_col(t, tp)
+        set out to append_int(out, i)
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, ast_kind(ast, i))
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, ast_a(ast, i))
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, ast_b(ast, i))
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, ast_c(ast, i))
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, ast_d(ast, i))
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, ast_next(ast, i))
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, tp)
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, li)
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, co)
+        set out to host_buf_push(out, 10)
+    return host_write_file(path_ast(), out)
+
+to type_tag with ast as Ast, node as Int -> returns Int:
+    if node < 0:
+        return -1
+    if ast_kind(ast, node) != 50:
+        return -1
+    return ast_a(ast, node)
+
+to norm_expr with k as Int -> returns Int:
+    if k == 2 or k == 3 or k == 4 or k == 5 or k == 6:
+        return 1
+    if k == 7:
+        return 2
+    if k == 8:
+        return 3
+    if k == 9 or k == 10:
+        return 4
+    if k == 12:
+        return 5
+    if k == 13:
+        return 6
+    if k == 14:
+        return 7
+    if k == 15:
+        return 8
+    if k == 16:
+        return 9
+    if k == 17:
+        return 10
+    return 0
+
+to walk_expr with ast as Ast, node as Int, depth as Int, out as List of Int -> returns List of Int:
+    let mutable b be out
+    if node >= 0:
+        let k be ast_kind(ast, node)
+        let nk be norm_expr(k)
+        let mutable op be 0
+        if k == 13 or k == 14:
+            set op to ast_a(ast, node)
+        set b to append_int(b, 88)
+        set b to host_buf_push(b, 32)
+        set b to append_int(b, nk)
+        set b to host_buf_push(b, 32)
+        set b to append_int(b, op)
+        set b to host_buf_push(b, 32)
+        set b to append_int(b, depth)
+        set b to host_buf_push(b, 10)
+        if k == 12:
+            set b to walk_expr(ast, ast_a(ast, node), depth + 1, b)
+        if k == 13:
+            set b to walk_expr(ast, ast_b(ast, node), depth + 1, b)
+        if k == 14:
+            set b to walk_expr(ast, ast_b(ast, node), depth + 1, b)
+            set b to walk_expr(ast, ast_c(ast, node), depth + 1, b)
+        if k == 15:
+            set b to walk_expr(ast, ast_a(ast, node), depth + 1, b)
+            let mutable cur be ast_b(ast, node)
+            let mutable go be 1
+            for step from 0 to host_buf_len(ast.kinds) + 1:
+                if go == 1:
+                    if cur >= 0:
+                        set b to walk_expr(ast, cur, depth + 1, b)
+                        set cur to ast_next(ast, cur)
+                    otherwise:
+                        set go to 0
+        if k == 16:
+            set b to walk_expr(ast, ast_a(ast, node), depth + 1, b)
+        if k == 17:
+            set b to walk_expr(ast, ast_a(ast, node), depth + 1, b)
+            set b to walk_expr(ast, ast_b(ast, node), depth + 1, b)
+        if k == 8:
+            let mutable cur be ast_a(ast, node)
+            let mutable go be 1
+            for step from 0 to host_buf_len(ast.kinds) + 1:
+                if go == 1:
+                    if cur >= 0:
+                        set b to walk_expr(ast, cur, depth + 1, b)
+                        set cur to ast_next(ast, cur)
+                    otherwise:
+                        set go to 0
+        if k == 9 or k == 10:
+            let mutable cur be ast_b(ast, node)
+            let mutable go be 1
+            for step from 0 to host_buf_len(ast.kinds) + 1:
+                if go == 1:
+                    if cur >= 0:
+                        set b to walk_expr(ast, ast_b(ast, cur), depth + 1, b)
+                        set cur to ast_next(ast, cur)
+                    otherwise:
+                        set go to 0
+        if k == 11:
+            set b to walk_expr(ast, ast_b(ast, node), depth + 1, b)
+    return b
+
+to walk_stmts with ast as Ast, head as Int, depth as Int, out as List of Int -> returns List of Int:
+    let mutable b be out
+    let mutable cur be head
+    let mutable go be 1
+    for step from 0 to host_buf_len(ast.kinds) + 1:
+        if go == 1:
+            if cur >= 0:
+                let k be ast_kind(ast, cur)
+                set b to append_int(b, 83)
+                set b to host_buf_push(b, 32)
+                set b to append_int(b, k)
+                set b to host_buf_push(b, 32)
+                set b to append_int(b, depth)
+                set b to host_buf_push(b, 10)
+                if k == 20:
+                    set b to walk_expr(ast, ast_d(ast, cur), 0, b)
+                if k == 21:
+                    set b to walk_expr(ast, ast_b(ast, cur), 0, b)
+                if k == 22:
+                    set b to walk_expr(ast, ast_a(ast, cur), 0, b)
+                    set b to walk_stmts(ast, ast_b(ast, cur), depth + 1, b)
+                    set b to walk_stmts(ast, ast_c(ast, cur), depth + 1, b)
+                if k == 23:
+                    set b to walk_expr(ast, ast_b(ast, cur), 0, b)
+                    set b to walk_expr(ast, ast_c(ast, cur), 0, b)
+                    set b to walk_stmts(ast, ast_d(ast, cur), depth + 1, b)
+                if k == 24:
+                    set b to walk_expr(ast, ast_b(ast, cur), 0, b)
+                    set b to walk_stmts(ast, ast_c(ast, cur), depth + 1, b)
+                if k == 25:
+                    set b to walk_expr(ast, ast_a(ast, cur), 0, b)
+                if k == 26:
+                    set b to walk_expr(ast, ast_a(ast, cur), 0, b)
+                set cur to ast_next(ast, cur)
+            otherwise:
+                set go to 0
+    return b
+
+to append_start_word with out as List of Int -> returns List of Int:
+    let mutable b be out
+    set b to host_buf_push(b, 115)
+    set b to host_buf_push(b, 116)
+    set b to host_buf_push(b, 97)
+    set b to host_buf_push(b, 114)
+    set b to host_buf_push(b, 116)
+    return b
+
+to write_meta with src as List of Int, t as Toks, ast as Ast, head as Int -> returns Int:
+    let mutable out be host_buf_new()
+    set out to append_int(out, host_buf_len(ast.kinds))
+    set out to host_buf_push(out, 10)
+    let mutable cur be head
+    let mutable go be 1
+    for step from 0 to host_buf_len(ast.kinds) + 1:
+        if go == 1:
+            if cur >= 0:
+                let k be ast_kind(ast, cur)
+                set out to append_int(out, 68)
+                set out to host_buf_push(out, 32)
+                set out to append_int(out, k)
+                set out to host_buf_push(out, 32)
+                if k == 30 or k == 32 or k == 34:
+                    set out to append_tok_text(out, src, t, ast_a(ast, cur))
+                if k == 35:
+                    set out to append_start_word(out)
+                set out to host_buf_push(out, 32)
+                let mutable extra be 0
+                if k == 30:
+                    set extra to count_chain(ast, ast_b(ast, cur))
+                if k == 32:
+                    set extra to ast_c(ast, cur)
+                if k == 34:
+                    set extra to ast_b(ast, cur)
+                if k == 35:
+                    set extra to ast_c(ast, cur)
+                set out to append_int(out, extra)
+                set out to host_buf_push(out, 32)
+                if k == 30:
+                    set out to append_int(out, type_tag(ast, ast_d(ast, cur)))
+                otherwise:
+                    if k == 35:
+                        set out to append_int(out, type_tag(ast, ast_b(ast, cur)))
+                    otherwise:
+                        set out to host_buf_push(out, 45)
+                set out to host_buf_push(out, 10)
+                if k == 30:
+                    set out to walk_stmts(ast, ast_c(ast, cur), 0, out)
+                if k == 35:
+                    set out to walk_stmts(ast, ast_a(ast, cur), 0, out)
+                set cur to ast_next(ast, cur)
+            otherwise:
+                set go to 0
+    return host_write_file(path_meta(), out)
+
+
+to write_diag_full with src as List of Int, t as Toks, lexn as Int, pp as P, tc as TC -> returns Int:
+    let mutable out be host_buf_new()
+    let mutable s be List of Int [83, 84, 65, 84, 85, 83, 32]
+    for j from 0 to host_buf_len(s):
+        set out to host_buf_push(out, s[j])
+    set out to append_int(out, lexn)
+    set out to host_buf_push(out, 32)
+    set out to append_int(out, pp.errors)
+    set out to host_buf_push(out, 32)
+    set out to append_int(out, tc.t_errors)
+    set out to host_buf_push(out, 10)
+    let cats be t.cats
+    let starts be t.starts
+    let lines be t.lines
+    let cols be t.cols
+    let mutable errs be 0
+    for i from 0 to host_buf_len(t.cats):
+        if cats[i] == 33:
+            set errs to errs + 1
+            let st be starts[i]
+            let mutable code be 9001
+            if item_at(src, st + 1) == 34:
+                set code to 9002
+            set out to host_buf_push(out, 68)
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, lines[i])
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, cols[i])
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, code)
+            set out to host_buf_push(out, 10)
+    let plines be pp.e_lines
+    let pcols be pp.e_cols
+    let pcodes be pp.e_codes
+    let mutable pn be 0
+    for i from 0 to pp.errors:
+        if pn < pp.errors:
+            set out to host_buf_push(out, 68)
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, plines[i])
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, pcols[i])
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, pcodes[i])
+            set out to host_buf_push(out, 10)
+            set pn to pn + 1
+    let tlines be tc.t_e_lines
+    let tcols be tc.t_e_cols
+    let tcodes be tc.t_e_codes
+    let mutable tn be 0
+    for i from 0 to tc.t_errors:
+        if tn < tc.t_errors:
+            set out to host_buf_push(out, 68)
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, tlines[i])
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, tcols[i])
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, tcodes[i])
+            set out to host_buf_push(out, 10)
+            set tn to tn + 1
+    let mutable q be List of Int [67, 79, 85, 78, 84, 83, 32]
+    for j from 0 to host_buf_len(q):
+        set out to host_buf_push(out, q[j])
+    set out to append_int(out, errs)
+    set out to host_buf_push(out, 32)
+    set out to append_int(out, pp.errors)
+    set out to host_buf_push(out, 32)
+    set out to append_int(out, tc.t_errors)
+    set out to host_buf_push(out, 10)
+    return host_write_file(path_diag(), out)
+
 to start application with permission to read files, write files -> returns Int:
     let src be host_read_file(path_input())
     let st be item_at(src, 0)
     if st != 0:
         return 2
-    let raw be raw_scan(src)
-    let toks be finalize(src, raw)
+    let raw as Toks be raw_scan(src)
+    let toks as Toks be finalize(src, raw)
     let mutable lexn be 0
     let cats be toks.cats
     for i from 0 to toks.count:
         if cats[i] == 33:
             set lexn to lexn + 1
+    let prog as PProg be parse_program(p_empty(src, toks))
+    let fin be prog.p
+    let ast be p_ast(fin)
+    let tc as TC be tc_new(ast, src, toks)
+    let as1 be write_ast(toks, ast)
+    let hs1 be write_head(prog.head)
+    let ms1 be write_meta(src, toks, ast, prog.head)
+    let tys be write_types(tc)
     let ts be write_tokens(src, toks)
-    let ds be write_diag(src, toks, lexn)
+    let ds be write_diag_full(src, toks, lexn, fin, tc)
     if ts != 0:
         return 3
     if ds != 0:
         return 4
+    if as1 != 0:
+        return 5
+    if hs1 != 0:
+        return 8
+    if ms1 != 0:
+        return 6
+    if tys != 0:
+        return 7
     if lexn > 0:
         return 1
+    if fin.errors > 0:
+        return 2
+    if tc.t_errors > 0:
+        return 3
     return 0
