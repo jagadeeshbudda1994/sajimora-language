@@ -1,0 +1,31 @@
+# Independent reload of the persisted feasibility artifact.
+# Run in a separate process from foundation_compiler.sjm.
+
+to path_output -> returns List of Int:
+    return List of Int [102, 111, 117, 110, 100, 97, 116, 105, 111, 110, 95, 111, 117, 116, 46, 116, 120, 116, 0]
+
+to start application with permission to read files -> returns Int:
+    let res be host_read_file(path_output())
+    let st be res[0]
+    let n be host_buf_len(res)
+    if st != 0:
+        return 1
+    let mutable v be 0
+    let mutable digits be 0
+    let mutable more be 1
+    for i from 1 to n:
+        if more == 1:
+            let c be res[i]
+            if c >= 48:
+                if c <= 57:
+                    let v10 be v * 10
+                    let d be c - 48
+                    set v to v10 + d
+                    set digits to digits + 1
+                otherwise:
+                    set more to 0
+            otherwise:
+                set more to 0
+    if digits == 0:
+        return 2
+    return v

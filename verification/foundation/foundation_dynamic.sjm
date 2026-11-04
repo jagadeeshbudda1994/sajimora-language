@@ -1,0 +1,112 @@
+# Dynamic data-structure foundation test (JIT + AOT).
+# Exercises growable List<Int> buffers, indexed read/write, iteration,
+# a linear-probing symbol table (parallel key/value arrays), and bounds.
+
+define record SymTab:
+    keys as List of Int
+    vals as List of Int
+    count as Int
+
+to sym_find with t as SymTab, key as Int -> returns Int:
+    let ks be t.keys
+    let n be t.count
+    for i from 0 to n:
+        let k be host_buf_get(ks, i)
+        if k == key:
+            return i
+    return 0 - 1
+
+to sym_put with t as SymTab, key as Int, val as Int -> returns SymTab:
+    let idx be sym_find(t, key)
+    if idx >= 0:
+        let st be host_buf_set(t.vals, idx, val)
+        return t
+    let nk be host_buf_push(t.keys, key)
+    let nv be host_buf_push(t.vals, val)
+    let nc be t.count + 1
+    let out be SymTab { keys: nk, vals: nv, count: nc }
+    return out
+
+to sym_get with t as SymTab, key as Int -> returns Int:
+    let idx be sym_find(t, key)
+    if idx >= 0:
+        let vs be t.vals
+        let v be host_buf_get(vs, idx)
+        return v
+    return 0 - 1
+
+to start application -> returns Int:
+    let mutable mask be 0
+
+    # 1. Empty dynamic buffer.
+    let b0 be host_buf_new()
+    let n0 be host_buf_len(b0)
+    if n0 == 0:
+        set mask to mask + 1
+
+    # 2. Grow a buffer to 10 elements.
+    let mutable b be b0
+    for i from 0 to 10:
+        set b to host_buf_push(b, i)
+    let n1 be host_buf_len(b)
+    if n1 == 10:
+        set mask to mask + 2
+
+    # 3. Indexed reads.
+    let r0 be host_buf_get(b, 0)
+    let r9 be host_buf_get(b, 9)
+    if r0 == 0:
+        if r9 == 9:
+            set mask to mask + 4
+
+    # 4. Indexed write.
+    let st3 be host_buf_set(b, 3, 99)
+    let r3 be host_buf_get(b, 3)
+    if st3 == 0:
+        if r3 == 99:
+            set mask to mask + 8
+
+    # 5. Bounds: set reports failure; get is safe and returns 0.
+    let stbad be host_buf_set(b, 10, 1)
+    let rbad be host_buf_get(b, 10)
+    if stbad == 1:
+        if rbad == 0:
+            set mask to mask + 16
+
+    # 6. Grow to 1000 and iterate.
+    let mutable big be host_buf_new()
+    for i from 0 to 1000:
+        set big to host_buf_push(big, i)
+    let nb be host_buf_len(big)
+    let mutable sum be 0
+    for i from 0 to nb:
+        let v be host_buf_get(big, i)
+        set sum to sum + v
+    if nb == 1000:
+        set mask to mask + 32
+    if sum == 499500:
+        set mask to mask + 64
+
+    # 7. Dynamic symbol table (parallel key/value arrays).
+    let k0 be host_buf_new()
+    let v0 be host_buf_new()
+    let t0 be SymTab { keys: k0, vals: v0, count: 0 }
+    let t1 be sym_put(t0, 100, 7)
+    let t2 be sym_put(t1, 200, 9)
+    let t3 be sym_put(t2, 300, 11)
+    if t3.count == 3:
+        set mask to mask + 128
+    let beta be sym_get(t3, 200)
+    if beta == 9:
+        set mask to mask + 256
+    let missing be sym_get(t3, 999)
+    if missing == 0 - 1:
+        set mask to mask + 512
+
+    # 8. Update an existing key in place.
+    let t4 be sym_put(t3, 100, 17)
+    let alpha be sym_get(t4, 100)
+    if alpha == 17:
+        set mask to mask + 1024
+
+    return mask

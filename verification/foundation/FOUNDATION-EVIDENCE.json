@@ -1,0 +1,144 @@
+{
+  "schema": "sajimora-foundation-evidence-v1",
+  "generated_at_utc": "2026-11-04T14:51:01.807896+00:00",
+  "git": {
+    "commit": "ed5434126447bfb2d125d38a975d163f8f12dc81",
+    "branch": "remediation/component7-bootstrap-2026-11-04"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "sjm": "E:\\sajimora\\target\\debug\\sjm.exe",
+    "sjm_sha256": "51fa75d58178d2b05725a44e924608eccd61d250fb732628bfc92941643d2caa",
+    "proof_sha256": "231cf36afe93295749a964c700c4aab59ba2a283fc87ed7c4e9ef2de01c437ee",
+    "reload_sha256": "7f0db8b5eabb01dd168e42ab5542443cbce54b3f5eceee7e13abea0174317690",
+    "dynamic_sha256": "35c0d710034caa6c98a02f5c91231b139adf844db7f86ed5dc5aaef3c460d6a9"
+  },
+  "cases": [
+    {
+      "name": "AOT proof/reload builds",
+      "status": "PASS",
+      "detail": {
+        "compiler_tail": "",
+        "reload_tail": ""
+      }
+    },
+    {
+      "name": "JIT external-file proof: 2 + 3 * 4",
+      "status": "PASS",
+      "detail": {
+        "compiler_program_exit": 0,
+        "artifact": "14",
+        "reload_program_exit": 14,
+        "compiler_tail": ""
+      }
+    },
+    {
+      "name": "AOT external-file proof: 2 + 3 * 4",
+      "status": "PASS",
+      "detail": {
+        "compiler_exit": 0,
+        "artifact": "14",
+        "reload_exit": 14
+      }
+    },
+    {
+      "name": "JIT external-file proof: (10 - 2) * 3",
+      "status": "PASS",
+      "detail": {
+        "compiler_program_exit": 0,
+        "artifact": "24",
+        "reload_program_exit": 24,
+        "compiler_tail": ""
+      }
+    },
+    {
+      "name": "AOT external-file proof: (10 - 2) * 3",
+      "status": "PASS",
+      "detail": {
+        "compiler_exit": 0,
+        "artifact": "24",
+        "reload_exit": 24
+      }
+    },
+    {
+      "name": "JIT external-file proof: 100 / 5 - 7",
+      "status": "PASS",
+      "detail": {
+        "compiler_program_exit": 0,
+        "artifact": "13",
+        "reload_program_exit": 13,
+        "compiler_tail": ""
+      }
+    },
+    {
+      "name": "AOT external-file proof: 100 / 5 - 7",
+      "status": "PASS",
+      "detail": {
+        "compiler_exit": 0,
+        "artifact": "13",
+        "reload_exit": 13
+      }
+    },
+    {
+      "name": "JIT dynamic structures (expected 2047)",
+      "status": "PASS",
+      "detail": {
+        "program_exit": 2047
+      }
+    },
+    {
+      "name": "AOT dynamic structures (expected 2047)",
+      "status": "PASS",
+      "detail": {
+        "exit": 2047
+      }
+    },
+    {
+      "name": "host file capability gate (denied/allowed)",
+      "status": "PASS",
+      "detail": {
+        "denied_exit": 1,
+        "allowed_exit": 0
+      }
+    },
+    {
+      "name": "Stage 0 fail-closed parse/type errors",
+      "status": "PASS",
+      "detail": {
+        "parse_check_exit": 1,
+        "parse_run_exit": 1,
+        "type_run_exit": 1
+      }
+    },
+    {
+      "name": "bounds: safe get returns 0; raw index aborts 134 (JIT/AOT)",
+      "status": "PASS",
+      "detail": {
+        "jit_safe": 100,
+        "aot_safe": 100,
+        "jit_raw_exit": 134,
+        "aot_raw": 134
+      }
+    },
+    {
+      "name": "Component 7 executable + mutation regression",
+      "status": "PASS",
+      "detail": {
+        "exit": 0,
+        "tail": " move]: pattern count = 1 ... detected (exit status 786431 )\nmutation [liveness drops live-out]: pattern count = 1 ... detected (exit status 1047039 )\nmutation [prologue pushes rsp instead of rbp]: pattern count = 1 ... detected (exit status 1048573 )\nmutation [return move reversed]: pattern count = 1 ... detected (exit status 1046346 )\nStage 0 AOT exit: 1048575 (expected 1048575 )\n\nPASS: Component 7 JIT execution + 8 mutations detected\nPASS: Stage 0 AOT native executable matches the JIT result\n"
+      }
+    },
+    {
+      "name": "Encoder self-tests (expected 213)",
+      "status": "PASS",
+      "detail": {
+        "program_exit": 213
+      }
+    }
+  ],
+  "summary": {
+    "passed": 14,
+    "failed": 0,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,246 @@
+# =========================================================================
+# Bootstrap foundation feasibility proof (not Stage 1).
+#
+# Reads an external source file, tokenizes it into dynamically grown
+# List<Int> token arrays, parses/evaluates a basic arithmetic expression,
+# writes the decimal result to an external artifact, and returns 0 only on
+# success. A separate process (foundation_reload.sjm) reloads the artifact.
+#
+# Paths are fixed relative paths so the proof does not depend on argv:
+#   foundation_in.sjm    (external input, created by the harness)
+#   foundation_out.txt   (persisted artifact)
+# =========================================================================
+
+define record Tokens:
+    kinds as List of Int
+    values as List of Int
+    count as Int
+
+define record ParseResult:
+    value as Int
+    pos as Int
+    ok as Int
+
+to path_input -> returns List of Int:
+    return List of Int [102, 111, 117, 110, 100, 97, 116, 105, 111, 110, 95, 105, 110, 46, 115, 106, 109, 0]
+
+to path_output -> returns List of Int:
+    return List of Int [102, 111, 117, 110, 100, 97, 116, 105, 111, 110, 95, 111, 117, 116, 46, 116, 120, 116, 0]
+
+to is_digit with c as Int -> returns Int:
+    if c >= 48:
+        if c <= 57:
+            return 1
+    return 0
+
+to is_space with c as Int -> returns Int:
+    if c == 32:
+        return 1
+    if c == 10:
+        return 1
+    if c == 13:
+        return 1
+    if c == 9:
+        return 1
+    return 0
+
+to push_token with t as Tokens, k as Int, v as Int -> returns Tokens:
+    let nk be host_buf_push(t.kinds, k)
+    let nv be host_buf_push(t.values, v)
+    let nc be t.count + 1
+    let out be Tokens { kinds: nk, values: nv, count: nc }
+    return out
+
+to tokenize with src as List of Int -> returns Tokens:
+    let n be host_buf_len(src)
+    let ks be host_buf_new()
+    let vs be host_buf_new()
+    let t0 be Tokens { kinds: ks, values: vs, count: 0 }
+    let mutable t be t0
+    let mutable i be 1
+    let mutable in_num be 0
+    let mutable num_val be 0
+    for step from 0 to n:
+        if i < n:
+            let c be src[i]
+            if is_digit(c) == 1:
+                let v10 be num_val * 10
+                let d be c - 48
+                set num_val to v10 + d
+                set in_num to 1
+                set i to i + 1
+            otherwise:
+                if in_num == 1:
+                    set t to push_token(t, 1, num_val)
+                    set num_val to 0
+                    set in_num to 0
+                if is_space(c) == 1:
+                    set i to i + 1
+                otherwise:
+                    if c == 43:
+                        set t to push_token(t, 2, 0)
+                        set i to i + 1
+                    if c == 45:
+                        set t to push_token(t, 3, 0)
+                        set i to i + 1
+                    if c == 42:
+                        set t to push_token(t, 4, 0)
+                        set i to i + 1
+                    if c == 47:
+                        set t to push_token(t, 5, 0)
+                        set i to i + 1
+                    if c == 40:
+                        set t to push_token(t, 6, 0)
+                        set i to i + 1
+                    if c == 41:
+                        set t to push_token(t, 7, 0)
+                        set i to i + 1
+    if in_num == 1:
+        set t to push_token(t, 1, num_val)
+    return t
+
+to peek_kind with t as Tokens, pos as Int -> returns Int:
+    if pos < t.count:
+        let ks be t.kinds
+        return ks[pos]
+    return 0
+
+to parse_factor with t as Tokens, pos as Int -> returns ParseResult:
+    let k be peek_kind(t, pos)
+    if k == 1:
+        let vs be t.values
+        let v be vs[pos]
+        let np be pos + 1
+        let r be ParseResult { value: v, pos: np, ok: 1 }
+        return r
+    if k == 6:
+        let inner be parse_expr(t, pos + 1)
+        if inner.ok == 1:
+            let after be peek_kind(t, inner.pos)
+            if after == 7:
+                let np2 be inner.pos + 1
+                let r2 be ParseResult { value: inner.value, pos: np2, ok: 1 }
+                return r2
+    let bad be ParseResult { value: 0, pos: pos, ok: 0 }
+    return bad
+
+to parse_term with t as Tokens, pos as Int -> returns ParseResult:
+    let r0 be parse_factor(t, pos)
+    if r0.ok == 0:
+        return r0
+    let mutable acc be r0.value
+    let mutable p be r0.pos
+    let mutable ok be 1
+    let mutable more be 1
+    for step from 0 to t.count:
+        if more == 1:
+            let k be peek_kind(t, p)
+            if k == 4:
+                let r be parse_factor(t, p + 1)
+                if r.ok == 1:
+                    let next_acc be acc * r.value
+                    set acc to next_acc
+                    set p to r.pos
+                otherwise:
+                    set ok to 0
+                    set more to 0
+            otherwise:
+                if k == 5:
+                    let r be parse_factor(t, p + 1)
+                    if r.ok == 1:
+                        if r.value == 0:
+                            set ok to 0
+                            set more to 0
+                        otherwise:
+                            let next_acc be acc / r.value
+                            set acc to next_acc
+                            set p to r.pos
+                    otherwise:
+                        set ok to 0
+                        set more to 0
+                otherwise:
+                    set more to 0
+    let res be ParseResult { value: acc, pos: p, ok: ok }
+    return res
+
+to parse_expr with t as Tokens, pos as Int -> returns ParseResult:
+    let r0 be parse_term(t, pos)
+    if r0.ok == 0:
+        return r0
+    let mutable acc be r0.value
+    let mutable p be r0.pos
+    let mutable ok be 1
+    let mutable more be 1
+    for step from 0 to t.count:
+        if more == 1:
+            let k be peek_kind(t, p)
+            if k == 2:
+                let r be parse_term(t, p + 1)
+                if r.ok == 1:
+                    let next_acc be acc + r.value
+                    set acc to next_acc
+                    set p to r.pos
+                otherwise:
+                    set ok to 0
+                    set more to 0
+            otherwise:
+                if k == 3:
+                    let r be parse_term(t, p + 1)
+                    if r.ok == 1:
+                        let next_acc be acc - r.value
+                        set acc to next_acc
+                        set p to r.pos
+                    otherwise:
+                        set ok to 0
+                        set more to 0
+                otherwise:
+                    set more to 0
+    let res be ParseResult { value: acc, pos: p, ok: ok }
+    return res
+
+to int_to_bytes with n as Int -> returns List of Int:
+    let mutable out be host_buf_new()
+    let mutable x be n
+    if x < 0:
+        set out to host_buf_push(out, 45)
+        set x to 0 - x
+    let mutable digits be host_buf_new()
+    if x == 0:
+        set digits to host_buf_push(digits, 48)
+    for step from 0 to 32:
+        if x > 0:
+            let q be x / 10
+            let p10 be q * 10
+            let d be x - p10
+            let ch be 48 + d
+            set digits to host_buf_push(digits, ch)
+            set x to q
+    let dl be host_buf_len(digits)
+    for i from 0 to dl:
+        let a be dl - 1
+        let idx be a - i
+        let v be host_buf_get(digits, idx)
+        set out to host_buf_push(out, v)
+    return out
+
+to start application with permission to read files, write files -> returns Int:
+    let src be host_read_file(path_input())
+    let st be src[0]
+    let n be host_buf_len(src)
+    if st != 0:
+        return 1
+    if n <= 1:
+        return 2
+    let toks be tokenize(src)
+    if toks.count == 0:
+        return 3
+    let pr be parse_expr(toks, 0)
+    if pr.ok == 0:
+        return 4
+    if pr.pos != toks.count:
+        return 5
+    let bytes be int_to_bytes(pr.value)
+    let wst be host_write_file(path_output(), bytes)
+    if wst != 0:
+        return 6
+    return 0
