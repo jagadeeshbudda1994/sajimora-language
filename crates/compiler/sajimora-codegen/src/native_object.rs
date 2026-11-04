@@ -966,11 +966,25 @@ impl NativeObjectCompiler {
                 }
 
                 if !found {
-                    for rec in ctx.records.values() {
+                    // Never resolve an untyped record local by HashMap order.
+                    // If more than one record declares this field name, fail
+                    // loudly instead of silently miscompiling one of them.
+                    let mut matches: Vec<(String, usize)> = Vec::new();
+                    for (rname, rec) in ctx.records.iter() {
                         if let Some(pos) = rec.fields.iter().position(|f| f.name == *field) {
-                            field_idx = pos;
-                            break;
+                            matches.push((rname.clone(), pos));
                         }
+                    }
+                    if matches.len() > 1 {
+                        let names: Vec<&str> =
+                            matches.iter().map(|(n, _)| n.as_str()).collect();
+                        return Err(format!(
+                            "Ambiguous field '{}' on untyped record local (candidates: {:?});                              add a type annotation or use a typed helper",
+                            field, names
+                        ));
+                    }
+                    if let Some((_, pos)) = matches.first() {
+                        field_idx = *pos;
                     }
                 }
 
