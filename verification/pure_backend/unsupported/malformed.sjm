@@ -1,0 +1,3 @@
+to f:
+    let a be 1 +
+    return a

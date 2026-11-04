@@ -1,0 +1,2 @@
+to f with a as Int -> returns Int:
+    return a

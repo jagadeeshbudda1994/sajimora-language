@@ -1,0 +1,7 @@
+define record Point:
+    x as Int
+    y as Int
+
+to start application -> returns Int:
+    let p be Point { x: 3, y: 4 }
+    return p.x

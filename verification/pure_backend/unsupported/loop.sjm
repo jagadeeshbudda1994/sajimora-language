@@ -1,0 +1,5 @@
+to start application -> returns Int:
+    let mutable total be 0
+    for i from 0 to 5:
+        set total to total + i
+    return total

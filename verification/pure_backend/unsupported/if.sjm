@@ -1,0 +1,4 @@
+to start application -> returns Int:
+    if 1 == 1:
+        return 7
+    return 0

@@ -1,16 +1,16 @@
 {
   "schema": "sajimora-frontend-evidence-v1",
-  "generated_at_utc": "2026-11-04T16:44:24Z",
-  "git_commit": "178eac09d91f6e06e9eed9b64d426768f243b265",
+  "generated_at_utc": "2026-11-04T16:53:25Z",
+  "git_commit": "a830b60d4c6144b3b6373a99f16136ead07e7a41",
   "builds": [
     {
       "stage": "parser",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "seconds": 2.555,
-      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\frontend.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\parser.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\parser.exe' in 1.9095184s.\n",
-      "binary_sha256": "fb357cc3db288e79242a98b0e0f39fe51c750058d426b056740540ad93d1be90",
+      "seconds": 2.646,
+      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\frontend.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\parser.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\parser.exe' in 2.0027615s.\n",
+      "binary_sha256": "bd46348f2009d3b274b84fbdb6c7c983c10249102dc0f512adcdfff515815470",
       "binary_bytes": 73216
     },
     {
@@ -18,9 +18,9 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "seconds": 2.093,
-      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\checker.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\checker.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\checker.exe' in 1.6028845s.\n",
-      "binary_sha256": "ac73754e81bb3aec5b2437ec0061770da2970fd5b059241ea98607c1e80d3930",
+      "seconds": 2.43,
+      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\checker.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\checker.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\checker.exe' in 1.9687618s.\n",
+      "binary_sha256": "05bc9a2a4591cbc1b97c038d04a77e23c7d26e4ddaf873daec3b0501b734f62e",
       "binary_bytes": 67072
     },
     {
@@ -28,9 +28,9 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "seconds": 1.631,
-      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\lowerer.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\lowerer.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\lowerer.exe' in 1.2481461s.\n",
-      "binary_sha256": "1db3dd808e5ea06180b7624ad4c9b73744246087f21e214f8433f9e91a787f4d",
+      "seconds": 2.386,
+      "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\lowerer.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\lowerer.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\lowerer.exe' in 2.0278406s.\n",
+      "binary_sha256": "2b5212edf67dd19dd1942b9152db76d73859cd8e9555cc97088fb0482905e83b",
       "binary_bytes": 54272
     }
   ],
