@@ -1,0 +1,194 @@
+{
+  "schema": "sajimora-bootstrap-evidence-v1",
+  "generated_at_utc": "2026-11-04T14:18:02.408097+00:00",
+  "git": {
+    "commit": "7dbd2534a8c68da774a5eed30a4362bacb20e0e4",
+    "branch": "remediation/component7-bootstrap-2026-11-04"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "sjm": "E:\\sajimora\\target\\debug\\sjm.exe",
+    "sjm_sha256": "c43c29673b379568b502f3086397e091194399cf8f07c73bf4a20ab2282b8258",
+    "rustc_available": true
+  },
+  "stage0": {
+    "status": "PASS",
+    "reason": "Rust/Cranelift reference front end; not the production compiler.",
+    "compiler": "E:\\sajimora\\target\\debug\\sjm.exe",
+    "compiler_sha256": "c43c29673b379568b502f3086397e091194399cf8f07c73bf4a20ab2282b8258"
+  },
+  "capability_probes": [
+    {
+      "name": "stage0_smoke",
+      "description": "Stage 0 can check and execute a valid program (exit 7).",
+      "source_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-stage0_smoke.sjm",
+      "check_exit": 0,
+      "check_tail": "[OK] C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-stage0_smoke.sjm: Syntax, types, capabilities, and contracts verified with 0 errors.\n",
+      "run_exit": 0,
+      "program_exit": 7,
+      "run_tail": "=== Cranelift Native Standalone JIT Compilation for C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-stage0_smoke.sjm ===\nNative Codegen Time: 4.7369ms\n\nNative Execution Result:\n  \u00e2\u20ac\u00a2 Target Mode:          standalone (Zero HTTP, Zero RequestArena)\n  \u00e2\u20ac\u00a2 Exit Status Code:     7\n  \u00e2\u20ac\u00a2 Execution Latency:    7.7\u00c2\u00b5s\n\n[OK] Standalone native execution completed successfully.\n"
+    },
+    {
+      "name": "stage0_type_error",
+      "description": "Stage 0 check rejects an ordinary type error.",
+      "source_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-stage0_type_error.sjm",
+      "check_exit": 1,
+      "check_tail": "[FAIL] C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-stage0_type_error.sjm failed verification:\n\n  \u00e2\u20ac\u00a2 [Type/Cap] Type mismatch: expected Primitive(Int), found Primitive(Text)\n",
+      "run_exit": 1,
+      "program_exit": null,
+      "run_tail": "=== Cranelift Native Standalone JIT Compilation for C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-stage0_type_error.sjm ===\nFATAL ERROR: Type/Capability errors in source file:\n  \u00e2\u20ac\u00a2 TypeMismatch { expected: \"Primitive(Int)\", found: \"Primitive(Text)\", span: None }\n"
+    },
+    {
+      "name": "read_env_not_lowered",
+      "description": "read env is parsed but does not define a usable input variable.",
+      "source_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-read_env_not_lowered.sjm",
+      "check_exit": 0,
+      "check_tail": "[OK] C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-read_env_not_lowered.sjm: Syntax, types, capabilities, and contracts verified with 0 errors.\n",
+      "run_exit": 1,
+      "program_exit": null,
+      "run_tail": "=== Cranelift Native Standalone JIT Compilation for C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-read_env_not_lowered.sjm ===\nError:   \u00c3\u2014 Cranelift Standalone compile error: Undefined variable 'p'\n\n"
+    },
+    {
+      "name": "print_not_user_callable",
+      "description": "There is no user-callable print/stdout primitive.",
+      "source_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-print_not_user_callable.sjm",
+      "check_exit": 1,
+      "check_tail": "[FAIL] C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-print_not_user_callable.sjm failed verification:\n\n  \u00e2\u20ac\u00a2 [Type/Cap] Undeclared capability requirement [E201]: 'application entry point' requires capability 'unresolved external function requires explicit import and declared capabilities', but does not declare or possess it\n",
+      "run_exit": 1,
+      "program_exit": null,
+      "run_tail": "=== Cranelift Native Standalone JIT Compilation for C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-print_not_user_callable.sjm ===\nFATAL ERROR: Type/Capability errors in source file:\n  \u00e2\u20ac\u00a2 UndeclaredCapabilityCaller { caller: \"application entry point\", capability: \"unresolved external function requires explicit import and declared capabilities\", callee: Some(\"sjm_print_int\"), span: None }\n"
+    },
+    {
+      "name": "list_push_not_user_callable",
+      "description": "List push is not exposed to user code.",
+      "source_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-list_push_not_user_callable.sjm",
+      "check_exit": 1,
+      "check_tail": "[FAIL] C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-list_push_not_user_callable.sjm failed verification:\n\n  \u00e2\u20ac\u00a2 [Type/Cap] Undeclared capability requirement [E201]: 'application entry point' requires capability 'unresolved external function requires explicit import and declared capabilities', but does not declare or possess it\n",
+      "run_exit": 1,
+      "program_exit": null,
+      "run_tail": "=== Cranelift Native Standalone JIT Compilation for C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-list_push_not_user_callable.sjm ===\nFATAL ERROR: Type/Capability errors in source file:\n  \u00e2\u20ac\u00a2 UndeclaredCapabilityCaller { caller: \"application entry point\", capability: \"unresolved external function requires explicit import and declared capabilities\", callee: Some(\"sjm_list_push\"), span: None }\n"
+    },
+    {
+      "name": "index_assignment_rejected",
+      "description": "List index assignment is a syntax error; lists are immutable.",
+      "source_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-index_assignment_rejected.sjm",
+      "check_exit": 1,
+      "check_tail": "[FAIL] C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-index_assignment_rejected.sjm failed verification:\n\n  \u00e2\u20ac\u00a2 [Syntax] UnexpectedToken { expected: \"KwTo\", found: \"LBracket\", span: SourceSpan { offset: SourceOffset(82), length: 1 } }\n",
+      "run_exit": 1,
+      "program_exit": null,
+      "run_tail": "=== Cranelift Native Standalone JIT Compilation for C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-index_assignment_rejected.sjm ===\nError:   \u00c3\u2014 Cranelift Standalone compile error: Undefined variable 'to'\n\n"
+    },
+    {
+      "name": "import_not_top_level",
+      "description": "There is no import/use form; parse errors are reported by check.",
+      "source_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-import_not_top_level.sjm",
+      "check_exit": 1,
+      "check_tail": "[FAIL] C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-import_not_top_level.sjm failed verification:\n\n  \u00e2\u20ac\u00a2 [Syntax] UnexpectedToken { expected: \"top-level declaration (define, to, ?>)\", found: \"Ident\", span: SourceSpan { offset: SourceOffset(0), length: 6 } }\n  \u00e2\u20ac\u00a2 [Syntax] UnexpectedToken { expected: \"top-level declaration (define, to, ?>)\", found: \"Ident\", span: SourceSpan { offset: SourceOffset(7), length: 5 } }\n",
+      "run_exit": 0,
+      "program_exit": 7,
+      "run_tail": "=== Cranelift Native Standalone JIT Compilation for C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-import_not_top_level.sjm ===\nNative Codegen Time: 5.0024ms\n\nNative Execution Result:\n  \u00e2\u20ac\u00a2 Target Mode:          standalone (Zero HTTP, Zero RequestArena)\n  \u00e2\u20ac\u00a2 Exit Status Code:     7\n  \u00e2\u20ac\u00a2 Execution Latency:    8.2\u00c2\u00b5s\n\n[OK] Standalone native execution completed successfully.\n"
+    },
+    {
+      "name": "native_library_ignored",
+      "description": "A native library declaration is accepted but codegen never uses it; no extern call syntax exists.",
+      "source_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-native_library_ignored.sjm",
+      "check_exit": 0,
+      "check_tail": "[OK] C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-native_library_ignored.sjm: Syntax, types, capabilities, and contracts verified with 0 errors.\n",
+      "run_exit": 0,
+      "program_exit": 7,
+      "run_tail": "=== Cranelift Native Standalone JIT Compilation for C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-bootstrap-21468-native_library_ignored.sjm ===\nNative Codegen Time: 4.9123ms\n\nNative Execution Result:\n  \u00e2\u20ac\u00a2 Target Mode:          standalone (Zero HTTP, Zero RequestArena)\n  \u00e2\u20ac\u00a2 Exit Status Code:     7\n  \u00e2\u20ac\u00a2 Execution Latency:    8.7\u00c2\u00b5s\n\n[OK] Standalone native execution completed successfully.\n"
+    }
+  ],
+  "source_evidence": {
+    "hir_has_read_env_stmt": false,
+    "parser_has_read_env_syntax": true,
+    "lower_mentions_read_env": false,
+    "codegen_mentions_native_libs": false,
+    "build_uses_rustc": true,
+    "build_uses_cranelift_native_object": true,
+    "service_template_is_static": true
+  },
+  "stages": {
+    "stage1": {
+      "status": "BLOCKED",
+      "reason": "No genuine Stage 1 compiler/transcript.",
+      "errors": [
+        "missing Stage 1 binary at E:\\sajimora\\verification\\bootstrap\\stage1_compiler.exe",
+        "missing Stage 1 transcript at E:\\sajimora\\verification\\bootstrap\\build-transcript.json"
+      ],
+      "binary": "E:\\sajimora\\verification\\bootstrap\\stage1_compiler.exe",
+      "binary_sha256": null,
+      "transcript": "E:\\sajimora\\verification\\bootstrap\\build-transcript.json"
+    },
+    "stage2": {
+      "status": "BLOCKED",
+      "reason": "No Stage 2 artifact. Stage 1 does not exist.",
+      "binary": "E:\\sajimora\\verification\\bootstrap\\stage2_compiler.exe",
+      "binary_sha256": null
+    },
+    "stage3": {
+      "status": "BLOCKED",
+      "reason": "No Stage 3 artifact. Stage 2 does not exist.",
+      "binary": "E:\\sajimora\\verification\\bootstrap\\stage3_compiler.exe",
+      "binary_sha256": null
+    }
+  },
+  "acceptance": {
+    "stage0_to_stage1": "BLOCKED",
+    "stage1_to_stage2": "BLOCKED",
+    "stage2_to_stage3": "BLOCKED",
+    "independent_artifact_generation": "BLOCKED",
+    "independent_execution": "BLOCKED",
+    "anti_circular": "BLOCKED",
+    "clean_environment_rebuild": "BLOCKED",
+    "rust_fallback_detection": "BLOCKED"
+  },
+  "anti_circular": {
+    "status": "BLOCKED",
+    "reason": "No anti-circular transcript. Identical input/output hashes are not evidence.",
+    "path": "E:\\sajimora\\verification\\bootstrap\\anti_circular_transcript.json"
+  },
+  "rust_independence": {
+    "status": "BLOCKED",
+    "reason": "Stage 0 build uses Cranelift and can fall back to rustc; no Stage 2/3.",
+    "build_uses_rustc": true,
+    "build_uses_cranelift_native_object": true
+  },
+  "regressions": {
+    "component7": {
+      "status": "PASS",
+      "exit": 0,
+      "tail": "check: 0 [OK] E:\\sajimora\\sjm-core\\codegen\\pure_regalloc.sjm: Syntax, types, capabilities, and contracts verified with 0 errors.\nbaseline JIT exit status: 1048575 (expected 1048575 )\nmutation [branch polarity Jne -> Je]: pattern count = 1 ... detected (exit status 1048335 )\nmutation [spill slot stride 8 -> 4]: pattern count = 1 ... detected (exit status 1030143 )\nmutation [frame pad removed]: pattern count = 1 ... detected (exit status 917503 )\nmutation [division lowered to subtraction]: pattern count = 1 ... detected (exit status 1048563 )\nmutation [unsupported opcode becomes a move]: pattern count = 1 ... detected (exit status 786431 )\nmutation [liveness drops live-out]: pattern count = 1 ... detected (exit status 1047039 )\nmutation [prologue pushes rsp instead of rbp]: pattern count = 1 ... detected (exit status 1048573 )\nmutation [return move reversed]: pattern count = 1 ... detected (exit status 1046346 )\nStage 0 AOT exit: 1048575 (expected 1048575 )\n\nPASS: Component 7 JIT execution + 8 mutations detected\nPASS: Stage 0 AOT native executable matches the JIT result\n"
+    },
+    "emitter": {
+      "status": "PASS",
+      "exit": 0,
+      "program_exit": 213,
+      "tail": "=== Cranelift Native Standalone JIT Compilation for sjm-core/codegen/pure_x86_emitter.sjm ===\nNative Codegen Time: 300.9186ms\n\nNative Execution Result:\n  \u00e2\u20ac\u00a2 Target Mode:          standalone (Zero HTTP, Zero RequestArena)\n  \u00e2\u20ac\u00a2 Exit Status Code:     213\n  \u00e2\u20ac\u00a2 Execution Latency:    33\u00c2\u00b5s\n\n[OK] Standalone native execution completed successfully.\n"
+    },
+    "checks": {
+      "sjm-core/codegen/pure_regalloc.sjm": {
+        "exit": 0,
+        "tail": "[OK] sjm-core/codegen/pure_regalloc.sjm: Syntax, types, capabilities, and contracts verified with 0 errors.\n"
+      },
+      "sjm-core/codegen/pure_x86_emitter.sjm": {
+        "exit": 0,
+        "tail": "[OK] sjm-core/codegen/pure_x86_emitter.sjm: Syntax, types, capabilities, and contracts verified with 0 errors.\n"
+      },
+      "sjm-core/codegen/bootstrap.sjm": {
+        "exit": 0,
+        "tail": "[OK] sjm-core/codegen/bootstrap.sjm: Syntax, types, capabilities, and contracts verified with 0 errors.\n"
+      }
+    },
+    "status": "PASS"
+  },
+  "blockers": [
+    "No source input channel: read env is not lowered; no read file; no stdin/argv.",
+    "No artifact output channel: no write file, user stdout, FFI, or process API; only an integer exit code.",
+    "No dynamic buffer: lists are immutable and fixed; no push/index assignment.",
+    "No real frontend in .sjm: pure lexer/parser/typechecker are fixed test suites.",
+    "No genuine Stage 1 compiler or sequential transcript.",
+    "Stage 0 still depends on Rust/Cranelift and can invoke rustc/rust-lld/MSVC."
+  ]
+}
