@@ -1211,10 +1211,22 @@ to tc_exit with tc as TC -> returns TC:
                 set n to n - 1
             otherwise:
                 set go to 0
-    return tc_with_scope(tc, tc.t_scope - 1, n)
+    return tc_truncate(tc, n, tc.t_scope - 1)
 
 to tc_reset_vars with tc as TC -> returns TC:
     return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: host_buf_new(), t_v_code: host_buf_new(), t_v_mut: host_buf_new(), t_v_scope: host_buf_new(), t_vcount: 0, t_scope: 0, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+
+to tc_truncate with tc as TC, n as Int, scope as Int -> returns TC:
+    let mutable a be host_buf_new()
+    let mutable c be host_buf_new()
+    let mutable m be host_buf_new()
+    let mutable s be host_buf_new()
+    for i from 0 to n:
+        set a to host_buf_push(a, host_buf_get(tc.t_v_tok, i))
+        set c to host_buf_push(c, host_buf_get(tc.t_v_code, i))
+        set m to host_buf_push(m, host_buf_get(tc.t_v_mut, i))
+        set s to host_buf_push(s, host_buf_get(tc.t_v_scope, i))
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: a, t_v_code: c, t_v_mut: m, t_v_scope: s, t_vcount: n, t_scope: scope, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
 
 to tc_bind with tc as TC, name_tok as Int, code as Int, is_mut as Int -> returns TC:
     let nt be host_buf_push(tc.t_v_tok, name_tok)
@@ -1717,15 +1729,14 @@ to check_elems with tc as TC, cur as Int, code as Int -> returns TR:
 to check_list_lit with tc as TC, node as Int -> returns TR:
     let ast be tc.t_ast
     let er be check_elems(tc, ast_a(ast, node), 0)
-    let mutable code be 100 + er.tr_code
     let tnode be ast_b(ast, node)
     if tnode >= 0:
         let tr be type_code(er.tr_tc, tnode)
-        if compat(code, tr.tr_code) == 0:
+        if compat(er.tr_code, tr.tr_code) == 0:
             let tc2 be tc_err(tr.tr_tc, 2002, ast_tok(ast, node))
-            return TR { tr_tc: tc2, tr_code: code }
-        return TR { tr_tc: tr.tr_tc, tr_code: code }
-    return TR { tr_tc: er.tr_tc, tr_code: code }
+            return TR { tr_tc: tc2, tr_code: (100 + tr.tr_code) }
+        return TR { tr_tc: tr.tr_tc, tr_code: (100 + tr.tr_code) }
+    return TR { tr_tc: er.tr_tc, tr_code: (100 + er.tr_code) }
 
 to tc_dup with tc as TC, name_tok as Int -> returns Int:
     let mutable found be 0
