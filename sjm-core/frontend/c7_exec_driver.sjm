@@ -1,0 +1,355 @@
+# =========================================================================
+# Component 7 executor: reads c7ir.txt, builds Funcs, reuses CFG liveness,
+# interval allocation, ABI lowering and the in-language interpreter, and
+# invokes the pure x86 encoder on the lowered Code.
+#
+# IR text format (whitespace separated integers):
+#   <func_count>
+#   per function: <param_count> <vreg_count> <inst_count> <block_count>
+#                 <param vreg>...
+#                 <op> <dest> <src1> <src2> <imm> <a3> <a4> <a5> <a6> <callee>
+#                 <first> <len> <succ1> <succ2>
+# The start function is emitted last and is the entry point.
+# =========================================================================
+
+define record IR:
+    v as Int
+    p as Int
+
+define record RPROG:
+    p_code as Code
+    p_first as Vec
+    p_count as Vec
+    p_entry as Int
+    p_n as Int
+    p_ok as Int
+
+define record RRES:
+    r_val as Int
+    r_ok as Int
+    r_steps as Int
+    r_bad as Int
+
+to item_at with xs as List of Int, i as Int -> returns Int:
+    return host_buf_get(xs, i)
+
+to cat_buf with dst as List of Int, src as List of Int -> returns List of Int:
+    let mutable b be dst
+    let n be host_buf_len(src)
+    for i from 0 to n:
+        set b to host_buf_push(b, host_buf_get(src, i))
+    return b
+
+to append_int with out as List of Int, n as Int -> returns List of Int:
+    if n == 0:
+        return host_buf_push(out, 48)
+    let mutable b be out
+    let mutable x be n
+    if x < 0:
+        set b to host_buf_push(b, 45)
+        set x to 0 - x
+    let tmp be host_buf_new()
+    let mutable t be tmp
+    for k from 0 to 30:
+        if x > 0:
+            let d be x - (x / 10) * 10
+            set t to host_buf_push(t, d + 48)
+            set x to x / 10
+    let ln be host_buf_len(t)
+    let last be ln - 1
+    for k from 0 to ln:
+        set b to host_buf_push(b, host_buf_get(t, last - k))
+    return b
+
+to path_c7ir -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 105, 114, 46, 116, 120, 116, 0]
+
+to path_c7res -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 95, 114, 101, 115, 117, 108, 116, 46, 116, 120, 116, 0]
+
+to path_c7rdiag -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 95, 114, 117, 110, 95, 100, 105, 97, 103, 46, 116, 120, 116, 0]
+
+to path_c7emit -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 95, 101, 109, 105, 116, 46, 116, 120, 116, 0]
+
+to ir_skip_ws with src as List of Int, p as Int, n as Int -> returns Int:
+    let mutable i be p
+    let mutable go be 1
+    for k from 0 to n:
+        if go == 1:
+            if i < n:
+                let c be item_at(src, i + 1)
+                if c == 32 or c == 10 or c == 13 or c == 9:
+                    set i to i + 1
+                otherwise:
+                    set go to 0
+            otherwise:
+                set go to 0
+    return i
+
+to ir_int with src as List of Int, p as Int, n as Int -> returns IR:
+    let mutable i be ir_skip_ws(src, p, n)
+    let mutable sign be 1
+    if i < n:
+        if item_at(src, i + 1) == 45:
+            set sign to -1
+            set i to i + 1
+    let mutable v be 0
+    for k from 0 to n:
+        if i >= n:
+            break
+        let c be item_at(src, i + 1)
+        if c < 48 or c > 57:
+            break
+        set v to v * 10 + c - 48
+        set i to i + 1
+    return IR { v: (sign * v), p: i }
+
+to bad_prog -> returns RPROG:
+    return RPROG { p_code: make_empty_code(), p_first: zero_vec(), p_count: zero_vec(), p_entry: 0, p_n: 0, p_ok: 0 }
+
+to vreg_ok with v as Int, vc as Int -> returns Int:
+    if v < 0:
+        return 0
+    if v >= vc:
+        return 0
+    return 1
+
+to any_reg_ok with v as Int, vc as Int -> returns Int:
+    if v == -1:
+        return 1
+    return vreg_ok(v, vc)
+
+to read_c7ir -> returns RPROG:
+    let src be host_read_file(path_c7ir())
+    if item_at(src, 0) != 0:
+        return bad_prog()
+    let n0 be host_buf_len(src)
+    let n be n0 - 1
+    let r0 as IR be ir_int(src, 0, n)
+    let nf be r0.v
+    let mutable p be r0.p
+    if nf < 1:
+        return bad_prog()
+    let mutable code be make_empty_code()
+    let mutable first be zero_vec()
+    let mutable count be zero_vec()
+    let mutable ok be 1
+    for fi from 0 to nf:
+        let rpc as IR be ir_int(src, p, n)
+        set p to rpc.p
+        let rvc as IR be ir_int(src, p, n)
+        set p to rvc.p
+        let ric as IR be ir_int(src, p, n)
+        set p to ric.p
+        let rbc as IR be ir_int(src, p, n)
+        set p to rbc.p
+        if rpc.v < 0 or rpc.v > 6:
+            set ok to 0
+        if rvc.v < 0:
+            set ok to 0
+        if ric.v < 0:
+            set ok to 0
+        if rbc.v < 1:
+            set ok to 0
+        let mutable f be make_empty_func()
+        set f to func_vregs(f, rvc.v)
+        for i from 0 to rpc.v:
+            let rv as IR be ir_int(src, p, n)
+            set p to rv.p
+            if vreg_ok(rv.v, rvc.v) == 0:
+                set ok to 0
+            set f to func_param(f, rv.v)
+        for i from 0 to ric.v:
+            let r1 as IR be ir_int(src, p, n)
+            set p to r1.p
+            let r2 as IR be ir_int(src, p, n)
+            set p to r2.p
+            let r3 as IR be ir_int(src, p, n)
+            set p to r3.p
+            let r4 as IR be ir_int(src, p, n)
+            set p to r4.p
+            let r5 as IR be ir_int(src, p, n)
+            set p to r5.p
+            let r6 as IR be ir_int(src, p, n)
+            set p to r6.p
+            let r7 as IR be ir_int(src, p, n)
+            set p to r7.p
+            let r8 as IR be ir_int(src, p, n)
+            set p to r8.p
+            let r9 as IR be ir_int(src, p, n)
+            set p to r9.p
+            let r10 as IR be ir_int(src, p, n)
+            set p to r10.p
+            if r1.v < 0 or r1.v > 18:
+                set ok to 0
+            if r1.v == 14:
+                if r2.v != 99:
+                    if vreg_ok(r2.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v < 0 or r5.v > 6:
+                    set ok to 0
+                if r5.v >= 1:
+                    if vreg_ok(r3.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 2:
+                    if vreg_ok(r4.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 3:
+                    if vreg_ok(r6.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 4:
+                    if vreg_ok(r7.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 5:
+                    if vreg_ok(r8.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 6:
+                    if vreg_ok(r9.v, rvc.v) == 0:
+                        set ok to 0
+                if r10.v < 0 or r10.v >= nf:
+                    set ok to 0
+            otherwise:
+                if any_reg_ok(r2.v, rvc.v) == 0:
+                    set ok to 0
+                if any_reg_ok(r3.v, rvc.v) == 0:
+                    set ok to 0
+                if any_reg_ok(r4.v, rvc.v) == 0:
+                    set ok to 0
+            if r1.v == 12:
+                if r5.v < 0 or r5.v >= rbc.v:
+                    set ok to 0
+            if r1.v == 13:
+                if r5.v < 0 or r5.v >= rbc.v:
+                    set ok to 0
+                if r6.v < 0 or r6.v >= rbc.v:
+                    set ok to 0
+            set f to func_inst(f, r1.v, r2.v, r3.v, r4.v, r5.v, r6.v, r7.v, r8.v, r9.v, r10.v)
+        for b from 0 to rbc.v:
+            let b1 as IR be ir_int(src, p, n)
+            set p to b1.p
+            let b2 as IR be ir_int(src, p, n)
+            set p to b2.p
+            let b3 as IR be ir_int(src, p, n)
+            set p to b3.p
+            let b4 as IR be ir_int(src, p, n)
+            set p to b4.p
+            if b1.v < 0 or b2.v < 0:
+                set ok to 0
+            if b1.v + b2.v > ric.v:
+                set ok to 0
+            if b3.v < -1 or b3.v >= rbc.v:
+                set ok to 0
+            if b4.v < -1 or b4.v >= rbc.v:
+                set ok to 0
+            set f to func_block(f, b1.v, b2.v, b3.v, b4.v)
+        if ok == 1:
+            let lv as Liveness be compute_liveness(f)
+            if lv.is_valid == 0:
+                set ok to 0
+            otherwise:
+                let a0 as Alloc be allocate_func(f, lv)
+                if a0.is_valid == 0:
+                    set ok to 0
+                otherwise:
+                    let a as Alloc be compute_frame(f, a0)
+                    let c as Code be lower_func(f, a)
+                    if c.code_valid == 0:
+                        set ok to 0
+                    otherwise:
+                        let base be code.code_count
+                        set first to vset(first, fi, base)
+                        set count to vset(count, fi, c.code_count)
+                        set code to code_append(code, c)
+    if ok == 0:
+        return bad_prog()
+    let entry be nf - 1
+    return RPROG { p_code: code, p_first: first, p_count: count, p_entry: entry, p_n: nf, p_ok: 1 }
+
+to run_long with code as Code, first as Vec, count as Vec, entry as Int -> returns RRES:
+    let r as RunOut be run_out(code, first, count, entry, zero_vec(), 0, 2000000)
+    return RRES { r_val: r.ro_value, r_ok: r.ro_ok, r_steps: r.ro_steps, r_bad: r.ro_bad }
+
+to code_bad_buffer -> returns CodeBuffer:
+    let b be make_code_buffer(64)
+    return CodeBuffer { byte_count: 0, inst_count: 0, checksum: 0, last_byte: 0, capacity: b.capacity, is_valid: 0 }
+
+to emit_code with c as Code, first as Vec -> returns CodeBuffer:
+    let n be c.code_count
+    let mutable offs be zero_vec()
+    let mutable total be 0
+    for i from 0 to n:
+        set offs to vset(offs, i, total)
+        let op be code_op(c, i)
+        let aux be code_aux(c, i)
+        let mi be make_machine_inst(i, op, code_dest(c, i), code_src(c, i), aux, aux, aux, 0, 0)
+        let ei be encode_machine_inst(mi)
+        if ei.is_valid == 0:
+            return code_bad_buffer()
+        if op == 14 or op == 15 or op == 16:
+            if aux < 0 or aux >= n:
+                return code_bad_buffer()
+        if op == 17:
+            if aux < 0 or aux >= vec_len(first):
+                return code_bad_buffer()
+        set total to total + ei.len
+    let mutable buf be make_code_buffer(64)
+    for i from 0 to n:
+        let op be code_op(c, i)
+        let aux be code_aux(c, i)
+        let baseoff be vec_get(offs, i)
+        let mutable lbl be aux
+        if op == 14 or op == 15 or op == 16:
+            set lbl to vec_get(offs, aux) - (baseoff + 5)
+        if op == 17:
+            let fbase be vec_get(first, aux)
+            set lbl to vec_get(offs, fbase) - (baseoff + 5)
+        let mi be make_machine_inst(i, op, code_dest(c, i), code_src(c, i), aux, aux, lbl, 0, 0)
+        let ei be encode_machine_inst(mi)
+        set buf to append_inst(buf, ei)
+    return buf
+
+to write_c7_rdiag with ok as Int -> returns Int:
+    let b be host_buf_new()
+    let st be List of Int [83, 84, 65, 84, 85, 83, 32]
+    let b1 be cat_buf(b, st)
+    let status be 1 - ok
+    let b2 be append_int(b1, status)
+    let b3 be host_buf_push(b2, 10)
+    return host_write_file(path_c7rdiag(), b3)
+
+to write_c7_result with v as Int, eb as CodeBuffer -> returns Int:
+    let b be host_buf_new()
+    let b1 be append_int(b, v)
+    let b2 be host_buf_push(b1, 10)
+    let w1 be host_write_file(path_c7res(), b2)
+    let e be host_buf_new()
+    let e1 be append_int(e, eb.byte_count)
+    let e2 be host_buf_push(e1, 32)
+    let e3 be append_int(e2, eb.inst_count)
+    let e4 be host_buf_push(e3, 32)
+    let e5 be append_int(e4, eb.checksum)
+    let e6 be host_buf_push(e5, 10)
+    if w1 != 0:
+        return w1
+    return host_write_file(path_c7emit(), e6)
+
+to start application with permission to read files, write files -> returns Int:
+    let prog as RPROG be read_c7ir()
+    if prog.p_ok == 0:
+        let dg be write_c7_rdiag(0)
+        return 9
+    let r as RRES be run_long(prog.p_code, prog.p_first, prog.p_count, prog.p_entry)
+    if r.r_ok == 0:
+        let dg be write_c7_rdiag(0)
+        return 9
+    let eb as CodeBuffer be emit_code(prog.p_code, prog.p_first)
+    if eb.is_valid == 0:
+        let dg be write_c7_rdiag(0)
+        return 9
+    let wr be write_c7_result(r.r_val, eb)
+    let dg be write_c7_rdiag(1)
+    if wr != 0:
+        return 4
+    return 0

@@ -808,6 +808,8 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
 to allocate_func with f as Func, lv as Liveness -> returns Alloc:
     let n be f.vreg_count
     let a0 be build_intervals(f, lv)
+    if lv.is_valid == 0:
+        return alloc_finish(a0, 0, 0, 0, 0)
     let mutable bad be 0
     for v from 0 to n:
         if alloc_start(a0, v) == 999:
@@ -1761,289 +1763,6 @@ to run_program with f0 as Code, f1 as Code, entry as Int, args as Vec, argc as I
     let r be run_out(code, first, count, entry, args, argc, 4000000)
     return r.ro_value
 
-# -------------------------------------------------------------------------
-# Executable test programs (real CFGs and real lowered execution).
-# -------------------------------------------------------------------------
-
-to build_arith -> returns Func:
-    let mutable f be make_empty_func()
-    set f to func_vregs(f, 5)
-    set f to func_inst(f, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 2, 0, 1, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 3, 4, 3, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 15, 0, 4, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_block(f, 0, 6, 0 - 1, 0 - 1)
-    return f
-
-to build_div -> returns Func:
-    let mutable f be make_empty_func()
-    set f to func_vregs(f, 6)
-    set f to func_inst(f, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 1, 0, 0, 7, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 5, 2, 0, 1, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 3, 4, 0, 3, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 5, 2, 4, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 15, 0, 5, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_block(f, 0, 7, 0 - 1, 0 - 1)
-    return f
-
-to build_branch -> returns Func:
-    let mutable f be make_empty_func()
-    set f to func_vregs(f, 5)
-    set f to func_param(f, 0)
-    set f to func_inst(f, 0, 1, 0, 0, 5, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 10, 2, 0, 1, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 13, 0, 2, 0, 1, 2, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 3, 0, 0, 100, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 15, 0, 3, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 4, 0, 0, 200, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 15, 0, 4, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_block(f, 0, 3, 1, 2)
-    set f to func_block(f, 3, 2, 0 - 1, 0 - 1)
-    set f to func_block(f, 5, 2, 0 - 1, 0 - 1)
-    return f
-
-to build_loop -> returns Func:
-    let mutable f be make_empty_func()
-    set f to func_vregs(f, 5)
-    set f to func_inst(f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 2, 0, 0, 6, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 4, 0, 0, 1, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 12, 0, 0, 0, 1, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 8, 3, 1, 2, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 13, 0, 3, 0, 2, 3, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 1, 1, 4, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 12, 0, 0, 0, 1, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_block(f, 0, 5, 1, 0 - 1)
-    set f to func_block(f, 5, 2, 2, 3)
-    set f to func_block(f, 7, 3, 1, 0 - 1)
-    set f to func_block(f, 10, 1, 0 - 1, 0 - 1)
-    return f
-
-to build_call0 -> returns Func:
-    let mutable f be make_empty_func()
-    set f to func_vregs(f, 7)
-    set f to func_param(f, 0)
-    set f to func_param(f, 1)
-    set f to func_param(f, 2)
-    set f to func_param(f, 3)
-    set f to func_param(f, 4)
-    set f to func_param(f, 5)
-    set f to func_inst(f, 14, 6, 0, 1, 6, 2, 3, 4, 5, 1)
-    set f to func_inst(f, 15, 0, 6, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_block(f, 0, 2, 0 - 1, 0 - 1)
-    return f
-
-to build_call1 -> returns Func:
-    let mutable f be make_empty_func()
-    set f to func_vregs(f, 11)
-    set f to func_param(f, 0)
-    set f to func_param(f, 1)
-    set f to func_param(f, 2)
-    set f to func_param(f, 3)
-    set f to func_param(f, 4)
-    set f to func_param(f, 5)
-    set f to func_inst(f, 2, 6, 0, 1, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 7, 2, 3, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 8, 4, 5, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 9, 6, 7, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 9, 8, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 15, 0, 10, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_block(f, 0, 6, 0 - 1, 0 - 1)
-    return f
-
-to build_spill -> returns Func:
-    let mutable f be make_empty_func()
-    set f to func_vregs(f, 11)
-    set f to func_inst(f, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 2, 0, 0, 3, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 3, 0, 0, 4, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 4, 0, 0, 5, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 5, 0, 0, 6, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 6, 0, 0, 7, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 7, 0, 0, 8, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 8, 0, 0, 9, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 0, 9, 0, 0, 10, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 0, 1, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 10, 2, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 10, 3, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 10, 4, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 10, 5, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 10, 6, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 10, 7, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 10, 8, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 2, 10, 10, 9, 0, 0, 0, 0, 0, 0)
-    set f to func_inst(f, 15, 0, 10, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_block(f, 0, 20, 0 - 1, 0 - 1)
-    return f
-
-to build_unsupported -> returns Func:
-    let mutable f be make_empty_func()
-    set f to func_vregs(f, 1)
-    set f to func_inst(f, 99, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-    set f to func_block(f, 0, 1, 0 - 1, 0 - 1)
-    return f
-
-to args1 with v as Int -> returns Vec:
-    let mutable a be zero_vec()
-    set a to vset(a, 0, v)
-    return a
-
-to args6 -> returns Vec:
-    let mutable a be zero_vec()
-    set a to vset(a, 0, 1)
-    set a to vset(a, 1, 2)
-    set a to vset(a, 2, 3)
-    set a to vset(a, 3, 4)
-    set a to vset(a, 4, 5)
-    set a to vset(a, 5, 6)
-    return a
-
-# -------------------------------------------------------------------------
-# Code/alloc inspection helpers used by the assertions.
-# -------------------------------------------------------------------------
-
-to count_op with c as Code, opcode as Int -> returns Int:
-    let n be c.code_count
-    let mut_c be 0
-    let mutable cnt be mut_c
-    for i from 0 to n:
-        if code_op(c, i) == opcode:
-            set cnt to cnt + 1
-    return cnt
-
-to has_back_edge with c as Code -> returns Int:
-    let n be c.code_count
-    let mut_f be 0
-    let mutable found be mut_f
-    for i from 0 to n:
-        if code_op(c, i) == 14:
-            let tgt be code_aux(c, i)
-            if tgt < i:
-                set found to 1
-    return found
-
-to divisor_safe with c as Code -> returns Int:
-    let n be c.code_count
-    let mut_f be 0
-    let mutable found be mut_f
-    let mut_o be 0
-    let mutable ok be mut_o
-    for i from 0 to n:
-        if code_op(c, i) == 24:
-            set found to 1
-            let sr be code_src(c, i)
-            if sr != 2:
-                set ok to 1
-    if found == 1:
-        return ok
-    return 0
-
-to return_rax with c as Code -> returns Int:
-    let n be c.code_count
-    let mut_f be 0
-    let mutable found be mut_f
-    let mut_a be 1
-    let mutable all_ok be mut_a
-    for i from 0 to n:
-        if code_op(c, i) == 18:
-            set found to 1
-            let mut_l be 0
-            let mutable local_ok be mut_l
-            for k from 0 to 12:
-                let idx be (i - 1) - k
-                if idx >= 0:
-                    if code_op(c, idx) == 0:
-                        if code_dest(c, idx) == 0:
-                            set local_ok to 1
-            if local_ok == 0:
-                set all_ok to 0
-    if found == 1:
-        return all_ok
-    return 0
-
-to prologue_ok with c as Code -> returns Int:
-    if c.code_count < 3:
-        return 0
-    let op0 be code_op(c, 0)
-    let s0 be code_src(c, 0)
-    let op1 be code_op(c, 1)
-    if op0 == 19:
-        if s0 == 15:
-            if op1 == 27:
-                return 1
-    return 0
-
-to callee_loads_stack with c as Code -> returns Int:
-    let n be c.code_count
-    let mut_f be 0
-    let mutable found be mut_f
-    for i from 0 to n:
-        if code_op(c, i) == 2:
-            let off be code_aux(c, i)
-            if off <= 0 - 48:
-                set found to 1
-    return found
-
-to all_callee with a as Alloc, n as Int -> returns Int:
-    let mut_o be 1
-    let mutable ok be mut_o
-    for v from 0 to n:
-        if alloc_spill(a, v) == 0:
-            let p be alloc_phys(a, v)
-            let mut_i be 0
-            let mutable in_pool be mut_i
-            for r from 0 to 7:
-                if p == pool_reg(r):
-                    set in_pool to 1
-            if in_pool == 0:
-                set ok to 0
-    return ok
-
-to spill_unique with a as Alloc, n as Int -> returns Int:
-    let mut_o be 1
-    let mutable ok be mut_o
-    for v from 0 to n:
-        if alloc_spill(a, v) == 1:
-            for w from 0 to n:
-                if w != v:
-                    if alloc_spill(a, w) == 1:
-                        if alloc_slot(a, v) == alloc_slot(a, w):
-                            set ok to 0
-    return ok
-
-to frame_ok with a as Alloc -> returns Int:
-    let callee be a.callee_count
-    let spills be a.spill_count
-    let frame be a.frame_size
-    let pushes be 1 + callee
-    let x be (8 - pushes * 8) - frame
-    let q be x / 16
-    let mut_r be 0
-    let mutable r be mut_r
-    set r to x - q * 16
-    if r < 0:
-        set r to r + 16
-    let need be spills * 8 + 32
-    if r == 0:
-        if frame >= need:
-            return 1
-    return 0
-
-# -------------------------------------------------------------------------
-# Assertions. Each passed check sets one bit; the expected exit value is
-# 2^20 - 1 = 1048575. A failure leaves its bit clear, so the test is not a
-# single opaque success code.
-# -------------------------------------------------------------------------
-
-
 # =========================================================================
 # Sajimora Compiler Core (sjm-core) - Codegen: Pure x86-64 Machine Emitter
 # Component 8: Native Machine-Code Emitter in Pure .sjm
@@ -2119,8 +1838,8 @@ define choices for MachineOpcode:
     MAddRsp,    # 22: add rsp, imm
     MCqo,       # 23: cqo
     MIdiv,      # 24: idiv reg
-    MMovMRSP,   # 25: reserved (stack-arg stores use [rbp-off])
-    MMovRMSP,   # 26: reserved (stack-arg loads use [rbp+off])
+    MMovMRSP,   # 25: mov [rsp+off], reg_s
+    MMovRMSP,   # 26: mov reg_d, [rsp+off]
     MMovRbpRsp  # 27: mov rbp, rsp
 
 define record MachineInst:
@@ -2191,6 +1910,14 @@ to make_inst6 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as 
 
 to make_inst7 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int, b6 as Int -> returns EncodedInst:
     let inst be EncodedInst { len: 7, b0: b0, b1: b1, b2: b2, b3: b3, b4: b4, b5: b5, b6: b6, b7: 0, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_inst8 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int, b6 as Int, b7 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 8, b0: b0, b1: b1, b2: b2, b3: b3, b4: b4, b5: b5, b6: b6, b7: b7, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_invalid_inst -> returns EncodedInst:
+    let inst be EncodedInst { len: 0, b0: 0, b1: 0, b2: 0, b3: 0, b4: 0, b5: 0, b6: 0, b7: 0, b8: 0, b9: 0, is_valid: 0 }
     return inst
 
 to make_inst10 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int, b6 as Int, b7 as Int, b8 as Int, b9 as Int -> returns EncodedInst:
@@ -2377,7 +2104,7 @@ to encode_mov_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
 # 3. mov reg, [rbp - off]: 0x48 0x8B 0x45 <disp8> or 0x85 <disp32>
 to encode_mov_rm with dest_hw as Int, offset as Int -> returns EncodedInst:
     let rex be calc_rex(1, dest_hw, 5)
-    if offset <= 128:
+    if offset >= 0 - 127 and offset <= 128:
         let modrm be encode_modrm(1, dest_hw, 5)
         let disp8 be mod256(0 - offset)
         return make_inst4(rex, 139, modrm, disp8)
@@ -2392,7 +2119,7 @@ to encode_mov_rm with dest_hw as Int, offset as Int -> returns EncodedInst:
 # 4. mov [rbp - off], reg: 0x48 0x89 0x45 <disp8> or 0x85 <disp32>
 to encode_mov_mr with offset as Int, src_hw as Int -> returns EncodedInst:
     let rex be calc_rex(1, src_hw, 5)
-    if offset <= 128:
+    if offset >= 0 - 127 and offset <= 128:
         let modrm be encode_modrm(1, src_hw, 5)
         let disp8 be mod256(0 - offset)
         return make_inst4(rex, 137, modrm, disp8)
@@ -2403,6 +2130,32 @@ to encode_mov_mr with offset as Int, src_hw as Int -> returns EncodedInst:
     let d2 be split_u32_b2(neg_off)
     let d3 be split_u32_b3(neg_off)
     return make_inst7(rex, 137, modrm32, d0, d1, d2, d3)
+
+# 4b. mov [rsp + off], reg: REX.W 0x89 /r, SIB 0x24, disp8/disp32
+to encode_mov_mr_sp with offset as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, 4)
+    if offset >= 0 and offset <= 127:
+        let modrm be encode_modrm(1, src_hw, 4)
+        return make_inst5(rex, 137, modrm, 36, offset)
+    let modrm32 be encode_modrm(2, src_hw, 4)
+    let d0 be split_u32_b0(offset)
+    let d1 be split_u32_b1(offset)
+    let d2 be split_u32_b2(offset)
+    let d3 be split_u32_b3(offset)
+    return make_inst8(rex, 137, modrm32, 36, d0, d1, d2, d3)
+
+# 4c. mov reg, [rsp + off]: REX.W 0x8B /r, SIB 0x24, disp8/disp32
+to encode_mov_rm_sp with dest_hw as Int, offset as Int -> returns EncodedInst:
+    let rex be calc_rex(1, dest_hw, 4)
+    if offset >= 0 and offset <= 127:
+        let modrm be encode_modrm(1, dest_hw, 4)
+        return make_inst5(rex, 139, modrm, 36, offset)
+    let modrm32 be encode_modrm(2, dest_hw, 4)
+    let d0 be split_u32_b0(offset)
+    let d1 be split_u32_b1(offset)
+    let d2 be split_u32_b2(offset)
+    let d3 be split_u32_b3(offset)
+    return make_inst8(rex, 139, modrm32, 36, d0, d1, d2, d3)
 
 # 5. add reg, reg: 0x48 0x01 <modrm> (reg=src, rm=dest)
 to encode_add_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
@@ -2565,124 +2318,172 @@ to encode_mov_rbp_rsp -> returns EncodedInst:
 # MachineInst Dispatcher: Lowering IR MachineInst to Encoded Machine Code
 # -------------------------------------------------------------------------
 
+to phys_ok with reg as Int -> returns Int:
+    if reg < 0:
+        return 0
+    if reg > 15:
+        return 0
+    return 1
+
 to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
-    let hw_dest be phys_to_hw(inst.dest_reg)
-    let hw_src be phys_to_hw(inst.src_reg)
+    if inst.is_valid == 0:
+        return make_invalid_inst()
+    if inst.opcode < 0 or inst.opcode > 27:
+        return make_invalid_inst()
 
     # MMovRR (0): mov reg_d, reg_s
     if inst.opcode == 0:
-        return encode_mov_rr(hw_dest, hw_src)
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_mov_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
 
     # MMovRI (1): mov reg_d, imm
     if inst.opcode == 1:
-        return encode_mov_ri(hw_dest, inst.imm_val)
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_mov_ri(phys_to_hw(inst.dest_reg), inst.imm_val)
 
     # MMovRM (2): mov reg_d, [rbp - offset]
     if inst.opcode == 2:
-        return encode_mov_rm(hw_dest, inst.stack_offset)
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_mov_rm(phys_to_hw(inst.dest_reg), inst.stack_offset)
 
     # MMovMR (3): mov [rbp - offset], reg_s
     if inst.opcode == 3:
-        return encode_mov_mr(inst.stack_offset, hw_src)
+        if phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_mov_mr(inst.stack_offset, phys_to_hw(inst.src_reg))
 
     # MAddRR (4): add reg_d, reg_s
     if inst.opcode == 4:
-        return encode_add_rr(hw_dest, hw_src)
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_add_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
 
     # MSubRR (5): sub reg_d, reg_s
     if inst.opcode == 5:
-        return encode_sub_rr(hw_dest, hw_src)
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_sub_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
 
     # MImulRR (6): imul reg_d, reg_s
     if inst.opcode == 6:
-        return encode_imul_rr(hw_dest, hw_src)
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_imul_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
 
     # MCmpRR (7): cmp reg_1, reg_2
     if inst.opcode == 7:
-        return encode_cmp_rr(hw_dest, hw_src)
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_cmp_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
 
-    # MSetE (8): sete reg_d
+    # MSetE..MSetGE (8..13)
     if inst.opcode == 8:
-        return encode_sete(hw_dest)
-
-    # MSetNE (9): setne reg_d
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_sete(phys_to_hw(inst.dest_reg))
     if inst.opcode == 9:
-        return encode_setne(hw_dest)
-
-    # MSetL (10): setl reg_d
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_setne(phys_to_hw(inst.dest_reg))
     if inst.opcode == 10:
-        return encode_setl(hw_dest)
-
-    # MSetLE (11): setle reg_d
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_setl(phys_to_hw(inst.dest_reg))
     if inst.opcode == 11:
-        return encode_setle(hw_dest)
-
-    # MSetG (12): setg reg_d
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_setle(phys_to_hw(inst.dest_reg))
     if inst.opcode == 12:
-        return encode_setg(hw_dest)
-
-    # MSetGE (13): setge reg_d
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_setg(phys_to_hw(inst.dest_reg))
     if inst.opcode == 13:
-        return encode_setge(hw_dest)
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_setge(phys_to_hw(inst.dest_reg))
 
-    # MJmp (14): jmp label/rel
+    # MJmp/MJe/MJne (14..16): rel32 targets
     if inst.opcode == 14:
         return encode_jmp(inst.target_label)
-
-    # MJe (15): je label/rel
     if inst.opcode == 15:
         return encode_je(inst.target_label)
-
-    # MJne (16): jne label/rel
     if inst.opcode == 16:
         return encode_jne(inst.target_label)
 
-    # MCall (17): call func_id/rel
+    # MCall (17): rel32 target
     if inst.opcode == 17:
         return encode_call(inst.target_label)
 
-    # MRet (18): mov rax, src_reg (unless already RAX); ret
+    # MRet (18): mov rax, src if needed; ret
     if inst.opcode == 18:
+        if phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
         if inst.src_reg == 0:
             return encode_ret()
-        otherwise:
-            return encode_mov_rr_ret(hw_src)
+        return encode_mov_rr_ret(phys_to_hw(inst.src_reg))
 
-    # MPush (19): push reg
+    # MPush (19) / MPop (20)
     if inst.opcode == 19:
-        return encode_push(hw_src)
-
-    # MPop (20): pop reg
+        if phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_push(phys_to_hw(inst.src_reg))
     if inst.opcode == 20:
-        return encode_pop(hw_dest)
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_pop(phys_to_hw(inst.dest_reg))
 
-    # MSubRsp (21): sub rsp, imm
+    # MSubRsp (21) / MAddRsp (22)
     if inst.opcode == 21:
+        if inst.imm_val < 0:
+            return make_invalid_inst()
         return encode_sub_rsp(inst.imm_val)
-
-    # MAddRsp (22): add rsp, imm
     if inst.opcode == 22:
+        if inst.imm_val < 0:
+            return make_invalid_inst()
         return encode_add_rsp(inst.imm_val)
 
-    # MCqo (23): cqo
+    # MCqo (23)
     if inst.opcode == 23:
         return encode_cqo()
 
-    # MIdiv (24): idiv reg
+    # MIdiv (24)
     if inst.opcode == 24:
-        return encode_idiv(hw_src)
+        if phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_idiv(phys_to_hw(inst.src_reg))
 
-    # MMovRbpRsp (27): mov rbp, rsp
+    # MMovMRSP (25): [rsp + off] <- reg_s
+    if inst.opcode == 25:
+        if phys_ok(inst.src_reg) == 0 or inst.stack_offset < 0:
+            return make_invalid_inst()
+        return encode_mov_mr_sp(inst.stack_offset, phys_to_hw(inst.src_reg))
+
+    # MMovRMSP (26): reg_d <- [rsp + off]
+    if inst.opcode == 26:
+        if phys_ok(inst.dest_reg) == 0 or inst.stack_offset < 0:
+            return make_invalid_inst()
+        return encode_mov_rm_sp(phys_to_hw(inst.dest_reg), inst.stack_offset)
+
+    # MMovRbpRsp (27)
     if inst.opcode == 27:
         return encode_mov_rbp_rsp()
 
-    return encode_ret()
+    return make_invalid_inst()
 
 # -------------------------------------------------------------------------
 # Byte Buffer Accumulation and Serialization
 # -------------------------------------------------------------------------
 
 to append_inst with buf as CodeBuffer, inst as EncodedInst -> returns CodeBuffer:
+    if buf.is_valid == 0:
+        return buf
+    if inst.is_valid == 0:
+        return CodeBuffer { byte_count: buf.byte_count, inst_count: buf.inst_count, checksum: buf.checksum, last_byte: buf.last_byte, capacity: buf.capacity, is_valid: 0 }
+    if inst.len < 0 or inst.len > 10:
+        return CodeBuffer { byte_count: buf.byte_count, inst_count: buf.inst_count, checksum: buf.checksum, last_byte: buf.last_byte, capacity: buf.capacity, is_valid: 0 }
     let new_total be buf.byte_count + inst.len
     let new_count be buf.inst_count + 1
     let mutable next_cap be buf.capacity
@@ -2726,44 +2527,6 @@ to append_inst with buf as CodeBuffer, inst as EncodedInst -> returns CodeBuffer
 
     let updated be CodeBuffer { byte_count: new_total, inst_count: new_count, checksum: c, last_byte: last, capacity: next_cap, is_valid: 1 }
     return updated
-
-# -------------------------------------------------------------------------
-# Verification Entry Point (Target Exit Code: 213)
-# -------------------------------------------------------------------------
-
-to encoder_field_tests -> returns Int:
-    # Jmp must use target_label, not imm_val.
-    let j be make_machine_inst(1, 14, 0, 0, 0, 0, 123, 1, 1)
-    let ej be encode_machine_inst(j)
-    if ej.len != 5:
-        return 1
-    if ej.b1 != 123:
-        return 2
-    # Call must use target_label as well.
-    let c be make_machine_inst(2, 17, 0, 0, 0, 0, 77, 1, 1)
-    let ec be encode_machine_inst(c)
-    if ec.len != 5:
-        return 3
-    if ec.b1 != 77:
-        return 4
-    # Ret with a source register must encode mov rax, src; ret.
-    let r be make_machine_inst(3, 18, 0, 7, 0, 0, 0, 1, 1)
-    let er be encode_machine_inst(r)
-    if er.len != 4:
-        return 5
-    if er.b3 != 195:
-        return 6
-    if er.b1 != 137:
-        return 7
-    # Ret from RAX stays a single byte.
-    let r0 be make_machine_inst(4, 18, 0, 0, 0, 0, 0, 1, 1)
-    let er0 be encode_machine_inst(r0)
-    if er0.len != 1:
-        return 8
-    if er0.b0 != 195:
-        return 9
-    return 0
-
 
 # =========================================================================
 # Component 7 executor: reads c7ir.txt, builds Funcs, reuses CFG liveness,
