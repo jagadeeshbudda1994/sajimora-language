@@ -1,0 +1,955 @@
+# Sajimora source-driven compiler frontend.
+#
+# Milestone 1: lexer. Reads an external source file through the host ABI,
+# produces dynamically allocated token arrays and a token dump, and reports
+# lexical diagnostics. Token kinds, indentation, comment/whitespace handling
+# and error recovery mirror the Stage 0 reference lexer.
+#
+# Input path:  verification/frontend/work/input.sjm
+# Token dump:  verification/frontend/work/tokens.txt
+# Diagnostics: verification/frontend/work/diag.txt
+#
+# Token record layout (interleaved arrays):
+#   cat, start, len, line, col, keyword id
+# Categories: 1 WS 2 NL 3 COMMENT 4 INTENT 5 KEYWORD 6 COLON 7 COMMA 8 DOT
+# 9 LPAREN 10 RPAREN 11 LBRACKET 12 RBRACKET 13 LBRACE 14 RBRACE 15 ARROW
+# 16 EQEQ 17 BANGEQ 18 LTEQ 19 GTEQ 20 LT 21 GT 22 PLUS 23 MINUS 24 STAR
+# 25 SLASH 26 AMP 27 IDENT 28 STRING 29 FLOAT 30 INT 31 INDENT 32 DEDENT
+# 33 ERROR
+
+define record Toks:
+    cats as List of Int
+    starts as List of Int
+    lens as List of Int
+    lines as List of Int
+    cols as List of Int
+    kwids as List of Int
+    count as Int
+    end_line as Int
+    end_col as Int
+
+to path_input -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 105, 110, 112, 117, 116, 46, 115, 106, 109, 0]
+
+to path_tokens -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 116, 111, 107, 101, 110, 115, 46, 116, 120, 116, 0]
+
+to path_diag -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 100, 105, 97, 103, 46, 116, 120, 116, 0]
+
+to is_digit with c as Int -> returns Int:
+    if c >= 48 and c <= 57:
+        return 1
+    return 0
+
+to is_ident_start with c as Int -> returns Int:
+    if c >= 97 and c <= 122:
+        return 1
+    if c >= 65 and c <= 90:
+        return 1
+    if c == 95:
+        return 1
+    return 0
+
+to is_ident_cont with c as Int -> returns Int:
+    if is_ident_start(c) == 1:
+        return 1
+    if is_digit(c) == 1:
+        return 1
+    return 0
+
+to is_space_byte with c as Int -> returns Int:
+    if c == 32:
+        return 1
+    if c == 9:
+        return 1
+    return 0
+
+to item_at with xs as List of Int, i as Int -> returns Int:
+    return xs[i]
+
+to toks_empty -> returns Toks:
+    return Toks { cats: host_buf_new(), starts: host_buf_new(), lens: host_buf_new(), lines: host_buf_new(), cols: host_buf_new(), kwids: host_buf_new(), count: 0, end_line: 1, end_col: 1 }
+
+to toks_push with t as Toks, cat as Int, st as Int, ln as Int, line as Int, col as Int, kw as Int -> returns Toks:
+    let nc be host_buf_push(t.cats, cat)
+    let ns be host_buf_push(t.starts, st)
+    let nl be host_buf_push(t.lens, ln)
+    let nli be host_buf_push(t.lines, line)
+    let nco be host_buf_push(t.cols, col)
+    let nk be host_buf_push(t.kwids, kw)
+    let cnt be t.count + 1
+    return Toks { cats: nc, starts: ns, lens: nl, lines: nli, cols: nco, kwids: nk, count: cnt, end_line: t.end_line, end_col: t.end_col }
+
+to toks_cat with t as Toks, i as Int -> returns Int:
+    let xs be t.cats
+    return xs[i]
+
+to toks_start with t as Toks, i as Int -> returns Int:
+    let xs be t.starts
+    return xs[i]
+
+to toks_len with t as Toks, i as Int -> returns Int:
+    let xs be t.lens
+    return xs[i]
+
+to toks_line with t as Toks, i as Int -> returns Int:
+    let xs be t.lines
+    return xs[i]
+
+to toks_col with t as Toks, i as Int -> returns Int:
+    let xs be t.cols
+    return xs[i]
+
+to toks_kw with t as Toks, i as Int -> returns Int:
+    let xs be t.kwids
+    return xs[i]
+
+to toks_add_raw with out as Toks, raw as Toks, idx as Int -> returns Toks:
+    let cat be toks_cat(raw, idx)
+    let st be toks_start(raw, idx)
+    let ln be toks_len(raw, idx)
+    let li be toks_line(raw, idx)
+    let co be toks_col(raw, idx)
+    let kw be toks_kw(raw, idx)
+    return toks_push(out, cat, st, ln, li, co, kw)
+
+to pos_after_span with src as List of Int, st as Int, en as Int, line as Int, col as Int -> returns Toks:
+    let mutable li be line
+    let mutable co be col
+    let mutable i be st
+    for step from 0 to en:
+        if i < en:
+            let b be item_at(src, i + 1)
+            if b == 10:
+                set li to li + 1
+                set co to 1
+            otherwise:
+                set co to co + 1
+            set i to i + 1
+    return Toks { cats: host_buf_new(), starts: host_buf_new(), lens: host_buf_new(), lines: host_buf_new(), cols: host_buf_new(), kwids: host_buf_new(), count: 0, end_line: li, end_col: co }
+
+to kw_id with src as List of Int, st as Int, n as Int -> returns Int:
+    if n < 2:
+        return 0
+    let b0 be item_at(src, st + 1)
+    if n == 2:
+        if b0 == 97:
+            if item_at(src, st + 2) == 115:
+                return 12
+            if item_at(src, st + 2) == 116:
+                return 56
+            return 0
+        if b0 == 105:
+            if item_at(src, st + 2) == 102:
+                return 34
+            if item_at(src, st + 2) == 110:
+                return 9
+            if item_at(src, st + 2) == 115:
+                return 6
+            return 0
+        if b0 == 111:
+            if item_at(src, st + 2) == 102:
+                return 70
+            if item_at(src, st + 2) == 110:
+                return 59
+            if item_at(src, st + 2) == 114:
+                return 30
+            return 0
+        if b0 == 116:
+            if item_at(src, st + 2) == 111:
+                return 14
+            return 0
+        return 0
+    if n == 3:
+        if b0 == 71:
+            if item_at(src, st + 2) == 69 and item_at(src, st + 3) == 84:
+                return 73
+            return 0
+        if b0 == 80:
+            if item_at(src, st + 2) == 85 and item_at(src, st + 3) == 84:
+                return 75
+            return 0
+        if b0 == 97:
+            if item_at(src, st + 2) == 110 and item_at(src, st + 3) == 100:
+                return 31
+            return 0
+        if b0 == 101:
+            if item_at(src, st + 2) == 110 and item_at(src, st + 3) == 118:
+                return 52
+            return 0
+        if b0 == 102:
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 114:
+                return 3
+            return 0
+        if b0 == 104:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 115:
+                return 38
+            return 0
+        if b0 == 110:
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 116:
+                return 32
+            return 0
+        if b0 == 114:
+            if item_at(src, st + 2) == 117 and item_at(src, st + 3) == 110:
+                return 44
+            return 0
+        if b0 == 115:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 116:
+                return 13
+            return 0
+        if b0 == 118:
+            if item_at(src, st + 2) == 105 and item_at(src, st + 3) == 97:
+                return 47
+            return 0
+        return 0
+    if n == 4:
+        if b0 == 80:
+            if item_at(src, st + 2) == 79 and item_at(src, st + 3) == 83 and item_at(src, st + 4) == 84:
+                return 74
+            return 0
+        if b0 == 98:
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 100 and item_at(src, st + 4) == 121:
+                return 33
+            return 0
+        if b0 == 101:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 99 and item_at(src, st + 4) == 104:
+                return 69
+            return 0
+        if b0 == 102:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 105 and item_at(src, st + 4) == 108:
+                return 36
+            if item_at(src, st + 2) == 105 and item_at(src, st + 3) == 110 and item_at(src, st + 4) == 100:
+                return 43
+            if item_at(src, st + 2) == 114 and item_at(src, st + 3) == 111 and item_at(src, st + 4) == 109:
+                return 11
+            return 0
+        if b0 == 105:
+            if item_at(src, st + 2) == 110 and item_at(src, st + 3) == 116 and item_at(src, st + 4) == 111:
+                return 42
+            return 0
+        if b0 == 110:
+            if item_at(src, st + 2) == 117 and item_at(src, st + 3) == 108 and item_at(src, st + 4) == 108:
+                return 66
+            return 0
+        if b0 == 112:
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 114 and item_at(src, st + 4) == 116:
+                return 60
+            return 0
+        if b0 == 114:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 97 and item_at(src, st + 4) == 100:
+                return 48
+            return 0
+        if b0 == 115:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 118 and item_at(src, st + 4) == 101:
+                return 41
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 108 and item_at(src, st + 4) == 102:
+                return 63
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 110 and item_at(src, st + 4) == 100:
+                return 46
+            return 0
+        if b0 == 116:
+            if item_at(src, st + 2) == 114 and item_at(src, st + 3) == 117 and item_at(src, st + 4) == 101:
+                return 64
+            return 0
+        if b0 == 119:
+            if item_at(src, st + 2) == 105 and item_at(src, st + 3) == 116 and item_at(src, st + 4) == 104:
+                return 17
+            return 0
+        return 0
+    if n == 5:
+        if b0 == 80:
+            if item_at(src, st + 2) == 65 and item_at(src, st + 3) == 84 and item_at(src, st + 4) == 67 and item_at(src, st + 5) == 72:
+                return 76
+            return 0
+        if b0 == 98:
+            if item_at(src, st + 2) == 114 and item_at(src, st + 3) == 101 and item_at(src, st + 4) == 97 and item_at(src, st + 5) == 107:
+                return 71
+            return 0
+        if b0 == 101:
+            if item_at(src, st + 2) == 114 and item_at(src, st + 3) == 114 and item_at(src, st + 4) == 111 and item_at(src, st + 5) == 114:
+                return 16
+            return 0
+        if b0 == 102:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 108 and item_at(src, st + 4) == 115 and item_at(src, st + 5) == 101:
+                return 65
+            return 0
+        if b0 == 109:
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 117 and item_at(src, st + 4) == 110 and item_at(src, st + 5) == 116:
+                return 61
+            return 0
+        if b0 == 115:
+            if item_at(src, st + 2) == 116 and item_at(src, st + 3) == 97 and item_at(src, st + 4) == 114 and item_at(src, st + 5) == 116:
+                return 49
+            return 0
+        if b0 == 117:
+            if item_at(src, st + 2) == 115 and item_at(src, st + 3) == 105 and item_at(src, st + 4) == 110 and item_at(src, st + 5) == 103:
+                return 28
+            return 0
+        if b0 == 119:
+            if item_at(src, st + 2) == 104 and item_at(src, st + 3) == 101 and item_at(src, st + 4) == 114 and item_at(src, st + 5) == 101:
+                return 40
+            return 0
+        return 0
+    if n == 6:
+        if b0 == 68:
+            if item_at(src, st + 2) == 69 and item_at(src, st + 3) == 76 and item_at(src, st + 4) == 69 and item_at(src, st + 5) == 84 and item_at(src, st + 6) == 69:
+                return 77
+            return 0
+        if b0 == 100:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 102 and item_at(src, st + 4) == 105 and item_at(src, st + 5) == 110 and item_at(src, st + 6) == 101:
+                return 1
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 116 and item_at(src, st + 4) == 97 and item_at(src, st + 5) == 99 and item_at(src, st + 6) == 104:
+                return 62
+            return 0
+        if b0 == 109:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 105 and item_at(src, st + 4) == 108 and item_at(src, st + 5) == 101 and item_at(src, st + 6) == 114:
+                return 55
+            return 0
+        if b0 == 110:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 116 and item_at(src, st + 4) == 105 and item_at(src, st + 5) == 118 and item_at(src, st + 6) == 101:
+                return 19
+            return 0
+        if b0 == 112:
+            if item_at(src, st + 2) == 117 and item_at(src, st + 3) == 98 and item_at(src, st + 4) == 108 and item_at(src, st + 5) == 105 and item_at(src, st + 6) == 99:
+                return 67
+            return 0
+        if b0 == 114:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 99 and item_at(src, st + 4) == 111 and item_at(src, st + 5) == 114 and item_at(src, st + 6) == 100:
+                return 39
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 116 and item_at(src, st + 4) == 117 and item_at(src, st + 5) == 114 and item_at(src, st + 6) == 110:
+                return 37
+            return 0
+        if b0 == 115:
+            if item_at(src, st + 2) == 99 and item_at(src, st + 3) == 104 and item_at(src, st + 4) == 101 and item_at(src, st + 5) == 109 and item_at(src, st + 6) == 97:
+                return 4
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 99 and item_at(src, st + 4) == 114 and item_at(src, st + 5) == 101 and item_at(src, st + 6) == 116:
+                return 51
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 114 and item_at(src, st + 4) == 118 and item_at(src, st + 5) == 101 and item_at(src, st + 6) == 114:
+                return 58
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 117 and item_at(src, st + 4) == 114 and item_at(src, st + 5) == 99 and item_at(src, st + 6) == 101:
+                return 21
+            if item_at(src, st + 2) == 116 and item_at(src, st + 3) == 97 and item_at(src, st + 4) == 116 and item_at(src, st + 5) == 117 and item_at(src, st + 6) == 115:
+                return 18
+            return 0
+        if b0 == 117:
+            if item_at(src, st + 2) == 112 and item_at(src, st + 3) == 99 and item_at(src, st + 4) == 97 and item_at(src, st + 5) == 115 and item_at(src, st + 6) == 116:
+                return 10
+            return 0
+        return 0
+    if n == 7:
+        if b0 == 99:
+            if item_at(src, st + 2) == 104 and item_at(src, st + 3) == 111 and item_at(src, st + 4) == 105 and item_at(src, st + 5) == 99 and item_at(src, st + 6) == 101 and item_at(src, st + 7) == 115:
+                return 2
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 110 and item_at(src, st + 4) == 110 and item_at(src, st + 5) == 101 and item_at(src, st + 6) == 99 and item_at(src, st + 7) == 116:
+                return 53
+            return 0
+        if b0 == 100:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 102 and item_at(src, st + 4) == 97 and item_at(src, st + 5) == 117 and item_at(src, st + 6) == 108 and item_at(src, st + 7) == 116:
+                return 7
+            return 0
+        if b0 == 108:
+            if item_at(src, st + 2) == 105 and item_at(src, st + 3) == 98 and item_at(src, st + 4) == 114 and item_at(src, st + 5) == 97 and item_at(src, st + 6) == 114 and item_at(src, st + 7) == 121:
+                return 20
+            return 0
+        if b0 == 114:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 116 and item_at(src, st + 4) == 117 and item_at(src, st + 5) == 114 and item_at(src, st + 6) == 110 and item_at(src, st + 7) == 115:
+                return 29
+            return 0
+        if b0 == 115:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 114 and item_at(src, st + 4) == 118 and item_at(src, st + 5) == 105 and item_at(src, st + 6) == 99 and item_at(src, st + 7) == 101:
+                return 27
+            return 0
+        if b0 == 118:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 114 and item_at(src, st + 4) == 115 and item_at(src, st + 5) == 105 and item_at(src, st + 6) == 111 and item_at(src, st + 7) == 110:
+                return 5
+            return 0
+        return 0
+    if n == 8:
+        if b0 == 99:
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 110 and item_at(src, st + 4) == 116 and item_at(src, st + 5) == 105 and item_at(src, st + 6) == 110 and item_at(src, st + 7) == 117 and item_at(src, st + 8) == 101:
+                return 72
+            return 0
+        if b0 == 100:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 116 and item_at(src, st + 4) == 97 and item_at(src, st + 5) == 98 and item_at(src, st + 6) == 97 and item_at(src, st + 7) == 115 and item_at(src, st + 8) == 101:
+                return 54
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 119 and item_at(src, st + 4) == 110 and item_at(src, st + 5) == 99 and item_at(src, st + 6) == 97 and item_at(src, st + 7) == 115 and item_at(src, st + 8) == 116:
+                return 15
+            return 0
+        if b0 == 112:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 115 and item_at(src, st + 4) == 115 and item_at(src, st + 5) == 119 and item_at(src, st + 6) == 111 and item_at(src, st + 7) == 114 and item_at(src, st + 8) == 100:
+                return 57
+            return 0
+        if b0 == 114:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 113 and item_at(src, st + 4) == 117 and item_at(src, st + 5) == 105 and item_at(src, st + 6) == 114 and item_at(src, st + 7) == 101 and item_at(src, st + 8) == 115:
+                return 23
+            return 0
+        return 0
+    if n == 9:
+        if b0 == 73:
+            if item_at(src, st + 2) == 110 and item_at(src, st + 3) == 80 and item_at(src, st + 4) == 114 and item_at(src, st + 5) == 111 and item_at(src, st + 6) == 99 and item_at(src, st + 7) == 101 and item_at(src, st + 8) == 115 and item_at(src, st + 9) == 115:
+                return 25
+            return 0
+        if b0 == 105:
+            if item_at(src, st + 2) == 115 and item_at(src, st + 3) == 111 and item_at(src, st + 4) == 108 and item_at(src, st + 5) == 97 and item_at(src, st + 6) == 116 and item_at(src, st + 7) == 105 and item_at(src, st + 8) == 111 and item_at(src, st + 9) == 110:
+                return 22
+            return 0
+        if b0 == 111:
+            if item_at(src, st + 2) == 116 and item_at(src, st + 3) == 104 and item_at(src, st + 4) == 101 and item_at(src, st + 5) == 114 and item_at(src, st + 6) == 119 and item_at(src, st + 7) == 105 and item_at(src, st + 8) == 115 and item_at(src, st + 9) == 101:
+                return 35
+            return 0
+        return 0
+    if n == 10:
+        if b0 == 112:
+            if item_at(src, st + 2) == 101 and item_at(src, st + 3) == 114 and item_at(src, st + 4) == 109 and item_at(src, st + 5) == 105 and item_at(src, st + 6) == 115 and item_at(src, st + 7) == 115 and item_at(src, st + 8) == 105 and item_at(src, st + 9) == 111 and item_at(src, st + 10) == 110:
+                return 68
+            if item_at(src, st + 2) == 114 and item_at(src, st + 3) == 101 and item_at(src, st + 4) == 118 and item_at(src, st + 5) == 105 and item_at(src, st + 6) == 111 and item_at(src, st + 7) == 117 and item_at(src, st + 8) == 115 and item_at(src, st + 9) == 108 and item_at(src, st + 10) == 121:
+                return 8
+            return 0
+        return 0
+    if n == 11:
+        if b0 == 97:
+            if item_at(src, st + 2) == 112 and item_at(src, st + 3) == 112 and item_at(src, st + 4) == 108 and item_at(src, st + 5) == 105 and item_at(src, st + 6) == 99 and item_at(src, st + 7) == 97 and item_at(src, st + 8) == 116 and item_at(src, st + 9) == 105 and item_at(src, st + 10) == 111 and item_at(src, st + 11) == 110:
+                return 50
+            return 0
+        return 0
+    if n == 12:
+        if b0 == 99:
+            if item_at(src, st + 2) == 97 and item_at(src, st + 3) == 112 and item_at(src, st + 4) == 97 and item_at(src, st + 5) == 98 and item_at(src, st + 6) == 105 and item_at(src, st + 7) == 108 and item_at(src, st + 8) == 105 and item_at(src, st + 9) == 116 and item_at(src, st + 10) == 105 and item_at(src, st + 11) == 101 and item_at(src, st + 12) == 115:
+                return 24
+            if item_at(src, st + 2) == 111 and item_at(src, st + 3) == 110 and item_at(src, st + 4) == 99 and item_at(src, st + 5) == 117 and item_at(src, st + 6) == 114 and item_at(src, st + 7) == 114 and item_at(src, st + 8) == 101 and item_at(src, st + 9) == 110 and item_at(src, st + 10) == 116 and item_at(src, st + 11) == 108 and item_at(src, st + 12) == 121:
+                return 45
+            return 0
+        return 0
+    if n == 16:
+        if b0 == 83:
+            if item_at(src, st + 2) == 117 and item_at(src, st + 3) == 98 and item_at(src, st + 4) == 112 and item_at(src, st + 5) == 114 and item_at(src, st + 6) == 111 and item_at(src, st + 7) == 99 and item_at(src, st + 8) == 101 and item_at(src, st + 9) == 115 and item_at(src, st + 10) == 115 and item_at(src, st + 11) == 87 and item_at(src, st + 12) == 111 and item_at(src, st + 13) == 114 and item_at(src, st + 14) == 107 and item_at(src, st + 15) == 101 and item_at(src, st + 16) == 114:
+                return 26
+            return 0
+        return 0
+    return 0
+
+to word_code with src as List of Int, st as Int, n as Int -> returns Int:
+    if n == 2:
+        if item_at(src, st + 1) == 98 and item_at(src, st + 2) == 101:
+            return 2
+        return 0
+    if n == 3:
+        if item_at(src, st + 1) == 108 and item_at(src, st + 2) == 101 and item_at(src, st + 3) == 116:
+            return 1
+        if item_at(src, st + 1) == 77 and item_at(src, st + 2) == 97 and item_at(src, st + 3) == 112:
+            return 5
+        if item_at(src, st + 1) == 73 and item_at(src, st + 2) == 110 and item_at(src, st + 3) == 116:
+            return 11
+        return 0
+    if n == 4:
+        if item_at(src, st + 1) == 76 and item_at(src, st + 2) == 105 and item_at(src, st + 3) == 115 and item_at(src, st + 4) == 116:
+            return 4
+        if item_at(src, st + 1) == 84 and item_at(src, st + 2) == 101 and item_at(src, st + 3) == 120 and item_at(src, st + 4) == 116:
+            return 13
+        if item_at(src, st + 1) == 86 and item_at(src, st + 2) == 111 and item_at(src, st + 3) == 105 and item_at(src, st + 4) == 100:
+            return 14
+        return 0
+    if n == 5:
+        if item_at(src, st + 1) == 70 and item_at(src, st + 2) == 108 and item_at(src, st + 3) == 111 and item_at(src, st + 4) == 97 and item_at(src, st + 5) == 116:
+            return 15
+        return 0
+    if n == 7:
+        if item_at(src, st + 1) == 109 and item_at(src, st + 2) == 117 and item_at(src, st + 3) == 116 and item_at(src, st + 4) == 97 and item_at(src, st + 5) == 98 and item_at(src, st + 6) == 108 and item_at(src, st + 7) == 101:
+            return 3
+        if item_at(src, st + 1) == 66 and item_at(src, st + 2) == 111 and item_at(src, st + 3) == 111 and item_at(src, st + 4) == 108 and item_at(src, st + 5) == 101 and item_at(src, st + 6) == 97 and item_at(src, st + 7) == 110:
+            return 12
+        return 0
+    return 0
+
+to scan_while_ident with src as List of Int, i as Int, n as Int -> returns Int:
+    let mutable j be i
+    for step from 0 to n:
+        if j < n:
+            let c be item_at(src, j + 1)
+            if is_ident_cont(c) == 1:
+                set j to j + 1
+    return j
+
+to scan_while_space with src as List of Int, i as Int, n as Int -> returns Int:
+    let mutable j be i
+    for step from 0 to n:
+        if j < n:
+            let c be item_at(src, j + 1)
+            if is_space_byte(c) == 1:
+                set j to j + 1
+    return j
+
+to scan_while_digits with src as List of Int, i as Int, n as Int -> returns Int:
+    let mutable j be i
+    for step from 0 to n:
+        if j < n:
+            let c be item_at(src, j + 1)
+            if is_digit(c) == 1:
+                set j to j + 1
+    return j
+
+# Returns the exclusive end of a valid string, or -1 when unterminated.
+to scan_string with src as List of Int, i as Int, n as Int -> returns Int:
+    let mutable j be i + 1
+    let mutable done be 0
+    let mutable ok be 0
+    for step from 0 to n:
+        if done == 0 and j < n:
+            let c be item_at(src, j + 1)
+            if c == 34:
+                set ok to 1
+                set done to 1
+                set j to j + 1
+            otherwise:
+                if c == 92:
+                    let k be j + 1
+                    if k < n:
+                        set j to j + 2
+                    otherwise:
+                        set done to 1
+                otherwise:
+                    set j to j + 1
+    if ok == 0:
+        return -1
+    return j
+
+to compute_indent with src as List of Int, st as Int, ln as Int -> returns Int:
+    let mutable col be 0
+    let mutable i be 0
+    for step from 0 to ln:
+        if i < ln:
+            let c be item_at(src, st + i + 1)
+            if c == 9:
+                let q be col / 4
+                let base be q * 4
+                set col to base + 4
+            otherwise:
+                set col to col + 1
+            set i to i + 1
+    return col
+
+to raw_scan with src as List of Int -> returns Toks:
+    let n0 be host_buf_len(src)
+    let n be n0 - 1
+    let mutable t be toks_empty()
+    let mutable i be 0
+    let mutable line be 1
+    let mutable col be 1
+    for step from 0 to n:
+        if i < n:
+            let c be item_at(src, i + 1)
+            if is_space_byte(c) == 1:
+                let st be i
+                let ln0 be line
+                let co0 be col
+                let e be scan_while_space(src, i, n)
+                let ln be e - st
+                set col to col + ln
+                set t to toks_push(t, 1, st, ln, ln0, co0, 0)
+                set i to e
+            otherwise:
+                if c == 10:
+                    set t to toks_push(t, 2, i, 1, line, col, 0)
+                    set line to line + 1
+                    set col to 1
+                    set i to i + 1
+                otherwise:
+                    if c == 13:
+                        let mutable adv be 1
+                        let mutable cat be 33
+                        if i + 1 < n:
+                            let d be item_at(src, i + 2)
+                            if d == 10:
+                                set adv to 2
+                                set cat to 2
+                        set t to toks_push(t, cat, i, adv, line, col, 0)
+                        if cat == 2:
+                            set line to line + 1
+                            set col to 1
+                        otherwise:
+                            set col to col + 1
+                        set i to i + adv
+                    otherwise:
+                        if c == 35:
+                            let st be i
+                            let mutable e be i
+                            let mutable go be 1
+                            for k from 0 to n:
+                                if go == 1 and e < n:
+                                    let d be item_at(src, e + 1)
+                                    if d == 10 or d == 13:
+                                        set go to 0
+                                    otherwise:
+                                        set e to e + 1
+                            let ln be e - st
+                            set t to toks_push(t, 3, st, ln, line, col, 0)
+                            set col to col + ln
+                            set i to e
+                        otherwise:
+                            if c == 34:
+                                let e be scan_string(src, i, n)
+                                if e < 0:
+                                    let ln be n - i
+                                    set t to toks_push(t, 33, i, ln, line, col, 0)
+                                    let p be pos_after_span(src, i, n, line, col)
+                                    set line to p.end_line
+                                    set col to p.end_col
+                                    set i to n
+                                otherwise:
+                                    let ln be e - i
+                                    set t to toks_push(t, 28, i, ln, line, col, 0)
+                                    let p be pos_after_span(src, i, e, line, col)
+                                    set line to p.end_line
+                                    set col to p.end_col
+                                    set i to e
+                            otherwise:
+                                if c == 63:
+                                    if i + 1 < n:
+                                        if item_at(src, i + 2) == 62:
+                                            set t to toks_push(t, 4, i, 2, line, col, 0)
+                                            set col to col + 2
+                                            set i to i + 2
+                                        otherwise:
+                                            set t to toks_push(t, 33, i, 1, line, col, 0)
+                                            set col to col + 1
+                                            set i to i + 1
+                                    otherwise:
+                                        set t to toks_push(t, 33, i, 1, line, col, 0)
+                                        set col to col + 1
+                                        set i to i + 1
+                                otherwise:
+                                    if is_ident_start(c) == 1:
+                                        let e be scan_while_ident(src, i, n)
+                                        let ln be e - i
+                                        let kw be kw_id(src, i, ln)
+                                        let mutable cat be 27
+                                        if kw > 0:
+                                            set cat to 5
+                                        set t to toks_push(t, cat, i, ln, line, col, kw)
+                                        set col to col + ln
+                                        set i to e
+                                    otherwise:
+                                        if is_digit(c) == 1:
+                                            let e0 be scan_while_digits(src, i, n)
+                                            let mutable e be e0
+                                            let mutable cat be 30
+                                            if e0 + 1 < n:
+                                                if item_at(src, e0 + 1) == 46 and is_digit(item_at(src, e0 + 2)) == 1:
+                                                    let e2 be scan_while_digits(src, e0 + 2, n)
+                                                    set e to e2
+                                                    set cat to 29
+                                            let ln be e - i
+                                            set t to toks_push(t, cat, i, ln, line, col, 0)
+                                            set col to col + ln
+                                            set i to e
+                                        otherwise:
+                                            let mutable adv be 1
+                                            let mutable cat be 33
+                                            let two be i + 1
+                                            if two < n:
+                                                let d be item_at(src, i + 2)
+                                                if c == 45 and d == 62:
+                                                    set adv to 2
+                                                    set cat to 15
+                                                otherwise:
+                                                    if c == 61 and d == 61:
+                                                        set adv to 2
+                                                        set cat to 16
+                                                    otherwise:
+                                                        if c == 33 and d == 61:
+                                                            set adv to 2
+                                                            set cat to 17
+                                                        otherwise:
+                                                            if c == 60 and d == 61:
+                                                                set adv to 2
+                                                                set cat to 18
+                                                            otherwise:
+                                                                if c == 62 and d == 61:
+                                                                    set adv to 2
+                                                                    set cat to 19
+                                            if cat == 33:
+                                                if c == 58:
+                                                    set cat to 6
+                                                otherwise:
+                                                    if c == 44:
+                                                        set cat to 7
+                                                    otherwise:
+                                                        if c == 46:
+                                                            set cat to 8
+                                                        otherwise:
+                                                            if c == 40:
+                                                                set cat to 9
+                                                            otherwise:
+                                                                if c == 41:
+                                                                    set cat to 10
+                                                                otherwise:
+                                                                    if c == 91:
+                                                                        set cat to 11
+                                                                    otherwise:
+                                                                        if c == 93:
+                                                                            set cat to 12
+                                                                        otherwise:
+                                                                            if c == 123:
+                                                                                set cat to 13
+                                                                            otherwise:
+                                                                                if c == 125:
+                                                                                    set cat to 14
+                                                                                otherwise:
+                                                                                    if c == 60:
+                                                                                        set cat to 20
+                                                                                    otherwise:
+                                                                                        if c == 62:
+                                                                                            set cat to 21
+                                                                                        otherwise:
+                                                                                            if c == 43:
+                                                                                                set cat to 22
+                                                                                            otherwise:
+                                                                                                if c == 45:
+                                                                                                    set cat to 23
+                                                                                                otherwise:
+                                                                                                    if c == 42:
+                                                                                                        set cat to 24
+                                                                                                    otherwise:
+                                                                                                        if c == 47:
+                                                                                                            set cat to 25
+                                                                                                        otherwise:
+                                                                                                            if c == 38:
+                                                                                                                set cat to 26
+                                            set t to toks_push(t, cat, i, adv, line, col, 0)
+                                            set col to col + adv
+                                            set i to i + adv
+    return Toks { cats: t.cats, starts: t.starts, lens: t.lens, lines: t.lines, cols: t.cols, kwids: t.kwids, count: t.count, end_line: line, end_col: col }
+
+to stack_top with stack as List of Int -> returns Int:
+    let ln be host_buf_len(stack)
+    return host_buf_get(stack, ln - 1)
+
+to stack_truncate with st as List of Int, n as Int -> returns List of Int:
+    let mutable out be host_buf_new()
+    for i from 0 to n:
+        let v be host_buf_get(st, i)
+        set out to host_buf_push(out, v)
+    return out
+
+to finalize with src as List of Int, raw as Toks -> returns Toks:
+    let mutable out be toks_empty()
+    let mutable stack be host_buf_push(host_buf_new(), 0)
+    let mutable at_ls be 1
+    let mutable i be 0
+    let mutable has_ws be 0
+    let mutable ws_col be 0
+    let mutable blank be 0
+    let mutable act be 0
+    let mutable code_off be 0
+    let mutable consume be 1
+    let rc be raw.count
+    let n0 be host_buf_len(src)
+    let eof_off be n0 - 1
+    for step from 0 to rc + rc + 4:
+        if i < rc:
+            set has_ws to 0
+            set ws_col to 0
+            set blank to 0
+            set act to 0
+            set consume to 1
+            let at0 be at_ls
+            let cat be toks_cat(raw, i)
+            if cat == 1:
+                set has_ws to 1
+                let st be toks_start(raw, i)
+                let ln be toks_len(raw, i)
+                set ws_col to compute_indent(src, st, ln)
+            let next be i + has_ws
+            if next >= rc:
+                set blank to 1
+            if next < rc:
+                let ncat be toks_cat(raw, next)
+                if ncat == 2 or ncat == 3:
+                    set blank to 1
+            let cur be stack_top(stack)
+            if at0 == 1:
+                if blank == 0:
+                    if ws_col > cur:
+                        set act to 1
+                    if ws_col < cur:
+                        set act to 2
+            let code_line be toks_line(raw, next)
+            let code_col be toks_col(raw, next)
+            set code_off to toks_start(raw, next)
+            if has_ws == 1:
+                set code_off to toks_start(raw, i)
+            if act == 1:
+                let st2 be toks_start(raw, i)
+                let ln2 be toks_len(raw, i)
+                let push_col be compute_indent(src, st2, ln2)
+                set stack to host_buf_push(stack, push_col)
+                set out to toks_push(out, 31, code_off, 0, code_line, code_col, 0)
+            if act == 2:
+                let mutable going be 1
+                for p from 0 to host_buf_len(stack):
+                    if going == 1:
+                        let ln3 be host_buf_len(stack)
+                        if ln3 > 1:
+                            let tp be host_buf_get(stack, ln3 - 1)
+                            if tp > ws_col:
+                                set stack to stack_truncate(stack, ln3 - 1)
+                                set out to toks_push(out, 32, code_off, 0, code_line, code_col, 0)
+                            otherwise:
+                                set going to 0
+                        otherwise:
+                            set going to 0
+            if at0 == 1:
+                set consume to has_ws
+            if consume == 1:
+                set out to toks_add_raw(out, raw, i)
+                set i to i + 1
+            if at0 == 1:
+                set at_ls to 0
+            otherwise:
+                if cat == 2:
+                    set at_ls to 1
+    let mutable going2 be 1
+    for step from 0 to host_buf_len(stack):
+        if going2 == 1:
+            let ln4 be host_buf_len(stack)
+            if ln4 > 1:
+                set stack to stack_truncate(stack, ln4 - 1)
+                set out to toks_push(out, 32, eof_off, 0, raw.end_line, raw.end_col, 0)
+            otherwise:
+                set going2 to 0
+    return Toks { cats: out.cats, starts: out.starts, lens: out.lens, lines: out.lines, cols: out.cols, kwids: out.kwids, count: out.count, end_line: raw.end_line, end_col: raw.end_col }
+
+to append_char with out as List of Int, c as Int -> returns List of Int:
+    return host_buf_push(out, c)
+
+to append_int with out as List of Int, n as Int -> returns List of Int:
+    if n == 0:
+        return host_buf_push(out, 48)
+    let mutable b be out
+    let mutable x be n
+    if x < 0:
+        set b to host_buf_push(b, 45)
+        set x to 0 - x
+    let mutable digs be host_buf_new()
+    for step from 0 to 24:
+        if x > 0:
+            let q be x / 10
+            let p10 be q * 10
+            let r be x - p10
+            let ch be 48 + r
+            set digs to host_buf_push(digs, ch)
+            set x to q
+    let dl be host_buf_len(digs)
+    for i from 0 to dl:
+        let a be dl - 1
+        let idx be a - i
+        let v be host_buf_get(digs, idx)
+        set b to host_buf_push(b, v)
+    return b
+
+to append_hex_byte with out as List of Int, byte as Int -> returns List of Int:
+    let hi be byte / 16
+    let lo be byte - hi * 16
+    let mutable b be out
+    if hi < 10:
+        set b to host_buf_push(b, 48 + hi)
+    otherwise:
+        set b to host_buf_push(b, 87 + hi)
+    if lo < 10:
+        set b to host_buf_push(b, 48 + lo)
+    otherwise:
+        set b to host_buf_push(b, 87 + lo)
+    return b
+
+to write_tokens with src as List of Int, t as Toks -> returns Int:
+    let mutable out be host_buf_new()
+    let cats be t.cats
+    let starts be t.starts
+    let lens be t.lens
+    let lines be t.lines
+    let cols be t.cols
+    for i from 0 to t.count:
+        set out to append_int(out, cats[i])
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, starts[i])
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, lens[i])
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, lines[i])
+        set out to host_buf_push(out, 32)
+        set out to append_int(out, cols[i])
+        set out to host_buf_push(out, 32)
+        let st be starts[i]
+        let ln be lens[i]
+        if ln > 0:
+            for j from 0 to ln:
+                let idx be st + j
+                let byte be item_at(src, idx + 1)
+                set out to append_hex_byte(out, byte)
+        set out to host_buf_push(out, 10)
+    return host_write_file(path_tokens(), out)
+
+to write_diag with src as List of Int, t as Toks, lexn as Int -> returns Int:
+    let mutable out be host_buf_new()
+    let mutable s be List of Int [83, 84, 65, 84, 85, 83, 32]
+    for j from 0 to host_buf_len(s):
+        set out to host_buf_push(out, s[j])
+    set out to append_int(out, lexn)
+    set out to host_buf_push(out, 32)
+    set out to host_buf_push(out, 48)
+    set out to host_buf_push(out, 32)
+    set out to host_buf_push(out, 48)
+    set out to host_buf_push(out, 10)
+    let cats be t.cats
+    let starts be t.starts
+    let lines be t.lines
+    let cols be t.cols
+    let mutable errs be 0
+    for i from 0 to t.count:
+        if cats[i] == 33:
+            set errs to errs + 1
+            let st be starts[i]
+            let mutable code be 9001
+            if item_at(src, st + 1) == 34:
+                set code to 9002
+            set out to host_buf_push(out, 68)
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, lines[i])
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, cols[i])
+            set out to host_buf_push(out, 32)
+            set out to append_int(out, code)
+            set out to host_buf_push(out, 10)
+    let mutable q be List of Int [67, 79, 85, 78, 84, 83, 32]
+    for j from 0 to host_buf_len(q):
+        set out to host_buf_push(out, q[j])
+    set out to append_int(out, errs)
+    set out to host_buf_push(out, 32)
+    set out to host_buf_push(out, 48)
+    set out to host_buf_push(out, 32)
+    set out to host_buf_push(out, 48)
+    set out to host_buf_push(out, 10)
+    return host_write_file(path_diag(), out)
+
+to start application with permission to read files, write files -> returns Int:
+    let src be host_read_file(path_input())
+    let st be item_at(src, 0)
+    if st != 0:
+        return 2
+    let raw be raw_scan(src)
+    let toks be finalize(src, raw)
+    let mutable lexn be 0
+    let cats be toks.cats
+    for i from 0 to toks.count:
+        if cats[i] == 33:
+            set lexn to lexn + 1
+    let ts be write_tokens(src, toks)
+    let ds be write_diag(src, toks, lexn)
+    if ts != 0:
+        return 3
+    if ds != 0:
+        return 4
+    if lexn > 0:
+        return 1
+    return 0

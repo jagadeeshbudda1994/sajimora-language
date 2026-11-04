@@ -1,0 +1,1486 @@
+{
+  "schema": "sajimora-frontend-evidence-v1",
+  "phase": "lexer",
+  "generated_at_utc": "2026-11-04T15:14:45Z",
+  "git_commit": "0daa5f11fb80e526597411bd86fdb8dac2c2d9e7",
+  "build": {
+    "command": [
+      "E:\\sajimora\\target\\debug\\sjm.exe",
+      "build",
+      "E:\\sajimora\\sjm-core\\frontend\\frontend.sjm",
+      "--output",
+      "E:\\sajimora\\target\\frontend\\frontend.exe",
+      "--target",
+      "standalone"
+    ],
+    "exit": 0,
+    "cranelift_native_object": true,
+    "rustc_fallback": false,
+    "seconds": 0.498,
+    "output_tail": "=== Compiling 'E:\\sajimora\\sjm-core\\frontend\\frontend.sjm' into Standalone Native Binary (E:\\sajimora\\target\\frontend\\frontend.exe) ===\n[OK] Standalone native binary compiled successfully via native Cranelift backend to 'E:\\sajimora\\target\\frontend\\frontend.exe' in 391.8606ms.\n",
+    "binary_sha256": "0a98bc0f2bc725b0c80c2aacde19f773c1ab95e1494aae8e17a565cccd9c6680",
+    "binary_bytes": 39424
+  },
+  "corpus": {
+    "seed": 20261104,
+    "count": 100,
+    "seconds": 4.73
+  },
+  "tokens": {
+    "checked": 100,
+    "passed": 100
+  },
+  "lexical_diagnostics": {
+    "checked": 100,
+    "passed": 100
+  },
+  "jit_aot_parity": [
+    {
+      "file": "valid_000.sjm",
+      "aot_exit": 0,
+      "jit_program_exit": 0,
+      "tokens_match": true,
+      "diag_match": true
+    },
+    {
+      "file": "token_000.sjm",
+      "aot_exit": 0,
+      "jit_program_exit": 0,
+      "tokens_match": true,
+      "diag_match": true
+    },
+    {
+      "file": "lex_000.sjm",
+      "aot_exit": 1,
+      "jit_program_exit": 1,
+      "tokens_match": true,
+      "diag_match": true
+    }
+  ],
+  "real_sources": [
+    {
+      "file": "foundation_compiler.sjm",
+      "bytes": 8004,
+      "tokens": 2961,
+      "exit": 0,
+      "match": true
+    },
+    {
+      "file": "frontend_self.sjm",
+      "bytes": 47194,
+      "tokens": 17679,
+      "exit": 0,
+      "match": true
+    },
+    {
+      "file": "pure_regalloc.sjm",
+      "bytes": 77310,
+      "tokens": 32706,
+      "exit": 0,
+      "match": true
+    }
+  ],
+  "status": "PASS",
+  "results": [
+    {
+      "file": "lex_000.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 15,
+      "tokens_actual": 15,
+      "tokens_match": true,
+      "lex_errors": 1,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 14 9002",
+        "COUNTS 1 0 0"
+      ]
+    },
+    {
+      "file": "lex_001.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 23,
+      "tokens_actual": 23,
+      "tokens_match": true,
+      "lex_errors": 3,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 16 9001",
+        "COUNTS 3 0 0"
+      ]
+    },
+    {
+      "file": "lex_002.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 25,
+      "tokens_actual": 25,
+      "tokens_match": true,
+      "lex_errors": 1,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 16 9001",
+        "COUNTS 1 0 0"
+      ]
+    },
+    {
+      "file": "lex_003.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 15,
+      "tokens_actual": 15,
+      "tokens_match": true,
+      "lex_errors": 1,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 14 9002",
+        "COUNTS 1 0 0"
+      ]
+    },
+    {
+      "file": "lex_004.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 23,
+      "tokens_actual": 23,
+      "tokens_match": true,
+      "lex_errors": 3,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 16 9001",
+        "COUNTS 3 0 0"
+      ]
+    },
+    {
+      "file": "lex_005.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 25,
+      "tokens_actual": 25,
+      "tokens_match": true,
+      "lex_errors": 1,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 16 9001",
+        "COUNTS 1 0 0"
+      ]
+    },
+    {
+      "file": "lex_006.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 15,
+      "tokens_actual": 15,
+      "tokens_match": true,
+      "lex_errors": 1,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 14 9002",
+        "COUNTS 1 0 0"
+      ]
+    },
+    {
+      "file": "lex_007.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 23,
+      "tokens_actual": 23,
+      "tokens_match": true,
+      "lex_errors": 3,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 16 9001",
+        "COUNTS 3 0 0"
+      ]
+    },
+    {
+      "file": "lex_008.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 25,
+      "tokens_actual": 25,
+      "tokens_match": true,
+      "lex_errors": 1,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 16 9001",
+        "COUNTS 1 0 0"
+      ]
+    },
+    {
+      "file": "lex_009.sjm",
+      "class": "lex",
+      "exit": 1,
+      "tokens_expected": 15,
+      "tokens_actual": 15,
+      "tokens_match": true,
+      "lex_errors": 1,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "D 2 14 9002",
+        "COUNTS 1 0 0"
+      ]
+    },
+    {
+      "file": "record_000.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_001.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_002.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_003.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_004.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_005.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_006.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_007.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_008.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_009.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_010.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_011.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_012.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_013.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_014.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_015.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_016.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_017.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_018.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "record_019.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 124,
+      "tokens_actual": 124,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_000.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 154,
+      "tokens_actual": 154,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_001.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 121,
+      "tokens_actual": 121,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_002.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 121,
+      "tokens_actual": 121,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_003.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 247,
+      "tokens_actual": 247,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_004.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 31,
+      "tokens_actual": 31,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_005.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 221,
+      "tokens_actual": 221,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_006.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 113,
+      "tokens_actual": 113,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_007.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 107,
+      "tokens_actual": 107,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_008.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 106,
+      "tokens_actual": 106,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_009.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 40,
+      "tokens_actual": 40,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_010.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 249,
+      "tokens_actual": 249,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_011.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 246,
+      "tokens_actual": 246,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_012.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 153,
+      "tokens_actual": 153,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_013.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 122,
+      "tokens_actual": 122,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_014.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 31,
+      "tokens_actual": 31,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_015.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 225,
+      "tokens_actual": 225,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_016.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 163,
+      "tokens_actual": 163,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_017.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 115,
+      "tokens_actual": 115,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_018.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 235,
+      "tokens_actual": 235,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "syntax_019.sjm",
+      "class": "syntax",
+      "exit": 0,
+      "tokens_expected": 32,
+      "tokens_actual": 32,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_000.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 54,
+      "tokens_actual": 54,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_001.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 59,
+      "tokens_actual": 59,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_002.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 61,
+      "tokens_actual": 61,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_003.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 53,
+      "tokens_actual": 53,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_004.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 61,
+      "tokens_actual": 61,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_005.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 58,
+      "tokens_actual": 58,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_006.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 55,
+      "tokens_actual": 55,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_007.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 59,
+      "tokens_actual": 59,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_008.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 61,
+      "tokens_actual": 61,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "token_009.sjm",
+      "class": "token",
+      "exit": 0,
+      "tokens_expected": 53,
+      "tokens_actual": 53,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_000.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 162,
+      "tokens_actual": 162,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_001.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 116,
+      "tokens_actual": 116,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_002.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 221,
+      "tokens_actual": 221,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_003.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 229,
+      "tokens_actual": 229,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_004.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 229,
+      "tokens_actual": 229,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_005.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 146,
+      "tokens_actual": 146,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_006.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 144,
+      "tokens_actual": 144,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_007.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 150,
+      "tokens_actual": 150,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_008.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 239,
+      "tokens_actual": 239,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_009.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 241,
+      "tokens_actual": 241,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_010.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 142,
+      "tokens_actual": 142,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_011.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 96,
+      "tokens_actual": 96,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_012.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 134,
+      "tokens_actual": 134,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_013.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 104,
+      "tokens_actual": 104,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_014.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 146,
+      "tokens_actual": 146,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_015.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 231,
+      "tokens_actual": 231,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_016.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 223,
+      "tokens_actual": 223,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_017.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 114,
+      "tokens_actual": 114,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_018.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 233,
+      "tokens_actual": 233,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_019.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 150,
+      "tokens_actual": 150,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_020.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 112,
+      "tokens_actual": 112,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_021.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 162,
+      "tokens_actual": 162,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_022.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 120,
+      "tokens_actual": 120,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_023.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 162,
+      "tokens_actual": 162,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_024.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 223,
+      "tokens_actual": 223,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_025.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 108,
+      "tokens_actual": 108,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_026.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 156,
+      "tokens_actual": 156,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_027.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 225,
+      "tokens_actual": 225,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_028.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 108,
+      "tokens_actual": 108,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_029.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 152,
+      "tokens_actual": 152,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_030.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 235,
+      "tokens_actual": 235,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_031.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 114,
+      "tokens_actual": 114,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_032.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 225,
+      "tokens_actual": 225,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_033.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 229,
+      "tokens_actual": 229,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_034.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 140,
+      "tokens_actual": 140,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_035.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 213,
+      "tokens_actual": 213,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_036.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 225,
+      "tokens_actual": 225,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_037.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 154,
+      "tokens_actual": 154,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_038.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 104,
+      "tokens_actual": 104,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    },
+    {
+      "file": "valid_039.sjm",
+      "class": "valid",
+      "exit": 0,
+      "tokens_expected": 146,
+      "tokens_actual": 146,
+      "tokens_match": true,
+      "lex_errors": 0,
+      "lex_diagnostic_ok": true,
+      "diag_tail": [
+        "STATUS 0 0 0",
+        "COUNTS 0 0 0"
+      ]
+    }
+  ]
+}
