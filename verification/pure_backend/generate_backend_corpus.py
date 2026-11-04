@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a 230-program differential corpus for the Component 7 backend.
+"""Generate a 225-program differential corpus for the Component 7 backend.
 
 Every valid program uses only the currently supported core: Int constants,
 variables, assignment, functions, calls, recursion, conditionals, for-range

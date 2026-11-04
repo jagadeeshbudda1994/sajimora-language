@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -191,6 +192,9 @@ def main() -> int:
     ok = all(r["ok"] for r in results)
     EVIDENCE.write_text(json.dumps({
         "schema": "sajimora-c7-capacity-evidence-v1",
+        "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "git_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                                     capture_output=True, text=True).stdout.strip(),
         "source": str(SRC.relative_to(ROOT)).replace("\\", "/"),
         "probes": results,
         "all_pass": ok,

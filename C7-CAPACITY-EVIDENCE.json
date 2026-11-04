@@ -1,5 +1,7 @@
 {
   "schema": "sajimora-c7-capacity-evidence-v1",
+  "generated_at_utc": "2026-11-04T17:53:40Z",
+  "git_commit": "e65b11db375cfa7332f38e1a15dc5f5daa1f3bbd",
   "source": "sjm-core/codegen/pure_regalloc.sjm",
   "probes": [
     {

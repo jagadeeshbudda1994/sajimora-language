@@ -1,0 +1,48 @@
+{
+  "schema": "sajimora-phase0-baseline-v1",
+  "baseline_commit": "0e324a6",
+  "date": "2026-11-04",
+  "commands": {
+    "backend": "python verification/pure_backend/run_pure_backend_tests.py",
+    "frontend": "python verification/frontend/run_frontend_tests.py",
+    "foundation": "python verification/foundation/run_foundation_tests.py",
+    "component7_mutations": "python verification/component7/run_component7_tests.py"
+  },
+  "results": {
+    "backend": {
+      "corpus": 100,
+      "pipeline": 100,
+      "stage0": 100,
+      "c7_matches_stage0": 100,
+      "c7_matches_expected": 100,
+      "emitter_invoked": 100,
+      "capacity_probe": "PASS",
+      "mutations": "PASS",
+      "gates": "all true",
+      "status": "PARTIAL (integer-core subset at baseline)"
+    },
+    "frontend": {
+      "tokens": "100/100",
+      "acceptance": "100/100",
+      "ast_structure": "60/60",
+      "lex_diagnostics": "10/10",
+      "checker_self_check_errors": 0,
+      "proofs": ["117", "85", "55", "15"],
+      "type_error_rejections": "4/4",
+      "gates": "all true",
+      "status": "PASS"
+    },
+    "foundation": {
+      "passed": 14,
+      "failed": 0
+    },
+    "component7_mutations": {
+      "detected": 8,
+      "total": 8,
+      "baseline_jit_exit": 1048575,
+      "stage0_aot_exit": 1048575
+    }
+  },
+  "working_tree_note": "Unrelated pre-existing working-tree changes (ai-engine, editors, models, generated foundation evidence) were preserved and never staged by this work.",
+  "logs": "verification/pure_backend/work/phase0/ (gitignored run logs)"
+}

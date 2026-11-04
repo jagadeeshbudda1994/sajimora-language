@@ -1,0 +1,4220 @@
+{
+  "schema": "sajimora-backend-differential-v1",
+  "generated_at_utc": "2026-11-04T17:49:15Z",
+  "git_commit": "e65b11db375cfa7332f38e1a15dc5f5daa1f3bbd",
+  "builds": [
+    {
+      "stage": "parser",
+      "exit": 0,
+      "cranelift_native_object": true,
+      "rustc_fallback": false,
+      "binary_sha256": "7b828b2d2396babeb12757ce07f88f8524b2dd63cb3e9dec0f2d26d24b377a40",
+      "binary_bytes": 73216
+    },
+    {
+      "stage": "checker",
+      "exit": 0,
+      "cranelift_native_object": true,
+      "rustc_fallback": false,
+      "binary_sha256": "5f71ba37c884dbdbb77c4980fc7cef79953005a46042f81cff0beb833cf406b3",
+      "binary_bytes": 67072
+    },
+    {
+      "stage": "c7_lower",
+      "exit": 0,
+      "cranelift_native_object": true,
+      "rustc_fallback": false,
+      "binary_sha256": "e7f93bd6c1ccda701f8ef27d6107e8546a93180b31af8526a55b021f68fb60fe",
+      "binary_bytes": 63488
+    },
+    {
+      "stage": "c7_exec",
+      "exit": 0,
+      "cranelift_native_object": true,
+      "rustc_fallback": false,
+      "binary_sha256": "a26a489cfa3e4106694f5cac031e8949db1168f7d8fe1541ecebe62641246ac5",
+      "binary_bytes": 51200
+    }
+  ],
+  "corpus": {
+    "seed": 20261106,
+    "valid": 205,
+    "malformed": 20,
+    "seconds": 92.7,
+    "by_category": {
+      "arithmetic": {
+        "passed": 30,
+        "total": 30
+      },
+      "break_continue": {
+        "passed": 10,
+        "total": 10
+      },
+      "conditional": {
+        "passed": 30,
+        "total": 30
+      },
+      "edge": {
+        "passed": 20,
+        "total": 20
+      },
+      "functions": {
+        "passed": 30,
+        "total": 30
+      },
+      "loop": {
+        "passed": 20,
+        "total": 20
+      },
+      "nested_loop": {
+        "passed": 10,
+        "total": 10
+      },
+      "pressure": {
+        "passed": 20,
+        "total": 20
+      },
+      "pressure_call": {
+        "passed": 10,
+        "total": 10
+      },
+      "recursion": {
+        "passed": 25,
+        "total": 25
+      }
+    },
+    "pipeline_ok": 205,
+    "c7_matches_expected": 205,
+    "stage0_matches_expected": 205,
+    "c7_matches_stage0": 205,
+    "emitter_invoked": 205
+  },
+  "malformed_results": [
+    {
+      "file": "bad_missing_colon.sjm",
+      "parser_exit": 2,
+      "checker_exit": null,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_missing_expr.sjm",
+      "parser_exit": 2,
+      "checker_exit": null,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_unclosed_paren.sjm",
+      "parser_exit": 2,
+      "checker_exit": null,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_operator.sjm",
+      "parser_exit": 2,
+      "checker_exit": null,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_function.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_return_type.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_undefined.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_arg_count.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_immutable.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_break.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "rejected": true
+    },
+    {
+      "file": "bad_continue.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "rejected": true
+    },
+    {
+      "file": "bad_dup_fun.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_else.sjm",
+      "parser_exit": 2,
+      "checker_exit": null,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_while.sjm",
+      "parser_exit": 2,
+      "checker_exit": null,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_nested.sjm",
+      "parser_exit": 2,
+      "checker_exit": null,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_text_var.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_record.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_list_op.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_float.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    },
+    {
+      "file": "bad_arity_fn.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
+      "rejected": true
+    }
+  ],
+  "capacity": {
+    "status": "PASS",
+    "exit": 0,
+    "tail": "127, 'actual': 127, 'ok': True}\n{'name': 'vregs_64', 'expected': 255, 'actual': 255, 'ok': True}\n{'name': 'vregs_65', 'expected': 255, 'actual': 255, 'ok': True}\n{'name': 'vregs_128', 'expected': 255, 'actual': 255, 'ok': True}\n{'name': 'vregs_256', 'expected': 255, 'actual': 255, 'ok': True}\n{'name': 'blocks_64', 'expected': 63, 'actual': 63, 'ok': True}\n{'name': 'blocks_65', 'expected': 63, 'actual': 63, 'ok': True}\n{'name': 'blocks_128', 'expected': 63, 'actual': 63, 'ok': True}\nSTATUS: PASS\n"
+  },
+  "mutations": {
+    "status": "PASS",
+    "exit": 0,
+    "tail": "ction]: pattern count = 1 ... detected (exit status 1048563 )\nmutation [unsupported opcode becomes a move]: pattern count = 1 ... detected (exit status 786431 )\nmutation [liveness drops live-out]: pattern count = 1 ... detected (exit status 1047551 )\nmutation [prologue pushes rsp instead of rbp]: pattern count = 1 ... detected (exit status 1048573 )\nmutation [return move reversed]: pattern count = 1 ... detected (exit status 1046346 )\nStage 0 AOT exit: 1048575 (expected 1048575 )\n\nPASS: Component 7 JIT execution + 8 mutations detected\nPASS: Stage 0 AOT native executable matches the JIT result\n"
+  },
+  "frozen": [
+    {
+      "file": "sjm-core/frontend/frontend.sjm",
+      "unchanged": true,
+      "sha256": "3c7c1e552f78a2b2b765c411d6aac27ba87f6177a5945eae9c57427f0b97d3ab"
+    },
+    {
+      "file": "sjm-core/frontend/checker.sjm",
+      "unchanged": true,
+      "sha256": "5299fab908a8595a32cc1dd18f39d24dbaacc62dc49df08e82a27e78abe9add5"
+    },
+    {
+      "file": "sjm-core/frontend/lowerer.sjm",
+      "unchanged": true,
+      "sha256": "7a180cb44702ecc07d556c915e14575c721d041b4df940be8096d82d13b4b6d2"
+    },
+    {
+      "file": "sjm-core/codegen/pure_regalloc.sjm",
+      "unchanged": true,
+      "sha256": "4a0d05d23d45f61212439ba1fb34fa94ab216a2fe591fcbb5c07b199232a954d"
+    },
+    {
+      "file": "sjm-core/codegen/pure_x86_emitter.sjm",
+      "unchanged": true,
+      "sha256": "ca7221bcfa5a8d795535fa03351b2617704fc9806cc998c7740911fca550acfb"
+    },
+    {
+      "file": "sjm-core/frontend/c7_exec_driver.sjm",
+      "unchanged": true,
+      "sha256": "56be7f3b070b75de5158a7a99449ae3e95e21d0f012aefdf44f771cdb70c60d7"
+    },
+    {
+      "file": "sjm-core/frontend/c7_exec.sjm",
+      "unchanged": true,
+      "sha256": "f15d3a7ccbc1bfbb8f72b3d86b394032d01243d078410e8f0f526cc013a73208"
+    }
+  ],
+  "gates": {
+    "native_builds": true,
+    "corpus_ge_200": true,
+    "pipeline_all": true,
+    "c7_matches_expected": true,
+    "stage0_matches_expected": true,
+    "c7_matches_stage0": true,
+    "emitter_invoked": true,
+    "malformed_rejected": true,
+    "mutation_tests": true,
+    "capacity_probe": true,
+    "sources_committed": true
+  },
+  "status": "PASS",
+  "known_stage0_defects": [
+    {
+      "name": "chained subtraction is right-associative in the Stage 0 HIR",
+      "repro": "sjm run on: to start application -> returns Int: return 10 - 1 - 1",
+      "observed": "10 (expected 8 under the parser's left-associative grammar)",
+      "impact": "generated corpus fully parenthesizes binary expressions"
+    },
+    {
+      "name": "unary not is unresolved in the Stage 0 HIR",
+      "repro": "sjm run on: to start application -> returns Int: let a be 0\\n if not a: return 1\\n return 0",
+      "observed": "type error: unresolved external 'not'",
+      "impact": "not is excluded from Stage 0-compared programs; C7 lowering implements it per the grammar"
+    }
+  ],
+  "classifications": {
+    "dynamic_instruction_storage": "PASS",
+    "capacity_beyond_64": "PASS",
+    "multiple_functions": "PASS",
+    "recursive_calls": "PASS",
+    "conditional_lowering": "PASS",
+    "loop_lowering": "PASS (for-range; Revision 3 has no while construct)",
+    "cfg_correctness": "PASS (liveness fixed point and intervals reused)",
+    "register_allocation_regression": "PASS (mutation suite)",
+    "encoder_correctness": "PASS (opcodes 0-27 valid, unsupported invalidates)",
+    "differential_200": "PASS",
+    "native_artifact_generation": "BLOCKED (no bytes/relocation/PE writer; not claimed)",
+    "stage1_self_hosting": "BLOCKED"
+  },
+  "results": [
+    {
+      "file": "arith_000.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 18,
+      "stage0_exit": 18,
+      "expected": 18,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_001.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 395,
+      "stage0_exit": 395,
+      "expected": 395,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_002.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 31,
+      "stage0_exit": 31,
+      "expected": 31,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_003.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 310,
+      "stage0_exit": 310,
+      "expected": 310,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_004.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 155,
+      "stage0_exit": 155,
+      "expected": 155,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_005.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 567,
+      "stage0_exit": 567,
+      "expected": 567,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_006.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 124,
+      "stage0_exit": 124,
+      "expected": 124,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_007.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 91,
+      "stage0_exit": 91,
+      "expected": 91,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_008.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 175,
+      "stage0_exit": 175,
+      "expected": 175,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_009.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 167,
+      "stage0_exit": 167,
+      "expected": 167,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_010.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 137,
+      "stage0_exit": 137,
+      "expected": 137,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_011.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 51,
+      "stage0_exit": 51,
+      "expected": 51,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_012.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 210,
+      "stage0_exit": 210,
+      "expected": 210,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_013.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 37,
+      "stage0_exit": 37,
+      "expected": 37,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_014.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 31,
+      "stage0_exit": 31,
+      "expected": 31,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_015.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 243,
+      "stage0_exit": 243,
+      "expected": 243,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_016.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 304,
+      "stage0_exit": 304,
+      "expected": 304,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_017.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 223,
+      "stage0_exit": 223,
+      "expected": 223,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_018.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 209,
+      "stage0_exit": 209,
+      "expected": 209,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_019.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 286,
+      "stage0_exit": 286,
+      "expected": 286,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_020.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 26,
+      "stage0_exit": 26,
+      "expected": 26,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_021.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 368,
+      "stage0_exit": 368,
+      "expected": 368,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_022.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 70,
+      "stage0_exit": 70,
+      "expected": 70,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_023.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 328,
+      "stage0_exit": 328,
+      "expected": 328,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_024.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 394,
+      "stage0_exit": 394,
+      "expected": 394,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_025.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 188,
+      "stage0_exit": 188,
+      "expected": 188,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_026.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 344,
+      "stage0_exit": 344,
+      "expected": 344,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_027.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 131,
+      "stage0_exit": 131,
+      "expected": 131,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_028.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 217,
+      "stage0_exit": 217,
+      "expected": 217,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "arith_029.sjm",
+      "category": "arithmetic",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 624,
+      "stage0_exit": 624,
+      "expected": 624,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 138,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_000.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 210,
+      "stage0_exit": 210,
+      "expected": 210,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_001.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 198,
+      "stage0_exit": 198,
+      "expected": 198,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_002.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 18,
+      "stage0_exit": 18,
+      "expected": 18,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_003.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 62,
+      "stage0_exit": 62,
+      "expected": 62,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_004.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 163,
+      "stage0_exit": 163,
+      "expected": 163,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_005.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 60,
+      "stage0_exit": 60,
+      "expected": 60,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_006.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 95,
+      "stage0_exit": 95,
+      "expected": 95,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_007.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 146,
+      "stage0_exit": 146,
+      "expected": 146,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_008.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 207,
+      "stage0_exit": 207,
+      "expected": 207,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_009.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 141,
+      "stage0_exit": 141,
+      "expected": 141,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_010.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 136,
+      "stage0_exit": 136,
+      "expected": 136,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_011.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 146,
+      "stage0_exit": 146,
+      "expected": 146,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_012.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 183,
+      "stage0_exit": 183,
+      "expected": 183,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_013.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 101,
+      "stage0_exit": 101,
+      "expected": 101,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_014.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 249,
+      "stage0_exit": 249,
+      "expected": 249,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_015.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 177,
+      "stage0_exit": 177,
+      "expected": 177,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_016.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 14,
+      "stage0_exit": 14,
+      "expected": 14,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_017.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 131,
+      "stage0_exit": 131,
+      "expected": 131,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_018.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 258,
+      "stage0_exit": 258,
+      "expected": 258,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_019.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 90,
+      "stage0_exit": 90,
+      "expected": 90,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_020.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 250,
+      "stage0_exit": 250,
+      "expected": 250,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_021.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 52,
+      "stage0_exit": 52,
+      "expected": 52,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_022.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 26,
+      "stage0_exit": 26,
+      "expected": 26,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_023.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 49,
+      "stage0_exit": 49,
+      "expected": 49,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_024.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 285,
+      "stage0_exit": 285,
+      "expected": 285,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_025.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 118,
+      "stage0_exit": 118,
+      "expected": 118,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_026.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 271,
+      "stage0_exit": 271,
+      "expected": 271,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_027.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 124,
+      "stage0_exit": 124,
+      "expected": 124,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_028.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 237,
+      "stage0_exit": 237,
+      "expected": 237,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 231,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "if_029.sjm",
+      "category": "conditional",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 191,
+      "stage0_exit": 191,
+      "expected": 191,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 139,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_000.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 92,
+      "stage0_exit": 92,
+      "expected": 92,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_001.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 100,
+      "stage0_exit": 100,
+      "expected": 100,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_002.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 206,
+      "stage0_exit": 206,
+      "expected": 206,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_003.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 78,
+      "stage0_exit": 78,
+      "expected": 78,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_004.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 3,
+      "stage0_exit": 3,
+      "expected": 3,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_005.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 94,
+      "stage0_exit": 94,
+      "expected": 94,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_006.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 219,
+      "stage0_exit": 219,
+      "expected": 219,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_007.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 19,
+      "stage0_exit": 19,
+      "expected": 19,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_008.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 24,
+      "stage0_exit": 24,
+      "expected": 24,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_009.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 119,
+      "stage0_exit": 119,
+      "expected": 119,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_010.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 525,
+      "stage0_exit": 525,
+      "expected": 525,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_011.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 25,
+      "stage0_exit": 25,
+      "expected": 25,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_012.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 92,
+      "stage0_exit": 92,
+      "expected": 92,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_013.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 557,
+      "stage0_exit": 557,
+      "expected": 557,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_014.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 93,
+      "stage0_exit": 93,
+      "expected": 93,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_015.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 37,
+      "stage0_exit": 37,
+      "expected": 37,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_016.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 94,
+      "stage0_exit": 94,
+      "expected": 94,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_017.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 72,
+      "stage0_exit": 72,
+      "expected": 72,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_018.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 410,
+      "stage0_exit": 410,
+      "expected": 410,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "loop_019.sjm",
+      "category": "loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 33,
+      "stage0_exit": 33,
+      "expected": 33,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 212,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_000.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 0,
+      "stage0_exit": 0,
+      "expected": 0,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_001.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 0,
+      "stage0_exit": 0,
+      "expected": 0,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_002.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 110,
+      "stage0_exit": 110,
+      "expected": 110,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_003.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 0,
+      "stage0_exit": 0,
+      "expected": 0,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_004.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 400,
+      "stage0_exit": 400,
+      "expected": 400,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_005.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 10,
+      "stage0_exit": 10,
+      "expected": 10,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_006.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 0,
+      "stage0_exit": 0,
+      "expected": 0,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_007.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 0,
+      "stage0_exit": 0,
+      "expected": 0,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_008.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 0,
+      "stage0_exit": 0,
+      "expected": 0,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "nested_009.sjm",
+      "category": "nested_loop",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 0,
+      "stage0_exit": 0,
+      "expected": 0,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 318,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_000.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 67,
+      "stage0_exit": 67,
+      "expected": 67,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_001.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 16,
+      "stage0_exit": 16,
+      "expected": 16,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_002.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 18,
+      "stage0_exit": 18,
+      "expected": 18,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_003.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 10,
+      "stage0_exit": 10,
+      "expected": 10,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_004.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 41,
+      "stage0_exit": 41,
+      "expected": 41,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_005.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 37,
+      "stage0_exit": 37,
+      "expected": 37,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_006.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 6,
+      "stage0_exit": 6,
+      "expected": 6,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_007.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 6,
+      "stage0_exit": 6,
+      "expected": 6,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_008.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 100,
+      "stage0_exit": 100,
+      "expected": 100,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "bc_009.sjm",
+      "category": "break_continue",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 10,
+      "stage0_exit": 10,
+      "expected": 10,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 275,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_000.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 15,
+      "stage0_exit": 15,
+      "expected": 15,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_001.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 112,
+      "stage0_exit": 112,
+      "expected": 112,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 368,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_002.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 78,
+      "stage0_exit": 78,
+      "expected": 78,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_003.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 159,
+      "stage0_exit": 159,
+      "expected": 159,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_004.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 20,
+      "stage0_exit": 20,
+      "expected": 20,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 368,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_005.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 18,
+      "stage0_exit": 18,
+      "expected": 18,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_006.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 110,
+      "stage0_exit": 110,
+      "expected": 110,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_007.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 21,
+      "stage0_exit": 21,
+      "expected": 21,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_008.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 77,
+      "stage0_exit": 77,
+      "expected": 77,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_009.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 19,
+      "stage0_exit": 19,
+      "expected": 19,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 574,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_010.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 38,
+      "stage0_exit": 38,
+      "expected": 38,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 574,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_011.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 3,
+      "stage0_exit": 3,
+      "expected": 3,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 574,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_012.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 51,
+      "stage0_exit": 51,
+      "expected": 51,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 574,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_013.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 95,
+      "stage0_exit": 95,
+      "expected": 95,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_014.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 127,
+      "stage0_exit": 127,
+      "expected": 127,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_015.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 78,
+      "stage0_exit": 78,
+      "expected": 78,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 574,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_016.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 113,
+      "stage0_exit": 113,
+      "expected": 113,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 368,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_017.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 104,
+      "stage0_exit": 104,
+      "expected": 104,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_018.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 36,
+      "stage0_exit": 36,
+      "expected": 36,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_019.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 75,
+      "stage0_exit": 75,
+      "expected": 75,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 574,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_020.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 124,
+      "stage0_exit": 124,
+      "expected": 124,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_021.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 128,
+      "stage0_exit": 128,
+      "expected": 128,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 368,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_022.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 31,
+      "stage0_exit": 31,
+      "expected": 31,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 368,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_023.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 6,
+      "stage0_exit": 6,
+      "expected": 6,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_024.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 32,
+      "stage0_exit": 32,
+      "expected": 32,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_025.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 96,
+      "stage0_exit": 96,
+      "expected": 96,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_026.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 46,
+      "stage0_exit": 46,
+      "expected": 46,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 574,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_027.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 146,
+      "stage0_exit": 146,
+      "expected": 146,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 574,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_028.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 81,
+      "stage0_exit": 81,
+      "expected": 81,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 471,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "funcs_029.sjm",
+      "category": "functions",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 29,
+      "stage0_exit": 29,
+      "expected": 29,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_000.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 55,
+      "stage0_exit": 55,
+      "expected": 55,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 252,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_001.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 40320,
+      "stage0_exit": 40320,
+      "expected": 40320,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 222,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_002.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 171,
+      "stage0_exit": 171,
+      "expected": 171,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 221,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_003.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 3,
+      "stage0_exit": 3,
+      "expected": 3,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 244,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_004.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 81,
+      "stage0_exit": 81,
+      "expected": 81,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 253,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_005.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 0,
+      "stage0_exit": 0,
+      "expected": 0,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 252,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_006.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 6,
+      "stage0_exit": 6,
+      "expected": 6,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 222,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_007.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 190,
+      "stage0_exit": 190,
+      "expected": 190,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 221,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_008.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 5,
+      "stage0_exit": 5,
+      "expected": 5,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 244,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_009.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 1,
+      "stage0_exit": 1,
+      "expected": 1,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 253,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_010.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 144,
+      "stage0_exit": 144,
+      "expected": 144,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 252,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_011.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 40320,
+      "stage0_exit": 40320,
+      "expected": 40320,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 222,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_012.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 1,
+      "stage0_exit": 1,
+      "expected": 1,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 221,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_013.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 1,
+      "stage0_exit": 1,
+      "expected": 1,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 244,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_014.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 8,
+      "stage0_exit": 8,
+      "expected": 8,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 253,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_015.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 144,
+      "stage0_exit": 144,
+      "expected": 144,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 252,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_016.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 6,
+      "stage0_exit": 6,
+      "expected": 6,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 222,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_017.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 153,
+      "stage0_exit": 153,
+      "expected": 153,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 221,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_018.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 2,
+      "stage0_exit": 2,
+      "expected": 2,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 244,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_019.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 256,
+      "stage0_exit": 256,
+      "expected": 256,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 253,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_020.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 2,
+      "stage0_exit": 2,
+      "expected": 2,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 252,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_021.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 720,
+      "stage0_exit": 720,
+      "expected": 720,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 222,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_022.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 36,
+      "stage0_exit": 36,
+      "expected": 36,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 221,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_023.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 6,
+      "stage0_exit": 6,
+      "expected": 6,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 244,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "rec_024.sjm",
+      "category": "recursion",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 1,
+      "stage0_exit": 1,
+      "expected": 1,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 253,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_000.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 349,
+      "stage0_exit": 349,
+      "expected": 349,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 375,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_001.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 507,
+      "stage0_exit": 507,
+      "expected": 507,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 489,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_002.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 359,
+      "stage0_exit": 359,
+      "expected": 359,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 327,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_003.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 387,
+      "stage0_exit": 387,
+      "expected": 387,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 399,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_004.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 280,
+      "stage0_exit": 280,
+      "expected": 280,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 327,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_005.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 490,
+      "stage0_exit": 490,
+      "expected": 490,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 489,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_006.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 422,
+      "stage0_exit": 422,
+      "expected": 422,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 429,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_007.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 447,
+      "stage0_exit": 447,
+      "expected": 447,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 459,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_008.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 454,
+      "stage0_exit": 454,
+      "expected": 454,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 399,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_009.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 342,
+      "stage0_exit": 342,
+      "expected": 342,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 399,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_010.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 233,
+      "stage0_exit": 233,
+      "expected": 233,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 279,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_011.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 318,
+      "stage0_exit": 318,
+      "expected": 318,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 375,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_012.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 463,
+      "stage0_exit": 463,
+      "expected": 463,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 375,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_013.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 212,
+      "stage0_exit": 212,
+      "expected": 212,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 327,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_014.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 500,
+      "stage0_exit": 500,
+      "expected": 500,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 489,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_015.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 290,
+      "stage0_exit": 290,
+      "expected": 290,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 279,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_016.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 297,
+      "stage0_exit": 297,
+      "expected": 297,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 303,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_017.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 286,
+      "stage0_exit": 286,
+      "expected": 286,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 351,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_018.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 393,
+      "stage0_exit": 393,
+      "expected": 393,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 429,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "press_019.sjm",
+      "category": "pressure",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 163,
+      "stage0_exit": 163,
+      "expected": 163,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 279,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_000.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 151,
+      "stage0_exit": 151,
+      "expected": 151,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 374,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_001.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 201,
+      "stage0_exit": 201,
+      "expected": 201,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 350,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_002.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 202,
+      "stage0_exit": 202,
+      "expected": 202,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 422,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_003.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 208,
+      "stage0_exit": 208,
+      "expected": 208,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 422,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_004.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 188,
+      "stage0_exit": 188,
+      "expected": 188,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 326,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_005.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 166,
+      "stage0_exit": 166,
+      "expected": 166,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 350,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_006.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 206,
+      "stage0_exit": 206,
+      "expected": 206,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 398,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_007.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 166,
+      "stage0_exit": 166,
+      "expected": 166,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 326,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_008.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 273,
+      "stage0_exit": 273,
+      "expected": 273,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 446,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "pressc_009.sjm",
+      "category": "pressure_call",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 220,
+      "stage0_exit": 220,
+      "expected": 220,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 422,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_000.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 5,
+      "stage0_exit": 5,
+      "expected": 5,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 125,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_001.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 62,
+      "stage0_exit": 62,
+      "expected": 62,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 121,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_002.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 3408372,
+      "stage0_exit": 3408372,
+      "expected": 3408372,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 114,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_003.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 5,
+      "stage0_exit": 5,
+      "expected": 5,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 183,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_004.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 256,
+      "stage0_exit": 256,
+      "expected": 256,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 184,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_005.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 10,
+      "stage0_exit": 10,
+      "expected": 10,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_006.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 7,
+      "stage0_exit": 7,
+      "expected": 7,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 125,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_007.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 244,
+      "stage0_exit": 244,
+      "expected": 244,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 121,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_008.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 645975,
+      "stage0_exit": 645975,
+      "expected": 645975,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 114,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_009.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 5,
+      "stage0_exit": 5,
+      "expected": 5,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 183,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_010.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 64,
+      "stage0_exit": 64,
+      "expected": 64,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 184,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_011.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 10,
+      "stage0_exit": 10,
+      "expected": 10,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_012.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 5,
+      "stage0_exit": 5,
+      "expected": 5,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 125,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_013.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 140,
+      "stage0_exit": 140,
+      "expected": 140,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 121,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_014.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 4526265,
+      "stage0_exit": 4526265,
+      "expected": 4526265,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 114,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_015.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 5,
+      "stage0_exit": 5,
+      "expected": 5,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 183,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_016.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 32,
+      "stage0_exit": 32,
+      "expected": 32,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 184,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_017.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 10,
+      "stage0_exit": 10,
+      "expected": 10,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 265,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_018.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 6,
+      "stage0_exit": 6,
+      "expected": 6,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 125,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    },
+    {
+      "file": "edge_019.sjm",
+      "category": "edge",
+      "stages": {
+        "parser": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_exec": 0
+      },
+      "c7_result": 233,
+      "stage0_exit": 233,
+      "expected": 233,
+      "c7_diag": 0,
+      "run_diag": 0,
+      "emit_bytes": 121,
+      "c7_matches_stage0": true,
+      "c7_matches_expected": true,
+      "stage0_matches_expected": true
+    }
+  ]
+}
