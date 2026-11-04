@@ -1,0 +1,31 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - FFI: C-ABI Header & Layout
+# Phase 6: Runtime & FFI Infrastructure Mirror
+# =========================================================================
+
+define choices for CTypeKind:
+    CInt64,
+    CDouble,
+    CPtr,
+    CStruct
+
+define record StructLayout:
+    field_count as Int
+    alignment as Int
+    total_size as Int
+
+to calculate_struct_layout with fields as Int, has_pointers as Int -> returns StructLayout:
+    # 64-bit architecture: 8-byte alignment for pointers / i64 / double
+    let align be 8
+    let size be fields * 8
+    let layout be StructLayout { field_count: fields, alignment: align, total_size: size }
+    return layout
+
+to start application -> returns Int:
+    let user_layout be calculate_struct_layout(3, 1)
+    if user_layout.field_count == 3:
+        if user_layout.alignment == 8:
+            if user_layout.total_size == 24:
+                return 601
+    return 1
+

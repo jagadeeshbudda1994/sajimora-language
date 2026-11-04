@@ -1,0 +1,14 @@
+{
+  "module": "sjm-core/ai/intent_gate.sjm",
+  "rust_reference": "crates/compiler/sajimora-ai/src/expand.rs",
+  "l1_status": "PASS",
+  "l2_status": "PASS",
+  "l3_status": "PASS",
+  "l4_status": "N/A",
+  "l4_blocker": null,
+  "l5_status": "UNKNOWN",
+  "l5_contract": "e042-enforcement",
+  "verdict": "UNKNOWN",
+  "last_verified": "2026-11-04T07:30:14Z"
+}
+

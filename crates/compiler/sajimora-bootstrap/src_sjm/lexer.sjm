@@ -1,0 +1,83 @@
+# =========================================================================
+# Sajimora Compiler Core in Sajimora (.sjm) - Lexer Module
+# Milestone M2: Self-Hosted Lexical Analysis
+# =========================================================================
+
+define choices for TokenKind:
+    Whitespace,
+    Identifier,
+    KeywordDefine,
+    KeywordSchema,
+    KeywordRecord,
+    KeywordService,
+    KeywordUpcast,
+    KeywordDowncast,
+    KeywordTo,
+    KeywordReturn,
+    KeywordIf,
+    KeywordOtherwise,
+    Colon,
+    Comma,
+    Arrow,
+    LeftBrace,
+    RightBrace,
+    LeftParen,
+    RightParen,
+    IntegerLiteral,
+    StringLiteral,
+    EndOfFile
+
+define record Token:
+    kind as Int
+    start_pos as Int
+    length as Int
+    line as Int
+
+define record LexerState:
+    source_len as Int
+    current_pos as Int
+    current_line as Int
+    tokens_produced as Int
+
+to classify_byte with byte_val as Int -> returns Int:
+    # 32 = space, 10 = newline, 9 = tab
+    if byte_val == 32:
+        return 0
+    if byte_val == 10:
+        return 0
+    if byte_val == 9:
+        return 0
+    # 58 = ':'
+    if byte_val == 58:
+        return 12
+    # 44 = ','
+    if byte_val == 44:
+        return 13
+    # 123 = '{'
+    if byte_val == 123:
+        return 15
+    # 125 = '}'
+    if byte_val == 125:
+        return 16
+    # 40 = '('
+    if byte_val == 40:
+        return 17
+    # 41 = ')'
+    if byte_val == 41:
+        return 18
+    # Default identifier / payload token
+    return 1
+
+to lex_next_token with state_pos as Int, byte_val as Int -> returns Token:
+    let kind_id be classify_byte(byte_val)
+    let tok be Token { kind: kind_id, start_pos: state_pos, length: 1, line: 1 }
+    return tok
+
+to start application -> returns Int:
+    # Verify lexer initialization
+    let sample_colon be classify_byte(58)
+    let sample_space be classify_byte(32)
+    let sample_ident be classify_byte(65)
+    
+    let token be lex_next_token(0, 58)
+    return token.kind

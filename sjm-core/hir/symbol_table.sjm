@@ -1,0 +1,53 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - HIR: Symbol Table
+# Phase 3: High-Level Intermediate Representation Mirror
+# =========================================================================
+
+define choices for SymbolKind:
+    SymSchema,
+    SymRecord,
+    SymChoices,
+    SymFunction,
+    SymService,
+    SymVariable
+
+define record SymbolEntry:
+    id as Int
+    kind as Int
+    scope_level as Int
+    is_public as Int
+
+define record SymbolTableSummary:
+    schema_count as Int
+    record_count as Int
+    choice_count as Int
+    func_count as Int
+    total_symbols as Int
+
+to create_symbol with id as Int, kind as Int, scope as Int, is_pub as Int -> returns SymbolEntry:
+    let sym be SymbolEntry { id: id, kind: kind, scope_level: scope, is_public: is_pub }
+    return sym
+
+to build_summary with schemas as Int, records as Int, choices_c as Int, funcs as Int -> returns SymbolTableSummary:
+    let total be schemas + records + choices_c + funcs
+    let s be SymbolTableSummary { schema_count: schemas, record_count: records, choice_count: choices_c, func_count: funcs, total_symbols: total }
+    return s
+
+to is_in_scope with sym as SymbolEntry, current_scope as Int -> returns Int:
+    # A symbol is visible if defined at or above current scope level
+    if sym.scope_level <= current_scope:
+        return 1
+    return 0
+
+to start application -> returns Int:
+    let s1 be create_symbol(1, 0, 0, 1)
+    let s2 be create_symbol(2, 3, 1, 0)
+    let summary be build_summary(1, 0, 0, 1)
+    let vis1 be is_in_scope(s1, 1)
+    let vis2 be is_in_scope(s2, 0)
+    if summary.total_symbols == 2:
+        if vis1 == 1:
+            if vis2 == 0:
+                return 301
+    return 1
+

@@ -1,0 +1,14 @@
+{
+  "module": "sjm-core/contract/envelope.sjm",
+  "rust_reference": "crates/compiler/sajimora-contract/src/envelope.rs",
+  "l1_status": "PASS",
+  "l2_status": "PASS",
+  "l3_status": "PASS",
+  "l4_status": "PASS",
+  "l4_blocker": null,
+  "l5_status": "UNKNOWN",
+  "l5_contract": "sha256-digest",
+  "verdict": "UNKNOWN",
+  "last_verified": "2026-11-04T07:24:49Z"
+}
+

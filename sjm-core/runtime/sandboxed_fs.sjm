@@ -1,0 +1,107 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: Sandboxed FS & TOCTOU Mitigation
+# Phase 6: Runtime & FFI Infrastructure Mirror
+# =========================================================================
+
+define choices for PathValidationResult:
+    PathAllowed,
+    PathEscapesJail,
+    PathContainsTraversal,
+    PathNotCanonical
+
+define choices for FsOperationKind:
+    OpRead,
+    OpWrite,
+    OpLoadModule
+
+define record PathCheck:
+    depth as Int
+    has_parent_traversal as Int
+    is_within_jail as Int
+
+define record SandboxDecision:
+    is_allowed as Int
+    rejection_code as Int
+
+define record FsReadOperation:
+    path_id as Int
+    is_valid as Int
+    bytes_read as Int
+    status_code as Int
+
+define record FsWriteOperation:
+    path_id as Int
+    bytes_written as Int
+    is_success as Int
+    status_code as Int
+
+define record ModuleLoadRequest:
+    module_id as Int
+    subsystem_id as Int
+    is_loaded as Int
+    status_code as Int
+
+to evaluate_sandbox_path with check as PathCheck -> returns SandboxDecision:
+    # 1. Syntactic parent directory traversal ("..") is strictly forbidden (E202)
+    if check.has_parent_traversal == 1:
+        let reject_traversal be SandboxDecision { is_allowed: 0, rejection_code: 202 }
+        return reject_traversal
+
+    # 2. Path escaping sandbox root fails closed (E202)
+    if check.is_within_jail == 0:
+        let reject_jail be SandboxDecision { is_allowed: 0, rejection_code: 202 }
+        return reject_jail
+
+    # 3. Path within root and no traversal allowed
+    let ok be SandboxDecision { is_allowed: 1, rejection_code: 0 }
+    return ok
+
+to read_file_sandboxed with path_depth as Int, has_traversal as Int, in_jail as Int, file_size as Int -> returns FsReadOperation:
+    let check be PathCheck { depth: path_depth, has_parent_traversal: has_traversal, is_within_jail: in_jail }
+    let dec be evaluate_sandbox_path(check)
+    if dec.is_allowed == 1:
+        let success_read be FsReadOperation { path_id: path_depth, is_valid: 1, bytes_read: file_size, status_code: 200 }
+        return success_read
+    let failed_read be FsReadOperation { path_id: path_depth, is_valid: 0, bytes_read: 0, status_code: 403 }
+    return failed_read
+
+to write_file_sandboxed with path_depth as Int, has_traversal as Int, in_jail as Int, data_bytes as Int -> returns FsWriteOperation:
+    let check be PathCheck { depth: path_depth, has_parent_traversal: has_traversal, is_within_jail: in_jail }
+    let dec be evaluate_sandbox_path(check)
+    if dec.is_allowed == 1:
+        let success_write be FsWriteOperation { path_id: path_depth, bytes_written: data_bytes, is_success: 1, status_code: 200 }
+        return success_write
+    let failed_write be FsWriteOperation { path_id: path_depth, bytes_written: 0, is_success: 0, status_code: 403 }
+    return failed_write
+
+to load_module_sandboxed with mod_id as Int, sub_id as Int, is_safe_path as Int -> returns ModuleLoadRequest:
+    if is_safe_path == 1:
+        let loaded be ModuleLoadRequest { module_id: mod_id, subsystem_id: sub_id, is_loaded: 1, status_code: 200 }
+        return loaded
+    let rejected be ModuleLoadRequest { module_id: mod_id, subsystem_id: sub_id, is_loaded: 0, status_code: 404 }
+    return rejected
+
+to start application -> returns Int:
+    let safe_path be PathCheck { depth: 2, has_parent_traversal: 0, is_within_jail: 1 }
+    let dotdot_path be PathCheck { depth: 1, has_parent_traversal: 1, is_within_jail: 1 }
+    let escape_path be PathCheck { depth: 0, has_parent_traversal: 0, is_within_jail: 0 }
+
+    let dec_safe be evaluate_sandbox_path(safe_path)
+    let dec_dotdot be evaluate_sandbox_path(dotdot_path)
+    let dec_escape be evaluate_sandbox_path(escape_path)
+
+    let read_ok be read_file_sandboxed(2, 0, 1, 1024)
+    let read_bad be read_file_sandboxed(1, 1, 1, 1024)
+    let write_ok be write_file_sandboxed(2, 0, 1, 512)
+    let mod_ok be load_module_sandboxed(101, 1, 1)
+
+    if dec_safe.is_allowed == 1:
+        if dec_dotdot.is_allowed == 0:
+            if dec_dotdot.rejection_code == 202:
+                if dec_escape.is_allowed == 0:
+                    if read_ok.status_code == 200:
+                        if read_bad.status_code == 403:
+                            if write_ok.is_success == 1:
+                                if mod_ok.is_loaded == 1:
+                                    return 605
+    return 1

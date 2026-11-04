@@ -1,0 +1,46 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - FFI: Two-Tier Isolation Model
+# Phase 6: Runtime & FFI Infrastructure Mirror
+# =========================================================================
+
+define choices for IsolationTier:
+    TierInProcess,
+    TierSubprocessWorker
+
+define record NativeLibraryPolicy:
+    tier as Int
+    requires_sandbox as Int
+    has_granted_caps as Int
+
+define record IsolationVerdict:
+    is_allowed as Int
+    enforced_tier as Int
+
+to evaluate_isolation with policy as NativeLibraryPolicy -> returns IsolationVerdict:
+    # TierInProcess (0): Requires explicit capabilities granted to avoid host compromise
+    if policy.tier == 0:
+        if policy.has_granted_caps == 0:
+            let reject be IsolationVerdict { is_allowed: 0, enforced_tier: 0 }
+            return reject
+        let allow_inprocess be IsolationVerdict { is_allowed: 1, enforced_tier: 0 }
+        return allow_inprocess
+
+    # TierSubprocessWorker (1): Always sandboxed in isolated subprocess
+    let allow_worker be IsolationVerdict { is_allowed: 1, enforced_tier: 1 }
+    return allow_worker
+
+to start application -> returns Int:
+    let untrusted_inproc be NativeLibraryPolicy { tier: 0, requires_sandbox: 1, has_granted_caps: 0 }
+    let trusted_inproc be NativeLibraryPolicy { tier: 0, requires_sandbox: 0, has_granted_caps: 1 }
+    let worker_policy be NativeLibraryPolicy { tier: 1, requires_sandbox: 1, has_granted_caps: 1 }
+
+    let v_bad be evaluate_isolation(untrusted_inproc)
+    let v_good be evaluate_isolation(trusted_inproc)
+    let v_worker be evaluate_isolation(worker_policy)
+
+    if v_bad.is_allowed == 0:
+        if v_good.is_allowed == 1:
+            if v_worker.enforced_tier == 1:
+                return 602
+    return 1
+

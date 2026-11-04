@@ -1,0 +1,54 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Types: Subtyping & Widening
+# Phase 2: Types & Diagnostics Mirror
+# =========================================================================
+
+define choices for CoercionKind:
+    Identity,
+    IntToFloatWidening,
+    DomainToText,
+    Disallowed
+
+define record SubtypeCheckResult:
+    is_valid as Int
+    coercion_kind as Int
+
+to check_subtype with source_id as Int, target_id as Int -> returns SubtypeCheckResult:
+    # 1. Exact match is always valid identity coercion
+    if source_id == target_id:
+        let id_res be SubtypeCheckResult { is_valid: 1, coercion_kind: 0 }
+        return id_res
+
+    # 2. Int (0) safely widens to Float (2)
+    if source_id == 0:
+        if target_id == 2:
+            let widen_res be SubtypeCheckResult { is_valid: 1, coercion_kind: 1 }
+            return widen_res
+
+    # 3. Domain types (UUID 4, Timestamp 5, Email 6) coerce to Text (1)
+    if source_id >= 4:
+        if source_id <= 6:
+            if target_id == 1:
+                let dom_res be SubtypeCheckResult { is_valid: 1, coercion_kind: 2 }
+                return dom_res
+
+    # 4. Incompatible coercion fails closed
+    let reject be SubtypeCheckResult { is_valid: 0, coercion_kind: 3 }
+    return reject
+
+to is_assignable with val_type as Int, var_type as Int -> returns Int:
+    let res be check_subtype(val_type, var_type)
+    return res.is_valid
+
+to start application -> returns Int:
+    let exact_res be check_subtype(0, 0)
+    let widen_res be check_subtype(0, 2)
+    let domain_res be check_subtype(4, 1)
+    let invalid_res be check_subtype(2, 0)
+    if exact_res.is_valid == 1:
+        if widen_res.coercion_kind == 1:
+            if domain_res.coercion_kind == 2:
+                if invalid_res.is_valid == 0:
+                    return 202
+    return 1
+

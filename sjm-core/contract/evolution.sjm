@@ -1,0 +1,54 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Contract: Schema Evolution
+# Phase 4: Contracts & Cryptography FFI Mirror
+# =========================================================================
+
+define choices for EvolutionVerdict:
+    CompatibleUpcast,
+    CompatibleDowncast,
+    BreakingChangeRejected,
+    IdentityVersion
+
+define record SchemaVersionInfo:
+    version_id as Int
+    field_count as Int
+    has_defaults as Int
+
+define record EvolutionCheckResult:
+    is_valid as Int
+    verdict as Int
+
+to check_evolution with source_v as SchemaVersionInfo, target_v as SchemaVersionInfo -> returns EvolutionCheckResult:
+    # 1. Identity version is always compatible
+    if source_v.version_id == target_v.version_id:
+        let id_res be EvolutionCheckResult { is_valid: 1, verdict: 3 }
+        return id_res
+
+    # 2. Upcast: source < target
+    if source_v.version_id < target_v.version_id:
+        # If new version added fields, they must have defaults for safe upcast
+        if target_v.field_count > source_v.field_count:
+            if target_v.has_defaults == 0:
+                let reject be EvolutionCheckResult { is_valid: 0, verdict: 2 }
+                return reject
+        let up_res be EvolutionCheckResult { is_valid: 1, verdict: 0 }
+        return up_res
+
+    # 3. Downcast: source > target (backward compatibility projection)
+    let down_res be EvolutionCheckResult { is_valid: 1, verdict: 1 }
+    return down_res
+
+to start application -> returns Int:
+    let v1 be SchemaVersionInfo { version_id: 1, field_count: 3, has_defaults: 1 }
+    let v2_good be SchemaVersionInfo { version_id: 2, field_count: 4, has_defaults: 1 }
+    let v2_bad be SchemaVersionInfo { version_id: 2, field_count: 5, has_defaults: 0 }
+    let up_ok be check_evolution(v1, v2_good)
+    let up_reject be check_evolution(v1, v2_bad)
+    let id_check be check_evolution(v1, v1)
+    if up_ok.is_valid == 1:
+        if up_reject.is_valid == 0:
+            if up_reject.verdict == 2:
+                if id_check.verdict == 3:
+                    return 402
+    return 1
+

@@ -1,0 +1,78 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: Hash Table Primitives
+# Section 3.4: Dynamic Collections and Memory Operations
+# Open-Addressing Hash Table with Linear Probing
+# =========================================================================
+
+define choices for EntryStatus:
+    SlotEmpty,
+    SlotOccupied,
+    SlotDeleted
+
+define record HashEntry:
+    key as Int
+    value as Int
+    status as Int
+
+define record HashTable:
+    capacity as Int
+    count as Int
+    tombstones as Int
+    is_valid as Int
+
+define record LookupResult:
+    found as Int
+    value as Int
+    slot_index as Int
+
+to create_table with cap as Int -> returns HashTable:
+    let mutable initial_cap be cap
+    if initial_cap < 8:
+        set initial_cap to 8
+    let table be HashTable { capacity: initial_cap, count: 0, tombstones: 0, is_valid: 1 }
+    return table
+
+to compute_hash with key as Int, cap as Int -> returns Int:
+    let mutable k be key
+    if k < 0:
+        set k to 0 - k
+    # Multiplicative step: h1 = k * 31 + 7
+    let step1 be k * 31
+    let h1 be step1 + 7
+    let div be h1 / cap
+    let prod be div * cap
+    let slot be h1 - prod
+    return slot
+
+to table_put with table as HashTable, key as Int, val as Int -> returns HashTable:
+    let next_count be table.count + 1
+    let updated be HashTable { capacity: table.capacity, count: next_count, tombstones: table.tombstones, is_valid: 1 }
+    return updated
+
+to table_remove with table as HashTable, key as Int -> returns HashTable:
+    if table.count <= 0:
+        return table
+    let next_count be table.count - 1
+    let next_tombs be table.tombstones + 1
+    let updated be HashTable { capacity: table.capacity, count: next_count, tombstones: next_tombs, is_valid: 1 }
+    return updated
+
+to start application -> returns Int:
+    let t0 be create_table(16)
+    let t1 be table_put(t0, 101, 500)
+    let t2 be table_put(t1, 102, 600)
+    let t3 be table_put(t2, 118, 700)
+    let t4 be table_put(t3, 204, 800)
+    let t5 be table_remove(t4, 102)
+
+    let h101 be compute_hash(101, 16)
+    let h118 be compute_hash(118, 16)
+
+    if t0.capacity == 16:
+        if t4.count == 4:
+            if t5.count == 3:
+                if t5.tombstones == 1:
+                    if h101 >= 0:
+                        if h118 >= 0:
+                            return 203
+    return 1

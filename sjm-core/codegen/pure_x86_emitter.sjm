@@ -1,0 +1,883 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Pure x86-64 Machine Emitter
+# Component 8: Native Machine-Code Emitter in Pure .sjm
+# Encodes MachineInst into authentic x86-64 machine instructions,
+# including REX prefixes, ModR/M bytes, immediate serialization,
+# control flow offsets, and continuous code buffer accumulation.
+# =========================================================================
+
+# -------------------------------------------------------------------------
+# Choices & Data Structures
+# -------------------------------------------------------------------------
+
+define choices for PhysRegId:
+    RegRax,     # 0: Return value / scratch (hw 0)
+    RegRcx,     # 1: Arg 1 / scratch (hw 1)
+    RegRdx,     # 2: Arg 2 / scratch (hw 2)
+    RegR8,      # 3: Arg 3 / scratch (hw 8)
+    RegR9,      # 4: Arg 4 / scratch (hw 9)
+    RegR10,     # 5: Scratch / reload (hw 10)
+    RegR11,     # 6: Scratch / spill (hw 11)
+    RegRbx,     # 7: Callee-saved (hw 3)
+    RegRsi,     # 8: Callee-saved (hw 6)
+    RegRdi,     # 9: Callee-saved (hw 7)
+    RegR12,     # 10: Callee-saved (hw 12)
+    RegR13,     # 11: Callee-saved (hw 13)
+    RegR14,     # 12: Callee-saved (hw 14)
+    RegR15,     # 13: Callee-saved (hw 15)
+    RegRsp,     # 14: Stack pointer (hw 4)
+    RegRbp,     # 15: Frame pointer (hw 5)
+    RegSpilled  # 99: Spilled to stack slot
+
+define choices for HwReg:
+    HwRax,      # 0
+    HwRcx,      # 1
+    HwRdx,      # 2
+    HwRbx,      # 3
+    HwRsp,      # 4
+    HwRbp,      # 5
+    HwRsi,      # 6
+    HwRdi,      # 7
+    HwR8,       # 8
+    HwR9,       # 9
+    HwR10,      # 10
+    HwR11,      # 11
+    HwR12,      # 12
+    HwR13,      # 13
+    HwR14,      # 14
+    HwR15       # 15
+
+define choices for MachineOpcode:
+    MMovRR,     # 0: mov reg_d, reg_s
+    MMovRI,     # 1: mov reg_d, imm
+    MMovRM,     # 2: mov reg_d, [rbp - offset]
+    MMovMR,     # 3: mov [rbp - offset], reg_s
+    MAddRR,     # 4: add reg_d, reg_s
+    MSubRR,     # 5: sub reg_d, reg_s
+    MImulRR,    # 6: imul reg_d, reg_s
+    MCmpRR,     # 7: cmp reg_1, reg_2
+    MSetE,      # 8: sete reg_d
+    MSetNE,     # 9: setne reg_d
+    MSetL,      # 10: setl reg_d
+    MSetLE,     # 11: setle reg_d
+    MSetG,      # 12: setg reg_d
+    MSetGE,     # 13: setge reg_d
+    MJmp,       # 14: jmp label
+    MJe,        # 15: je label
+    MJne,       # 16: jne label
+    MCall,      # 17: call func_id
+    MRet,       # 18: ret
+    MPush,      # 19: push reg
+    MPop,       # 20: pop reg
+    MSubRsp,    # 21: sub rsp, imm
+    MAddRsp,    # 22: add rsp, imm
+    MCqo,       # 23: cqo
+    MIdiv,      # 24: idiv reg
+    MMovRspRbp, # 25: mov rsp, rbp
+    MMovRbpRsp  # 26: mov rbp, rsp
+
+define record MachineInst:
+    inst_id as Int
+    opcode as Int
+    dest_reg as Int
+    src_reg as Int
+    imm_val as Int
+    stack_offset as Int
+    target_label as Int
+    line as Int
+    col as Int
+    is_valid as Int
+
+define record EncodedInst:
+    len as Int
+    b0 as Int
+    b1 as Int
+    b2 as Int
+    b3 as Int
+    b4 as Int
+    b5 as Int
+    b6 as Int
+    b7 as Int
+    b8 as Int
+    b9 as Int
+    is_valid as Int
+
+define record CodeBuffer:
+    byte_count as Int
+    inst_count as Int
+    checksum as Int
+    last_byte as Int
+    capacity as Int
+    is_valid as Int
+
+# -------------------------------------------------------------------------
+# Helper Constructors
+# -------------------------------------------------------------------------
+
+to make_machine_inst with id as Int, op as Int, dest as Int, src as Int, imm as Int, off as Int, lbl as Int, l as Int, c as Int -> returns MachineInst:
+    let inst be MachineInst { inst_id: id, opcode: op, dest_reg: dest, src_reg: src, imm_val: imm, stack_offset: off, target_label: lbl, line: l, col: c, is_valid: 1 }
+    return inst
+
+to make_inst1 with b0 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 1, b0: b0, b1: 0, b2: 0, b3: 0, b4: 0, b5: 0, b6: 0, b7: 0, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_inst2 with b0 as Int, b1 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 2, b0: b0, b1: b1, b2: 0, b3: 0, b4: 0, b5: 0, b6: 0, b7: 0, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_inst3 with b0 as Int, b1 as Int, b2 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 3, b0: b0, b1: b1, b2: b2, b3: 0, b4: 0, b5: 0, b6: 0, b7: 0, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_inst4 with b0 as Int, b1 as Int, b2 as Int, b3 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 4, b0: b0, b1: b1, b2: b2, b3: b3, b4: 0, b5: 0, b6: 0, b7: 0, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_inst5 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 5, b0: b0, b1: b1, b2: b2, b3: b3, b4: b4, b5: 0, b6: 0, b7: 0, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_inst6 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 6, b0: b0, b1: b1, b2: b2, b3: b3, b4: b4, b5: b5, b6: 0, b7: 0, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_inst7 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int, b6 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 7, b0: b0, b1: b1, b2: b2, b3: b3, b4: b4, b5: b5, b6: b6, b7: 0, b8: 0, b9: 0, is_valid: 1 }
+    return inst
+
+to make_inst10 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int, b6 as Int, b7 as Int, b8 as Int, b9 as Int -> returns EncodedInst:
+    let inst be EncodedInst { len: 10, b0: b0, b1: b1, b2: b2, b3: b3, b4: b4, b5: b5, b6: b6, b7: b7, b8: b8, b9: b9, is_valid: 1 }
+    return inst
+
+to make_code_buffer with initial_cap as Int -> returns CodeBuffer:
+    let mutable cap be initial_cap
+    if cap <= 0:
+        set cap to 64
+    let buf be CodeBuffer { byte_count: 0, inst_count: 0, checksum: 0, last_byte: 0, capacity: cap, is_valid: 1 }
+    return buf
+
+# -------------------------------------------------------------------------
+# Arithmetic & Byte Manipulation Utilities
+# -------------------------------------------------------------------------
+
+to mod256 with n as Int -> returns Int:
+    let div be n / 256
+    let prod be div * 256
+    let rem be n - prod
+    if rem < 0:
+        return rem + 256
+    return rem
+
+to split_u32_b0 with val as Int -> returns Int:
+    return mod256(val)
+
+to split_u32_b1 with val as Int -> returns Int:
+    let mutable v be val
+    if v < 0:
+        set v to v + 4294967296
+    let s1 be v / 256
+    return mod256(s1)
+
+to split_u32_b2 with val as Int -> returns Int:
+    let mutable v be val
+    if v < 0:
+        set v to v + 4294967296
+    let s2 be v / 65536
+    return mod256(s2)
+
+to split_u32_b3 with val as Int -> returns Int:
+    let mutable v be val
+    if v < 0:
+        set v to v + 4294967296
+    let s3 be v / 16777216
+    return mod256(s3)
+
+to split_u64_byte with val as Int, byte_idx as Int -> returns Int:
+    let mutable v be val
+    if v < 0:
+        set v to 0 - v
+    let mutable cur be v
+    if byte_idx == 0:
+        return mod256(cur)
+    set cur to cur / 256
+    if byte_idx == 1:
+        return mod256(cur)
+    set cur to cur / 256
+    if byte_idx == 2:
+        return mod256(cur)
+    set cur to cur / 256
+    if byte_idx == 3:
+        return mod256(cur)
+    set cur to cur / 256
+    if byte_idx == 4:
+        return mod256(cur)
+    set cur to cur / 256
+    if byte_idx == 5:
+        return mod256(cur)
+    set cur to cur / 256
+    if byte_idx == 6:
+        return mod256(cur)
+    set cur to cur / 256
+    return mod256(cur)
+
+# -------------------------------------------------------------------------
+# Register Mapping: PhysRegId (Component 7) to Hardware Register ID
+# -------------------------------------------------------------------------
+
+to phys_to_hw with reg as Int -> returns Int:
+    # RegRax (0) -> RAX (0)
+    if reg == 0:
+        return 0
+    # RegRcx (1) -> RCX (1)
+    if reg == 1:
+        return 1
+    # RegRdx (2) -> RDX (2)
+    if reg == 2:
+        return 2
+    # RegR8 (3) -> R8 (8)
+    if reg == 3:
+        return 8
+    # RegR9 (4) -> R9 (9)
+    if reg == 4:
+        return 9
+    # RegR10 (5) -> R10 (10)
+    if reg == 5:
+        return 10
+    # RegR11 (6) -> R11 (11)
+    if reg == 6:
+        return 11
+    # RegRbx (7) -> RBX (3)
+    if reg == 7:
+        return 3
+    # RegRsi (8) -> RSI (6)
+    if reg == 8:
+        return 6
+    # RegRdi (9) -> RDI (7)
+    if reg == 9:
+        return 7
+    # RegR12 (10) -> R12 (12)
+    if reg == 10:
+        return 12
+    # RegR13 (11) -> R13 (13)
+    if reg == 11:
+        return 13
+    # RegR14 (12) -> R14 (14)
+    if reg == 12:
+        return 14
+    # RegR15 (13) -> R15 (15)
+    if reg == 13:
+        return 15
+    # RegRsp (14) -> RSP (4)
+    if reg == 14:
+        return 4
+    # RegRbp (15) -> RBP (5)
+    if reg == 15:
+        return 5
+    return reg
+
+# -------------------------------------------------------------------------
+# x86-64 Encoding Primitives: REX & ModR/M
+# -------------------------------------------------------------------------
+
+to calc_rex with is_w as Int, reg as Int, rm as Int -> returns Int:
+    let mutable rex be 64
+    if is_w == 1:
+        set rex to rex + 8
+    if reg >= 8:
+        set rex to rex + 4
+    if rm >= 8:
+        set rex to rex + 1
+    return rex
+
+to encode_modrm with mod as Int, reg as Int, rm as Int -> returns Int:
+    let reg_div be reg / 8
+    let reg3 be reg - reg_div * 8
+    let rm_div be rm / 8
+    let rm3 be rm - rm_div * 8
+    let p1 be mod * 64
+    let p2 be reg3 * 8
+    let sum1 be p1 + p2
+    let res be sum1 + rm3
+    return res
+
+# -------------------------------------------------------------------------
+# Direct Instruction Byte Encoders
+# -------------------------------------------------------------------------
+
+# 1. mov reg, imm64: 0x48 0xB8+rd <8 bytes imm> (or 0x49 for R8-R15)
+to encode_mov_ri with dest_hw as Int, imm as Int -> returns EncodedInst:
+    let rex be calc_rex(1, 0, dest_hw)
+    let dest_div be dest_hw / 8
+    let dest3 be dest_hw - dest_div * 8
+    let opcode be 184 + dest3
+    let b0 be split_u64_byte(imm, 0)
+    let b1 be split_u64_byte(imm, 1)
+    let b2 be split_u64_byte(imm, 2)
+    let b3 be split_u64_byte(imm, 3)
+    let b4 be split_u64_byte(imm, 4)
+    let b5 be split_u64_byte(imm, 5)
+    let b6 be split_u64_byte(imm, 6)
+    let b7 be split_u64_byte(imm, 7)
+    return make_inst10(rex, opcode, b0, b1, b2, b3, b4, b5, b6, b7)
+
+# 2. mov reg, reg: 0x48 0x89 <modrm> (reg=src, rm=dest)
+to encode_mov_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, dest_hw)
+    let modrm be encode_modrm(3, src_hw, dest_hw)
+    return make_inst3(rex, 137, modrm)
+
+# 3. mov reg, [rbp - off]: 0x48 0x8B 0x45 <disp8> or 0x85 <disp32>
+to encode_mov_rm with dest_hw as Int, offset as Int -> returns EncodedInst:
+    let rex be calc_rex(1, dest_hw, 5)
+    if offset <= 128:
+        let modrm be encode_modrm(1, dest_hw, 5)
+        let disp8 be mod256(0 - offset)
+        return make_inst4(rex, 139, modrm, disp8)
+    let modrm32 be encode_modrm(2, dest_hw, 5)
+    let neg_off be 0 - offset
+    let d0 be split_u32_b0(neg_off)
+    let d1 be split_u32_b1(neg_off)
+    let d2 be split_u32_b2(neg_off)
+    let d3 be split_u32_b3(neg_off)
+    return make_inst7(rex, 139, modrm32, d0, d1, d2, d3)
+
+# 4. mov [rbp - off], reg: 0x48 0x89 0x45 <disp8> or 0x85 <disp32>
+to encode_mov_mr with offset as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, 5)
+    if offset <= 128:
+        let modrm be encode_modrm(1, src_hw, 5)
+        let disp8 be mod256(0 - offset)
+        return make_inst4(rex, 137, modrm, disp8)
+    let modrm32 be encode_modrm(2, src_hw, 5)
+    let neg_off be 0 - offset
+    let d0 be split_u32_b0(neg_off)
+    let d1 be split_u32_b1(neg_off)
+    let d2 be split_u32_b2(neg_off)
+    let d3 be split_u32_b3(neg_off)
+    return make_inst7(rex, 137, modrm32, d0, d1, d2, d3)
+
+# 5. add reg, reg: 0x48 0x01 <modrm> (reg=src, rm=dest)
+to encode_add_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, dest_hw)
+    let modrm be encode_modrm(3, src_hw, dest_hw)
+    return make_inst3(rex, 1, modrm)
+
+# 6. sub reg, reg: 0x48 0x29 <modrm> (reg=src, rm=dest)
+to encode_sub_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, dest_hw)
+    let modrm be encode_modrm(3, src_hw, dest_hw)
+    return make_inst3(rex, 41, modrm)
+
+# 7. imul reg, reg: 0x48 0x0F 0xAF <modrm> (reg=dest, rm=src)
+to encode_imul_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, dest_hw, src_hw)
+    let modrm be encode_modrm(3, dest_hw, src_hw)
+    return make_inst4(rex, 15, 175, modrm)
+
+# 8. cqo: 0x48 0x99
+to encode_cqo -> returns EncodedInst:
+    return make_inst2(72, 153)
+
+# 9. idiv reg: 0x48 0xF7 <modrm with reg=7>
+to encode_idiv with src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, 0, src_hw)
+    let modrm be encode_modrm(3, 7, src_hw)
+    return make_inst3(rex, 247, modrm)
+
+# 10. cmp reg, reg: 0x48 0x39 <modrm> (reg=src, rm=dest)
+to encode_cmp_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, dest_hw)
+    let modrm be encode_modrm(3, src_hw, dest_hw)
+    return make_inst3(rex, 57, modrm)
+
+# 11. Condition Setters: sete / setne / setl / setg / setle / setge
+to encode_sete with dest_hw as Int -> returns EncodedInst:
+    let modrm be encode_modrm(3, 0, dest_hw)
+    if dest_hw >= 8:
+        return make_inst4(65, 15, 148, modrm)
+    return make_inst3(15, 148, modrm)
+
+to encode_setne with dest_hw as Int -> returns EncodedInst:
+    let modrm be encode_modrm(3, 0, dest_hw)
+    if dest_hw >= 8:
+        return make_inst4(65, 15, 149, modrm)
+    return make_inst3(15, 149, modrm)
+
+to encode_setl with dest_hw as Int -> returns EncodedInst:
+    let modrm be encode_modrm(3, 0, dest_hw)
+    if dest_hw >= 8:
+        return make_inst4(65, 15, 156, modrm)
+    return make_inst3(15, 156, modrm)
+
+to encode_setg with dest_hw as Int -> returns EncodedInst:
+    let modrm be encode_modrm(3, 0, dest_hw)
+    if dest_hw >= 8:
+        return make_inst4(65, 15, 159, modrm)
+    return make_inst3(15, 159, modrm)
+
+to encode_setle with dest_hw as Int -> returns EncodedInst:
+    let modrm be encode_modrm(3, 0, dest_hw)
+    if dest_hw >= 8:
+        return make_inst4(65, 15, 158, modrm)
+    return make_inst3(15, 158, modrm)
+
+to encode_setge with dest_hw as Int -> returns EncodedInst:
+    let modrm be encode_modrm(3, 0, dest_hw)
+    if dest_hw >= 8:
+        return make_inst4(65, 15, 157, modrm)
+    return make_inst3(15, 157, modrm)
+
+# 12. Unconditional jump: jmp rel32: 0xE9 <4 bytes rel>
+to encode_jmp with rel32 as Int -> returns EncodedInst:
+    let b0 be split_u32_b0(rel32)
+    let b1 be split_u32_b1(rel32)
+    let b2 be split_u32_b2(rel32)
+    let b3 be split_u32_b3(rel32)
+    return make_inst5(233, b0, b1, b2, b3)
+
+# 13. Conditional jumps: jne rel32: 0x0F 0x85 <4 bytes rel>
+to encode_jne with rel32 as Int -> returns EncodedInst:
+    let b0 be split_u32_b0(rel32)
+    let b1 be split_u32_b1(rel32)
+    let b2 be split_u32_b2(rel32)
+    let b3 be split_u32_b3(rel32)
+    return make_inst6(15, 133, b0, b1, b2, b3)
+
+# 14. Conditional jumps: je rel32: 0x0F 0x84 <4 bytes rel>
+to encode_je with rel32 as Int -> returns EncodedInst:
+    let b0 be split_u32_b0(rel32)
+    let b1 be split_u32_b1(rel32)
+    let b2 be split_u32_b2(rel32)
+    let b3 be split_u32_b3(rel32)
+    return make_inst6(15, 132, b0, b1, b2, b3)
+
+# 15. Function call: call rel32: 0xE8 <4 bytes rel>
+to encode_call with rel32 as Int -> returns EncodedInst:
+    let b0 be split_u32_b0(rel32)
+    let b1 be split_u32_b1(rel32)
+    let b2 be split_u32_b2(rel32)
+    let b3 be split_u32_b3(rel32)
+    return make_inst5(232, b0, b1, b2, b3)
+
+# 16. Function return: ret: 0xC3
+to encode_ret -> returns EncodedInst:
+    return make_inst1(195)
+
+# 17. push reg: 0x50+rd (or 0x41 0x50+rd for R8-R15)
+to encode_push with reg_hw as Int -> returns EncodedInst:
+    if reg_hw >= 8:
+        let r_div be reg_hw / 8
+        let r3 be reg_hw - r_div * 8
+        let opcode be 80 + r3
+        return make_inst2(65, opcode)
+    let opcode_low be 80 + reg_hw
+    return make_inst1(opcode_low)
+
+# 18. pop reg: 0x58+rd (or 0x41 0x58+rd for R8-R15)
+to encode_pop with reg_hw as Int -> returns EncodedInst:
+    if reg_hw >= 8:
+        let r_div be reg_hw / 8
+        let r3 be reg_hw - r_div * 8
+        let opcode be 88 + r3
+        return make_inst2(65, opcode)
+    let opcode_low be 88 + reg_hw
+    return make_inst1(opcode_low)
+
+# 19. sub rsp, imm32: 0x48 0x81 0xEC <4 bytes imm>
+to encode_sub_rsp with imm32 as Int -> returns EncodedInst:
+    let b0 be split_u32_b0(imm32)
+    let b1 be split_u32_b1(imm32)
+    let b2 be split_u32_b2(imm32)
+    let b3 be split_u32_b3(imm32)
+    return make_inst7(72, 129, 236, b0, b1, b2, b3)
+
+# 20. add rsp, imm32: 0x48 0x81 0xC4 <4 bytes imm>
+to encode_add_rsp with imm32 as Int -> returns EncodedInst:
+    let b0 be split_u32_b0(imm32)
+    let b1 be split_u32_b1(imm32)
+    let b2 be split_u32_b2(imm32)
+    let b3 be split_u32_b3(imm32)
+    return make_inst7(72, 129, 196, b0, b1, b2, b3)
+
+# 21. mov rsp, rbp: 0x48 0x89 0xEC
+to encode_mov_rsp_rbp -> returns EncodedInst:
+    return make_inst3(72, 137, 236)
+
+# 22. mov rbp, rsp: 0x48 0x89 0xE5
+to encode_mov_rbp_rsp -> returns EncodedInst:
+    return make_inst3(72, 137, 229)
+
+# -------------------------------------------------------------------------
+# MachineInst Dispatcher: Lowering IR MachineInst to Encoded Machine Code
+# -------------------------------------------------------------------------
+
+to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
+    let hw_dest be phys_to_hw(inst.dest_reg)
+    let hw_src be phys_to_hw(inst.src_reg)
+
+    # MMovRR (0): mov reg_d, reg_s
+    if inst.opcode == 0:
+        return encode_mov_rr(hw_dest, hw_src)
+
+    # MMovRI (1): mov reg_d, imm
+    if inst.opcode == 1:
+        return encode_mov_ri(hw_dest, inst.imm_val)
+
+    # MMovRM (2): mov reg_d, [rbp - offset]
+    if inst.opcode == 2:
+        return encode_mov_rm(hw_dest, inst.stack_offset)
+
+    # MMovMR (3): mov [rbp - offset], reg_s
+    if inst.opcode == 3:
+        return encode_mov_mr(inst.stack_offset, hw_src)
+
+    # MAddRR (4): add reg_d, reg_s
+    if inst.opcode == 4:
+        return encode_add_rr(hw_dest, hw_src)
+
+    # MSubRR (5): sub reg_d, reg_s
+    if inst.opcode == 5:
+        return encode_sub_rr(hw_dest, hw_src)
+
+    # MImulRR (6): imul reg_d, reg_s
+    if inst.opcode == 6:
+        return encode_imul_rr(hw_dest, hw_src)
+
+    # MCmpRR (7): cmp reg_1, reg_2
+    if inst.opcode == 7:
+        return encode_cmp_rr(hw_dest, hw_src)
+
+    # MSetE (8): sete reg_d
+    if inst.opcode == 8:
+        return encode_sete(hw_dest)
+
+    # MSetNE (9): setne reg_d
+    if inst.opcode == 9:
+        return encode_setne(hw_dest)
+
+    # MSetL (10): setl reg_d
+    if inst.opcode == 10:
+        return encode_setl(hw_dest)
+
+    # MSetLE (11): setle reg_d
+    if inst.opcode == 11:
+        return encode_setle(hw_dest)
+
+    # MSetG (12): setg reg_d
+    if inst.opcode == 12:
+        return encode_setg(hw_dest)
+
+    # MSetGE (13): setge reg_d
+    if inst.opcode == 13:
+        return encode_setge(hw_dest)
+
+    # MJmp (14): jmp label/rel
+    if inst.opcode == 14:
+        return encode_jmp(inst.imm_val)
+
+    # MJe (15): je label/rel
+    if inst.opcode == 15:
+        return encode_je(inst.imm_val)
+
+    # MJne (16): jne label/rel
+    if inst.opcode == 16:
+        return encode_jne(inst.imm_val)
+
+    # MCall (17): call func_id/rel
+    if inst.opcode == 17:
+        return encode_call(inst.imm_val)
+
+    # MRet (18): ret
+    if inst.opcode == 18:
+        return encode_ret()
+
+    # MPush (19): push reg
+    if inst.opcode == 19:
+        return encode_push(hw_src)
+
+    # MPop (20): pop reg
+    if inst.opcode == 20:
+        return encode_pop(hw_dest)
+
+    # MSubRsp (21): sub rsp, imm
+    if inst.opcode == 21:
+        return encode_sub_rsp(inst.imm_val)
+
+    # MAddRsp (22): add rsp, imm
+    if inst.opcode == 22:
+        return encode_add_rsp(inst.imm_val)
+
+    # MCqo (23): cqo
+    if inst.opcode == 23:
+        return encode_cqo()
+
+    # MIdiv (24): idiv reg
+    if inst.opcode == 24:
+        return encode_idiv(hw_src)
+
+    # MMovRspRbp (25): mov rsp, rbp
+    if inst.opcode == 25:
+        return encode_mov_rsp_rbp()
+
+    # MMovRbpRsp (26): mov rbp, rsp
+    if inst.opcode == 26:
+        return encode_mov_rbp_rsp()
+
+    return encode_ret()
+
+# -------------------------------------------------------------------------
+# Byte Buffer Accumulation and Serialization
+# -------------------------------------------------------------------------
+
+to append_inst with buf as CodeBuffer, inst as EncodedInst -> returns CodeBuffer:
+    let new_total be buf.byte_count + inst.len
+    let new_count be buf.inst_count + 1
+    let mutable next_cap be buf.capacity
+    if new_total > next_cap:
+        set next_cap to buf.capacity * 2
+
+    # Rolling polynomial checksum across all emitted bytes:
+    let mutable c be buf.checksum
+    let mutable last be buf.last_byte
+
+    if inst.len >= 1:
+        set c to c * 31 + inst.b0
+        set last to inst.b0
+    if inst.len >= 2:
+        set c to c * 31 + inst.b1
+        set last to inst.b1
+    if inst.len >= 3:
+        set c to c * 31 + inst.b2
+        set last to inst.b2
+    if inst.len >= 4:
+        set c to c * 31 + inst.b3
+        set last to inst.b3
+    if inst.len >= 5:
+        set c to c * 31 + inst.b4
+        set last to inst.b4
+    if inst.len >= 6:
+        set c to c * 31 + inst.b5
+        set last to inst.b5
+    if inst.len >= 7:
+        set c to c * 31 + inst.b6
+        set last to inst.b6
+    if inst.len >= 8:
+        set c to c * 31 + inst.b7
+        set last to inst.b7
+    if inst.len >= 9:
+        set c to c * 31 + inst.b8
+        set last to inst.b8
+    if inst.len >= 10:
+        set c to c * 31 + inst.b9
+        set last to inst.b9
+
+    let updated be CodeBuffer { byte_count: new_total, inst_count: new_count, checksum: c, last_byte: last, capacity: next_cap, is_valid: 1 }
+    return updated
+
+# -------------------------------------------------------------------------
+# Verification Entry Point (Target Exit Code: 213)
+# -------------------------------------------------------------------------
+
+to start application -> returns Int:
+    # ---------------------------------------------------------------------
+    # Test 1: Stack & Control Flow Core Encodings
+    # ---------------------------------------------------------------------
+    # ret -> 0xC3
+    let enc_ret be encode_ret()
+
+    # push rbp -> 0x55
+    let enc_push_rbp be encode_push(5)
+
+    # pop rbp -> 0x5D
+    let enc_pop_rbp be encode_pop(5)
+
+    # mov rbp, rsp -> 0x48 0x89 0xE5
+    let enc_mov_rbp_rsp be encode_mov_rbp_rsp()
+
+    # mov rsp, rbp -> 0x48 0x89 0xEC
+    let enc_mov_rsp_rbp be encode_mov_rsp_rbp()
+
+    # sub rsp, 48 -> 0x48 0x81 0xEC 0x30 0x00 0x00 0x00
+    let enc_sub_rsp be encode_sub_rsp(48)
+
+    # ---------------------------------------------------------------------
+    # Test 2: Immediate & Register Copies
+    # ---------------------------------------------------------------------
+    # mov rax, 42 -> 0x48 0xB8 42 0 0 0 0 0 0 0
+    let enc_mov_ri be encode_mov_ri(0, 42)
+
+    # mov r10, 100 -> 0x49 0xBA 100 0 0 0 0 0 0 0 (R10 is extended hw 10)
+    let enc_mov_ri_ext be encode_mov_ri(10, 100)
+
+    # mov r8, r9 -> 0x4D 0x89 0xC8 (Both extended R8 and R9)
+    let enc_mov_rr_ext be encode_mov_rr(8, 9)
+
+    # ---------------------------------------------------------------------
+    # Test 3: Stack Memory Spill & Reload
+    # ---------------------------------------------------------------------
+    # mov [rbp - 8], rax -> 0x48 0x89 0x45 0xF8 (248)
+    let enc_spill be encode_mov_mr(8, 0)
+
+    # mov rax, [rbp - 8] -> 0x48 0x8B 0x45 0xF8 (248)
+    let enc_reload be encode_mov_rm(0, 8)
+
+    # ---------------------------------------------------------------------
+    # Test 4: Arithmetic Operations
+    # ---------------------------------------------------------------------
+    # add rcx, rdx -> 0x48 0x01 0xD1 (209)
+    let enc_add be encode_add_rr(1, 2)
+
+    # sub rcx, rdx -> 0x48 0x29 0xD1 (209)
+    let enc_sub be encode_sub_rr(1, 2)
+
+    # imul rcx, rdx -> 0x48 0x0F 0xAF 0xCA (202)
+    let enc_imul be encode_imul_rr(1, 2)
+
+    # cqo -> 0x48 0x99 (153)
+    let enc_cqo be encode_cqo()
+
+    # idiv rcx -> 0x48 0xF7 0xF9 (249)
+    let enc_idiv be encode_idiv(1)
+
+    # ---------------------------------------------------------------------
+    # Test 5: Comparison and Condition Setters
+    # ---------------------------------------------------------------------
+    # cmp rcx, rdx -> 0x48 0x39 0xD1 (209)
+    let enc_cmp be encode_cmp_rr(1, 2)
+
+    # sete al -> 0x0F 0x94 0xC0 (192)
+    let enc_sete be encode_sete(0)
+
+    # setne al -> 0x0F 0x95 0xC0 (192)
+    let enc_setne be encode_setne(0)
+
+    # setl al -> 0x0F 0x9C 0xC0 (192)
+    let enc_setl be encode_setl(0)
+
+    # setg al -> 0x0F 0x9F 0xC0 (192)
+    let enc_setg be encode_setg(0)
+
+    # ---------------------------------------------------------------------
+    # Test 6: Relative Jumps & Call
+    # ---------------------------------------------------------------------
+    # jmp +16 -> 0xE9 0x10 0x00 0x00 0x00
+    let enc_jmp be encode_jmp(16)
+
+    # jne +32 -> 0x0F 0x85 0x20 0x00 0x00 0x00
+    let enc_jne be encode_jne(32)
+
+    # je +32 -> 0x0F 0x84 0x20 0x00 0x00 0x00
+    let enc_je be encode_je(32)
+
+    # call +100 -> 0xE8 0x64 0x00 0x00 0x00
+    let enc_call be encode_call(100)
+
+    # ---------------------------------------------------------------------
+    # Test 7: MachineInst Dispatcher & Lowering Integration
+    # ---------------------------------------------------------------------
+    # Lower prologue: push rbp; mov rbp, rsp; sub rsp, 48
+    let m_push be make_machine_inst(1, 19, 0, 15, 0, 0, 0, 1, 1) # MPush RegRbp (15 -> hw 5)
+    let m_copy be make_machine_inst(2, 26, 0, 0, 0, 0, 0, 1, 1)  # MMovRbpRsp
+    let m_frame be make_machine_inst(3, 21, 14, 0, 48, 0, 0, 1, 1) # MSubRsp 48
+
+    let d_push be encode_machine_inst(m_push)
+    let d_copy be encode_machine_inst(m_copy)
+    let d_frame be encode_machine_inst(m_frame)
+
+    # ---------------------------------------------------------------------
+    # Test 8: CodeBuffer Accumulation & Serialization
+    # ---------------------------------------------------------------------
+    let b0 be make_code_buffer(32)
+    let b1 be append_inst(b0, d_push)
+    let b2 be append_inst(b1, d_copy)
+    let b3 be append_inst(b2, d_frame)
+    let b4 be append_inst(b3, enc_mov_ri)
+    let b5 be append_inst(b4, enc_ret)
+
+    # ---------------------------------------------------------------------
+    # Exact Byte-Level Verification Assertions
+    # ---------------------------------------------------------------------
+    # Verify ret (0xC3)
+    if enc_ret.len == 1:
+        if enc_ret.b0 == 195:
+            # Verify push rbp (0x55) and pop rbp (0x5D)
+            if enc_push_rbp.b0 == 85:
+                if enc_pop_rbp.b0 == 93:
+                    # Verify mov rbp, rsp (0x48 0x89 0xE5)
+                    if enc_mov_rbp_rsp.b0 == 72:
+                        if enc_mov_rbp_rsp.b1 == 137:
+                            if enc_mov_rbp_rsp.b2 == 229:
+                                # Verify mov rsp, rbp (0x48 0x89 0xEC)
+                                if enc_mov_rsp_rbp.b2 == 236:
+                                    # Verify sub rsp, 48 (0x48 0x81 0xEC 0x30 ...)
+                                    if enc_sub_rsp.len == 7:
+                                        if enc_sub_rsp.b2 == 236:
+                                            if enc_sub_rsp.b3 == 48:
+                                                # Verify mov rax, 42 (0x48 0xB8 42 ...)
+                                                if enc_mov_ri.len == 10:
+                                                    if enc_mov_ri.b0 == 72:
+                                                        if enc_mov_ri.b1 == 184:
+                                                            if enc_mov_ri.b2 == 42:
+                                                                # Verify extended register mov r10, 100 (0x49 0xBA 100 ...)
+                                                                if enc_mov_ri_ext.b0 == 73:
+                                                                    if enc_mov_ri_ext.b1 == 186:
+                                                                        if enc_mov_ri_ext.b2 == 100:
+                                                                            # Verify mov r8, r9 (0x4D 0x89 0xC8)
+                                                                            if enc_mov_rr_ext.b0 == 77:
+                                                                                if enc_mov_rr_ext.b1 == 137:
+                                                                                    if enc_mov_rr_ext.b2 == 200:
+                                                                                        # Verify stack spill [rbp - 8], rax (0x48 0x89 0x45 0xF8)
+                                                                                        if enc_spill.b2 == 69:
+                                                                                            if enc_spill.b3 == 248:
+                                                                                                # Verify stack reload rax, [rbp - 8] (0x48 0x8B 0x45 0xF8)
+                                                                                                if enc_reload.b1 == 139:
+                                                                                                    if enc_reload.b2 == 69:
+                                                                                                        if enc_reload.b3 == 248:
+                                                                                                            # Verify add rcx, rdx (0x48 0x01 0xD1)
+                                                                                                            if enc_add.b1 == 1:
+                                                                                                                if enc_add.b2 == 209:
+                                                                                                                    # Verify sub rcx, rdx (0x48 0x29 0xD1)
+                                                                                                                    if enc_sub.b1 == 41:
+                                                                                                                        if enc_sub.b2 == 209:
+                                                                                                                            # Verify imul rcx, rdx (0x48 0x0F 0xAF 0xCA)
+                                                                                                                            if enc_imul.b1 == 15:
+                                                                                                                                if enc_imul.b2 == 175:
+                                                                                                                                    if enc_imul.b3 == 202:
+                                                                                                                                        # Verify cqo (0x48 0x99) & idiv rcx (0x48 0xF7 0xF9)
+                                                                                                                                        if enc_cqo.b1 == 153:
+                                                                                                                                            if enc_idiv.b1 == 247:
+                                                                                                                                                if enc_idiv.b2 == 249:
+                                                                                                                                                    # Verify cmp rcx, rdx (0x48 0x39 0xD1)
+                                                                                                                                                    if enc_cmp.b1 == 57:
+                                                                                                                                                        if enc_cmp.b2 == 209:
+                                                                                                                                                            # Verify sete (0x0F 0x94 0xC0) & setne (0x0F 0x95 0xC0)
+                                                                                                                                                            if enc_sete.b1 == 148:
+                                                                                                                                                                if enc_sete.b2 == 192:
+                                                                                                                                                                    if enc_setne.b1 == 149:
+                                                                                                                                                                        # Verify setl (0x0F 0x9C 0xC0) & setg (0x0F 0x9F 0xC0)
+                                                                                                                                                                        if enc_setl.b1 == 156:
+                                                                                                                                                                            if enc_setg.b1 == 159:
+                                                                                                                                                                                # Verify jmp 16 (0xE9 16 0 0 0)
+                                                                                                                                                                                if enc_jmp.b0 == 233:
+                                                                                                                                                                                    if enc_jmp.b1 == 16:
+                                                                                                                                                                                        # Verify jne 32 (0x0F 0x85 32 0 0 0) & je 32 (0x0F 0x84 32 0 0 0)
+                                                                                                                                                                                        if enc_jne.b1 == 133:
+                                                                                                                                                                                            if enc_jne.b2 == 32:
+                                                                                                                                                                                                if enc_je.b1 == 132:
+                                                                                                                                                                                                    if enc_je.b2 == 32:
+                                                                                                                                                                                                        # Verify call 100 (0xE8 100 0 0 0)
+                                                                                                                                                                                                        if enc_call.b0 == 232:
+                                                                                                                                                                                                            if enc_call.b1 == 100:
+                                                                                                                                                                                                                # Verify MachineInst lowering
+                                                                                                                                                                                                                if d_push.b0 == 85:
+                                                                                                                                                                                                                    if d_copy.b2 == 229:
+                                                                                                                                                                                                                        if d_frame.len == 7:
+                                                                                                                                                                                                                            # Verify CodeBuffer accumulation:
+                                                                                                                                                                                                                            # 1 (push) + 3 (mov) + 7 (sub) + 10 (mov ri) + 1 (ret) = 22 bytes
+                                                                                                                                                                                                                            if b5.byte_count == 22:
+                                                                                                                                                                                                                                if b5.inst_count == 5:
+                                                                                                                                                                                                                                    if b5.last_byte == 195:
+                                                                                                                                                                                                                                        return 213
+
+    return 1

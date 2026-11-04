@@ -1,0 +1,51 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - HIR: Memoized Query Engine
+# Phase 3: High-Level Intermediate Representation Mirror
+# =========================================================================
+
+define choices for QueryKind:
+    QueryParse,
+    QueryLowerHir,
+    QueryTypeCheck,
+    QueryWireContract
+
+define record QueryCacheEntry:
+    query_id as Int
+    last_revision as Int
+    is_cached as Int
+    result_digest as Int
+
+define record QueryExecutionResult:
+    result_digest as Int
+    was_cache_hit as Int
+
+to init_cache_entry with q_id as Int -> returns QueryCacheEntry:
+    let entry be QueryCacheEntry { query_id: q_id, last_revision: 0, is_cached: 0, result_digest: 0 }
+    return entry
+
+to execute_query with entry as QueryCacheEntry, current_rev as Int, new_digest as Int -> returns QueryExecutionResult:
+    # If revision matches and is_cached, return memoized result
+    if entry.is_cached == 1:
+        if entry.last_revision == current_rev:
+            let hit be QueryExecutionResult { result_digest: entry.result_digest, was_cache_hit: 1 }
+            return hit
+
+    # Cache miss: recompute and return new digest
+    let miss be QueryExecutionResult { result_digest: new_digest, was_cache_hit: 0 }
+    return miss
+
+to update_cache with entry as QueryCacheEntry, current_rev as Int, new_digest as Int -> returns QueryCacheEntry:
+    let updated be QueryCacheEntry { query_id: entry.query_id, last_revision: current_rev, is_cached: 1, result_digest: new_digest }
+    return updated
+
+to start application -> returns Int:
+    let e0 be init_cache_entry(1)
+    let res1 be execute_query(e0, 1, 999)
+    let e1 be update_cache(e0, 1, 999)
+    let res2 be execute_query(e1, 1, 999)
+    if res1.was_cache_hit == 0:
+        if res2.was_cache_hit == 1:
+            if res2.result_digest == 999:
+                return 302
+    return 1
+

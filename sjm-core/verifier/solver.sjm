@@ -1,0 +1,45 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Verifier: Linear Constraint Solver
+# Phase 7: Formal Verifier & SMT Solver Mirror
+# =========================================================================
+
+define choices for SolverVerdictKind:
+    VerdictSatisfiable,
+    VerdictUnsatisfiable,
+    VerdictOutOfBudget
+
+define record LinearConstraint:
+    coeff_a as Int
+    var_val as Int
+    const_b as Int
+    bound_c as Int
+
+define record SolverResult:
+    verdict as Int
+    computed_lhs as Int
+
+to evaluate_inequality with c as LinearConstraint -> returns SolverResult:
+    # Compute: a * x + b <= c
+    let lhs be (c.coeff_a * c.var_val) + c.const_b
+    if lhs <= c.bound_c:
+        let sat be SolverResult { verdict: 0, computed_lhs: lhs }
+        return sat
+    let unsat be SolverResult { verdict: 1, computed_lhs: lhs }
+    return unsat
+
+to start application -> returns Int:
+    # 2 * 5 + 3 = 13 <= 20 -> Satisfiable
+    let sat_c be LinearConstraint { coeff_a: 2, var_val: 5, const_b: 3, bound_c: 20 }
+    # 2 * 10 + 3 = 23 <= 20 -> Unsatisfiable
+    let unsat_c be LinearConstraint { coeff_a: 2, var_val: 10, const_b: 3, bound_c: 20 }
+
+    let r_sat be evaluate_inequality(sat_c)
+    let r_unsat be evaluate_inequality(unsat_c)
+
+    if r_sat.verdict == 0:
+        if r_sat.computed_lhs == 13:
+            if r_unsat.verdict == 1:
+                if r_unsat.computed_lhs == 23:
+                    return 702
+    return 1
+

@@ -1,0 +1,146 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Syntax: Syntax Kind
+# Phase 1: Compiler Front-End Mirror
+# =========================================================================
+
+define choices for SyntaxKindChoice:
+    Whitespace,
+    Newline,
+    Comment,
+    Indent,
+    Dedent,
+    Error,
+    IntentPrompt,
+    KwDefine,
+    KwChoices,
+    KwFor,
+    KwSchema,
+    KwVersion,
+    KwIs,
+    KwDefault,
+    KwPreviously,
+    KwIn,
+    KwUpcast,
+    KwFrom,
+    KwAs,
+    KwSet,
+    KwTo,
+    KwDowncast,
+    KwError,
+    KwWith,
+    KwStatus,
+    KwNative,
+    KwLibrary,
+    KwSource,
+    KwIsolation,
+    KwRequires,
+    KwCapabilities,
+    KwInProcess,
+    KwSubprocessWorker,
+    KwService,
+    KwUsing,
+    KwReturns,
+    KwOr,
+    KwAnd,
+    KwNot,
+    KwBody,
+    KwIf,
+    KwOtherwise,
+    KwFail,
+    KwReturn,
+    KwHas,
+    KwRecord,
+    KwWhere,
+    KwSave,
+    KwInto,
+    KwFind,
+    KwRun,
+    KwConcurrently,
+    KwSend,
+    KwVia,
+    KwRead,
+    KwStart,
+    KwApplication,
+    KwServer,
+    KwConnect,
+    KwDatabase,
+    KwMailer,
+    KwMount,
+    KwPort,
+    KwLet,
+    KwBe,
+    Ident,
+    IntLiteral,
+    FloatLiteral,
+    StringLiteral,
+    Colon,
+    Comma,
+    Arrow,
+    Dot,
+    Eq,
+    EqEq,
+    Neq,
+    Lt,
+    Lte,
+    Gt,
+    Gte,
+    Plus,
+    Minus,
+    Star,
+    Slash,
+    Percent,
+    LParen,
+    RParen,
+    LBrace,
+    RBrace,
+    LBracket,
+    RBracket,
+    EndOfFile
+
+define record KindClassification:
+    is_trivia as Int
+    is_keyword as Int
+    is_literal as Int
+    is_punctuation as Int
+
+to classify_syntax_kind with kind_id as Int -> returns KindClassification:
+    # 0=Whitespace, 1=Newline, 2=Comment, 3=Indent, 4=Dedent
+    if kind_id <= 4:
+        let res be KindClassification { is_trivia: 1, is_keyword: 0, is_literal: 0, is_punctuation: 0 }
+        return res
+    # 7 to 64 are Keywords
+    if kind_id >= 7:
+        if kind_id <= 64:
+            let res be KindClassification { is_trivia: 0, is_keyword: 1, is_literal: 0, is_punctuation: 0 }
+            return res
+    # 66 to 68 are Literals (Int, Float, String)
+    if kind_id >= 66:
+        if kind_id <= 68:
+            let res be KindClassification { is_trivia: 0, is_keyword: 0, is_literal: 1, is_punctuation: 0 }
+            return res
+    # 69 to 89 are Punctuation
+    if kind_id >= 69:
+        if kind_id <= 89:
+            let res be KindClassification { is_trivia: 0, is_keyword: 0, is_literal: 0, is_punctuation: 1 }
+            return res
+    let other be KindClassification { is_trivia: 0, is_keyword: 0, is_literal: 0, is_punctuation: 0 }
+    return other
+
+to is_trivia_kind with kind_id as Int -> returns Int:
+    let c be classify_syntax_kind(kind_id)
+    return c.is_trivia
+
+to is_keyword_kind with kind_id as Int -> returns Int:
+    let c be classify_syntax_kind(kind_id)
+    return c.is_keyword
+
+to start application -> returns Int:
+    let ws_trivia be is_trivia_kind(0)
+    let kw_check be is_keyword_kind(7)
+    let punct_check be classify_syntax_kind(69)
+    if ws_trivia == 1:
+        if kw_check == 1:
+            if punct_check.is_punctuation == 1:
+                return 101
+    return 1
+

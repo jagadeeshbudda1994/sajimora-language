@@ -1,0 +1,45 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - AI: Intent Verification Gate
+# Phase 5: AI Intent & Knowledge Governance Mirror
+# =========================================================================
+
+define choices for IntentGateVerdict:
+    IntentFullyExpanded,
+    IntentUngroundedFatal
+
+define record IntentScanResult:
+    total_intent_blocks as Int
+    unexpanded_blocks as Int
+    diagnostic_code as Int
+
+define record BuildGateDecision:
+    is_allowed as Int
+    status_code as Int
+
+to evaluate_intent_gate with unexpanded_count as Int -> returns BuildGateDecision:
+    # Fail-closed check: Any unexpanded intent block triggers fatal E042 error
+    if unexpanded_count > 0:
+        let fatal be BuildGateDecision { is_allowed: 0, status_code: 42 }
+        return fatal
+    let allowed be BuildGateDecision { is_allowed: 1, status_code: 0 }
+    return allowed
+
+to scan_source_intents with total_prompts as Int, expanded as Int -> returns IntentScanResult:
+    let remaining be total_prompts - expanded
+    if remaining > 0:
+        let res be IntentScanResult { total_intent_blocks: total_prompts, unexpanded_blocks: remaining, diagnostic_code: 42 }
+        return res
+    let clean be IntentScanResult { total_intent_blocks: total_prompts, unexpanded_blocks: 0, diagnostic_code: 0 }
+    return clean
+
+to start application -> returns Int:
+    let scan_dirty be scan_source_intents(2, 1)
+    let scan_clean be scan_source_intents(2, 2)
+    let dec_dirty be evaluate_intent_gate(scan_dirty.unexpanded_blocks)
+    let dec_clean be evaluate_intent_gate(scan_clean.unexpanded_blocks)
+    if dec_dirty.is_allowed == 0:
+        if dec_dirty.status_code == 42:
+            if dec_clean.is_allowed == 1:
+                return 502
+    return 1
+

@@ -10,5 +10,8 @@ pub mod bisim;
 pub mod cfg;
 pub mod invariants;
 pub mod mock_budget;
+pub mod reference_verifier;
 pub mod solver;
 pub mod symbolic;
+
+pub use reference_verifier::{EquivalenceProof, EquivalenceStatus, ReferenceVerifier};

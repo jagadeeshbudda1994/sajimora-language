@@ -1,0 +1,58 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Intermediate Representation
+# Phase 8: Codegen & Self-Hosting Pipeline Mirror
+# =========================================================================
+
+define choices for IrOpcode:
+    OpConst,
+    OpAdd,
+    OpSub,
+    OpMul,
+    OpBranchIf,
+    OpJump,
+    OpReturn
+
+define record IrInstruction:
+    opcode as Int
+    dest_reg as Int
+    src1_reg as Int
+    src2_reg as Int
+
+define record IrBasicBlock:
+    block_id as Int
+    instruction_count as Int
+    has_terminator as Int
+
+to emit_instruction with op as Int, dest as Int, s1 as Int, s2 as Int -> returns IrInstruction:
+    let inst be IrInstruction { opcode: op, dest_reg: dest, src1_reg: s1, src2_reg: s2 }
+    return inst
+
+to create_basic_block with id as Int, inst_count as Int -> returns IrBasicBlock:
+    let bb be IrBasicBlock { block_id: id, instruction_count: inst_count, has_terminator: 1 }
+    return bb
+
+to lower_binary_expr with op_type as Int, dest_reg as Int, r1 as Int, r2 as Int -> returns IrInstruction:
+    if op_type == 1:
+        let add_inst be emit_instruction(1, dest_reg, r1, r2)
+        return add_inst
+    if op_type == 2:
+        let sub_inst be emit_instruction(2, dest_reg, r1, r2)
+        return sub_inst
+    if op_type == 3:
+        let mul_inst be emit_instruction(3, dest_reg, r1, r2)
+        return mul_inst
+    let def_inst be emit_instruction(0, dest_reg, r1, 0)
+    return def_inst
+
+to start application -> returns Int:
+    let i1 be emit_instruction(0, 1, 42, 0)
+    let i2 be lower_binary_expr(1, 2, 1, 1)
+    let ret be emit_instruction(6, 0, 2, 0)
+    let block be create_basic_block(0, 3)
+
+    if i1.opcode == 0:
+        if i2.opcode == 1:
+            if ret.opcode == 6:
+                if block.instruction_count == 3:
+                    return 801
+    return 1

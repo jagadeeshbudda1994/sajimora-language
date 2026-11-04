@@ -1,0 +1,42 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Verifier: Behavioral Equivalence Gate
+# Phase 7: Formal Verifier & SMT Solver Mirror
+# =========================================================================
+
+define choices for BisimVerdictKind:
+    SoundProof,
+    CounterexampleFound,
+    LikelyEquivalentBounded,
+    UnknownFailClosed
+
+define record BisimResult:
+    verdict_kind as Int
+    paths_evaluated as Int
+    has_divergence as Int
+
+to evaluate_bisimulation with paths as Int, divergence_found as Int -> returns BisimResult:
+    # 1. Concrete divergence found: Counterexample
+    if divergence_found == 1:
+        let counter be BisimResult { verdict_kind: 1, paths_evaluated: paths, has_divergence: 1 }
+        return counter
+
+    # 2. Complete path evaluation with zero divergence: Sound proof
+    if paths > 0:
+        let sound be BisimResult { verdict_kind: 0, paths_evaluated: paths, has_divergence: 0 }
+        return sound
+
+    # 3. 0 paths evaluated: Unknown (fails closed)
+    let unknown_verdict be BisimResult { verdict_kind: 3, paths_evaluated: 0, has_divergence: 0 }
+    return unknown_verdict
+
+to start application -> returns Int:
+    let proof be evaluate_bisimulation(4, 0)
+    let counter be evaluate_bisimulation(3, 1)
+    let unknown_res be evaluate_bisimulation(0, 0)
+
+    if proof.verdict_kind == 0:
+        if counter.verdict_kind == 1:
+            if unknown_res.verdict_kind == 3:
+                return 701
+    return 1
+

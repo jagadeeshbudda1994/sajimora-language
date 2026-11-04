@@ -1,0 +1,47 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Backend & Register Allocation
+# Phase 8: Codegen & Self-Hosting Pipeline Mirror
+# =========================================================================
+
+define choices for TargetArch:
+    ArchX86_64,
+    ArchAArch64,
+    ArchRiscV64
+
+define record RegisterAllocation:
+    target_arch as Int
+    virtual_regs as Int
+    physical_regs as Int
+    spill_count as Int
+
+define record CodegenPlan:
+    is_valid as Int
+    total_spills as Int
+
+to plan_registers with arch as Int, vregs as Int, max_phys as Int -> returns RegisterAllocation:
+    if vregs <= max_phys:
+        let no_spill be RegisterAllocation { target_arch: arch, virtual_regs: vregs, physical_regs: vregs, spill_count: 0 }
+        return no_spill
+    let spills be vregs - max_phys
+    let with_spill be RegisterAllocation { target_arch: arch, virtual_regs: vregs, physical_regs: max_phys, spill_count: spills }
+    return with_spill
+
+to verify_codegen_plan with alloc as RegisterAllocation -> returns CodegenPlan:
+    if alloc.spill_count >= 0:
+        let plan be CodegenPlan { is_valid: 1, total_spills: alloc.spill_count }
+        return plan
+    let invalid be CodegenPlan { is_valid: 0, total_spills: 0 }
+    return invalid
+
+to start application -> returns Int:
+    let alloc_fits be plan_registers(0, 12, 16)
+    let alloc_spills be plan_registers(0, 20, 16)
+    let plan_fits be verify_codegen_plan(alloc_fits)
+    let plan_spills be verify_codegen_plan(alloc_spills)
+
+    if plan_fits.is_valid == 1:
+        if plan_fits.total_spills == 0:
+            if plan_spills.total_spills == 4:
+                return 802
+    return 1
+

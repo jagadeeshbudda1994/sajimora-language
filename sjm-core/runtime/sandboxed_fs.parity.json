@@ -1,0 +1,14 @@
+{
+  "module": "sjm-core/runtime/sandboxed_fs.sjm",
+  "rust_reference": "crates/compiler/sajimora-runtime/src/sandbox.rs",
+  "l1_status": "PASS",
+  "l2_status": "PASS",
+  "l3_status": "PASS",
+  "l4_status": "N/A",
+  "l4_blocker": null,
+  "l5_status": "UNKNOWN",
+  "l5_contract": "toctou",
+  "verdict": "UNKNOWN",
+  "last_verified": "2026-11-04T07:35:07Z"
+}
+

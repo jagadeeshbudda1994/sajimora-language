@@ -1,0 +1,49 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - AI: Knowledge Governance & Redaction
+# Phase 5: AI Intent & Knowledge Governance Mirror
+# =========================================================================
+
+define choices for KnowledgeLevel:
+    Level1Public,
+    Level2Controlled,
+    Level3Proprietary
+
+define record GovernanceVerdict:
+    level as Int
+    is_allowed as Int
+    leak_prevented as Int
+
+to sanitize_knowledge with level as Int, contains_secret as Int -> returns GovernanceVerdict:
+    # Level 3: Proprietary Knowledge Boundary - Fail Closed
+    if level == 2:
+        let blocked be GovernanceVerdict { level: 2, is_allowed: 0, leak_prevented: 1 }
+        return blocked
+
+    # If lower level contains leaked secret, escalate to Level 3 block
+    if contains_secret == 1:
+        let escalated be GovernanceVerdict { level: 2, is_allowed: 0, leak_prevented: 1 }
+        return escalated
+
+    # Level 2: Controlled -> Allowed with redaction
+    if level == 1:
+        let controlled be GovernanceVerdict { level: 1, is_allowed: 1, leak_prevented: 1 }
+        return controlled
+
+    # Level 1: Public -> Clean allowed
+    let allowed be GovernanceVerdict { level: 0, is_allowed: 1, leak_prevented: 0 }
+    return allowed
+
+to start application -> returns Int:
+    let pub_res be sanitize_knowledge(0, 0)
+    let ctrl_res be sanitize_knowledge(1, 0)
+    let prop_res be sanitize_knowledge(2, 0)
+    let leak_res be sanitize_knowledge(0, 1)
+
+    if pub_res.is_allowed == 1:
+        if ctrl_res.is_allowed == 1:
+            if prop_res.is_allowed == 0:
+                if prop_res.leak_prevented == 1:
+                    if leak_res.is_allowed == 0:
+                        return 503
+    return 1
+

@@ -1,0 +1,47 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - HIR: AST Lowering Pass
+# Phase 3: High-Level Intermediate Representation Mirror
+# =========================================================================
+
+define choices for LoweringPhase:
+    ScanDefinitions,
+    LowerTypes,
+    LowerBodies,
+    Complete
+
+define record LoweringContext:
+    total_ast_nodes as Int
+    lowered_count as Int
+    unexpanded_intents as Int
+    current_phase as Int
+
+define record LoweredDefinition:
+    def_id as Int
+    def_kind as Int
+    has_wire_contract as Int
+
+to init_lowering_context with ast_count as Int -> returns LoweringContext:
+    let ctx be LoweringContext { total_ast_nodes: ast_count, lowered_count: 0, unexpanded_intents: 0, current_phase: 0 }
+    return ctx
+
+to lower_node with ctx as LoweringContext, node_kind as Int, has_intent as Int -> returns LoweringContext:
+    let next_lowered be ctx.lowered_count + 1
+    let next_intents be ctx.unexpanded_intents + has_intent
+    let updated be LoweringContext { total_ast_nodes: ctx.total_ast_nodes, lowered_count: next_lowered, unexpanded_intents: next_intents, current_phase: 1 }
+    return updated
+
+to finalize_lowering with ctx as LoweringContext -> returns LoweringContext:
+    let complete be LoweringContext { total_ast_nodes: ctx.total_ast_nodes, lowered_count: ctx.lowered_count, unexpanded_intents: ctx.unexpanded_intents, current_phase: 3 }
+    return complete
+
+to start application -> returns Int:
+    let ctx0 be init_lowering_context(5)
+    let ctx1 be lower_node(ctx0, 1, 0)
+    let ctx2 be lower_node(ctx1, 2, 0)
+    let ctx_fin be finalize_lowering(ctx2)
+    if ctx_fin.lowered_count == 2:
+        if ctx_fin.unexpanded_intents == 0:
+            if ctx_fin.current_phase == 3:
+                return 303
+    return 1
+

@@ -1,0 +1,14 @@
+{
+  "module": "sjm-core/hir/query_engine.sjm",
+  "rust_reference": "crates/compiler/sajimora-hir/src/db.rs",
+  "l1_status": "PASS",
+  "l2_status": "PASS",
+  "l3_status": "PASS",
+  "l4_status": "N/A",
+  "l4_blocker": null,
+  "l5_status": "UNKNOWN",
+  "l5_contract": "ir-lowering",
+  "verdict": "UNKNOWN",
+  "last_verified": "2026-11-04T07:20:13Z"
+}
+

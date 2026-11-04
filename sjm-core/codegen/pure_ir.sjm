@@ -1,0 +1,388 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Pure .sjm IR & Lowering
+# Component 6: Intermediate Representation & AST-to-IR Lowering in Pure .sjm
+# Consumes AST nodes, symbol tables, and type checking results.
+# Lowers verified constructs into basic blocks, typed virtual registers,
+# control-flow edges, call frames, and record operations with source tracking.
+# =========================================================================
+
+define choices for PureIrOpcode:
+    OpConst,        # 0: dest = imm
+    OpCopy,         # 1: dest = src1
+    OpAdd,          # 2: dest = src1 + src2
+    OpSub,          # 3: dest = src1 - src2
+    OpMul,          # 4: dest = src1 * src2
+    OpDiv,          # 5: dest = src1 / src2
+    OpCmpEq,        # 6: dest = (src1 == src2)
+    OpCmpNe,        # 7: dest = (src1 != src2)
+    OpCmpLt,        # 8: dest = (src1 < src2)
+    OpCmpLe,        # 9: dest = (src1 <= src2)
+    OpCmpGt,        # 10: dest = (src1 > src2)
+    OpCmpGe,        # 11: dest = (src1 >= src2)
+    OpJump,         # 12: goto target_block
+    OpBranchIf,     # 13: if src1 goto target_block else goto target_else
+    OpCall,         # 14: dest = call func_id(src1)
+    OpReturn,       # 15: ret src1
+    OpRecordAlloc,  # 16: dest = alloc_record(type_id)
+    OpFieldStore,   # 17: dest.field_idx = src1
+    OpFieldLoad,    # 18: dest = src1.field_idx
+    OpTrap,         # 19: trap / panic
+    OpInvalid       # 99: invalid opcode
+
+define record PureIrInstruction:
+    inst_id as Int
+    opcode as Int
+    dest_reg as Int
+    src1_reg as Int
+    src2_reg as Int
+    imm_val as Int
+    val_type as Int
+    target_block as Int
+    target_else as Int
+    line as Int
+    col as Int
+    is_valid as Int
+
+define record PureIrBlock:
+    block_id as Int
+    first_inst_id as Int
+    inst_count as Int
+    terminator_opcode as Int
+    has_terminator as Int
+    target_succ1 as Int
+    target_succ2 as Int
+    is_valid as Int
+
+define record PureIrFunction:
+    func_id as Int
+    name_hash as Int
+    param_count as Int
+    return_type as Int
+    entry_block_id as Int
+    block_count as Int
+    reg_count as Int
+    inst_count as Int
+    is_valid as Int
+
+define record PureIrModule:
+    module_id as Int
+    func_count as Int
+    total_blocks as Int
+    total_instructions as Int
+    is_valid as Int
+
+define record IrDiagnostic:
+    error_code as Int
+    line as Int
+    col as Int
+    inst_id as Int
+    block_id as Int
+    is_error as Int
+
+# -------------------------------------------------------------------------
+# Helper Constructors
+# -------------------------------------------------------------------------
+
+to make_instruction with id as Int, op as Int, dest as Int, s1 as Int, s2 as Int, imm as Int, ty as Int, tblk as Int, telse as Int, l as Int, c as Int -> returns PureIrInstruction:
+    let inst be PureIrInstruction { inst_id: id, opcode: op, dest_reg: dest, src1_reg: s1, src2_reg: s2, imm_val: imm, val_type: ty, target_block: tblk, target_else: telse, line: l, col: c, is_valid: 1 }
+    return inst
+
+to make_basic_block with id as Int, first_id as Int, count as Int, term_op as Int, succ1 as Int, succ2 as Int -> returns PureIrBlock:
+    let bb be PureIrBlock { block_id: id, first_inst_id: first_id, inst_count: count, terminator_opcode: term_op, has_terminator: 1, target_succ1: succ1, target_succ2: succ2, is_valid: 1 }
+    return bb
+
+to make_unterminated_block with id as Int, first_id as Int, count as Int -> returns PureIrBlock:
+    let bb be PureIrBlock { block_id: id, first_inst_id: first_id, inst_count: count, terminator_opcode: 99, has_terminator: 0, target_succ1: 0, target_succ2: 0, is_valid: 1 }
+    return bb
+
+to make_ir_diag with code as Int, l as Int, c as Int, i_id as Int, b_id as Int -> returns IrDiagnostic:
+    let d be IrDiagnostic { error_code: code, line: l, col: c, inst_id: i_id, block_id: b_id, is_error: 1 }
+    return d
+
+to make_ok_ir_diag -> returns IrDiagnostic:
+    let d be IrDiagnostic { error_code: 0, line: 0, col: 0, inst_id: 0, block_id: 0, is_error: 0 }
+    return d
+
+# -------------------------------------------------------------------------
+# AST-to-IR Lowering Rules
+# -------------------------------------------------------------------------
+
+# 1. Lower Constant / Literal
+to lower_constant with inst_id as Int, dest_reg as Int, imm_val as Int, ty as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 0, dest_reg, 0, 0, imm_val, ty, 0, 0, l, c)
+
+# 2. Lower Variable Declaration / Copy
+to lower_copy with inst_id as Int, dest_reg as Int, src_reg as Int, ty as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 1, dest_reg, src_reg, 0, 0, ty, 0, 0, l, c)
+
+# 3. Lower Binary Operator Expression
+to lower_binary_op with inst_id as Int, ast_op as Int, dest_reg as Int, s1 as Int, s2 as Int, l as Int, c as Int -> returns PureIrInstruction:
+    # Pratt AST op codes:
+    # 80: '+', 81: '-', 82: '*', 83: '/'
+    # 74: '==', 75: '!=', 76: '<', 77: '<=', 78: '>', 79: '>='
+    if ast_op == 80:
+        return make_instruction(inst_id, 2, dest_reg, s1, s2, 0, 0, 0, 0, l, c) # OpAdd (Int)
+    if ast_op == 81:
+        return make_instruction(inst_id, 3, dest_reg, s1, s2, 0, 0, 0, 0, l, c) # OpSub
+    if ast_op == 82:
+        return make_instruction(inst_id, 4, dest_reg, s1, s2, 0, 0, 0, 0, l, c) # OpMul
+    if ast_op == 83:
+        return make_instruction(inst_id, 5, dest_reg, s1, s2, 0, 0, 0, 0, l, c) # OpDiv
+    if ast_op == 74:
+        return make_instruction(inst_id, 6, dest_reg, s1, s2, 0, 3, 0, 0, l, c) # OpCmpEq (Bool)
+    if ast_op == 75:
+        return make_instruction(inst_id, 7, dest_reg, s1, s2, 0, 3, 0, 0, l, c) # OpCmpNe (Bool)
+    if ast_op == 76:
+        return make_instruction(inst_id, 8, dest_reg, s1, s2, 0, 3, 0, 0, l, c) # OpCmpLt (Bool)
+    if ast_op == 77:
+        return make_instruction(inst_id, 9, dest_reg, s1, s2, 0, 3, 0, 0, l, c) # OpCmpLe (Bool)
+    if ast_op == 78:
+        return make_instruction(inst_id, 10, dest_reg, s1, s2, 0, 3, 0, 0, l, c) # OpCmpGt (Bool)
+    if ast_op == 79:
+        return make_instruction(inst_id, 11, dest_reg, s1, s2, 0, 3, 0, 0, l, c) # OpCmpGe (Bool)
+    # Unsupported / invalid AST op -> OpInvalid
+    return make_instruction(inst_id, 99, dest_reg, s1, s2, 0, 0, 0, 0, l, c)
+
+# 4. Lower Unconditional Jump
+to lower_jump with inst_id as Int, target_bb as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 12, 0, 0, 0, 0, 0, target_bb, 0, l, c)
+
+# 5. Lower Conditional Branch
+to lower_branch_if with inst_id as Int, cond_reg as Int, then_bb as Int, else_bb as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 13, 0, cond_reg, 0, 0, 3, then_bb, else_bb, l, c)
+
+# 6. Lower Function Call
+to lower_call with inst_id as Int, dest_reg as Int, callee_id as Int, arg_reg as Int, ret_ty as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 14, dest_reg, arg_reg, 0, callee_id, ret_ty, 0, 0, l, c)
+
+# 7. Lower Return Statement
+to lower_return with inst_id as Int, ret_reg as Int, ret_ty as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 15, 0, ret_reg, 0, 0, ret_ty, 0, 0, l, c)
+
+# 8. Lower Record Allocation
+to lower_record_alloc with inst_id as Int, dest_reg as Int, rec_ty_id as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 16, dest_reg, 0, 0, rec_ty_id, 8, 0, 0, l, c)
+
+# 9. Lower Record Field Store
+to lower_field_store with inst_id as Int, rec_reg as Int, fld_idx as Int, val_reg as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 17, rec_reg, val_reg, 0, fld_idx, 0, 0, 0, l, c)
+
+# 10. Lower Record Field Load
+to lower_field_load with inst_id as Int, dest_reg as Int, rec_reg as Int, fld_idx as Int, fld_ty as Int, l as Int, c as Int -> returns PureIrInstruction:
+    return make_instruction(inst_id, 18, dest_reg, rec_reg, 0, fld_idx, fld_ty, 0, 0, l, c)
+
+# -------------------------------------------------------------------------
+# IR Validation & Semantic Verification
+# -------------------------------------------------------------------------
+
+to validate_instruction with inst as PureIrInstruction, max_blocks as Int, max_regs as Int -> returns IrDiagnostic:
+    # E401: Invalid opcode
+    if inst.opcode < 0:
+        return make_ir_diag(401, inst.line, inst.col, inst.inst_id, 0)
+    if inst.opcode > 19:
+        return make_ir_diag(401, inst.line, inst.col, inst.inst_id, 0)
+
+    # E402: Invalid register index
+    if inst.dest_reg < 0:
+        return make_ir_diag(402, inst.line, inst.col, inst.inst_id, 0)
+    if inst.src1_reg < 0:
+        return make_ir_diag(402, inst.line, inst.col, inst.inst_id, 0)
+    if inst.src2_reg < 0:
+        return make_ir_diag(402, inst.line, inst.col, inst.inst_id, 0)
+
+    # Register index out of function bounds
+    if inst.dest_reg >= max_regs:
+        return make_ir_diag(402, inst.line, inst.col, inst.inst_id, 0)
+    if inst.src1_reg >= max_regs:
+        return make_ir_diag(402, inst.line, inst.col, inst.inst_id, 0)
+    if inst.src2_reg >= max_regs:
+        return make_ir_diag(402, inst.line, inst.col, inst.inst_id, 0)
+
+    # E405: Branch / Jump target block out of bounds
+    if inst.opcode == 12: # OpJump
+        if inst.target_block < 0:
+            return make_ir_diag(405, inst.line, inst.col, inst.inst_id, 0)
+        if inst.target_block >= max_blocks:
+            return make_ir_diag(405, inst.line, inst.col, inst.inst_id, 0)
+    if inst.opcode == 13: # OpBranchIf
+        if inst.target_block < 0:
+            return make_ir_diag(405, inst.line, inst.col, inst.inst_id, 0)
+        if inst.target_block >= max_blocks:
+            return make_ir_diag(405, inst.line, inst.col, inst.inst_id, 0)
+        if inst.target_else < 0:
+            return make_ir_diag(405, inst.line, inst.col, inst.inst_id, 0)
+        if inst.target_else >= max_blocks:
+            return make_ir_diag(405, inst.line, inst.col, inst.inst_id, 0)
+
+    return make_ok_ir_diag()
+
+to validate_basic_block with bb as PureIrBlock, total_blocks as Int -> returns IrDiagnostic:
+    # E403: Missing terminator
+    if bb.has_terminator == 0:
+        return make_ir_diag(403, 0, 0, 0, bb.block_id)
+    # Terminator opcode must be OpJump (12), OpBranchIf (13), OpReturn (15), or OpTrap (19)
+    let mutable is_term be 0
+    if bb.terminator_opcode == 12:
+        set is_term to 1
+    if bb.terminator_opcode == 13:
+        set is_term to 1
+    if bb.terminator_opcode == 15:
+        set is_term to 1
+    if bb.terminator_opcode == 19:
+        set is_term to 1
+    if is_term == 0:
+        return make_ir_diag(403, 0, 0, 0, bb.block_id)
+
+    # E405: Successor targets out of bounds
+    if bb.target_succ1 < 0:
+        return make_ir_diag(405, 0, 0, 0, bb.block_id)
+    if bb.target_succ1 >= total_blocks:
+        return make_ir_diag(405, 0, 0, 0, bb.block_id)
+    if bb.target_succ2 < 0:
+        return make_ir_diag(405, 0, 0, 0, bb.block_id)
+    if bb.target_succ2 >= total_blocks:
+        return make_ir_diag(405, 0, 0, 0, bb.block_id)
+
+    return make_ok_ir_diag()
+
+# -------------------------------------------------------------------------
+# Integration Verification Entry Point
+# -------------------------------------------------------------------------
+
+to start application -> returns Int:
+    # =====================================================================
+    # Complete End-to-End Pipeline & Lowering Test Suite
+    # Simulates genuine lowering from validated AST & Symbol resolution.
+    # =====================================================================
+
+    # ---------------------------------------------------------------------
+    # Test Program 1: Function 'calculate(a as Int) -> returns Int'
+    #   to calculate with a as Int -> returns Int:
+    #       let x be a + 10
+    #       set x to x * 2
+    #       if x > 20:
+    #           return x
+    #       return 0
+    # ---------------------------------------------------------------------
+    # Allocations:
+    # v0: parameter 'a'
+    # v1: constant 10
+    # v2: temp (a + 10)
+    # v3: variable 'x'
+    # v4: constant 2
+    # v5: temp (x * 2)
+    # v6: constant 20
+    # v7: condition (x > 20)
+    # v8: constant 0
+    # Total virtual registers: 9 (v0 - v8)
+    # Blocks: bb0 (entry), bb1 (then), bb2 (else) -> Total 3 blocks
+
+    # bb0: Entry block
+    let i0 be lower_constant(0, 1, 10, 0, 3, 14)               # v1 = 10
+    let i1 be lower_binary_op(1, 80, 2, 0, 1, 3, 12)           # v2 = v0 + v1 (+)
+    let i2 be lower_copy(2, 3, 2, 0, 3, 5)                     # v3 = v2 (let x be ...)
+    let i3 be lower_constant(3, 4, 2, 0, 4, 17)                # v4 = 2
+    let i4 be lower_binary_op(4, 82, 5, 3, 4, 4, 15)           # v5 = v3 * v4 (*)
+    let i5 be lower_copy(5, 3, 5, 0, 4, 5)                     # v3 = v5 (set x to ...)
+    let i6 be lower_constant(6, 6, 20, 0, 5, 12)               # v6 = 20
+    let i7 be lower_binary_op(7, 78, 7, 3, 6, 5, 10)           # v7 = (v3 > v6) (>)
+    let i8 be lower_branch_if(8, 7, 1, 2, 5, 5)                # branch v7 ? bb1 : bb2
+    let bb0 be make_basic_block(0, 0, 9, 13, 1, 2)             # bb0 terminated with BranchIf (13)
+
+    # bb1: Then block
+    let i9 be lower_return(9, 3, 0, 6, 9)                      # return v3
+    let bb1 be make_basic_block(1, 9, 1, 15, 0, 0)             # bb1 terminated with Return (15)
+
+    # bb2: Else block
+    let i10 be lower_constant(10, 8, 0, 0, 7, 12)              # v8 = 0
+    let i11 be lower_return(11, 8, 0, 7, 5)                    # return v8
+    let bb2 be make_basic_block(2, 10, 2, 15, 0, 0)            # bb2 terminated with Return (15)
+
+    let fn_calc be PureIrFunction { func_id: 1, name_hash: 701, param_count: 1, return_type: 0, entry_block_id: 0, block_count: 3, reg_count: 9, inst_count: 12, is_valid: 1 }
+
+    # ---------------------------------------------------------------------
+    # Test Program 2: Function Call
+    #   let res be calculate(42)
+    # ---------------------------------------------------------------------
+    let i12 be lower_constant(12, 1, 42, 0, 10, 18)            # v1 = 42
+    let i13 be lower_call(13, 2, 1, 1, 0, 10, 10)              # v2 = call func_1(v1)
+
+    # ---------------------------------------------------------------------
+    # Test Program 3: Loop Control Flow (for i from 1 to 5)
+    #   bb_hdr: if i < 5 goto bb_body else goto bb_exit
+    #   bb_body: i = i + 1; goto bb_hdr
+    # ---------------------------------------------------------------------
+    let i14 be lower_binary_op(14, 76, 3, 0, 1, 12, 5)         # v3 = (v0 < v1) (<)
+    let i15 be lower_branch_if(15, 3, 4, 5, 12, 5)             # branch v3 ? bb4 : bb5
+    let bb3_hdr be make_basic_block(3, 14, 2, 13, 4, 5)
+
+    let i16 be lower_binary_op(16, 80, 0, 0, 2, 13, 5)         # v0 = v0 + v2
+    let i17 be lower_jump(17, 3, 13, 5)                        # jump bb3 (backedge)
+    let bb4_body be make_basic_block(4, 16, 2, 12, 3, 0)
+
+    # ---------------------------------------------------------------------
+    # Test Program 4: Record Operations
+    #   let pt be Point { x: 10, y: 20 }
+    #   let px be pt.x
+    # ---------------------------------------------------------------------
+    let i18 be lower_record_alloc(18, 5, 100, 15, 5)           # v5 = alloc_record(100)
+    let i19 be lower_constant(19, 6, 10, 0, 15, 15)            # v6 = 10
+    let i20 be lower_field_store(20, 5, 0, 6, 15, 15)          # v5.field[0] = v6
+    let i21 be lower_field_load(21, 7, 5, 0, 0, 16, 5)         # v7 = v5.field[0]
+
+    # ---------------------------------------------------------------------
+    # Validations & Diagnostics:
+    # ---------------------------------------------------------------------
+    # 1. Validate instructions in calculate()
+    let d_i1 be validate_instruction(i1, 3, 9)                 # OpAdd (valid)
+    let d_i7 be validate_instruction(i7, 3, 9)                 # OpCmpGt (valid)
+    let d_i8 be validate_instruction(i8, 3, 9)                 # OpBranchIf (valid)
+    let d_i9 be validate_instruction(i9, 3, 9)                 # OpReturn (valid)
+
+    # 2. Validate basic blocks in calculate()
+    let d_bb0 be validate_basic_block(bb0, 3)                  # bb0 (valid)
+    let d_bb1 be validate_basic_block(bb1, 3)                  # bb1 (valid)
+    let d_bb2 be validate_basic_block(bb2, 3)                  # bb2 (valid)
+
+    # 3. Negative Test 1: Invalid opcode (E401)
+    let bad_inst be make_instruction(90, 45, 0, 0, 0, 0, 0, 0, 0, 1, 1)
+    let d_bad_op be validate_instruction(bad_inst, 3, 9)
+
+    # 4. Negative Test 2: Invalid register out of bounds (E402)
+    let bad_reg_inst be make_instruction(91, 1, 25, 0, 0, 0, 0, 0, 0, 1, 1)
+    let d_bad_reg be validate_instruction(bad_reg_inst, 3, 9)
+
+    # 5. Negative Test 3: Unterminated basic block (E403)
+    let unterm_bb be make_unterminated_block(9, 0, 5)
+    let d_unterm be validate_basic_block(unterm_bb, 3)
+
+    # 6. Negative Test 4: Branch target out of bounds (E405)
+    let bad_target_inst be lower_jump(92, 99, 1, 1)            # Jump to bb 99 (total 3)
+    let d_bad_target be validate_instruction(bad_target_inst, 3, 9)
+
+    # ---------------------------------------------------------------------
+    # Assertions and Verdict
+    # ---------------------------------------------------------------------
+    if i1.opcode == 2:                                         # OpAdd
+        if i4.opcode == 4:                                     # OpMul
+            if i7.opcode == 10:                                # OpCmpGt
+                if i8.opcode == 13:                            # OpBranchIf
+                    if i8.target_block == 1:                   # Target then
+                        if i8.target_else == 2:                # Target else
+                            if i9.opcode == 15:                # OpReturn
+                                if i13.opcode == 14:           # OpCall
+                                    if i17.opcode == 12:       # OpJump
+                                        if i18.opcode == 16:   # OpRecordAlloc
+                                            if i20.opcode == 17: # OpFieldStore
+                                                if i21.opcode == 18: # OpFieldLoad
+                                                    if d_i1.is_error == 0:
+                                                        if d_bb0.is_error == 0:
+                                                            if d_bad_op.error_code == 401:
+                                                                if d_bad_reg.error_code == 402:
+                                                                    if d_unterm.error_code == 403:
+                                                                        if d_bad_target.error_code == 405:
+                                                                            if fn_calc.block_count == 3:
+                                                                                if fn_calc.inst_count == 12:
+                                                                                    return 210
+
+    return 1

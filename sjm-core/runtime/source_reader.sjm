@@ -1,0 +1,168 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: Source File Reader
+# Component 1: Source file reading and byte/string handling in pure .sjm
+# Tracks line, column, byte offsets, ASCII character decoding, and EOF
+# =========================================================================
+
+define choices for CharCategory:
+    CharEof,
+    CharWhitespace,
+    CharNewline,
+    CharAlphaNumeric,
+    CharPunctuation,
+    CharOther
+
+define record SourceLocation:
+    line as Int
+    column as Int
+    byte_offset as Int
+
+define record SourceBuffer:
+    buffer_id as Int
+    total_bytes as Int
+    cursor as Int
+    current_line as Int
+    current_col as Int
+    is_valid as Int
+
+define record SourceCharResult:
+    char_code as Int
+    line as Int
+    column as Int
+    byte_offset as Int
+    is_eof as Int
+
+to init_source_buffer with total_len as Int -> returns SourceBuffer:
+    let mutable len be total_len
+    if len < 0:
+        set len to 0
+    let buf be SourceBuffer { buffer_id: 1, total_bytes: len, cursor: 0, current_line: 1, current_col: 1, is_valid: 1 }
+    return buf
+
+to classify_char with ascii as Int -> returns Int:
+    # EOF = -1
+    if ascii < 0:
+        return 0
+    # Newline: 10 (LF), 13 (CR)
+    if ascii == 10:
+        return 2
+    if ascii == 13:
+        return 2
+    # Whitespace: 32 (space), 9 (tab)
+    if ascii == 32:
+        return 1
+    if ascii == 9:
+        return 1
+    # AlphaNumeric: '0'-'9' (48-57), 'A'-'Z' (65-90), 'a'-'z' (97-122), '_' (95)
+    if ascii >= 48:
+        if ascii <= 57:
+            return 3
+    if ascii >= 65:
+        if ascii <= 90:
+            return 3
+    if ascii >= 97:
+        if ascii <= 122:
+            return 3
+    if ascii == 95:
+        return 3
+    # Punctuation: ':' (58), ',' (44), '.' (46), '(' (40), ')' (41), '{' (123), '}' (125), '+' (43), '-' (45), '*' (42), '/' (47), '=' (61)
+    if ascii == 58:
+        return 4
+    if ascii == 44:
+        return 4
+    if ascii == 46:
+        return 4
+    if ascii == 40:
+        return 4
+    if ascii == 41:
+        return 4
+    if ascii == 123:
+        return 4
+    if ascii == 125:
+        return 4
+    if ascii == 43:
+        return 4
+    if ascii == 45:
+        return 4
+    if ascii == 42:
+        return 4
+    if ascii == 47:
+        return 4
+    if ascii == 61:
+        return 4
+    return 5
+
+to advance_reader with buf as SourceBuffer, ascii as Int -> returns SourceBuffer:
+    if buf.cursor >= buf.total_bytes:
+        return buf
+    let next_cursor be buf.cursor + 1
+    # Check for newline (LF = 10)
+    if ascii == 10:
+        let next_line be buf.current_line + 1
+        let updated_nl be SourceBuffer { buffer_id: buf.buffer_id, total_bytes: buf.total_bytes, cursor: next_cursor, current_line: next_line, current_col: 1, is_valid: 1 }
+        return updated_nl
+    let next_col be buf.current_col + 1
+    let updated be SourceBuffer { buffer_id: buf.buffer_id, total_bytes: buf.total_bytes, cursor: next_cursor, current_line: buf.current_line, current_col: next_col, is_valid: 1 }
+    return updated
+
+to step_char with buf as SourceBuffer, ascii as Int -> returns SourceCharResult:
+    if buf.cursor >= buf.total_bytes:
+        let eof_res be SourceCharResult { char_code: -1, line: buf.current_line, column: buf.current_col, byte_offset: buf.cursor, is_eof: 1 }
+        return eof_res
+    let res be SourceCharResult { char_code: ascii, line: buf.current_line, column: buf.current_col, byte_offset: buf.cursor, is_eof: 0 }
+    return res
+
+to start application -> returns Int:
+    # Simulate reading a 5-character source file: "to\n a"
+    # Byte 0: 't' (116) at L1:C1
+    # Byte 1: 'o' (111) at L1:C2
+    # Byte 2: '\n' (10) at L1:C3
+    # Byte 3: ' ' (32)  at L2:C1
+    # Byte 4: 'a' (97)  at L2:C2
+    # Byte 5: EOF       at L2:C3
+
+    let b0 be init_source_buffer(5)
+
+    let r0 be step_char(b0, 116)
+    let b1 be advance_reader(b0, 116)
+
+    let r1 be step_char(b1, 111)
+    let b2 be advance_reader(b1, 111)
+
+    let r2 be step_char(b2, 10)
+    let b3 be advance_reader(b2, 10)
+
+    let r3 be step_char(b3, 32)
+    let b4 be advance_reader(b3, 32)
+
+    let r4 be step_char(b4, 97)
+    let b5 be advance_reader(b4, 97)
+
+    let r_eof be step_char(b5, -1)
+
+    let cat_t be classify_char(116)
+    let cat_nl be classify_char(10)
+    let cat_ws be classify_char(32)
+
+    # Validations:
+    # 1. Byte 0 is 't', offset 0, line 1, col 1
+    # 2. Byte 2 is '\n', offset 2, line 1, col 3
+    # 3. Byte 3 is ' ', offset 3, line 2, col 1
+    # 4. Byte 4 is 'a', offset 4, line 2, col 2
+    # 5. EOF reached, offset 5, line 2, col 3, is_eof 1
+    # 6. Character categories: 't' = 3 (alpha), '\n' = 2 (nl), ' ' = 1 (ws)
+
+    if r0.byte_offset == 0:
+        if r0.line == 1:
+            if r0.column == 1:
+                if r2.line == 1:
+                    if r3.line == 2:
+                        if r3.column == 1:
+                            if r4.line == 2:
+                                if r4.column == 2:
+                                    if r_eof.is_eof == 1:
+                                        if cat_t == 3:
+                                            if cat_nl == 2:
+                                                if cat_ws == 1:
+                                                    return 205
+    return 1

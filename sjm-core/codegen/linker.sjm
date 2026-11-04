@@ -1,0 +1,39 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Linker & Symbol Resolution
+# Phase 8: Codegen & Self-Hosting Pipeline Mirror
+# =========================================================================
+
+define choices for RelocType:
+    RelocAbsolute64,
+    RelocRelative32,
+    RelocPltEntry
+
+define record SymbolRelocation:
+    section_id as Int
+    symbol_id as Int
+    target_offset as Int
+
+define record LinkerStatus:
+    total_relocations as Int
+    unresolved_symbols as Int
+    is_linked as Int
+
+to execute_link with reloc_count as Int, unresolved as Int -> returns LinkerStatus:
+    # Fail-closed: Cannot produce binary executable with unresolved symbols
+    if unresolved > 0:
+        let fail_link be LinkerStatus { total_relocations: reloc_count, unresolved_symbols: unresolved, is_linked: 0 }
+        return fail_link
+    let ok_link be LinkerStatus { total_relocations: reloc_count, unresolved_symbols: 0, is_linked: 1 }
+    return ok_link
+
+to start application -> returns Int:
+    let clean_link be execute_link(12, 0)
+    let dirty_link be execute_link(12, 2)
+
+    if clean_link.is_linked == 1:
+        if clean_link.total_relocations == 12:
+            if dirty_link.is_linked == 0:
+                if dirty_link.unresolved_symbols == 2:
+                    return 804
+    return 1
+

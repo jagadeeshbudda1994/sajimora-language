@@ -1,0 +1,48 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Verifier: Incompatibility Witness
+# Phase 7: Formal Verifier & SMT Solver Mirror
+# =========================================================================
+
+define choices for WitnessStatus:
+    WitnessSealed,
+    WitnessInvalid
+
+define record IncompatibilityWitness:
+    method_id as Int
+    diverging_input as Int
+    base_output as Int
+    candidate_output as Int
+    witness_hash as Int
+
+define record WitnessVerificationResult:
+    is_valid as Int
+    proves_divergence as Int
+
+to create_witness with m_id as Int, input_val as Int, base_out as Int, cand_out as Int -> returns IncompatibilityWitness:
+    # Hash combines diverging outputs: (base_out * 31) + cand_out
+    let h be (base_out * 31) + cand_out
+    let w be IncompatibilityWitness { method_id: m_id, diverging_input: input_val, base_output: base_out, candidate_output: cand_out, witness_hash: h }
+    return w
+
+to verify_witness with w as IncompatibilityWitness -> returns WitnessVerificationResult:
+    # Witness is valid if outputs actually diverge and hash is non-zero
+    if w.base_output != w.candidate_output:
+        if w.witness_hash > 0:
+            let ok be WitnessVerificationResult { is_valid: 1, proves_divergence: 1 }
+            return ok
+    let reject be WitnessVerificationResult { is_valid: 0, proves_divergence: 0 }
+    return reject
+
+to start application -> returns Int:
+    let valid_witness be create_witness(1, 42, 100, 200)
+    let bad_witness be create_witness(1, 42, 100, 100)
+
+    let v_ok be verify_witness(valid_witness)
+    let v_bad be verify_witness(bad_witness)
+
+    if v_ok.is_valid == 1:
+        if v_ok.proves_divergence == 1:
+            if v_bad.is_valid == 0:
+                return 704
+    return 1
+

@@ -1,0 +1,63 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Parser: Expression Precedence
+# Phase 1: Compiler Front-End Mirror
+# =========================================================================
+
+define choices for OpPrecedence:
+    Lowest,
+    Equality,
+    Relational,
+    Additive,
+    Multiplicative,
+    Unary
+
+define record OperatorInfo:
+    precedence as Int
+    is_left_assoc as Int
+    token_kind as Int
+
+define record ExpressionResult:
+    is_valid as Int
+    emitted_kind as Int
+    consumed as Int
+
+to get_operator_info with tok_kind as Int -> returns OperatorInfo:
+    # 71 = '*', 72 = '/', 73 = '%' -> Multiplicative (prec 4)
+    if tok_kind >= 71:
+        if tok_kind <= 73:
+            let info be OperatorInfo { precedence: 4, is_left_assoc: 1, token_kind: tok_kind }
+            return info
+    # 69 = '+', 70 = '-' -> Additive (prec 3)
+    if tok_kind >= 69:
+        if tok_kind <= 70:
+            let info be OperatorInfo { precedence: 3, is_left_assoc: 1, token_kind: tok_kind }
+            return info
+    # 65 = '<', 66 = '<=', 67 = '>', 68 = '>=' -> Relational (prec 2)
+    if tok_kind >= 65:
+        if tok_kind <= 68:
+            let info be OperatorInfo { precedence: 2, is_left_assoc: 1, token_kind: tok_kind }
+            return info
+    # 63 = '==', 64 = '!=' -> Equality (prec 1)
+    if tok_kind >= 63:
+        if tok_kind <= 64:
+            let info be OperatorInfo { precedence: 1, is_left_assoc: 1, token_kind: tok_kind }
+            return info
+    let none be OperatorInfo { precedence: 0, is_left_assoc: 0, token_kind: 0 }
+    return none
+
+to should_climb with current_prec as Int, next_tok as Int -> returns Int:
+    let next_info be get_operator_info(next_tok)
+    if next_info.precedence > current_prec:
+        return 1
+    return 0
+
+to start application -> returns Int:
+    let add_info be get_operator_info(69)
+    let mul_info be get_operator_info(71)
+    let climb_check be should_climb(add_info.precedence, 71)
+    if add_info.precedence == 3:
+        if mul_info.precedence == 4:
+            if climb_check == 1:
+                return 105
+    return 1
+

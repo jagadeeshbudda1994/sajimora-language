@@ -1,0 +1,61 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Parser: Grammar
+# Phase 1: Compiler Front-End Mirror
+# =========================================================================
+
+define choices for GrammarRuleKind:
+    RuleRoot,
+    RuleSchema,
+    RuleRecord,
+    RuleChoices,
+    RuleService,
+    RuleFunction,
+    RuleEndpoint,
+    RuleStatement,
+    RuleExpression
+
+define record ParserCursor:
+    token_index as Int
+    token_count as Int
+    current_kind as Int
+    error_count as Int
+
+define record ParseRuleResult:
+    is_success as Int
+    consumed_tokens as Int
+    emitted_kind as Int
+
+to init_cursor with total as Int, first_kind as Int -> returns ParserCursor:
+    let cur be ParserCursor { token_index: 0, token_count: total, current_kind: first_kind, error_count: 0 }
+    return cur
+
+to match_token with cur as ParserCursor, expected_kind as Int -> returns ParseRuleResult:
+    if cur.current_kind == expected_kind:
+        let res be ParseRuleResult { is_success: 1, consumed_tokens: 1, emitted_kind: expected_kind }
+        return res
+    let failure_res be ParseRuleResult { is_success: 0, consumed_tokens: 0, emitted_kind: 0 }
+    return failure_res
+
+to parse_definition_header with cur as ParserCursor, kw_kind as Int -> returns ParseRuleResult:
+    # Match 'define' keyword followed by construct keyword
+    let m be match_token(cur, kw_kind)
+    if m.is_success == 1:
+        let res be ParseRuleResult { is_success: 1, consumed_tokens: 2, emitted_kind: kw_kind }
+        return res
+    let failure_res be ParseRuleResult { is_success: 0, consumed_tokens: 0, emitted_kind: 0 }
+    return failure_res
+
+to advance_cursor with cur as ParserCursor, consumed as Int, next_kind as Int -> returns ParserCursor:
+    let next_idx be cur.token_index + consumed
+    let updated be ParserCursor { token_index: next_idx, token_count: cur.token_count, current_kind: next_kind, error_count: cur.error_count }
+    return updated
+
+to start application -> returns Int:
+    let cur0 be init_cursor(10, 7)
+    let rule_res be parse_definition_header(cur0, 7)
+    let cur1 be advance_cursor(cur0, rule_res.consumed_tokens, 8)
+    if rule_res.is_success == 1:
+        if cur1.token_index == 2:
+            if cur1.current_kind == 8:
+                return 104
+    return 1

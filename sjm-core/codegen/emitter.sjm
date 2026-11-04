@@ -1,0 +1,54 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Object & Executable Emitter
+# Phase 8: Codegen & Self-Hosting Pipeline Mirror
+# =========================================================================
+
+define choices for BinaryFormat:
+    FormatPeCoff,
+    FormatElf,
+    FormatMachO
+
+define record SectionMetrics:
+    text_size as Int
+    rodata_size as Int
+    entry_offset as Int
+
+define record HeaderLayout:
+    dos_header_size as Int
+    pe_header_size as Int
+    section_headers_size as Int
+    headers_total as Int
+
+define record EmissionArtifact:
+    format_kind as Int
+    total_image_size as Int
+    is_valid as Int
+
+to layout_headers with format_id as Int -> returns HeaderLayout:
+    # PE/COFF 64-bit layout: DOS (64) + PE/COFF (264) + 2 Sections (80) = 408 -> 512 aligned
+    if format_id == 0:
+        let pe_layout be HeaderLayout { dos_header_size: 64, pe_header_size: 264, section_headers_size: 80, headers_total: 512 }
+        return pe_layout
+    # ELF64 layout: Ehdr (64) + Phdrs (112) + Shdrs (128) = 304 -> 512 aligned
+    let elf_layout be HeaderLayout { dos_header_size: 0, pe_header_size: 176, section_headers_size: 128, headers_total: 512 }
+    return elf_layout
+
+to calculate_emission with text_bytes as Int, rodata_bytes as Int, format_id as Int -> returns EmissionArtifact:
+    let headers be layout_headers(format_id)
+    let total be text_bytes + rodata_bytes + headers.headers_total
+    if total > headers.headers_total:
+        let artifact be EmissionArtifact { format_kind: format_id, total_image_size: total, is_valid: 1 }
+        return artifact
+    let reject be EmissionArtifact { format_kind: format_id, total_image_size: 0, is_valid: 0 }
+    return reject
+
+to start application -> returns Int:
+    let artifact be calculate_emission(8192, 2048, 0)
+    let elf_artifact be calculate_emission(4096, 1024, 1)
+
+    if artifact.is_valid == 1:
+        if artifact.format_kind == 0:
+            if artifact.total_image_size == 10752:
+                if elf_artifact.total_image_size == 5632:
+                    return 803
+    return 1

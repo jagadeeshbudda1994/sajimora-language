@@ -1,0 +1,56 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: Linear Capability Token
+# Phase 6: Runtime & FFI Infrastructure Mirror
+# =========================================================================
+
+define choices for TokenStatus:
+    TokenActive,
+    TokenConsumed,
+    TokenRevoked
+
+define record CapabilityToken:
+    token_id as Int
+    resource_id as Int
+    cap_mask as Int
+    is_consumed as Int
+
+define record TokenUseResult:
+    is_valid as Int
+    diagnostic_code as Int
+
+to create_capability_token with id as Int, res_id as Int, mask as Int -> returns CapabilityToken:
+    let tok be CapabilityToken { token_id: id, resource_id: res_id, cap_mask: mask, is_consumed: 0 }
+    return tok
+
+to consume_token with tok as CapabilityToken -> returns CapabilityToken:
+    let consumed be CapabilityToken { token_id: tok.token_id, resource_id: tok.resource_id, cap_mask: tok.cap_mask, is_consumed: 1 }
+    return consumed
+
+to verify_token_use with tok as CapabilityToken, required_bit as Int -> returns TokenUseResult:
+    # 1. Linear token: Use of already consumed token fails closed (E201)
+    if tok.is_consumed == 1:
+        let fail_consumed be TokenUseResult { is_valid: 0, diagnostic_code: 201 }
+        return fail_consumed
+
+    # 2. Check capability bitmask
+    if tok.cap_mask >= required_bit:
+        let ok be TokenUseResult { is_valid: 1, diagnostic_code: 0 }
+        return ok
+
+    let fail_cap be TokenUseResult { is_valid: 0, diagnostic_code: 201 }
+    return fail_cap
+
+to start application -> returns Int:
+    # Resource 1 (db), cap_mask 3 (read=1 | write=2)
+    let tok0 be create_capability_token(101, 1, 3)
+    let use1 be verify_token_use(tok0, 1)
+    let tok1 be consume_token(tok0)
+    let use2 be verify_token_use(tok1, 1)
+
+    if use1.is_valid == 1:
+        if tok1.is_consumed == 1:
+            if use2.is_valid == 0:
+                if use2.diagnostic_code == 201:
+                    return 604
+    return 1
+

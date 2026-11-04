@@ -1,0 +1,54 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Parser: AST Representation
+# Phase 1: Compiler Front-End Mirror
+# =========================================================================
+
+define choices for AstKind:
+    RootFile,
+    SchemaDef,
+    RecordDef,
+    ChoicesDef,
+    ServiceDef,
+    MethodDef,
+    FieldDef,
+    BlockStmt,
+    ReturnStmt,
+    IfStmt,
+    LetStmt,
+    SetStmt,
+    BinaryExpr,
+    LiteralExpr,
+    CallExpr
+
+define record AstNode:
+    kind as Int
+    start_offset as Int
+    length as Int
+    child_count as Int
+
+define record TreeSummary:
+    total_nodes as Int
+    error_nodes as Int
+    root_kind as Int
+
+to create_node with kind_id as Int, start_pos as Int, node_len as Int -> returns AstNode:
+    let node be AstNode { kind: kind_id, start_offset: start_pos, length: node_len, child_count: 0 }
+    return node
+
+to attach_child with parent_node as AstNode -> returns AstNode:
+    let new_count be parent_node.child_count + 1
+    let updated be AstNode { kind: parent_node.kind, start_offset: parent_node.start_offset, length: parent_node.length, child_count: new_count }
+    return updated
+
+to build_summary with count as Int, errors as Int, root as Int -> returns TreeSummary:
+    let s be TreeSummary { total_nodes: count, error_nodes: errors, root_kind: root }
+    return s
+
+to start application -> returns Int:
+    let root be create_node(0, 0, 512)
+    let parent be attach_child(root)
+    let summary be build_summary(parent.child_count + 1, 0, 0)
+    if summary.total_nodes == 2:
+        if summary.error_nodes == 0:
+            return 103
+    return 1

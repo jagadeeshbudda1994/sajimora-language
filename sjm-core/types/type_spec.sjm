@@ -1,0 +1,70 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Types: Type Specification
+# Phase 2: Types & Diagnostics Mirror
+# =========================================================================
+
+define choices for TypeCategory:
+    Primitive,
+    Domain,
+    Record,
+    Choices,
+    List,
+    Custom,
+    UnknownCategory
+
+define choices for PrimitiveKind:
+    PrimInt,
+    PrimText,
+    PrimFloat,
+    PrimBoolean,
+    PrimUUID,
+    PrimTimestamp,
+    PrimEmail,
+    PrimVoid
+
+define record TypeSpec:
+    category as Int
+    primitive_id as Int
+    is_nullable as Int
+    is_linear as Int
+
+to create_primitive_type with prim_id as Int -> returns TypeSpec:
+    let spec be TypeSpec { category: 0, primitive_id: prim_id, is_nullable: 0, is_linear: 0 }
+    return spec
+
+to create_linear_type with prim_id as Int -> returns TypeSpec:
+    let spec be TypeSpec { category: 0, primitive_id: prim_id, is_nullable: 0, is_linear: 1 }
+    return spec
+
+to is_numeric_type with spec as TypeSpec -> returns Int:
+    # category 0 = Primitive, primitive_id: 0 = PrimInt, 2 = PrimFloat
+    if spec.category == 0:
+        if spec.primitive_id == 0:
+            return 1
+        if spec.primitive_id == 2:
+            return 1
+    return 0
+
+to is_domain_type with spec as TypeSpec -> returns Int:
+    # 4 = UUID, 5 = Timestamp, 6 = Email
+    if spec.category == 0:
+        if spec.primitive_id == 4:
+            return 1
+        if spec.primitive_id == 5:
+            return 1
+        if spec.primitive_id == 6:
+            return 1
+    return 0
+
+to start application -> returns Int:
+    let int_type be create_primitive_type(0)
+    let uuid_type be create_primitive_type(4)
+    let linear_token be create_linear_type(0)
+    let num_check be is_numeric_type(int_type)
+    let dom_check be is_domain_type(uuid_type)
+    if num_check == 1:
+        if dom_check == 1:
+            if linear_token.is_linear == 1:
+                return 201
+    return 1
+

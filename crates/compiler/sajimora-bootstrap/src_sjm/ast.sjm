@@ -1,0 +1,42 @@
+# =========================================================================
+# Sajimora Compiler Core in Sajimora (.sjm) - AST Module
+# Milestone M2: Green/Red Syntax Tree Representation
+# =========================================================================
+
+define choices for AstNodeKind:
+    RootFile,
+    SchemaDeclaration,
+    RecordDeclaration,
+    ServiceDeclaration,
+    MethodDeclaration,
+    FieldDeclaration,
+    BlockStatement,
+    ReturnStatement,
+    IfStatement,
+    BinaryExpression,
+    LiteralExpression
+
+define record AstNode:
+    kind as Int
+    start_offset as Int
+    length as Int
+    child_count as Int
+
+define record ParseTreeSummary:
+    node_count as Int
+    error_count as Int
+    root_kind as Int
+
+to create_ast_node with kind_id as Int, offset as Int, len as Int -> returns AstNode:
+    let node be AstNode { kind: kind_id, start_offset: offset, length: len, child_count: 0 }
+    return node
+
+to summarize_tree with total_nodes as Int, total_errs as Int -> returns ParseTreeSummary:
+    let summary be ParseTreeSummary { node_count: total_nodes, error_count: total_errs, root_kind: 0 }
+    return summary
+
+to start application -> returns Int:
+    let root be create_ast_node(0, 0, 1024)
+    let summary be summarize_tree(1, 0)
+    return summary.node_count
+

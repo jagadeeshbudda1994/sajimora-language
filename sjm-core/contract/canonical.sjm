@@ -1,0 +1,59 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Contract: Canonical JSON
+# Phase 4: Contracts & Cryptography FFI Mirror
+# =========================================================================
+
+define choices for CanonicalType:
+    JsonNull,
+    JsonBool,
+    JsonNumber,
+    JsonString,
+    JsonArray,
+    JsonObject
+
+define record CanonicalKeyEntry:
+    key_hash as Int
+    val_type as Int
+    val_len as Int
+
+define record SerializationResult:
+    is_valid as Int
+    total_bytes as Int
+    key_count as Int
+
+to compare_key_hashes with key1 as Int, key2 as Int -> returns Int:
+    # Deterministic lexicographical ordering: -1 = less, 0 = equal, 1 = greater
+    if key1 < key2:
+        return 0 - 1
+    if key1 > key2:
+        return 1
+    return 0
+
+to format_key_value with key as CanonicalKeyEntry -> returns SerializationResult:
+    # Key formatting: "key":value
+    let entry_len be key.val_len + 4
+    let res be SerializationResult { is_valid: 1, total_bytes: entry_len, key_count: 1 }
+    return res
+
+to serialize_object with k1 as CanonicalKeyEntry, k2 as CanonicalKeyEntry -> returns SerializationResult:
+    # RFC 8785: Keys MUST be strictly ordered
+    let cmp be compare_key_hashes(k1.key_hash, k2.key_hash)
+    if cmp <= 0:
+        let total be k1.val_len + k2.val_len + 10
+        let res be SerializationResult { is_valid: 1, total_bytes: total, key_count: 2 }
+        return res
+    # Disordered keys reject
+    let reject be SerializationResult { is_valid: 0, total_bytes: 0, key_count: 0 }
+    return reject
+
+to start application -> returns Int:
+    let k_id be CanonicalKeyEntry { key_hash: 10, val_type: 2, val_len: 2 }
+    let k_name be CanonicalKeyEntry { key_hash: 20, val_type: 3, val_len: 5 }
+    let ok_obj be serialize_object(k_id, k_name)
+    let bad_obj be serialize_object(k_name, k_id)
+    if ok_obj.is_valid == 1:
+        if ok_obj.key_count == 2:
+            if bad_obj.is_valid == 0:
+                return 403
+    return 1
+

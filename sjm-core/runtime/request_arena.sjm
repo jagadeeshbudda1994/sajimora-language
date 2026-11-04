@@ -1,0 +1,49 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: Request Memory Arena
+# Phase 6: Runtime & FFI Infrastructure Mirror
+# =========================================================================
+
+define choices for ArenaAllocationStatus:
+    AllocSuccess,
+    ArenaExhausted
+
+define record RequestArena:
+    capacity_bytes as Int
+    used_bytes as Int
+    alloc_count as Int
+
+define record AllocationResult:
+    offset as Int
+    status as Int
+
+to init_arena with cap as Int -> returns RequestArena:
+    let arena be RequestArena { capacity_bytes: cap, used_bytes: 0, alloc_count: 0 }
+    return arena
+
+to allocate_bytes with arena as RequestArena, size as Int -> returns RequestArena:
+    let new_used be arena.used_bytes + size
+    if new_used <= arena.capacity_bytes:
+        let next_count be arena.alloc_count + 1
+        let updated be RequestArena { capacity_bytes: arena.capacity_bytes, used_bytes: new_used, alloc_count: next_count }
+        return updated
+    # Allocation exceeds capacity: fail closed
+    return arena
+
+to reset_arena with arena as RequestArena -> returns RequestArena:
+    # 1 CPU cycle reset: used_bytes set to 0, capacity preserved
+    let reset_state be RequestArena { capacity_bytes: arena.capacity_bytes, used_bytes: 0, alloc_count: 0 }
+    return reset_state
+
+to start application -> returns Int:
+    let a0 be init_arena(65536)
+    let a1 be allocate_bytes(a0, 1024)
+    let a2 be allocate_bytes(a1, 2048)
+    let a_reset be reset_arena(a2)
+
+    if a1.used_bytes == 1024:
+        if a2.used_bytes == 3072:
+            if a2.alloc_count == 2:
+                if a_reset.used_bytes == 0:
+                    return 603
+    return 1
+

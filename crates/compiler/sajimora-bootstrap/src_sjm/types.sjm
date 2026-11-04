@@ -1,0 +1,54 @@
+# =========================================================================
+# Sajimora Compiler Core in Sajimora (.sjm) - Type System Module
+# Milestone M2: Bidirectional Type Checker & Invariant Bounds
+# =========================================================================
+
+define choices for BaseType:
+    TypeInt,
+    TypeFloat,
+    TypeText,
+    TypeBool,
+    TypeUUID,
+    TypeTimestamp,
+    TypeCustomRecord
+
+define record TypeSpec:
+    base_kind as Int
+    type_id as Int
+    is_nullable as Int
+
+define record SubtypeCheckResult:
+    is_valid as Int
+    coercion_kind as Int
+
+to check_subtype with source_kind as Int, target_kind as Int -> returns SubtypeCheckResult:
+    # Identical types are always valid subtypes
+    if source_kind == target_kind:
+        let res be SubtypeCheckResult { is_valid: 1, coercion_kind: 0 }
+        return res
+
+    # Integer to Float safe widening
+    if source_kind == 0:
+        if target_kind == 1:
+            let widen be SubtypeCheckResult { is_valid: 1, coercion_kind: 1 }
+            return widen
+
+    # Disallowed coercion fails closed
+    let failure be SubtypeCheckResult { is_valid: 0, coercion_kind: 99 }
+    return failure
+
+to start application -> returns Int:
+    # Test identical type subtyping
+    let test_same be check_subtype(0, 0)
+    # Test safe widening
+    let test_widen be check_subtype(0, 1)
+    # Test invalid coercion
+    let test_invalid be check_subtype(2, 0)
+
+    if test_same.is_valid == 1:
+        if test_widen.is_valid == 1:
+            if test_invalid.is_valid == 0:
+                return 42
+
+    return 0
+

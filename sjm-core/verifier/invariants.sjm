@@ -1,0 +1,45 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Verifier: Invariant Verification
+# Phase 7: Formal Verifier & SMT Solver Mirror
+# =========================================================================
+
+define choices for InvariantKind:
+    InvIdentity,
+    InvMonotonicity,
+    InvIdempotence
+
+define record InvariantAssertion:
+    kind as Int
+    input_a as Int
+    input_b as Int
+    output_a as Int
+    output_b as Int
+
+define record InvariantCheckResult:
+    is_preserved as Int
+    diagnostic_code as Int
+
+to check_monotonicity with inv as InvariantAssertion -> returns InvariantCheckResult:
+    # If input_a <= input_b, output_a must be <= output_b
+    if inv.input_a <= inv.input_b:
+        if inv.output_a <= inv.output_b:
+            let ok be InvariantCheckResult { is_preserved: 1, diagnostic_code: 0 }
+            return ok
+        let violated be InvariantCheckResult { is_preserved: 0, diagnostic_code: 701 }
+        return violated
+    let ok_reversed be InvariantCheckResult { is_preserved: 1, diagnostic_code: 0 }
+    return ok_reversed
+
+to start application -> returns Int:
+    let mono_ok be InvariantAssertion { kind: 1, input_a: 5, input_b: 10, output_a: 15, output_b: 25 }
+    let mono_bad be InvariantAssertion { kind: 1, input_a: 5, input_b: 10, output_a: 30, output_b: 20 }
+
+    let r_ok be check_monotonicity(mono_ok)
+    let r_bad be check_monotonicity(mono_bad)
+
+    if r_ok.is_preserved == 1:
+        if r_bad.is_preserved == 0:
+            if r_bad.diagnostic_code == 701:
+                return 703
+    return 1
+

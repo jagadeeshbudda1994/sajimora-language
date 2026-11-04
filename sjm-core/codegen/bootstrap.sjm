@@ -1,0 +1,59 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Bootstrap Pipeline
+# Phase 8: Codegen & Self-Hosting Pipeline Mirror
+# =========================================================================
+
+define choices for BootstrapStageKind:
+    Stage0RustCore,
+    Stage1NativeSjm,
+    Stage2SelfHosted,
+    Stage3IndependentlyRebuilt
+
+define record BootstrapPipeline:
+    active_stage as Int
+    stage0_digest as Int
+    stage1_digest as Int
+    stage2_digest as Int
+    stage3_digest as Int
+    rustc_invoked as Int
+
+define record SelfHostingCertificate:
+    is_certified as Int
+    is_reproducible as Int
+    is_rust_independent as Int
+    status_code as Int
+
+to advance_bootstrap with stage as Int, d1 as Int, d2 as Int, rustc_calls as Int -> returns SelfHostingCertificate:
+    # 1. Rust independence: Self-hosted stages (Stage 2 & 3) must have ZERO rustc invocations
+    if stage >= 2:
+        if rustc_calls > 0:
+            let reject_dep be SelfHostingCertificate { is_certified: 0, is_reproducible: 0, is_rust_independent: 0, status_code: 403 }
+            return reject_dep
+
+    # 2. Reproducibility check: Stage 2 and Stage 3 must produce bitwise identical output
+    if d1 == d2:
+        if d1 > 0:
+            let cert be SelfHostingCertificate { is_certified: 1, is_reproducible: 1, is_rust_independent: 1, status_code: 200 }
+            return cert
+
+    let reject be SelfHostingCertificate { is_certified: 0, is_reproducible: 0, is_rust_independent: 0, status_code: 422 }
+    return reject
+
+to start application -> returns Int:
+    # Stage 0 -> Stage 1 -> Stage 2 -> Stage 3
+    let pipeline be BootstrapPipeline { active_stage: 3, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 3003, rustc_invoked: 0 }
+    let cert be advance_bootstrap(pipeline.active_stage, pipeline.stage2_digest, pipeline.stage3_digest, pipeline.rustc_invoked)
+
+    let dirty_pipeline be BootstrapPipeline { active_stage: 2, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 3003, rustc_invoked: 1 }
+    let dirty_cert be advance_bootstrap(dirty_pipeline.active_stage, dirty_pipeline.stage2_digest, dirty_pipeline.stage3_digest, dirty_pipeline.rustc_invoked)
+
+    let bad_pipeline be BootstrapPipeline { active_stage: 3, stage0_digest: 1001, stage1_digest: 2002, stage2_digest: 3003, stage3_digest: 9999, rustc_invoked: 0 }
+    let bad_cert be advance_bootstrap(bad_pipeline.active_stage, bad_pipeline.stage2_digest, bad_pipeline.stage3_digest, bad_pipeline.rustc_invoked)
+
+    if cert.is_certified == 1:
+        if cert.is_reproducible == 1:
+            if cert.is_rust_independent == 1:
+                if dirty_cert.is_rust_independent == 0:
+                    if bad_cert.is_reproducible == 0:
+                        return 805
+    return 1

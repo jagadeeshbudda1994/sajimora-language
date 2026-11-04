@@ -1,0 +1,48 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Contract: Artifact Envelope
+# Phase 4: Contracts & Cryptography FFI Mirror
+# =========================================================================
+
+define choices for EnvelopeKind:
+    ServiceContract,
+    SchemaContract,
+    SystemManifest
+
+define record ContractEnvelope:
+    version_id as Int
+    artifact_kind as Int
+    sha256_digest as Int
+    is_sealed as Int
+
+define record EnvelopeVerificationResult:
+    is_valid as Int
+    integrity_status as Int
+
+to create_envelope with kind as Int, v_id as Int -> returns ContractEnvelope:
+    let env_record be ContractEnvelope { version_id: v_id, artifact_kind: kind, sha256_digest: 0, is_sealed: 0 }
+    return env_record
+
+to seal_envelope with target_env as ContractEnvelope, digest as Int -> returns ContractEnvelope:
+    # Seal envelope with 32-byte cryptographic hash digest
+    let sealed be ContractEnvelope { version_id: target_env.version_id, artifact_kind: target_env.artifact_kind, sha256_digest: digest, is_sealed: 1 }
+    return sealed
+
+to verify_envelope_integrity with target_env as ContractEnvelope -> returns EnvelopeVerificationResult:
+    # Fail-closed: Must be explicitly sealed and have non-zero digest
+    if target_env.is_sealed == 1:
+        if target_env.sha256_digest > 0:
+            let ok be EnvelopeVerificationResult { is_valid: 1, integrity_status: 200 }
+            return ok
+    let reject be EnvelopeVerificationResult { is_valid: 0, integrity_status: 400 }
+    return reject
+
+to start application -> returns Int:
+    let e0 be create_envelope(0, 2)
+    let e1 be seal_envelope(e0, 12345678)
+    let unsealed_check be verify_envelope_integrity(e0)
+    let sealed_check be verify_envelope_integrity(e1)
+    if unsealed_check.is_valid == 0:
+        if sealed_check.is_valid == 1:
+            if sealed_check.integrity_status == 200:
+                return 404
+    return 1

@@ -1,0 +1,50 @@
+# =========================================================================
+# Sajimora Compiler Core in Sajimora (.sjm) - Contract Algebra Module
+# Milestone M2: Schema Evolution, Evolution Rules, and Envelope Verification
+# =========================================================================
+
+define choices for EvolutionVerdict:
+    Preserved,
+    Violated,
+    Inconclusive
+
+define record ContractEvolutionSummary:
+    from_version as Int
+    to_version as Int
+    verdict as Int
+    has_upcast_clause as Int
+    has_downcast_clause as Int
+
+to evaluate_schema_evolution with old_ver as Int, new_ver as Int, upcast_present as Int, downcast_present as Int -> returns ContractEvolutionSummary:
+    # Rule 1: Same version is always preserved
+    if old_ver == new_ver:
+        let p be ContractEvolutionSummary { from_version: old_ver, to_version: new_ver, verdict: 0, has_upcast_clause: 1, has_downcast_clause: 1 }
+        return p
+
+    # Rule 2: Breaking version step without upcast is an illegal backward incompatibility
+    if new_ver > old_ver:
+        if upcast_present == 0:
+            let v be ContractEvolutionSummary { from_version: old_ver, to_version: new_ver, verdict: 1, has_upcast_clause: 0, has_downcast_clause: downcast_present }
+            return v
+
+    # Rule 3: Forward migration with both clauses is preserved
+    if upcast_present == 1:
+        if downcast_present == 1:
+            let ok_summary be ContractEvolutionSummary { from_version: old_ver, to_version: new_ver, verdict: 0, has_upcast_clause: 1, has_downcast_clause: 1 }
+            return ok_summary
+
+    let inc be ContractEvolutionSummary { from_version: old_ver, to_version: new_ver, verdict: 2, has_upcast_clause: upcast_present, has_downcast_clause: downcast_present }
+    return inc
+
+to start application -> returns Int:
+    # Test 1: Evolution from v1 to v2 with upcast and downcast must pass
+    let valid_ev be evaluate_schema_evolution(1, 2, 1, 1)
+    # Test 2: Evolution without upcast must fail
+    let invalid_ev be evaluate_schema_evolution(1, 2, 0, 1)
+
+    if valid_ev.verdict == 0:
+        if invalid_ev.verdict == 1:
+            return 100
+
+    return 0
+

@@ -1,0 +1,66 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Types: Diagnostics Emitter
+# Phase 2: Types & Diagnostics Mirror
+# =========================================================================
+
+define choices for DiagnosticSeverity:
+    SeverityError,
+    SeverityWarning,
+    SeverityInfo
+
+define choices for DiagnosticCategory:
+    CatScope,
+    CatType,
+    CatOwnership,
+    CatCapability,
+    CatContract,
+    CatIntent
+
+define record DiagnosticRecord:
+    code as Int
+    severity as Int
+    category as Int
+    line as Int
+
+to emit_error with code as Int, cat as Int, line as Int -> returns DiagnosticRecord:
+    let diag be DiagnosticRecord { code: code, severity: 0, category: cat, line: line }
+    return diag
+
+to emit_warning with code as Int, cat as Int, line as Int -> returns DiagnosticRecord:
+    let diag be DiagnosticRecord { code: code, severity: 1, category: cat, line: line }
+    return diag
+
+to is_fail_closed_error with diag as DiagnosticRecord -> returns Int:
+    # Severity 0 is Error
+    if diag.severity == 0:
+        return 1
+    return 0
+
+to categorize_code with code as Int -> returns Int:
+    # 42 -> CatIntent (5)
+    if code == 42:
+        return 5
+    # 201 -> CatCapability (3)
+    if code == 201:
+        return 3
+    # 105 to 109 -> CatOwnership (2)
+    if code >= 105:
+        if code <= 109:
+            return 2
+    # 101 to 104 -> CatScope (0)
+    if code >= 101:
+        if code <= 104:
+            return 0
+    return 1
+
+to start application -> returns Int:
+    let cat_e105 be categorize_code(105)
+    let err_e105 be emit_error(105, cat_e105, 42)
+    let is_fail be is_fail_closed_error(err_e105)
+    let cat_e042 be categorize_code(42)
+    if err_e105.code == 105:
+        if err_e105.category == 2:
+            if is_fail == 1:
+                if cat_e042 == 5:
+                    return 204
+    return 1

@@ -1,0 +1,57 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Contract: Admission & Ed25519 Verification
+# Phase 4: Contracts & Cryptography FFI Mirror
+# =========================================================================
+
+define choices for AdmissionStatus:
+    Admitted,
+    RejectedUnsealed,
+    RejectedBadSignature,
+    RejectedUntrustedKey
+
+define record AdmissionCredentials:
+    key_id as Int
+    is_trusted as Int
+    has_valid_signature as Int
+
+define record AdmissionVerdict:
+    is_admitted as Int
+    status_code as Int
+
+to evaluate_admission with is_sealed as Int, creds as AdmissionCredentials -> returns AdmissionVerdict:
+    # 1. Gate 1: Fail-closed on unsealed envelope
+    if is_sealed == 0:
+        let unsealed be AdmissionVerdict { is_admitted: 0, status_code: 1 }
+        return unsealed
+
+    # 2. Gate 2: Untrusted key fails closed
+    if creds.is_trusted == 0:
+        let untrusted be AdmissionVerdict { is_admitted: 0, status_code: 3 }
+        return untrusted
+
+    # 3. Gate 3: Cryptographic Ed25519 signature verification
+    if creds.has_valid_signature == 0:
+        let bad_sig be AdmissionVerdict { is_admitted: 0, status_code: 2 }
+        return bad_sig
+
+    # All gates passed: Admitted
+    let admitted be AdmissionVerdict { is_admitted: 1, status_code: 0 }
+    return admitted
+
+to start application -> returns Int:
+    let valid_creds be AdmissionCredentials { key_id: 1, is_trusted: 1, has_valid_signature: 1 }
+    let invalid_sig_creds be AdmissionCredentials { key_id: 2, is_trusted: 1, has_valid_signature: 0 }
+    let untrusted_creds be AdmissionCredentials { key_id: 3, is_trusted: 0, has_valid_signature: 1 }
+
+    let v_ok be evaluate_admission(1, valid_creds)
+    let v_unsealed be evaluate_admission(0, valid_creds)
+    let v_bad_sig be evaluate_admission(1, invalid_sig_creds)
+    let v_untrusted be evaluate_admission(1, untrusted_creds)
+
+    if v_ok.is_admitted == 1:
+        if v_unsealed.is_admitted == 0:
+            if v_bad_sig.status_code == 2:
+                if v_untrusted.status_code == 3:
+                    return 405
+    return 1
+

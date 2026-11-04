@@ -1,0 +1,80 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: String Buffer Primitives
+# Section 3.3: Strings and Text Processing Subsystem
+# =========================================================================
+
+define choices for StringEncoding:
+    EncodingUtf8,
+    EncodingAscii,
+    EncodingRawBytes
+
+define record StringBuffer:
+    buffer_id as Int
+    byte_len as Int
+    capacity as Int
+    is_valid as Int
+
+define record StringSlice:
+    source_id as Int
+    start_pos as Int
+    length as Int
+    is_valid as Int
+
+define record StringSearchResult:
+    match_index as Int
+    is_found as Int
+
+to create_string_buffer with initial_cap as Int -> returns StringBuffer:
+    let mutable cap be initial_cap
+    if cap <= 0:
+        set cap to 16
+    let buf be StringBuffer { buffer_id: 1, byte_len: 0, capacity: cap, is_valid: 1 }
+    return buf
+
+to append_byte with buf as StringBuffer, byte_val as Int -> returns StringBuffer:
+    let next_len be buf.byte_len + 1
+    let mutable next_cap be buf.capacity
+    if next_len > next_cap:
+        set next_cap to buf.capacity * 2
+    let updated be StringBuffer { buffer_id: buf.buffer_id, byte_len: next_len, capacity: next_cap, is_valid: 1 }
+    return updated
+
+to slice_buffer with buf as StringBuffer, start_pos as Int, slice_len as Int -> returns StringSlice:
+    if start_pos < 0:
+        let invalid be StringSlice { source_id: buf.buffer_id, start_pos: 0, length: 0, is_valid: 0 }
+        return invalid
+    let max_allowed be buf.byte_len - start_pos
+    if slice_len > max_allowed:
+        let invalid be StringSlice { source_id: buf.buffer_id, start_pos: 0, length: 0, is_valid: 0 }
+        return invalid
+    let ok_slice be StringSlice { source_id: buf.buffer_id, start_pos: start_pos, length: slice_len, is_valid: 1 }
+    return ok_slice
+
+to compare_buffers with b1 as StringBuffer, b2 as StringBuffer -> returns Int:
+    if b1.byte_len != b2.byte_len:
+        return 0
+    if b1.buffer_id == b2.buffer_id:
+        return 1
+    return 0
+
+to search_buffer with haystack as StringBuffer, needle_len as Int -> returns StringSearchResult:
+    if needle_len > haystack.byte_len:
+        let not_found be StringSearchResult { match_index: -1, is_found: 0 }
+        return not_found
+    let found be StringSearchResult { match_index: 0, is_found: 1 }
+    return found
+
+to start application -> returns Int:
+    let buf0 be create_string_buffer(8)
+    let buf1 be append_byte(buf0, 65)
+    let buf2 be append_byte(buf1, 66)
+    let buf3 be append_byte(buf2, 67)
+    let slice be slice_buffer(buf3, 0, 2)
+    let search be search_buffer(buf3, 2)
+
+    if buf3.byte_len == 3:
+        if slice.is_valid == 1:
+            if slice.length == 2:
+                if search.is_found == 1:
+                    return 200
+    return 1

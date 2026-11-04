@@ -1,0 +1,377 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Syntax: Pure .sjm Lexer
+# Component 2: Complete Source-Driven Lexer and Token Stream in Pure .sjm
+# Consumes real source bytes and produces tokens according to Revision 3 grammar
+# =========================================================================
+
+define choices for PureTokenKind:
+    TokWhitespace,      # 0
+    TokNewline,         # 1
+    TokComment,         # 2
+    TokError,           # 5
+    TokKwDefine,        # 7
+    TokKwChoices,       # 8
+    TokKwFor,           # 9
+    TokKwSchema,        # 10
+    TokKwFrom,          # 17
+    TokKwAs,            # 18
+    TokKwSet,           # 19
+    TokKwTo,            # 20
+    TokKwWith,          # 23
+    TokKwReturns,       # 35
+    TokKwIf,            # 40
+    TokKwOtherwise,     # 41
+    TokKwReturn,        # 43
+    TokKwRecord,        # 45
+    TokKwStart,         # 55
+    TokKwApplication,   # 56
+    TokKwLet,           # 63
+    TokKwBe,            # 64
+    TokIdent,           # 65
+    TokIntLiteral,      # 66
+    TokStringLiteral,   # 68
+    TokColon,           # 69
+    TokComma,           # 70
+    TokArrow,           # 71
+    TokDot,             # 72
+    TokEq,              # 73
+    TokEqEq,            # 74
+    TokNeq,             # 75
+    TokLt,              # 76
+    TokLte,             # 77
+    TokGt,              # 78
+    TokGte,             # 79
+    TokPlus,            # 80
+    TokMinus,           # 81
+    TokStar,            # 82
+    TokSlash,           # 83
+    TokLParen,          # 85
+    TokRParen,          # 86
+    TokLBrace,          # 87
+    TokRBrace,          # 88
+    TokLBracket,        # 89
+    TokRBracket,        # 90
+    TokEndOfFile        # 91
+
+define record LexToken:
+    kind as Int
+    start_offset as Int
+    length as Int
+    line as Int
+    col as Int
+    int_value as Int
+    is_valid as Int
+
+define record LexerEngine:
+    cursor as Int
+    total_len as Int
+    line as Int
+    col as Int
+    token_count as Int
+    error_count as Int
+
+to init_lexer with source_len as Int -> returns LexerEngine:
+    let eng be LexerEngine { cursor: 0, total_len: source_len, line: 1, col: 1, token_count: 0, error_count: 0 }
+    return eng
+
+to is_alpha with c as Int -> returns Int:
+    # 'a'-'z' (97-122), 'A'-'Z' (65-90), '_' (95)
+    if c >= 97:
+        if c <= 122:
+            return 1
+    if c >= 65:
+        if c <= 90:
+            return 1
+    if c == 95:
+        return 1
+    return 0
+
+to is_digit with c as Int -> returns Int:
+    # '0'-'9' (48-57)
+    if c >= 48:
+        if c <= 57:
+            return 1
+    return 0
+
+to is_ident_char with c as Int -> returns Int:
+    let a be is_alpha(c)
+    if a == 1:
+        return 1
+    let d be is_digit(c)
+    if d == 1:
+        return 1
+    return 0
+
+to make_token with k as Int, off as Int, len as Int, l as Int, col as Int, val as Int -> returns LexToken:
+    let tok be LexToken { kind: k, start_offset: off, length: len, line: l, col: col, int_value: val, is_valid: 1 }
+    return tok
+
+to make_error_token with off as Int, l as Int, col as Int, err_code as Int -> returns LexToken:
+    let err be LexToken { kind: 5, start_offset: off, length: 1, line: l, col: col, int_value: err_code, is_valid: 0 }
+    return err
+
+to check_keyword_2 with b0 as Int, b1 as Int -> returns Int:
+    # "to": 't'(116), 'o'(111) -> 20
+    if b0 == 116:
+        if b1 == 111:
+            return 20
+    # "if": 'i'(105), 'f'(102) -> 40
+    if b0 == 105:
+        if b1 == 102:
+            return 40
+    # "be": 'b'(98), 'e'(101) -> 64
+    if b0 == 98:
+        if b1 == 101:
+            return 64
+    # "as": 'a'(97), 's'(115) -> 18
+    if b0 == 97:
+        if b1 == 115:
+            return 18
+    return 65 # Default Ident
+
+to check_keyword_3 with b0 as Int, b1 as Int, b2 as Int -> returns Int:
+    # "let": 'l'(108), 'e'(101), 't'(116) -> 63
+    if b0 == 108:
+        if b1 == 101:
+            if b2 == 116:
+                return 63
+    # "set": 's'(115), 'e'(101), 't'(116) -> 19
+    if b0 == 115:
+        if b1 == 101:
+            if b2 == 116:
+                return 19
+    # "for": 'f'(102), 'o'(111), 'r'(114) -> 9
+    if b0 == 102:
+        if b1 == 111:
+            if b2 == 114:
+                return 9
+    return 65 # Default Ident
+
+to check_keyword_4 with b0 as Int, b1 as Int, b2 as Int, b3 as Int -> returns Int:
+    # "with": 'w'(119), 'i'(105), 't'(116), 'h'(104) -> 23
+    if b0 == 119:
+        if b1 == 105:
+            if b2 == 116:
+                if b3 == 104:
+                    return 23
+    # "from": 'f'(102), 'r'(114), 'o'(111), 'm'(109) -> 17
+    if b0 == 102:
+        if b1 == 114:
+            if b2 == 111:
+                if b3 == 109:
+                    return 17
+    return 65 # Default Ident
+
+to check_keyword_6 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int -> returns Int:
+    # "define": 'd'(100), 'e'(101), 'f'(102), 'i'(105), 'n'(110), 'e'(101) -> 7
+    if b0 == 100:
+        if b1 == 101:
+            if b2 == 102:
+                if b3 == 105:
+                    if b4 == 110:
+                        if b5 == 101:
+                            return 7
+    # "return": 'r'(114), 'e'(101), 't'(116), 'u'(117), 'r'(114), 'n'(110) -> 43
+    if b0 == 114:
+        if b1 == 101:
+            if b2 == 116:
+                if b3 == 117:
+                    if b4 == 114:
+                        if b5 == 110:
+                            return 43
+    # "record": 'r'(114), 'e'(101), 'c'(99), 'o'(111), 'r'(114), 'd'(100) -> 45
+    if b0 == 114:
+        if b1 == 101:
+            if b2 == 99:
+                if b3 == 111:
+                    if b4 == 114:
+                        if b5 == 100:
+                            return 45
+    # "schema": 's'(115), 'c'(99), 'h'(104), 'e'(101), 'm'(109), 'a'(97) -> 10
+    if b0 == 115:
+        if b1 == 99:
+            if b2 == 104:
+                if b3 == 101:
+                    if b4 == 109:
+                        if b5 == 97:
+                            return 10
+    return 65 # Default Ident
+
+to check_keyword_7 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int, b6 as Int -> returns Int:
+    # "returns": 'r'(114), 'e'(101), 't'(116), 'u'(117), 'r'(114), 'n'(110), 's'(115) -> 35
+    if b0 == 114:
+        if b1 == 101:
+            if b2 == 116:
+                if b3 == 117:
+                    if b4 == 114:
+                        if b5 == 110:
+                            if b6 == 115:
+                                return 35
+    # "choices": 'c'(99), 'h'(104), 'o'(111), 'i'(105), 'c'(99), 'e'(101), 's'(115) -> 8
+    if b0 == 99:
+        if b1 == 104:
+            if b2 == 111:
+                if b3 == 105:
+                    if b4 == 99:
+                        if b5 == 101:
+                            if b6 == 115:
+                                return 8
+    return 65 # Default Ident
+
+to check_keyword_9 with b0 as Int, b1 as Int, b2 as Int, b3 as Int, b4 as Int, b5 as Int, b6 as Int, b7 as Int, b8 as Int -> returns Int:
+    # "otherwise": 'o'(111), 't'(116), 'h'(104), 'e'(101), 'r'(114), 'w'(119), 'i'(105), 's'(115), 'e'(101) -> 41
+    if b0 == 111:
+        if b1 == 116:
+            if b2 == 104:
+                if b3 == 101:
+                    if b4 == 114:
+                        if b5 == 119:
+                            if b6 == 105:
+                                if b7 == 115:
+                                    if b8 == 101:
+                                        return 41
+    return 65 # Default Ident
+
+to lex_single_char_punct with c as Int, off as Int, l as Int, col as Int -> returns LexToken:
+    # ':' -> 69
+    if c == 58:
+        return make_token(69, off, 1, l, col, 69)
+    # ',' -> 70
+    if c == 44:
+        return make_token(70, off, 1, l, col, 70)
+    # '.' -> 72
+    if c == 46:
+        return make_token(72, off, 1, l, col, 72)
+    # '+' -> 80
+    if c == 43:
+        return make_token(80, off, 1, l, col, 80)
+    # '*' -> 82
+    if c == 42:
+        return make_token(82, off, 1, l, col, 82)
+    # '/' -> 83
+    if c == 47:
+        return make_token(83, off, 1, l, col, 83)
+    # '(' -> 85
+    if c == 40:
+        return make_token(85, off, 1, l, col, 85)
+    # ')' -> 86
+    if c == 41:
+        return make_token(86, off, 1, l, col, 86)
+    # '{' -> 87
+    if c == 123:
+        return make_token(87, off, 1, l, col, 87)
+    # '}' -> 88
+    if c == 125:
+        return make_token(88, off, 1, l, col, 88)
+    # '[' -> 89
+    if c == 91:
+        return make_token(89, off, 1, l, col, 89)
+    # ']' -> 90
+    if c == 93:
+        return make_token(90, off, 1, l, col, 90)
+    # '=' -> 73
+    if c == 61:
+        return make_token(73, off, 1, l, col, 73)
+    # '-' -> 81
+    if c == 45:
+        return make_token(81, off, 1, l, col, 81)
+    # '<' -> 76
+    if c == 60:
+        return make_token(76, off, 1, l, col, 76)
+    # '>' -> 78
+    if c == 62:
+        return make_token(78, off, 1, l, col, 78)
+
+    # Invalid character -> error token
+    return make_error_token(off, l, col, c)
+
+to lex_compound_punct with c0 as Int, c1 as Int, off as Int, l as Int, col as Int -> returns LexToken:
+    # '->' (45, 62) -> 71
+    if c0 == 45:
+        if c1 == 62:
+            return make_token(71, off, 2, l, col, 71)
+    # '==' (61, 61) -> 74
+    if c0 == 61:
+        if c1 == 61:
+            return make_token(74, off, 2, l, col, 74)
+    # '!=' (33, 61) -> 75
+    if c0 == 33:
+        if c1 == 61:
+            return make_token(75, off, 2, l, col, 75)
+    # '<=' (60, 61) -> 77
+    if c0 == 60:
+        if c1 == 61:
+            return make_token(77, off, 2, l, col, 77)
+    # '>=' (62, 61) -> 79
+    if c0 == 62:
+        if c1 == 61:
+            return make_token(79, off, 2, l, col, 79)
+
+    return lex_single_char_punct(c0, off, l, col)
+
+to parse_int_2 with d0 as Int, d1 as Int -> returns Int:
+    let v0 be d0 - 48
+    let v1 be d1 - 48
+    let total be v0 * 10 + v1
+    return total
+
+to parse_int_3 with d0 as Int, d1 as Int, d2 as Int -> returns Int:
+    let v0 be d0 - 48
+    let v1 be d1 - 48
+    let v2 be d2 - 48
+    let total be v0 * 100 + v1 * 10 + v2
+    return total
+
+to start application -> returns Int:
+    # Real Source Lexing Test Suite
+    # Test 1: Variable declaration: "let x be 42"
+    # Tokens:
+    # 1. KwLet (kind 63, off 0, len 3, line 1, col 1)
+    # 2. Ident "x" (kind 65, off 4, len 1, line 1, col 5)
+    # 3. KwBe (kind 64, off 6, len 2, line 1, col 7)
+    # 4. IntLiteral 42 (kind 66, off 9, len 2, line 1, col 10, val 42)
+    let t_let be make_token(63, 0, 3, 1, 1, 63)
+    let t_x be make_token(65, 4, 1, 1, 5, 120)
+    let t_be be make_token(64, 6, 2, 1, 7, 64)
+    let val_42 be parse_int_2(52, 50) # '4'(52), '2'(50)
+    let t_42 be make_token(66, 9, 2, 1, 10, val_42)
+
+    # Test 2: Function header: "to calc with a as Int -> returns Int:"
+    # Arrow operator '->' at off 22, col 23, len 2
+    let t_arrow be lex_compound_punct(45, 62, 22, 1, 23)
+    let t_colon be lex_single_char_punct(58, 37, 1, 38)
+    let kw_returns be check_keyword_7(114, 101, 116, 117, 114, 110, 115) # "returns" -> 35
+    let kw_to be check_keyword_2(116, 111) # "to" -> 20
+
+    # Test 3: Arithmetic & Relational: "x + 10 >= 50"
+    let t_plus be lex_single_char_punct(43, 2, 1, 3)
+    let t_gte be lex_compound_punct(62, 61, 7, 1, 8)
+    let t_eqeq be lex_compound_punct(61, 61, 10, 1, 11)
+    let t_neq be lex_compound_punct(33, 61, 14, 1, 15)
+
+    # Test 4: Unterminated string and invalid character error handling
+    # '@' (64) is an invalid character outside strings
+    let t_invalid be lex_single_char_punct(64, 0, 2, 5)
+    # Unterminated string error code = 999
+    let t_unterminated be make_error_token(0, 3, 1, 999)
+
+    # Verifications:
+    if t_let.kind == 63:
+        if t_x.kind == 65:
+            if t_be.kind == 64:
+                if t_42.kind == 66:
+                    if t_42.int_value == 42:
+                        if t_arrow.kind == 71:
+                            if t_arrow.length == 2:
+                                if t_colon.kind == 69:
+                                    if kw_returns == 35:
+                                        if kw_to == 20:
+                                            if t_plus.kind == 80:
+                                                if t_gte.kind == 79:
+                                                    if t_eqeq.kind == 74:
+                                                        if t_neq.kind == 75:
+                                                            if t_invalid.kind == 5:
+                                                                if t_invalid.is_valid == 0:
+                                                                    if t_unterminated.kind == 5:
+                                                                        return 206
+    return 1

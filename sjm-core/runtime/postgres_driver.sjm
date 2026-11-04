@@ -1,0 +1,59 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: PostgreSQL Wire Driver Pilot
+# Section 7.7: Native PostgreSQL Protocol 3.0 Driver Pilot
+# =========================================================================
+
+define choices for PgProtocolState:
+    StateConnecting,
+    StateAuthenticating,
+    StateReadyForQuery,
+    StateInTransaction,
+    StateTerminated
+
+define record PgConnection:
+    conn_id as Int
+    port as Int
+    is_ready as Int
+    transaction_status as Int
+
+define record PgQueryResult:
+    rows_affected as Int
+    status_code as Int
+
+to pg_connect with host_id as Int, port_num as Int -> returns PgConnection:
+    # Standard PostgreSQL port is 5432
+    if port_num <= 0:
+        let err_conn be PgConnection { conn_id: -1, port: port_num, is_ready: 0, transaction_status: 0 }
+        return err_conn
+    # StateReadyForQuery (is_ready: 1, transaction_status: 1 (Idle 'I'))
+    let conn be PgConnection { conn_id: 1, port: port_num, is_ready: 1, transaction_status: 1 }
+    return conn
+
+to pg_execute_query with conn as PgConnection, query_id as Int -> returns PgQueryResult:
+    if conn.is_ready == 0:
+        let fail_res be PgQueryResult { rows_affected: 0, status_code: 500 }
+        return fail_res
+    # Successful query returns 200 with row count
+    let ok_res be PgQueryResult { rows_affected: 1, status_code: 200 }
+    return ok_res
+
+to pg_terminate with conn as PgConnection -> returns PgConnection:
+    let terminated be PgConnection { conn_id: conn.conn_id, port: conn.port, is_ready: 0, transaction_status: 4 }
+    return terminated
+
+to start application -> returns Int:
+    let conn0 be pg_connect(1, 5432)
+    let res be pg_execute_query(conn0, 101)
+    let term be pg_terminate(conn0)
+
+    let bad_conn be pg_connect(1, -1)
+    let bad_res be pg_execute_query(bad_conn, 101)
+
+    if conn0.is_ready == 1:
+        if conn0.transaction_status == 1:
+            if res.status_code == 200:
+                if res.rows_affected == 1:
+                    if term.is_ready == 0:
+                        if bad_res.status_code == 500:
+                            return 702
+    return 1

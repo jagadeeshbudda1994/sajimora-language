@@ -1,0 +1,14 @@
+{
+  "module": "sjm-core/verifier/solver.sjm",
+  "rust_reference": "crates/platform/verifier/src/solver.rs",
+  "l1_status": "PASS",
+  "l2_status": "PASS",
+  "l3_status": "PASS",
+  "l4_status": "DEFERRED",
+  "l4_blocker": "SMT-deferred",
+  "l5_status": "UNKNOWN",
+  "l5_contract": "proof-result",
+  "verdict": "UNKNOWN",
+  "last_verified": "2026-11-04T07:37:38Z"
+}
+

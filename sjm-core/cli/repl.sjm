@@ -1,0 +1,46 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - CLI: Interactive REPL Driver
+# Phase 8: Codegen & Self-Hosting Pipeline Mirror
+# =========================================================================
+
+define choices for ReplCommand:
+    CommandEval,
+    CommandHelp,
+    CommandReset,
+    CommandExit
+
+define record ReplSession:
+    line_number as Int
+    is_active as Int
+    last_exit_code as Int
+
+define record ReplStepResult:
+    should_continue as Int
+    emitted_code as Int
+
+to init_repl_session -> returns ReplSession:
+    let session be ReplSession { line_number: 1, is_active: 1, last_exit_code: 0 }
+    return session
+
+to execute_repl_step with session as ReplSession, cmd_id as Int -> returns ReplStepResult:
+    # Command 3 is CommandExit
+    if cmd_id == 3:
+        let stop be ReplStepResult { should_continue: 0, emitted_code: 0 }
+        return stop
+
+    # Standard expression evaluation continues
+    let cont be ReplStepResult { should_continue: 1, emitted_code: 200 }
+    return cont
+
+to start application -> returns Int:
+    let s0 be init_repl_session()
+    let step_eval be execute_repl_step(s0, 0)
+    let step_exit be execute_repl_step(s0, 3)
+
+    if s0.is_active == 1:
+        if step_eval.should_continue == 1:
+            if step_eval.emitted_code == 200:
+                if step_exit.should_continue == 0:
+                    return 807
+    return 1
+

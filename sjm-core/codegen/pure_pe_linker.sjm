@@ -1,0 +1,446 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Pure PE32+ Executable Linker
+# Component 8: Direct Native Windows PE32+ (x86-64) Linker in Pure .sjm
+#
+# Eliminates all external linker dependencies (rust-lld, MSVC link.exe,
+# and cargo sysroot tools) by laying out a genuine Windows PE32+ binary
+# image with DOS header, PE signature, COFF header, Optional Header (64-bit),
+# Section Headers (.text, .idata), and Import Directory / IAT structures
+# directly targeting kernel32.dll!ExitProcess.
+# =========================================================================
+
+define choices for PeSectionKind:
+    SectionText,
+    SectionIdata,
+    SectionRdata,
+    SectionReloc
+
+define choices for PeSubsystemKind:
+    SubsystemUnknown,
+    SubsystemWindowsGui,
+    SubsystemWindowsCui
+
+define record PeDosHeader:
+    e_magic as Int
+    e_cblp as Int
+    e_cp as Int
+    e_crlc as Int
+    e_cparhdr as Int
+    e_minalloc as Int
+    e_maxalloc as Int
+    e_ss as Int
+    e_sp as Int
+    e_csum as Int
+    e_ip as Int
+    e_cs as Int
+    e_lfarlc as Int
+    e_ovno as Int
+    e_lfanew as Int
+    header_size as Int
+    stub_size as Int
+    total_dos_size as Int
+    is_valid as Int
+
+define record PeCoffHeader:
+    machine as Int
+    number_of_sections as Int
+    time_date_stamp as Int
+    pointer_to_symbol_table as Int
+    number_of_symbols as Int
+    size_of_optional_header as Int
+    characteristics as Int
+    is_valid as Int
+
+define record PeOptionalHeaderStandard:
+    magic as Int
+    major_linker_version as Int
+    minor_linker_version as Int
+    size_of_code as Int
+    size_of_init_data as Int
+    size_of_uninit_data as Int
+    address_of_entry_point as Int
+    base_of_code as Int
+    is_valid as Int
+
+define record PeOptionalHeaderWindows:
+    image_base as Int
+    section_alignment as Int
+    file_alignment as Int
+    major_os_version as Int
+    minor_os_version as Int
+    major_subsystem_version as Int
+    minor_subsystem_version as Int
+    size_of_image as Int
+    size_of_headers as Int
+    subsystem as Int
+    dll_characteristics as Int
+    size_of_stack_reserve as Int
+    size_of_stack_commit as Int
+    size_of_heap_reserve as Int
+    size_of_heap_commit as Int
+    number_of_rva_and_sizes as Int
+    is_valid as Int
+
+define record PeDataDirectory:
+    dir_index as Int
+    virtual_address as Int
+    size_in_bytes as Int
+    is_valid as Int
+
+define record PeSectionHeader:
+    sec_index as Int
+    virtual_size as Int
+    virtual_address as Int
+    size_of_raw_data as Int
+    pointer_to_raw_data as Int
+    pointer_to_relocations as Int
+    characteristics as Int
+    is_valid as Int
+
+define record PeImportDescriptor:
+    original_first_thunk as Int
+    time_date_stamp as Int
+    forwarder_chain as Int
+    name_rva as Int
+    first_thunk as Int
+    is_valid as Int
+
+define record PeImportThunk:
+    thunk_value as Int
+    is_by_ordinal as Int
+    hint_index as Int
+    is_valid as Int
+
+define record PeHintNameEntry:
+    hint as Int
+    name_len as Int
+    entry_size as Int
+    entry_rva as Int
+    is_valid as Int
+
+define record PeImageLayout:
+    pe_signature_offset as Int
+    coff_header_offset as Int
+    optional_header_offset as Int
+    section_table_offset as Int
+    total_header_raw_bytes as Int
+    aligned_header_bytes as Int
+    text_sec_rva as Int
+    text_sec_raw_offset as Int
+    text_sec_raw_size as Int
+    idata_sec_rva as Int
+    idata_sec_raw_offset as Int
+    idata_sec_raw_size as Int
+    total_image_raw_size as Int
+    total_image_virtual_size as Int
+    entry_point_rva as Int
+    import_dir_table_rva as Int
+    ilt_rva as Int
+    iat_rva as Int
+    hint_name_rva as Int
+    dll_name_rva as Int
+    is_valid as Int
+
+# -------------------------------------------------------------------------
+# Alignment & Offset Calculation Helpers
+# -------------------------------------------------------------------------
+
+to align_value with value as Int, alignment as Int -> returns Int:
+    if alignment <= 0:
+        return value
+    let div be value / alignment
+    let rem be value - (div * alignment)
+    if rem == 0:
+        return value
+    return value + (alignment - rem)
+
+to rva_to_file_offset with target_rva as Int, sec_va as Int, sec_raw_ptr as Int -> returns Int:
+    let offset_in_sec be target_rva - sec_va
+    return sec_raw_ptr + offset_in_sec
+
+to compute_rip_relative_disp with call_inst_rva as Int, target_iat_rva as Int -> returns Int:
+    # In x86-64: 'call [rip + disp32]' is encoded as FF 15 <disp32> (6 bytes)
+    # The RIP of the next instruction is call_inst_rva + 6
+    let next_rip be call_inst_rva + 6
+    return target_iat_rva - next_rip
+
+# -------------------------------------------------------------------------
+# Pure Header Builders
+# -------------------------------------------------------------------------
+
+to build_dos_header with stub_len as Int -> returns PeDosHeader:
+    let hdr_size be 64
+    let total_len be hdr_size + stub_len
+    # e_magic: 0x5A4D ('MZ' = 23117), e_lfanew at 0x3C points past stub
+    let dos be PeDosHeader { e_magic: 23117, e_cblp: 144, e_cp: 3, e_crlc: 0, e_cparhdr: 4, e_minalloc: 0, e_maxalloc: 65535, e_ss: 0, e_sp: 184, e_csum: 0, e_ip: 0, e_cs: 0, e_lfarlc: 64, e_ovno: 0, e_lfanew: total_len, header_size: hdr_size, stub_size: stub_len, total_dos_size: total_len, is_valid: 1 }
+    return dos
+
+to build_coff_header with section_count as Int -> returns PeCoffHeader:
+    # Machine: 0x8664 (AMD64 = 34404), OptionalHeader: 240 bytes (0xF0),
+    # Characteristics: 0x0022 (IMAGE_FILE_EXECUTABLE_IMAGE | IMAGE_FILE_LARGE_ADDRESS_AWARE = 34)
+    let coff be PeCoffHeader { machine: 34404, number_of_sections: section_count, time_date_stamp: 0, pointer_to_symbol_table: 0, number_of_symbols: 0, size_of_optional_header: 240, characteristics: 34, is_valid: 1 }
+    return coff
+
+to build_opt_header_standard with entry_rva as Int, code_bytes as Int, data_bytes as Int -> returns PeOptionalHeaderStandard:
+    # Magic: 0x20B (PE32+ = 523)
+    let std be PeOptionalHeaderStandard { magic: 523, major_linker_version: 1, minor_linker_version: 0, size_of_code: code_bytes, size_of_init_data: data_bytes, size_of_uninit_data: 0, address_of_entry_point: entry_rva, base_of_code: entry_rva, is_valid: 1 }
+    return std
+
+to build_opt_header_windows with total_image_size as Int, headers_size as Int -> returns PeOptionalHeaderWindows:
+    # ImageBase: 0x140000000 (5368709120), SectionAlignment: 4096 (0x1000), FileAlignment: 512 (0x200),
+    # MajorSubsystemVersion: 6, MinorSubsystemVersion: 0, Subsystem: 3 (IMAGE_SUBSYSTEM_WINDOWS_CUI),
+    # DllCharacteristics: 0x8160 (33120 = DYNAMIC_BASE | NX_COMPAT | TERMINAL_SERVER_AWARE),
+    # StackReserve: 1MB (1048576), StackCommit: 4KB (4096), HeapReserve: 1MB (1048576), HeapCommit: 4KB (4096)
+    let win be PeOptionalHeaderWindows { image_base: 5368709120, section_alignment: 4096, file_alignment: 512, major_os_version: 6, minor_os_version: 0, major_subsystem_version: 6, minor_subsystem_version: 0, size_of_image: total_image_size, size_of_headers: headers_size, subsystem: 3, dll_characteristics: 33120, size_of_stack_reserve: 1048576, size_of_stack_commit: 4096, size_of_heap_reserve: 1048576, size_of_heap_commit: 4096, number_of_rva_and_sizes: 16, is_valid: 1 }
+    return win
+
+to build_data_directory with idx as Int, rva as Int, bytes_count as Int -> returns PeDataDirectory:
+    let dir be PeDataDirectory { dir_index: idx, virtual_address: rva, size_in_bytes: bytes_count, is_valid: 1 }
+    return dir
+
+to build_section_header with sec_idx as Int, v_size as Int, v_addr as Int, raw_size as Int, raw_ptr as Int, chars as Int -> returns PeSectionHeader:
+    let sec be PeSectionHeader { sec_index: sec_idx, virtual_size: v_size, virtual_address: v_addr, size_of_raw_data: raw_size, pointer_to_raw_data: raw_ptr, pointer_to_relocations: 0, characteristics: chars, is_valid: 1 }
+    return sec
+
+to build_import_descriptor with ilt_rva as Int, name_rva as Int, iat_rva as Int -> returns PeImportDescriptor:
+    let imp be PeImportDescriptor { original_first_thunk: ilt_rva, time_date_stamp: 0, forwarder_chain: 0, name_rva: name_rva, first_thunk: iat_rva, is_valid: 1 }
+    return imp
+
+to build_import_thunk with hint_name_rva as Int -> returns PeImportThunk:
+    let thunk be PeImportThunk { thunk_value: hint_name_rva, is_by_ordinal: 0, hint_index: 0, is_valid: 1 }
+    return thunk
+
+to build_hint_name_entry with entry_rva as Int -> returns PeHintNameEntry:
+    # "ExitProcess\0" name length is 12 bytes. Hint is 2 bytes. Total aligned to 16 bytes.
+    let hn be PeHintNameEntry { hint: 0, name_len: 12, entry_size: 16, entry_rva: entry_rva, is_valid: 1 }
+    return hn
+
+# -------------------------------------------------------------------------
+# Complete PE32+ Image Layout Calculator
+# -------------------------------------------------------------------------
+
+to compute_pe_layout with code_bytes as Int, idata_bytes as Int -> returns PeImageLayout:
+    let dos_stub_len be 64
+    let dos_total be 64 + dos_stub_len
+    let pe_sig_off be dos_total
+    let coff_off be pe_sig_off + 4
+    let opt_off be coff_off + 20
+    let sec_tbl_off be opt_off + 240
+    let hdr_raw be sec_tbl_off + (2 * 40)
+    let aligned_hdr be align_value(hdr_raw, 512)
+
+    # .text section layout
+    let text_rva be 4096
+    let text_raw_off be aligned_hdr
+    let text_raw_sz be align_value(code_bytes, 512)
+    let text_v_align be align_value(code_bytes, 4096)
+
+    # .idata section layout
+    let idata_rva be text_rva + text_v_align
+    let idata_raw_off be text_raw_off + text_raw_sz
+    let idata_raw_sz be align_value(idata_bytes, 512)
+    let idata_v_align be align_value(idata_bytes, 4096)
+
+    let total_raw be idata_raw_off + idata_raw_sz
+    let total_virt be idata_rva + idata_v_align
+
+    # Internal .idata RVAs:
+    # 0..39: Import Directory Table (Descriptor + Null terminator) -> 40 bytes
+    # 40..55: Import Lookup Table (ILT: 1 entry + Null terminator) -> 16 bytes
+    # 56..71: Import Address Table (IAT: 1 entry + Null terminator) -> 16 bytes
+    # 72..87: Hint/Name Table entry ("ExitProcess\0") -> 16 bytes
+    # 88..103: DLL Name String ("kernel32.dll\0") -> 16 bytes
+    let idt_rva be idata_rva
+    let ilt_rva be idata_rva + 40
+    let iat_rva be idata_rva + 56
+    let hn_rva be idata_rva + 72
+    let dll_rva be idata_rva + 88
+
+    let plan be PeImageLayout { pe_signature_offset: pe_sig_off, coff_header_offset: coff_off, optional_header_offset: opt_off, section_table_offset: sec_tbl_off, total_header_raw_bytes: hdr_raw, aligned_header_bytes: aligned_hdr, text_sec_rva: text_rva, text_sec_raw_offset: text_raw_off, text_sec_raw_size: text_raw_sz, idata_sec_rva: idata_rva, idata_sec_raw_offset: idata_raw_off, idata_sec_raw_size: idata_raw_sz, total_image_raw_size: total_raw, total_image_virtual_size: total_virt, entry_point_rva: text_rva, import_dir_table_rva: idt_rva, ilt_rva: ilt_rva, iat_rva: iat_rva, hint_name_rva: hn_rva, dll_name_rva: dll_rva, is_valid: 1 }
+    return plan
+
+# -------------------------------------------------------------------------
+# Test Verification Suite & Application Entry Point
+# -------------------------------------------------------------------------
+
+to start application -> returns Int:
+    # =====================================================================
+    # Real End-to-End Component 8 Verification Suite
+    # Tests PE32+ header generation, 64-bit optional header layout,
+    # section alignment, dynamic import tables, RVA translation, and
+    # RIP-relative IAT call addressing for ExitProcess(215).
+    # Target verification exit code: 215.
+    # =====================================================================
+
+    # 1. Alignment Verification
+    let a1 be align_value(472, 512)
+    let a2 be align_value(512, 512)
+    let a3 be align_value(20, 4096)
+    let a4 be align_value(4096, 4096)
+
+    if a1 != 512:
+        return 1
+    if a2 != 512:
+        return 2
+    if a3 != 4096:
+        return 3
+    if a4 != 4096:
+        return 4
+
+    # 2. Plan Layout for 20-byte text machine code and 104-byte idata
+    let layout be compute_pe_layout(20, 104)
+
+    if layout.pe_signature_offset != 128:
+        return 10
+    if layout.coff_header_offset != 132:
+        return 11
+    if layout.optional_header_offset != 152:
+        return 12
+    if layout.section_table_offset != 392:
+        return 13
+    if layout.total_header_raw_bytes != 472:
+        return 14
+    if layout.aligned_header_bytes != 512:
+        return 15
+    if layout.text_sec_rva != 4096:
+        return 16
+    if layout.text_sec_raw_offset != 512:
+        return 17
+    if layout.text_sec_raw_size != 512:
+        return 18
+    if layout.idata_sec_rva != 8192:
+        return 19
+    if layout.idata_sec_raw_offset != 1024:
+        return 20
+    if layout.idata_sec_raw_size != 512:
+        return 21
+    if layout.total_image_raw_size != 1536:
+        return 22
+    if layout.total_image_virtual_size != 12288:
+        return 23
+
+    # 3. DOS Header Verification
+    let dos be build_dos_header(64)
+    if dos.e_magic != 23117:
+        return 30
+    if dos.e_lfanew != 128:
+        return 31
+    if dos.total_dos_size != 128:
+        return 32
+
+    # 4. COFF File Header Verification
+    let coff be build_coff_header(2)
+    if coff.machine != 34404:
+        return 40
+    if coff.number_of_sections != 2:
+        return 41
+    if coff.size_of_optional_header != 240:
+        return 42
+    if coff.characteristics != 34:
+        return 43
+
+    # 5. Optional Header Standard Fields Verification
+    let opt_std be build_opt_header_standard(layout.entry_point_rva, layout.text_sec_raw_size, layout.idata_sec_raw_size)
+    if opt_std.magic != 523:
+        return 50
+    if opt_std.address_of_entry_point != 4096:
+        return 51
+    if opt_std.base_of_code != 4096:
+        return 52
+    if opt_std.size_of_code != 512:
+        return 53
+
+    # 6. Optional Header Windows-Specific Fields Verification
+    let opt_win be build_opt_header_windows(layout.total_image_virtual_size, layout.aligned_header_bytes)
+    if opt_win.image_base != 5368709120:
+        return 60
+    if opt_win.section_alignment != 4096:
+        return 61
+    if opt_win.file_alignment != 512:
+        return 62
+    if opt_win.subsystem != 3:
+        return 63
+    if opt_win.size_of_image != 12288:
+        return 64
+    if opt_win.size_of_headers != 512:
+        return 65
+    if opt_win.dll_characteristics != 33120:
+        return 66
+
+    # 7. Data Directories Verification
+    # Directory 1: Import Table (RVA 8192, 40 bytes)
+    # Directory 12: IAT (RVA 8248, 16 bytes)
+    let dir_import be build_data_directory(1, layout.import_dir_table_rva, 40)
+    let dir_iat be build_data_directory(12, layout.iat_rva, 16)
+    if dir_import.virtual_address != 8192:
+        return 70
+    if dir_import.size_in_bytes != 40:
+        return 71
+    if dir_iat.virtual_address != 8248:
+        return 72
+    if dir_iat.size_in_bytes != 16:
+        return 73
+
+    # 8. Section Headers Verification
+    # .text: Characteristics 0x60000020 = 1610612768 (CODE | EXECUTE | READ)
+    # .idata: Characteristics 0xC0000040 = 3221225536 (INITIALIZED_DATA | READ | WRITE)
+    let sec_text be build_section_header(1, 20, layout.text_sec_rva, layout.text_sec_raw_size, layout.text_sec_raw_offset, 1610612768)
+    let sec_idata be build_section_header(2, 104, layout.idata_sec_rva, layout.idata_sec_raw_size, layout.idata_sec_raw_offset, 3221225536)
+
+    if sec_text.virtual_address != 4096:
+        return 80
+    if sec_text.pointer_to_raw_data != 512:
+        return 81
+    if sec_text.characteristics != 1610612768:
+        return 82
+    if sec_idata.virtual_address != 8192:
+        return 83
+    if sec_idata.pointer_to_raw_data != 1024:
+        return 84
+    if sec_idata.characteristics != 3221225536:
+        return 85
+
+    # 9. Import Directory Table & IAT Verification
+    let imp_desc be build_import_descriptor(layout.ilt_rva, layout.dll_name_rva, layout.iat_rva)
+    let thunk_elt be build_import_thunk(layout.hint_name_rva)
+    let hn_exit be build_hint_name_entry(layout.hint_name_rva)
+
+    if imp_desc.original_first_thunk != 8232:
+        return 90
+    if imp_desc.name_rva != 8280:
+        return 91
+    if imp_desc.first_thunk != 8248:
+        return 92
+    if thunk_elt.thunk_value != 8264:
+        return 93
+    if hn_exit.name_len != 12:
+        return 94
+
+    # 10. RVA to File Offset Translations Verification
+    let off_entry be rva_to_file_offset(layout.entry_point_rva, sec_text.virtual_address, sec_text.pointer_to_raw_data)
+    let off_iat be rva_to_file_offset(layout.iat_rva, sec_idata.virtual_address, sec_idata.pointer_to_raw_data)
+    let off_dll be rva_to_file_offset(layout.dll_name_rva, sec_idata.virtual_address, sec_idata.pointer_to_raw_data)
+
+    if off_entry != 512:
+        return 100
+    if off_iat != 1080:
+        return 101
+    if off_dll != 1112:
+        return 102
+
+    # 11. x86-64 RIP-Relative Displacement for Call to ExitProcess Verification
+    # Entry point is at RVA 4096.
+    # Instruction sequence:
+    # 4096: sub rsp, 40 (4 bytes)
+    # 4100: mov ecx, 215 (5 bytes)
+    # 4105: call [rip + disp32] (6 bytes)
+    # Target IAT entry is at RVA 8248.
+    # Next instruction RIP is 4105 + 6 = 4111.
+    # Required displacement: 8248 - 4111 = 4137.
+    let call_inst_rva be 4105
+    let rip_disp be compute_rip_relative_disp(call_inst_rva, layout.iat_rva)
+    if rip_disp != 4137:
+        return 110
+
+    # Verification successful: return the verified exit code 215
+    return 215

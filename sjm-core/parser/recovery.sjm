@@ -1,0 +1,64 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Parser: Resilient Error Recovery
+# Phase 1: Compiler Front-End Mirror
+# =========================================================================
+
+define choices for RecoveryAction:
+    SkipToken,
+    SyncToStatement,
+    SyncToDefinition,
+    InsertMissing,
+    HaltParsing
+
+define record RecoveryPolicy:
+    sync_on_newline as Int
+    sync_on_define as Int
+    max_skipped_tokens as Int
+
+define record RecoveryState:
+    skipped_count as Int
+    recovered_errors as Int
+    is_synchronized as Int
+
+to init_recovery_policy with max_skip as Int -> returns RecoveryPolicy:
+    let p be RecoveryPolicy { sync_on_newline: 1, sync_on_define: 1, max_skipped_tokens: max_skip }
+    return p
+
+to is_sync_token with tok_kind as Int, policy as RecoveryPolicy -> returns Int:
+    # 1 = Newline
+    if tok_kind == 1:
+        if policy.sync_on_newline == 1:
+            return 1
+    # 7 = KwDefine
+    if tok_kind == 7:
+        if policy.sync_on_define == 1:
+            return 1
+    # 35 = KwTo (function declaration start)
+    if tok_kind == 35:
+        return 1
+    return 0
+
+to evaluate_recovery with state as RecoveryState, current_tok as Int, policy as RecoveryPolicy -> returns RecoveryState:
+    let is_sync be is_sync_token(current_tok, policy)
+    if is_sync == 1:
+        let next_err be state.recovered_errors + 1
+        let recovered be RecoveryState { skipped_count: state.skipped_count, recovered_errors: next_err, is_synchronized: 1 }
+        return recovered
+    if state.skipped_count >= policy.max_skipped_tokens:
+        let halted be RecoveryState { skipped_count: state.skipped_count, recovered_errors: state.recovered_errors, is_synchronized: 0 }
+        return halted
+    let next_skip be state.skipped_count + 1
+    let skipping be RecoveryState { skipped_count: next_skip, recovered_errors: state.recovered_errors, is_synchronized: 0 }
+    return skipping
+
+to start application -> returns Int:
+    let policy be init_recovery_policy(5)
+    let s0 be RecoveryState { skipped_count: 0, recovered_errors: 0, is_synchronized: 0 }
+    let s1 be evaluate_recovery(s0, 88, policy)
+    let s2 be evaluate_recovery(s1, 1, policy)
+    if s1.skipped_count == 1:
+        if s2.recovered_errors == 1:
+            if s2.is_synchronized == 1:
+                return 106
+    return 1
+

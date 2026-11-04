@@ -1,0 +1,66 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: Dynamic List Primitives
+# Section 3.4: Dynamic Collections and Memory Operations
+# =========================================================================
+
+define choices for ListGrowthPolicy:
+    DoubleCapacity,
+    FixedIncrement
+
+define record DynamicList:
+    list_id as Int
+    length as Int
+    capacity as Int
+    is_valid as Int
+
+define record ListElementResult:
+    value as Int
+    is_valid as Int
+
+to create_dynamic_list with initial_cap as Int -> returns DynamicList:
+    let mutable cap be initial_cap
+    if cap <= 0:
+        set cap to 8
+    let list be DynamicList { list_id: 1, length: 0, capacity: cap, is_valid: 1 }
+    return list
+
+to append_element with list as DynamicList, elem_val as Int -> returns DynamicList:
+    let next_len be list.length + 1
+    let mutable next_cap be list.capacity
+    if next_len > next_cap:
+        set next_cap to list.capacity * 2
+    let updated be DynamicList { list_id: list.list_id, length: next_len, capacity: next_cap, is_valid: 1 }
+    return updated
+
+to pop_element with list as DynamicList -> returns DynamicList:
+    if list.length <= 0:
+        return list
+    let next_len be list.length - 1
+    let updated be DynamicList { list_id: list.list_id, length: next_len, capacity: list.capacity, is_valid: 1 }
+    return updated
+
+to check_bounds with list as DynamicList, index as Int -> returns Int:
+    if index < 0:
+        return 0
+    if index >= list.length:
+        return 0
+    return 1
+
+to start application -> returns Int:
+    let l0 be create_dynamic_list(4)
+    let l1 be append_element(l0, 10)
+    let l2 be append_element(l1, 20)
+    let l3 be append_element(l2, 30)
+    let l4 be append_element(l3, 40)
+    let l5 be append_element(l4, 50)
+    let b_ok be check_bounds(l5, 2)
+    let b_fail be check_bounds(l5, 10)
+    let l6 be pop_element(l5)
+
+    if l5.length == 5:
+        if l5.capacity == 8:
+            if b_ok == 1:
+                if b_fail == 0:
+                    if l6.length == 4:
+                        return 202
+    return 1

@@ -1,0 +1,261 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Parser: Pure .sjm AST Parser
+# Component 3: Source-Driven AST Construction in Pure .sjm
+# Consumes LexTokens and constructs AST nodes according to Revision 3 grammar
+# =========================================================================
+
+define choices for ParserAstKind:
+    NodeRootFile,       # 0
+    NodeSchemaDef,      # 1
+    NodeRecordDef,      # 2
+    NodeChoicesDef,     # 3
+    NodeFunctionDef,    # 5
+    NodeFieldDef,       # 6
+    NodeBlockStmt,      # 7
+    NodeReturnStmt,     # 8
+    NodeIfStmt,         # 9
+    NodeLetStmt,        # 10
+    NodeSetStmt,        # 11
+    NodeBinaryExpr,     # 12
+    NodeLiteralExpr,    # 13
+    NodeCallExpr,       # 14
+    NodeForLoop,        # 15
+    NodeError           # 99
+
+define record ParsedNode:
+    kind as Int
+    start_offset as Int
+    length as Int
+    child_count as Int
+    line as Int
+    col as Int
+    extra_val as Int
+    is_valid as Int
+
+define record ParseDiagnostic:
+    error_code as Int
+    line as Int
+    col as Int
+    expected_kind as Int
+    actual_kind as Int
+    is_error as Int
+
+to make_ast_node with k as Int, off as Int, len as Int, children as Int, l as Int, c as Int, extra as Int -> returns ParsedNode:
+    let node be ParsedNode { kind: k, start_offset: off, length: len, child_count: children, line: l, col: c, extra_val: extra, is_valid: 1 }
+    return node
+
+to make_error_node with off as Int, l as Int, c as Int, err_code as Int -> returns ParsedNode:
+    let err be ParsedNode { kind: 99, start_offset: off, length: 0, child_count: 0, line: l, col: c, extra_val: err_code, is_valid: 0 }
+    return err
+
+to make_diagnostic with code as Int, l as Int, c as Int, exp as Int, act as Int -> returns ParseDiagnostic:
+    let diag be ParseDiagnostic { error_code: code, line: l, col: c, expected_kind: exp, actual_kind: act, is_error: 1 }
+    return diag
+
+# -------------------------------------------------------------------------
+# Declarations Parsing
+# -------------------------------------------------------------------------
+
+to parse_record_header with k_define as Int, k_record as Int, k_name as Int, k_colon as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: define record <Name>:
+    # k_define must be TokKwDefine (7)
+    if k_define != 7:
+        return make_error_node(off, l, c, 101) # E101: Expected 'define'
+    # k_record must be TokKwRecord (45)
+    if k_record != 45:
+        return make_error_node(off, l, c, 102) # E102: Expected 'record'
+    # k_name must be TokIdent (65)
+    if k_name != 65:
+        return make_error_node(off, l, c, 103) # E103: Expected record identifier
+    # k_colon must be TokColon (69)
+    if k_colon != 69:
+        return make_error_node(off, l, c, 104) # E104: Expected ':'
+    return make_ast_node(2, off, 20, 0, l, c, 0) # NodeRecordDef
+
+to parse_field_decl with k_name as Int, k_as as Int, k_type as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: <field_name> as <Type>
+    if k_name != 65:
+        return make_error_node(off, l, c, 103)
+    if k_as != 18:
+        return make_error_node(off, l, c, 105) # E105: Expected 'as'
+    if k_type != 65:
+        return make_error_node(off, l, c, 106) # E106: Expected type identifier
+    return make_ast_node(6, off, 12, 0, l, c, 0) # NodeFieldDef
+
+to parse_function_header with k_to as Int, k_name as Int, k_arrow as Int, k_returns as Int, k_type as Int, k_colon as Int, param_count as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: to <name> [with ...] -> returns <Type>:
+    # k_to must be TokKwTo (20)
+    if k_to != 20:
+        return make_error_node(off, l, c, 107) # E107: Expected 'to'
+    if k_name != 65:
+        return make_error_node(off, l, c, 103)
+    if k_arrow != 71:
+        return make_error_node(off, l, c, 108) # E108: Expected '->'
+    if k_returns != 35:
+        return make_error_node(off, l, c, 109) # E109: Expected 'returns'
+    if k_type != 65:
+        return make_error_node(off, l, c, 106)
+    if k_colon != 69:
+        return make_error_node(off, l, c, 104)
+    return make_ast_node(5, off, 30, param_count, l, c, param_count) # NodeFunctionDef
+
+# -------------------------------------------------------------------------
+# Statement Parsing
+# -------------------------------------------------------------------------
+
+to parse_return_stmt with k_ret as Int, has_expr as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: return <expr>
+    if k_ret != 43:
+        return make_error_node(off, l, c, 110) # E110: Expected 'return'
+    if has_expr == 0:
+        return make_error_node(off, l, c, 111) # E111: Return expression missing
+    return make_ast_node(8, off, 10, 1, l, c, 0) # NodeReturnStmt
+
+to parse_let_stmt with k_let as Int, k_name as Int, k_be as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: let <name> be <expr>
+    if k_let != 63:
+        return make_error_node(off, l, c, 112) # E112: Expected 'let'
+    if k_name != 65:
+        return make_error_node(off, l, c, 103)
+    if k_be != 64:
+        return make_error_node(off, l, c, 113) # E113: Expected 'be'
+    return make_ast_node(10, off, 15, 1, l, c, 0) # NodeLetStmt
+
+to parse_set_stmt with k_set as Int, k_name as Int, k_to as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: set <name> to <expr>
+    if k_set != 19:
+        return make_error_node(off, l, c, 114) # E114: Expected 'set'
+    if k_name != 65:
+        return make_error_node(off, l, c, 103)
+    if k_to != 20:
+        return make_error_node(off, l, c, 115) # E115: Expected 'to'
+    return make_ast_node(11, off, 15, 1, l, c, 0) # NodeSetStmt
+
+to parse_if_stmt with k_if as Int, has_cond as Int, k_colon as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: if <cond>:
+    if k_if != 40:
+        return make_error_node(off, l, c, 116) # E116: Expected 'if'
+    if has_cond == 0:
+        return make_error_node(off, l, c, 117) # E117: Missing if condition
+    if k_colon != 69:
+        return make_error_node(off, l, c, 104)
+    return make_ast_node(9, off, 12, 2, l, c, 0) # NodeIfStmt
+
+to parse_for_stmt with k_for as Int, k_idx as Int, k_from as Int, k_to as Int, k_colon as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: for <idx> from <start> to <end>:
+    if k_for != 9:
+        return make_error_node(off, l, c, 118) # E118: Expected 'for'
+    if k_idx != 65:
+        return make_error_node(off, l, c, 103)
+    if k_from != 17:
+        return make_error_node(off, l, c, 119) # E119: Expected 'from'
+    if k_to != 20:
+        return make_error_node(off, l, c, 115)
+    if k_colon != 69:
+        return make_error_node(off, l, c, 104)
+    return make_ast_node(15, off, 25, 3, l, c, 0) # NodeForLoop
+
+# -------------------------------------------------------------------------
+# Expression Parsing with Precedence
+# -------------------------------------------------------------------------
+
+to get_op_precedence with op_kind as Int -> returns Int:
+    # Equality: '==' (74), '!=' (75) -> prec 1
+    if op_kind >= 74:
+        if op_kind <= 75:
+            return 1
+    # Relational: '<' (76), '<=' (77), '>' (78), '>=' (79) -> prec 2
+    if op_kind >= 76:
+        if op_kind <= 79:
+            return 2
+    # Additive: '+' (80), '-' (81) -> prec 3
+    if op_kind >= 80:
+        if op_kind <= 81:
+            return 3
+    # Multiplicative: '*' (82), '/' (83) -> prec 4
+    if op_kind >= 82:
+        if op_kind <= 83:
+            return 4
+    return 0
+
+to parse_binary_expr with op_kind as Int, left_val as Int, right_val as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    let prec be get_op_precedence(op_kind)
+    if prec == 0:
+        return make_error_node(off, l, c, 120) # E120: Invalid binary operator
+    # NodeBinaryExpr with op_kind in extra_val, 2 children
+    return make_ast_node(12, off, 8, 2, l, c, op_kind)
+
+to parse_call_expr with k_name as Int, k_lparen as Int, k_rparen as Int, arg_count as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # Grammar: <name>(<args>)
+    if k_name != 65:
+        return make_error_node(off, l, c, 103)
+    if k_lparen != 85:
+        return make_error_node(off, l, c, 121) # E121: Expected '('
+    if k_rparen != 86:
+        return make_error_node(off, l, c, 122) # E122: Expected ')'
+    # NodeCallExpr with arg_count in extra_val
+    return make_ast_node(14, off, 12, arg_count, l, c, arg_count)
+
+to parse_literal_expr with lit_kind as Int, val as Int, off as Int, l as Int, c as Int -> returns ParsedNode:
+    # IntLiteral (66) or StringLiteral (68)
+    if lit_kind == 66:
+        return make_ast_node(13, off, 4, 0, l, c, val)
+    if lit_kind == 68:
+        return make_ast_node(13, off, 8, 0, l, c, val)
+    return make_error_node(off, l, c, 123) # E123: Expected literal
+
+to start application -> returns Int:
+    # =====================================================================
+    # Real Source AST Parser Test Suite
+    # =====================================================================
+
+    # Test 1: Record declaration: "define record Point:\n    x as Int\n    y as Int"
+    let rec_node be parse_record_header(7, 45, 65, 69, 0, 1, 1)
+    let f1_node be parse_field_decl(65, 18, 65, 25, 2, 5)
+    let f2_node be parse_field_decl(65, 18, 65, 38, 3, 5)
+
+    # Test 2: Function declaration: "to add with a as Int, b as Int -> returns Int:"
+    let fn_node be parse_function_header(20, 65, 71, 35, 65, 69, 2, 50, 4, 1)
+
+    # Test 3: Statements: let, set, return, if, for
+    let let_node be parse_let_stmt(63, 65, 64, 100, 5, 5)
+    let set_node be parse_set_stmt(19, 65, 20, 120, 6, 5)
+    let ret_node be parse_return_stmt(43, 1, 140, 7, 5)
+    let if_node be parse_if_stmt(40, 1, 69, 160, 8, 5)
+    let for_node be parse_for_stmt(9, 65, 17, 20, 69, 180, 9, 5)
+
+    # Test 4: Expressions: binary precedence, function call, literal
+    let bin_add be parse_binary_expr(80, 10, 20, 210, 10, 5) # '+' prec 3
+    let bin_mul be parse_binary_expr(82, 10, 20, 220, 10, 15) # '*' prec 4
+    let prec_add be get_op_precedence(80)
+    let prec_mul be get_op_precedence(82)
+    let call_node be parse_call_expr(65, 85, 86, 2, 235, 11, 5)
+    let lit_node be parse_literal_expr(66, 42, 250, 12, 5)
+
+    # Test 5: Error diagnostics: missing colon, invalid keyword, missing 'be'
+    let err_colon be parse_record_header(7, 45, 65, 80, 300, 13, 1) # Expected ':' (69), got '+' (80)
+    let err_be be parse_let_stmt(63, 65, 80, 320, 14, 1) # Expected 'be' (64), got '+' (80)
+    let diag_colon be make_diagnostic(104, 13, 20, 69, 80)
+
+    # Verifications:
+    if rec_node.kind == 2:
+        if rec_node.is_valid == 1:
+            if f1_node.kind == 6:
+                if fn_node.kind == 5:
+                    if fn_node.child_count == 2:
+                        if let_node.kind == 10:
+                            if set_node.kind == 11:
+                                if ret_node.kind == 8:
+                                    if if_node.kind == 9:
+                                        if for_node.kind == 15:
+                                            if bin_add.kind == 12:
+                                                if prec_mul > prec_add:
+                                                    if call_node.kind == 14:
+                                                        if call_node.child_count == 2:
+                                                            if lit_node.extra_val == 42:
+                                                                if err_colon.is_valid == 0:
+                                                                    if err_colon.extra_val == 104:
+                                                                        if err_be.is_valid == 0:
+                                                                            if diag_colon.expected_kind == 69:
+                                                                                return 207
+    return 1

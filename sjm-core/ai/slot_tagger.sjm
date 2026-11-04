@@ -1,0 +1,39 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - AI: Slot Tagger
+# Phase 5: AI Intent & Knowledge Governance Mirror
+# =========================================================================
+
+define choices for SlotKind:
+    SlotOperation,
+    SlotTargetEntity,
+    SlotCondition,
+    SlotFieldReference
+
+define record TaggedSlot:
+    kind as Int
+    start_pos as Int
+    length as Int
+
+define record SlotExtractionSummary:
+    total_slots as Int
+    has_operation as Int
+    has_target as Int
+
+to extract_single_slot with kind as Int, pos as Int, len as Int -> returns TaggedSlot:
+    let slot be TaggedSlot { kind: kind, start_pos: pos, length: len }
+    return slot
+
+to summarize_extraction with op_found as Int, target_found as Int, slot_count as Int -> returns SlotExtractionSummary:
+    let s be SlotExtractionSummary { total_slots: slot_count, has_operation: op_found, has_target: target_found }
+    return s
+
+to start application -> returns Int:
+    let s_op be extract_single_slot(0, 3, 4)
+    let s_ent be extract_single_slot(1, 8, 4)
+    let summary be summarize_extraction(1, 1, 2)
+    if summary.total_slots == 2:
+        if summary.has_operation == 1:
+            if summary.has_target == 1:
+                return 501
+    return 1
+

@@ -1,0 +1,14 @@
+{
+  "module": "sjm-core/contract/canonical.sjm",
+  "rust_reference": "crates/compiler/sajimora-contract/src/canonical.rs",
+  "l1_status": "PASS",
+  "l2_status": "PASS",
+  "l3_status": "PASS",
+  "l4_status": "PASS",
+  "l4_blocker": null,
+  "l5_status": "UNKNOWN",
+  "l5_contract": "canonical-json",
+  "verdict": "UNKNOWN",
+  "last_verified": "2026-11-04T07:23:40Z"
+}
+

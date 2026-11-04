@@ -1,0 +1,64 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Syntax: Lexer
+# Phase 1: Compiler Front-End Mirror
+# =========================================================================
+
+define choices for TokenStreamKind:
+    Whitespace,
+    Newline,
+    Comment,
+    Indent,
+    Dedent,
+    Ident,
+    Colon,
+    Comma,
+    Arrow,
+    Keyword,
+    Literal,
+    Eof
+
+define record Token:
+    kind as Int
+    start_pos as Int
+    length as Int
+    line as Int
+
+define record LexerState:
+    source_len as Int
+    current_pos as Int
+    current_line as Int
+    indent_level as Int
+    tokens_produced as Int
+
+to init_lexer_state with src_len as Int -> returns LexerState:
+    let s be LexerState { source_len: src_len, current_pos: 0, current_line: 1, indent_level: 0, tokens_produced: 0 }
+    return s
+
+to emit_token with state as LexerState, kind_id as Int, tok_len as Int -> returns LexerState:
+    let next_pos be state.current_pos + tok_len
+    let next_count be state.tokens_produced + 1
+    let next_state be LexerState { source_len: state.source_len, current_pos: next_pos, current_line: state.current_line, indent_level: state.indent_level, tokens_produced: next_count }
+    return next_state
+
+to advance_line with state as LexerState -> returns LexerState:
+    let next_line be state.current_line + 1
+    let next_pos be state.current_pos + 1
+    let next_state be LexerState { source_len: state.source_len, current_pos: next_pos, current_line: next_line, indent_level: state.indent_level, tokens_produced: state.tokens_produced }
+    return next_state
+
+to adjust_indent with state as LexerState, new_indent as Int -> returns LexerState:
+    let next_state be LexerState { source_len: state.source_len, current_pos: state.current_pos, current_line: state.current_line, indent_level: new_indent, tokens_produced: state.tokens_produced }
+    return next_state
+
+to start application -> returns Int:
+    let s0 be init_lexer_state(100)
+    let s1 be emit_token(s0, 5, 6)
+    let s2 be adjust_indent(s1, 4)
+    let s3 be advance_line(s2)
+    if s3.current_pos == 7:
+        if s3.indent_level == 4:
+            if s3.current_line == 2:
+                if s3.tokens_produced == 1:
+                    return 102
+    return 1
+

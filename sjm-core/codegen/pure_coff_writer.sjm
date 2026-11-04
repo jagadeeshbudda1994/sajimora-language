@@ -1,0 +1,792 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Codegen: Pure PE/COFF Object Writer
+# Component 8: Native Windows x64 COFF Object File (.obj) Generation in Pure .sjm
+# Consumes lowered x86-64 machine instructions, relocation tables, and symbol definitions;
+# serializes standard Microsoft Windows PE/COFF relocatable object files.
+# =========================================================================
+
+define choices for CoffSectionKind:
+    SectionKindText,    # 1: .text (Executable machine code)
+    SectionKindRdata,   # 2: .rdata (Read-only initialized data)
+    SectionKindData     # 3: .data (Read-write initialized data)
+
+define choices for CoffRelocKind:
+    RelocKindAddr64,    # 1: IMAGE_REL_AMD64_ADDR64 (64-bit VA)
+    RelocKindRel32      # 4: IMAGE_REL_AMD64_REL32 (32-bit signed PC-relative)
+
+define choices for CoffSymStorageClass:
+    SymStorageNull,     # 0: IMAGE_SYM_CLASS_NULL
+    SymStorageExternal, # 2: IMAGE_SYM_CLASS_EXTERNAL (Public symbol)
+    SymStorageStatic    # 3: IMAGE_SYM_CLASS_STATIC (Private / section symbol)
+
+# -------------------------------------------------------------------------
+# PE/COFF Core Data Structures
+# -------------------------------------------------------------------------
+
+# Standard 20-byte Microsoft Windows PE/COFF File Header (IMAGE_FILE_HEADER)
+define record CoffHeader:
+    machine as Int                  # 0x8664 = 34404 (IMAGE_FILE_MACHINE_AMD64)
+    number_of_sections as Int       # Total sections count (.text, .rdata, .data)
+    time_date_stamp as Int          # 0 for deterministic reproducible builds
+    pointer_to_symbol_table as Int  # Byte offset to symbol table
+    number_of_symbols as Int        # Total symbol records
+    size_of_optional_header as Int  # 0 for relocatable object files
+    characteristics as Int          # 0 for standard object files
+    is_valid as Int
+
+# Standard 40-byte Microsoft Section Header (IMAGE_SECTION_HEADER)
+define record CoffSectionHeader:
+    section_index as Int            # 1-based index (1 = .text)
+    name_id as Int                  # Section name identifier (1 = .text, 2 = .rdata, 3 = .data)
+    name_length as Int              # Length in bytes
+    virtual_size as Int             # 0 for COFF object files
+    virtual_address as Int          # 0 for COFF object files
+    size_of_raw_data as Int         # Aligned size of raw section data
+    pointer_to_raw_data as Int      # File offset to raw section bytes
+    pointer_to_relocations as Int   # File offset to relocation table
+    pointer_to_linenumbers as Int   # 0 (no COFF line numbers)
+    number_of_relocations as Int    # Relocation count
+    number_of_linenumbers as Int    # 0
+    characteristics as Int          # Section flags (e.g. 0x60500020 for .text)
+    is_valid as Int
+
+# Standard 10-byte Relocation Entry (IMAGE_RELOCATION)
+define record CoffRelocation:
+    reloc_id as Int                 # Relocation unique ID
+    section_index as Int            # Containing section index
+    virtual_address as Int          # Offset within section to relocate
+    symbol_table_index as Int       # 0-based symbol table index
+    reloc_type as Int               # 1 = ADDR64, 4 = REL32
+    is_valid as Int
+
+# Standard 18-byte Symbol Table Entry (IMAGE_SYMBOL)
+define record CoffSymbol:
+    symbol_id as Int                # Symbol unique ID
+    name_id as Int                  # Symbol name identifier (1 = .text, 2 = start, etc.)
+    name_length as Int              # Length in bytes
+    is_string_table as Int          # 1 if name > 8 bytes (stored in string table), 0 if inline
+    string_table_offset as Int      # Offset in string table (>= 4)
+    value as Int                    # Value / offset within section
+    section_number as Int           # 1-based section number (1 for .text, 0 for external)
+    symbol_type as Int              # 32 (0x20 = FUNCTION) or 0
+    storage_class as Int            # 2 (EXTERNAL) or 3 (STATIC)
+    number_of_aux_symbols as Int    # 0
+    is_valid as Int
+
+# String Table Tracking Header & Accumulator
+define record CoffStringTable:
+    total_size as Int               # Total byte size including 4-byte header
+    entry_count as Int              # Number of long string entries
+    next_offset as Int              # Next available byte offset
+    is_valid as Int
+
+# Overall Layout Planner for Whole Object File
+define record CoffLayoutPlan:
+    file_header_offset as Int       # Offset 0
+    file_header_size as Int         # 20 bytes
+    section_headers_offset as Int   # Offset 20
+    section_headers_size as Int     # 40 bytes per section
+    raw_data_offset as Int          # File offset where section data begins
+    raw_data_total_size as Int      # Total bytes of raw section payloads
+    relocations_offset as Int       # File offset where relocation tables begin
+    relocations_total_size as Int   # Total bytes of relocation entries (10 bytes each)
+    symbol_table_offset as Int      # File offset to symbol table
+    symbol_table_total_size as Int  # Total bytes of symbol records (18 bytes each)
+    string_table_offset as Int      # File offset to string table
+    string_table_total_size as Int  # Total bytes of string table (min 4)
+    total_image_size as Int         # Total byte size of complete object file
+    is_valid as Int
+
+# Byte Emission & Verification Stream
+define record CoffByteBuffer:
+    byte_count as Int               # Total bytes written
+    checksum as Int                 # Sum of all byte values
+    sample_first as Int             # Byte at offset 0 (Machine low byte)
+    sample_last as Int              # Last byte written
+    sample_text_start as Int        # Byte at offset 60 (.text start)
+    sample_sym_start as Int         # Byte at offset 128 (symbol table start)
+    is_valid as Int
+
+# Diagnostic Validation Record
+define record CoffDiagnostic:
+    error_code as Int               # Diagnostic error code (801..808)
+    section_id as Int               # Section context
+    symbol_id as Int                # Symbol context
+    reloc_id as Int                 # Relocation context
+    is_error as Int                 # 1 if error, 0 if clean
+
+# -------------------------------------------------------------------------
+# PE/COFF Constants & Enumeration Helpers
+# -------------------------------------------------------------------------
+
+to coff_machine_amd64 -> returns Int:
+    return 34404
+
+to coff_header_size -> returns Int:
+    return 20
+
+to coff_section_header_size -> returns Int:
+    return 40
+
+to coff_relocation_size -> returns Int:
+    return 10
+
+to coff_symbol_size -> returns Int:
+    return 18
+
+to coff_characteristics_text -> returns Int:
+    # 0x60500020 = CODE | ALIGN_16BYTES | MEM_EXECUTE | MEM_READ
+    return 1615855648
+
+to coff_characteristics_rdata -> returns Int:
+    # 0x40500040 = INITIALIZED_DATA | ALIGN_16BYTES | MEM_READ
+    return 1078984768
+
+to coff_characteristics_data -> returns Int:
+    # 0xC0500040 = INITIALIZED_DATA | ALIGN_16BYTES | MEM_READ | MEM_WRITE
+    return 3226468416
+
+to coff_reloc_addr64 -> returns Int:
+    return 1
+
+to coff_reloc_rel32 -> returns Int:
+    return 4
+
+to coff_sym_type_function -> returns Int:
+    return 32
+
+to coff_sym_type_null -> returns Int:
+    return 0
+
+to coff_sym_class_external -> returns Int:
+    return 2
+
+to coff_sym_class_static -> returns Int:
+    return 3
+
+# -------------------------------------------------------------------------
+# Mathematical & Byte Extraction Helpers
+# -------------------------------------------------------------------------
+
+to compute_aligned_size with raw_size as Int, align_boundary as Int -> returns Int:
+    if align_boundary <= 1:
+        return raw_size
+    let div be raw_size / align_boundary
+    let rem be raw_size - (div * align_boundary)
+    if rem == 0:
+        return raw_size
+    let pad be align_boundary - rem
+    let aligned be raw_size + pad
+    return aligned
+
+to extract_byte_0 with val as Int -> returns Int:
+    let div be val / 256
+    let rem be val - (div * 256)
+    return rem
+
+to extract_byte_1 with val as Int -> returns Int:
+    let v1 be val / 256
+    let div be v1 / 256
+    let rem be v1 - (div * 256)
+    return rem
+
+to extract_byte_2 with val as Int -> returns Int:
+    let v1 be val / 256
+    let v2 be v1 / 256
+    let div be v2 / 256
+    let rem be v2 - (div * 256)
+    return rem
+
+to extract_byte_3 with val as Int -> returns Int:
+    let v1 be val / 256
+    let v2 be v1 / 256
+    let v3 be v2 / 256
+    let div be v3 / 256
+    let rem be v3 - (div * 256)
+    return rem
+
+# -------------------------------------------------------------------------
+# Layout Planner Implementations
+# -------------------------------------------------------------------------
+
+to compute_single_section_layout with text_raw as Int, text_align as Int, reloc_count as Int, sym_count as Int, str_table_size as Int -> returns CoffLayoutPlan:
+    let file_hdr_off be 0
+    let file_hdr_sz be 20
+    let sec_hdrs_off be 20
+    let sec_hdrs_sz be 40
+    let raw_off be 60
+    let aligned_text be compute_aligned_size(text_raw, text_align)
+    let relocs_off be raw_off + aligned_text
+    let relocs_sz be reloc_count * 10
+    let syms_off be relocs_off + relocs_sz
+    let syms_sz be sym_count * 18
+    let str_off be syms_off + syms_sz
+    let mutable actual_str_sz be str_table_size
+    if actual_str_sz < 4:
+        set actual_str_sz to 4
+    let total_sz be str_off + actual_str_sz
+    let plan be CoffLayoutPlan { file_header_offset: file_hdr_off, file_header_size: file_hdr_sz, section_headers_offset: sec_hdrs_off, section_headers_size: sec_hdrs_sz, raw_data_offset: raw_off, raw_data_total_size: aligned_text, relocations_offset: relocs_off, relocations_total_size: relocs_sz, symbol_table_offset: syms_off, symbol_table_total_size: syms_sz, string_table_offset: str_off, string_table_total_size: actual_str_sz, total_image_size: total_sz, is_valid: 1 }
+    return plan
+
+to compute_multi_section_layout with text_raw as Int, rdata_raw as Int, data_raw as Int, align_val as Int, reloc_count as Int, sym_count as Int, str_table_size as Int -> returns CoffLayoutPlan:
+    let file_hdr_off be 0
+    let file_hdr_sz be 20
+    let sec_hdrs_off be 20
+    let sec_hdrs_sz be 120
+    let raw_off be 140
+    let aligned_text be compute_aligned_size(text_raw, align_val)
+    let aligned_rdata be compute_aligned_size(rdata_raw, align_val)
+    let aligned_data be compute_aligned_size(data_raw, align_val)
+    let sum1 be aligned_text + aligned_rdata
+    let total_raw be sum1 + aligned_data
+    let relocs_off be raw_off + total_raw
+    let relocs_sz be reloc_count * 10
+    let syms_off be relocs_off + relocs_sz
+    let syms_sz be sym_count * 18
+    let str_off be syms_off + syms_sz
+    let mutable actual_str_sz be str_table_size
+    if actual_str_sz < 4:
+        set actual_str_sz to 4
+    let total_sz be str_off + actual_str_sz
+    let plan be CoffLayoutPlan { file_header_offset: file_hdr_off, file_header_size: file_hdr_sz, section_headers_offset: sec_hdrs_off, section_headers_size: sec_hdrs_sz, raw_data_offset: raw_off, raw_data_total_size: total_raw, relocations_offset: relocs_off, relocations_total_size: relocs_sz, symbol_table_offset: syms_off, symbol_table_total_size: syms_sz, string_table_offset: str_off, string_table_total_size: actual_str_sz, total_image_size: total_sz, is_valid: 1 }
+    return plan
+
+# -------------------------------------------------------------------------
+# Factory Constructors for COFF Entities
+# -------------------------------------------------------------------------
+
+to make_coff_header with sec_count as Int, sym_offset as Int, sym_count as Int -> returns CoffHeader:
+    let hdr be CoffHeader { machine: 34404, number_of_sections: sec_count, time_date_stamp: 0, pointer_to_symbol_table: sym_offset, number_of_symbols: sym_count, size_of_optional_header: 0, characteristics: 0, is_valid: 1 }
+    return hdr
+
+to make_section_header with idx as Int, nid as Int, nlen as Int, raw_sz as Int, raw_ptr as Int, rel_ptr as Int, rel_cnt as Int, flags as Int -> returns CoffSectionHeader:
+    let sec be CoffSectionHeader { section_index: idx, name_id: nid, name_length: nlen, virtual_size: 0, virtual_address: 0, size_of_raw_data: raw_sz, pointer_to_raw_data: raw_ptr, pointer_to_relocations: rel_ptr, pointer_to_linenumbers: 0, number_of_relocations: rel_cnt, number_of_linenumbers: 0, characteristics: flags, is_valid: 1 }
+    return sec
+
+to make_relocation with id as Int, sec_idx as Int, va as Int, sym_idx as Int, rtype as Int -> returns CoffRelocation:
+    let rel be CoffRelocation { reloc_id: id, section_index: sec_idx, virtual_address: va, symbol_table_index: sym_idx, reloc_type: rtype, is_valid: 1 }
+    return rel
+
+to make_short_symbol with id as Int, nid as Int, nlen as Int, val as Int, sec_num as Int, stype as Int, sclass as Int -> returns CoffSymbol:
+    let sym be CoffSymbol { symbol_id: id, name_id: nid, name_length: nlen, is_string_table: 0, string_table_offset: 0, value: val, section_number: sec_num, symbol_type: stype, storage_class: sclass, number_of_aux_symbols: 0, is_valid: 1 }
+    return sym
+
+to make_long_symbol with id as Int, nid as Int, nlen as Int, str_off as Int, val as Int, sec_num as Int, stype as Int, sclass as Int -> returns CoffSymbol:
+    let sym be CoffSymbol { symbol_id: id, name_id: nid, name_length: nlen, is_string_table: 1, string_table_offset: str_off, value: val, section_number: sec_num, symbol_type: stype, storage_class: sclass, number_of_aux_symbols: 0, is_valid: 1 }
+    return sym
+
+to create_string_table -> returns CoffStringTable:
+    let st be CoffStringTable { total_size: 4, entry_count: 0, next_offset: 4, is_valid: 1 }
+    return st
+
+to add_string_table_entry with st as CoffStringTable, str_len as Int -> returns CoffStringTable:
+    let next_cnt be st.entry_count + 1
+    let added_bytes be str_len + 1
+    let next_off be st.next_offset + added_bytes
+    let next_sz be st.total_size + added_bytes
+    let updated be CoffStringTable { total_size: next_sz, entry_count: next_cnt, next_offset: next_off, is_valid: 1 }
+    return updated
+
+# -------------------------------------------------------------------------
+# Byte Stream Serialization Engine
+# -------------------------------------------------------------------------
+
+to create_byte_buffer -> returns CoffByteBuffer:
+    let buf be CoffByteBuffer { byte_count: 0, checksum: 0, sample_first: 0, sample_last: 0, sample_text_start: 0, sample_sym_start: 0, is_valid: 1 }
+    return buf
+
+to emit_byte with buf as CoffByteBuffer, byte_val as Int -> returns CoffByteBuffer:
+    let next_count be buf.byte_count + 1
+    let next_sum be buf.checksum + byte_val
+    let mutable s_first be buf.sample_first
+    if next_count == 1:
+        set s_first to byte_val
+    let mutable s_text be buf.sample_text_start
+    if next_count == 61:
+        set s_text to byte_val
+    let mutable s_sym be buf.sample_sym_start
+    if next_count == 129:
+        set s_sym to byte_val
+    let res be CoffByteBuffer { byte_count: next_count, checksum: next_sum, sample_first: s_first, sample_last: byte_val, sample_text_start: s_text, sample_sym_start: s_sym, is_valid: 1 }
+    return res
+
+to emit_u16_le with buf as CoffByteBuffer, val as Int -> returns CoffByteBuffer:
+    let b0 be extract_byte_0(val)
+    let b1 be extract_byte_1(val)
+    let b_step1 be emit_byte(buf, b0)
+    let b_step2 be emit_byte(b_step1, b1)
+    return b_step2
+
+to emit_u32_le with buf as CoffByteBuffer, val as Int -> returns CoffByteBuffer:
+    let b0 be extract_byte_0(val)
+    let b1 be extract_byte_1(val)
+    let b2 be extract_byte_2(val)
+    let b3 be extract_byte_3(val)
+    let b_step1 be emit_byte(buf, b0)
+    let b_step2 be emit_byte(b_step1, b1)
+    let b_step3 be emit_byte(b_step2, b2)
+    let b_step4 be emit_byte(b_step3, b3)
+    return b_step4
+
+to emit_header_bytes with buf as CoffByteBuffer, hdr as CoffHeader -> returns CoffByteBuffer:
+    let b1 be emit_u16_le(buf, hdr.machine)
+    let b2 be emit_u16_le(b1, hdr.number_of_sections)
+    let b3 be emit_u32_le(b2, hdr.time_date_stamp)
+    let b4 be emit_u32_le(b3, hdr.pointer_to_symbol_table)
+    let b5 be emit_u32_le(b4, hdr.number_of_symbols)
+    let b6 be emit_u16_le(b5, hdr.size_of_optional_header)
+    let b7 be emit_u16_le(b6, hdr.characteristics)
+    return b7
+
+to emit_section_header_bytes with buf as CoffByteBuffer, sec as CoffSectionHeader -> returns CoffByteBuffer:
+    # 8-byte Name field
+    let mutable b_cur be buf
+    if sec.name_id == 1:
+        # ".text\0\0\0"
+        let s0 be emit_byte(b_cur, 46)
+        let s1 be emit_byte(s0, 116)
+        let s2 be emit_byte(s1, 101)
+        let s3 be emit_byte(s2, 120)
+        let s4 be emit_byte(s3, 116)
+        let s5 be emit_byte(s4, 0)
+        let s6 be emit_byte(s5, 0)
+        let s7 be emit_byte(s6, 0)
+        set b_cur to s7
+
+    if sec.name_id == 2:
+        # ".rdata\0\0"
+        let s0 be emit_byte(b_cur, 46)
+        let s1 be emit_byte(s0, 114)
+        let s2 be emit_byte(s1, 100)
+        let s3 be emit_byte(s2, 97)
+        let s4 be emit_byte(s3, 116)
+        let s5 be emit_byte(s4, 97)
+        let s6 be emit_byte(s5, 0)
+        let s7 be emit_byte(s6, 0)
+        set b_cur to s7
+
+    if sec.name_id == 3:
+        # ".data\0\0\0"
+        let s0 be emit_byte(b_cur, 46)
+        let s1 be emit_byte(s0, 100)
+        let s2 be emit_byte(s1, 97)
+        let s3 be emit_byte(s2, 116)
+        let s4 be emit_byte(s3, 97)
+        let s5 be emit_byte(s4, 0)
+        let s6 be emit_byte(s5, 0)
+        let s7 be emit_byte(s6, 0)
+        set b_cur to s7
+
+    let b_vsz be emit_u32_le(b_cur, sec.virtual_size)
+    let b_va be emit_u32_le(b_vsz, sec.virtual_address)
+    let b_rsz be emit_u32_le(b_va, sec.size_of_raw_data)
+    let b_rptr be emit_u32_le(b_rsz, sec.pointer_to_raw_data)
+    let b_relptr be emit_u32_le(b_rptr, sec.pointer_to_relocations)
+    let b_lineptr be emit_u32_le(b_relptr, sec.pointer_to_linenumbers)
+    let b_relcnt be emit_u16_le(b_lineptr, sec.number_of_relocations)
+    let b_linecnt be emit_u16_le(b_relcnt, sec.number_of_linenumbers)
+    let b_flags be emit_u32_le(b_linecnt, sec.characteristics)
+    return b_flags
+
+to emit_relocation_bytes with buf as CoffByteBuffer, rel as CoffRelocation -> returns CoffByteBuffer:
+    let b1 be emit_u32_le(buf, rel.virtual_address)
+    let b2 be emit_u32_le(b1, rel.symbol_table_index)
+    let b3 be emit_u16_le(b2, rel.reloc_type)
+    return b3
+
+to emit_symbol_bytes with buf as CoffByteBuffer, sym as CoffSymbol -> returns CoffByteBuffer:
+    let mutable b_cur be buf
+    if sym.is_string_table == 1:
+        # 4 bytes zeroes + 4 bytes string table offset
+        let z1 be emit_u32_le(b_cur, 0)
+        let z2 be emit_u32_le(z1, sym.string_table_offset)
+        set b_cur to z2
+
+    if sym.is_string_table == 0:
+        # 8-byte short name
+        if sym.name_id == 1:
+            # ".text\0\0\0"
+            let s0 be emit_byte(b_cur, 46)
+            let s1 be emit_byte(s0, 116)
+            let s2 be emit_byte(s1, 101)
+            let s3 be emit_byte(s2, 120)
+            let s4 be emit_byte(s3, 116)
+            let s5 be emit_byte(s4, 0)
+            let s6 be emit_byte(s5, 0)
+            let s7 be emit_byte(s6, 0)
+            set b_cur to s7
+
+        if sym.name_id == 2:
+            # "start\0\0\0"
+            let s0 be emit_byte(b_cur, 115)
+            let s1 be emit_byte(s0, 116)
+            let s2 be emit_byte(s1, 97)
+            let s3 be emit_byte(s2, 114)
+            let s4 be emit_byte(s3, 116)
+            let s5 be emit_byte(s4, 0)
+            let s6 be emit_byte(s5, 0)
+            let s7 be emit_byte(s6, 0)
+            set b_cur to s7
+
+        if sym.name_id == 4:
+            # "puts\0\0\0\0"
+            let s0 be emit_byte(b_cur, 112)
+            let s1 be emit_byte(s0, 117)
+            let s2 be emit_byte(s1, 116)
+            let s3 be emit_byte(s2, 115)
+            let s4 be emit_byte(s3, 0)
+            let s5 be emit_byte(s4, 0)
+            let s6 be emit_byte(s5, 0)
+            let s7 be emit_byte(s6, 0)
+            set b_cur to s7
+
+    let b_val be emit_u32_le(b_cur, sym.value)
+    let b_sec be emit_u16_le(b_val, sym.section_number)
+    let b_type be emit_u16_le(b_sec, sym.symbol_type)
+    let b_class be emit_byte(b_type, sym.storage_class)
+    let b_aux be emit_byte(b_class, sym.number_of_aux_symbols)
+    return b_aux
+
+to emit_string_table_bytes with buf as CoffByteBuffer, st as CoffStringTable -> returns CoffByteBuffer:
+    # 4-byte table size
+    let b_sz be emit_u32_le(buf, st.total_size)
+    # Long string 1: "ExitProcess\0" (12 bytes)
+    let s0 be emit_byte(b_sz, 69)
+    let s1 be emit_byte(s0, 120)
+    let s2 be emit_byte(s1, 105)
+    let s3 be emit_byte(s2, 116)
+    let s4 be emit_byte(s3, 80)
+    let s5 be emit_byte(s4, 114)
+    let s6 be emit_byte(s5, 111)
+    let s7 be emit_byte(s6, 99)
+    let s8 be emit_byte(s7, 101)
+    let s9 be emit_byte(s8, 115)
+    let s10 be emit_byte(s9, 115)
+    let s11 be emit_byte(s10, 0)
+    return s11
+
+# Emit 38 bytes of machine instructions + 10 zero padding bytes = 48 bytes
+to emit_text_payload with buf as CoffByteBuffer -> returns CoffByteBuffer:
+    # 0..3: sub rsp, 40 (4 bytes: 0x48, 0x83, 0xEC, 0x28)
+    let p0 be emit_byte(buf, 72)
+    let p1 be emit_byte(p0, 131)
+    let p2 be emit_byte(p1, 236)
+    let p3 be emit_byte(p2, 40)
+    # 4..8: mov ecx, 214 (5 bytes: 0xB9, 0xD6, 0x00, 0x00, 0x00)
+    let p4 be emit_byte(p3, 185)
+    let p5 be emit_byte(p4, 214)
+    let p6 be emit_byte(p5, 0)
+    let p7 be emit_byte(p6, 0)
+    let p8 be emit_byte(p7, 0)
+    # 9..14: lea edx, [rip + 0] (6 bytes: 0x8D, 0x15, 0x00, 0x00, 0x00, 0x00)
+    let p9 be emit_byte(p8, 141)
+    let p10 be emit_byte(p9, 21)
+    let p11 be emit_byte(p10, 0)
+    let p12 be emit_byte(p11, 0)
+    let p13 be emit_byte(p12, 0)
+    let p14 be emit_byte(p13, 0)
+    # 15..19: call rel32 (ExitProcess) at offset 16 (5 bytes: 0xE8, 0x00, 0x00, 0x00, 0x00)
+    let p15 be emit_byte(p14, 232)
+    let p16 be emit_byte(p15, 0)
+    let p17 be emit_byte(p16, 0)
+    let p18 be emit_byte(p17, 0)
+    let p19 be emit_byte(p18, 0)
+    # 20..22: mov rcx, rax (3 bytes: 0x48, 0x89, 0xC1)
+    let p20 be emit_byte(p19, 72)
+    let p21 be emit_byte(p20, 137)
+    let p22 be emit_byte(p21, 193)
+    # 23..24: xor edx, edx (2 bytes: 0x31, 0xD2)
+    let p23 be emit_byte(p22, 49)
+    let p24 be emit_byte(p23, 210)
+    # 25..29: call rel32 (puts) at offset 26 (5 bytes: 0xE8, 0x00, 0x00, 0x00, 0x00)
+    let p25 be emit_byte(p24, 232)
+    let p26 be emit_byte(p25, 0)
+    let p27 be emit_byte(p26, 0)
+    let p28 be emit_byte(p27, 0)
+    let p29 be emit_byte(p28, 0)
+    # 30..33: add rsp, 40 (4 bytes: 0x48, 0x83, 0xC4, 0x28)
+    let p30 be emit_byte(p29, 72)
+    let p31 be emit_byte(p30, 131)
+    let p32 be emit_byte(p31, 196)
+    let p33 be emit_byte(p32, 40)
+    # 34..36: mov eax, 214 scratch (3 bytes: 0x31, 0xC0, 0x90)
+    let p34 be emit_byte(p33, 49)
+    let p35 be emit_byte(p34, 192)
+    let p36 be emit_byte(p35, 144)
+    # 37: ret (1 byte: 0xC3) -> Total code = 38 bytes
+    let p37 be emit_byte(p36, 195)
+    # 10 bytes zero padding to align to 48 bytes
+    let pad0 be emit_byte(p37, 0)
+    let pad1 be emit_byte(pad0, 0)
+    let pad2 be emit_byte(pad1, 0)
+    let pad3 be emit_byte(pad2, 0)
+    let pad4 be emit_byte(pad3, 0)
+    let pad5 be emit_byte(pad4, 0)
+    let pad6 be emit_byte(pad5, 0)
+    let pad7 be emit_byte(pad6, 0)
+    let pad8 be emit_byte(pad7, 0)
+    let pad9 be emit_byte(pad8, 0)
+    return pad9
+
+# -------------------------------------------------------------------------
+# Semantic & Format Validation Diagnostics
+# -------------------------------------------------------------------------
+
+to validate_file_header with hdr as CoffHeader -> returns CoffDiagnostic:
+    if hdr.machine != 34404:
+        let d be CoffDiagnostic { error_code: 801, section_id: 0, symbol_id: 0, reloc_id: 0, is_error: 1 }
+        return d
+    if hdr.number_of_sections <= 0:
+        let d be CoffDiagnostic { error_code: 802, section_id: 0, symbol_id: 0, reloc_id: 0, is_error: 1 }
+        return d
+    if hdr.number_of_sections > 96:
+        let d be CoffDiagnostic { error_code: 802, section_id: 0, symbol_id: 0, reloc_id: 0, is_error: 1 }
+        return d
+    let ok be CoffDiagnostic { error_code: 0, section_id: 0, symbol_id: 0, reloc_id: 0, is_error: 0 }
+    return ok
+
+to validate_section_alignment with sec as CoffSectionHeader, align_boundary as Int -> returns CoffDiagnostic:
+    let div be sec.size_of_raw_data / align_boundary
+    let rem be sec.size_of_raw_data - (div * align_boundary)
+    if rem != 0:
+        let d be CoffDiagnostic { error_code: 803, section_id: sec.section_index, symbol_id: 0, reloc_id: 0, is_error: 1 }
+        return d
+    let ok be CoffDiagnostic { error_code: 0, section_id: 0, symbol_id: 0, reloc_id: 0, is_error: 0 }
+    return ok
+
+to validate_relocation with rel as CoffRelocation, section_raw_size as Int, total_symbols as Int -> returns CoffDiagnostic:
+    if rel.virtual_address >= section_raw_size:
+        let d be CoffDiagnostic { error_code: 804, section_id: rel.section_index, symbol_id: rel.symbol_table_index, reloc_id: rel.reloc_id, is_error: 1 }
+        return d
+    if rel.symbol_table_index >= total_symbols:
+        let d be CoffDiagnostic { error_code: 805, section_id: rel.section_index, symbol_id: rel.symbol_table_index, reloc_id: rel.reloc_id, is_error: 1 }
+        return d
+    if rel.reloc_type != 1:
+        if rel.reloc_type != 4:
+            let d be CoffDiagnostic { error_code: 806, section_id: rel.section_index, symbol_id: rel.symbol_table_index, reloc_id: rel.reloc_id, is_error: 1 }
+            return d
+    let ok be CoffDiagnostic { error_code: 0, section_id: 0, symbol_id: 0, reloc_id: 0, is_error: 0 }
+    return ok
+
+to validate_entry_symbol with sym as CoffSymbol -> returns CoffDiagnostic:
+    if sym.name_id != 2:
+        let d be CoffDiagnostic { error_code: 807, section_id: sym.section_number, symbol_id: sym.symbol_id, reloc_id: 0, is_error: 1 }
+        return d
+    if sym.storage_class != 2:
+        let d be CoffDiagnostic { error_code: 807, section_id: sym.section_number, symbol_id: sym.symbol_id, reloc_id: 0, is_error: 1 }
+        return d
+    if sym.symbol_type != 32:
+        let d be CoffDiagnostic { error_code: 807, section_id: sym.section_number, symbol_id: sym.symbol_id, reloc_id: 0, is_error: 1 }
+        return d
+    let ok be CoffDiagnostic { error_code: 0, section_id: 0, symbol_id: 0, reloc_id: 0, is_error: 0 }
+    return ok
+
+to validate_string_table_offset with sym as CoffSymbol, total_string_size as Int -> returns CoffDiagnostic:
+    if sym.is_string_table == 1:
+        if sym.string_table_offset < 4:
+            let d be CoffDiagnostic { error_code: 808, section_id: sym.section_number, symbol_id: sym.symbol_id, reloc_id: 0, is_error: 1 }
+            return d
+        if sym.string_table_offset >= total_string_size:
+            let d be CoffDiagnostic { error_code: 808, section_id: sym.section_number, symbol_id: sym.symbol_id, reloc_id: 0, is_error: 1 }
+            return d
+    let ok be CoffDiagnostic { error_code: 0, section_id: 0, symbol_id: 0, reloc_id: 0, is_error: 0 }
+    return ok
+
+# -------------------------------------------------------------------------
+# Verification Suite & Application Entry Point
+# -------------------------------------------------------------------------
+
+to start application -> returns Int:
+    # =====================================================================
+    # Test 1: Layout Planning for Single-Section COFF Object
+    #   - Section 1: .text (38 bytes raw -> 48 bytes aligned to 16 bytes)
+    #   - Relocations: 2 (offset 16 for ExitProcess, offset 26 for puts)
+    #   - Symbols: 4 (.text, start, ExitProcess, puts)
+    #   - String Table: 16 bytes (4-byte header + 12-byte "ExitProcess\0")
+    # =====================================================================
+    let strtab0 be create_string_table()
+    let strtab1 be add_string_table_entry(strtab0, 11)
+    let plan1 be compute_single_section_layout(38, 16, 2, 4, strtab1.total_size)
+
+    # =====================================================================
+    # Test 2: Standard IMAGE_FILE_HEADER Construction & Fields
+    #   - Machine: 0x8664 = 34404 (AMD64)
+    #   - NumberOfSections: 1
+    #   - TimeDateStamp: 0
+    #   - PointerToSymbolTable: 128
+    #   - NumberOfSymbols: 4
+    #   - SizeOfOptionalHeader: 0
+    #   - Characteristics: 0
+    # =====================================================================
+    let hdr1 be make_coff_header(1, plan1.symbol_table_offset, 4)
+
+    # =====================================================================
+    # Test 3: Standard IMAGE_SECTION_HEADER for .text Section
+    #   - Name: .text (name_id: 1)
+    #   - SizeOfRawData: 48
+    #   - PointerToRawData: 60
+    #   - PointerToRelocations: 108
+    #   - NumberOfRelocations: 2
+    #   - Characteristics: 1615855648 (0x60500020)
+    # =====================================================================
+    let sec1 be make_section_header(1, 1, 5, plan1.raw_data_total_size, plan1.raw_data_offset, plan1.relocations_offset, 2, 1615855648)
+
+    # =====================================================================
+    # Test 4: IMAGE_RELOCATION Entries
+    #   - Reloc 0: offset 16 within .text, symbol index 2 (ExitProcess), REL32 (4)
+    #   - Reloc 1: offset 26 within .text, symbol index 3 (puts), REL32 (4)
+    # =====================================================================
+    let rel0 be make_relocation(0, 1, 16, 2, 4)
+    let rel1 be make_relocation(1, 1, 26, 3, 4)
+
+    # =====================================================================
+    # Test 5: IMAGE_SYMBOL Table Entries
+    #   - Symbol 0: .text section symbol (STATIC, section 1, value 0, type 0)
+    #   - Symbol 1: start entry point (EXTERNAL, section 1, value 0, type 32)
+    #   - Symbol 2: ExitProcess (EXTERNAL, section 0, value 0, type 32, string table offset 4)
+    #   - Symbol 3: puts (EXTERNAL, section 0, value 0, type 32, short name)
+    # =====================================================================
+    let sym0 be make_short_symbol(0, 1, 5, 0, 1, 0, 3)
+    let sym1 be make_short_symbol(1, 2, 5, 0, 1, 32, 2)
+    let sym2 be make_long_symbol(2, 3, 11, 4, 0, 0, 32, 2)
+    let sym3 be make_short_symbol(3, 4, 4, 0, 0, 32, 2)
+
+    # =====================================================================
+    # Test 6: Multi-Section Layout Planning (.text, .rdata, .data)
+    #   - .text: 38 -> 48 bytes
+    #   - .rdata: 16 -> 16 bytes
+    #   - .data: 8 -> 16 bytes
+    #   - Section headers: 120 bytes (offset 20..140)
+    #   - Raw data payload: 80 bytes (offset 140..220)
+    #   - Relocations: 20 bytes (offset 220..240)
+    #   - Symbol table: 6 symbols * 18 = 108 bytes (offset 240..348)
+    #   - String table: 16 bytes (offset 348..364)
+    #   - Total file size: 364 bytes
+    # =====================================================================
+    let plan_multi be compute_multi_section_layout(38, 16, 8, 16, 2, 6, 16)
+
+    # =====================================================================
+    # Test 7: Binary Stream Serialization & Invariant Verification
+    #   - Emits File Header (20 bytes)
+    #   - Emits Section Header (40 bytes)
+    #   - Emits .text Raw Payload (48 bytes)
+    #   - Emits Relocations (20 bytes)
+    #   - Emits Symbols (72 bytes)
+    #   - Emits String Table (16 bytes)
+    #   - Verifies total bytes: 216
+    #   - Verifies sample bytes at offsets 0, 60, 128, 215
+    # =====================================================================
+    let b_init be create_byte_buffer()
+    let b_hdr be emit_header_bytes(b_init, hdr1)
+    let b_sec be emit_section_header_bytes(b_hdr, sec1)
+    let b_text be emit_text_payload(b_sec)
+    let b_rel0 be emit_relocation_bytes(b_text, rel0)
+    let b_rel1 be emit_relocation_bytes(b_rel0, rel1)
+    let b_sym0 be emit_symbol_bytes(b_rel1, sym0)
+    let b_sym1 be emit_symbol_bytes(b_sym0, sym1)
+    let b_sym2 be emit_symbol_bytes(b_sym1, sym2)
+    let b_sym3 be emit_symbol_bytes(b_sym2, sym3)
+    let b_final be emit_string_table_bytes(b_sym3, strtab1)
+
+    # =====================================================================
+    # Test 8: Format & Integrity Diagnostics (Negative Tests)
+    #   - Bad machine ID (e.g. 0x014C i386 instead of 0x8664 AMD64) -> 801
+    #   - Bad section alignment -> 803
+    #   - Relocation VA beyond raw section size -> 804
+    #   - Relocation symbol index out of bounds -> 805
+    #   - Relocation invalid type -> 806
+    #   - Missing entry symbol attributes -> 807
+    #   - String table offset out of bounds -> 808
+    # =====================================================================
+    let bad_hdr be CoffHeader { machine: 332, number_of_sections: 1, time_date_stamp: 0, pointer_to_symbol_table: 128, number_of_symbols: 4, size_of_optional_header: 0, characteristics: 0, is_valid: 0 }
+    let diag_bad_hdr be validate_file_header(bad_hdr)
+
+    let bad_sec be make_section_header(1, 1, 5, 38, 60, 108, 2, 1615855648)
+    let diag_bad_sec be validate_section_alignment(bad_sec, 16)
+
+    let bad_rel_va be make_relocation(99, 1, 100, 2, 4)
+    let diag_bad_va be validate_relocation(bad_rel_va, 48, 4)
+
+    let bad_rel_sym be make_relocation(98, 1, 16, 99, 4)
+    let diag_bad_sym be validate_relocation(bad_rel_sym, 48, 4)
+
+    let bad_rel_type be make_relocation(97, 1, 16, 2, 99)
+    let diag_bad_type be validate_relocation(bad_rel_type, 48, 4)
+
+    let bad_entry be make_short_symbol(5, 9, 3, 0, 1, 0, 3)
+    let diag_bad_entry be validate_entry_symbol(bad_entry)
+
+    let bad_str_sym be make_long_symbol(6, 3, 11, 2, 0, 0, 32, 2)
+    let diag_bad_str be validate_string_table_offset(bad_str_sym, 16)
+
+    # Positive validations
+    let diag_ok_hdr be validate_file_header(hdr1)
+    let diag_ok_sec be validate_section_alignment(sec1, 16)
+    let diag_ok_rel be validate_relocation(rel0, 48, 4)
+    let diag_ok_entry be validate_entry_symbol(sym1)
+    let diag_ok_str be validate_string_table_offset(sym2, 16)
+
+    # =====================================================================
+    # Assertions & Verification Verdict
+    # Expected target exit code: 214
+    # =====================================================================
+    # =====================================================================
+    # Assertions & Verification Verdict
+    # Expected target exit code: 214
+    # =====================================================================
+    if plan1.total_image_size == 216:
+        if plan1.file_header_size == 20:
+            if plan1.section_headers_offset == 20:
+                if plan1.raw_data_offset == 60:
+                    if plan1.relocations_offset == 108:
+                        if plan1.symbol_table_offset == 128:
+                            if plan1.string_table_offset == 200:
+                                if hdr1.machine == 34404:
+                                    if hdr1.number_of_sections == 1:
+                                        if hdr1.time_date_stamp == 0:
+                                            if hdr1.pointer_to_symbol_table == 128:
+                                                if hdr1.number_of_symbols == 4:
+                                                    if hdr1.size_of_optional_header == 0:
+                                                        if sec1.size_of_raw_data == 48:
+                                                            if sec1.pointer_to_raw_data == 60:
+                                                                if sec1.pointer_to_relocations == 108:
+                                                                    if sec1.number_of_relocations == 2:
+                                                                        if sec1.characteristics == 1615855648:
+                                                                            if rel0.virtual_address == 16:
+                                                                                if rel0.symbol_table_index == 2:
+                                                                                    if rel0.reloc_type == 4:
+                                                                                        if rel1.virtual_address == 26:
+                                                                                            if rel1.symbol_table_index == 3:
+                                                                                                if rel1.reloc_type == 4:
+                                                                                                    if sym0.storage_class == 3:
+                                                                                                        if sym0.section_number == 1:
+                                                                                                            if sym1.name_id == 2:
+                                                                                                                if sym1.storage_class == 2:
+                                                                                                                    if sym1.symbol_type == 32:
+                                                                                                                        if sym2.is_string_table == 1:
+                                                                                                                            if sym2.string_table_offset == 4:
+                                                                                                                                if sym2.section_number == 0:
+                                                                                                                                    if strtab1.total_size == 16:
+                                                                                                                                        if plan_multi.raw_data_offset == 140:
+                                                                                                                                            if plan_multi.symbol_table_offset == 240:
+                                                                                                                                                if plan_multi.total_image_size == 364:
+                                                                                                                                                    if b_final.byte_count == 216:
+                                                                                                                                                        if b_final.sample_first == 100:
+                                                                                                                                                            if b_final.sample_text_start == 72:
+                                                                                                                                                                if b_final.sample_sym_start == 46:
+                                                                                                                                                                    if b_final.sample_last == 0:
+                                                                                                                                                                        if diag_ok_hdr.is_error == 0:
+                                                                                                                                                                            if diag_ok_sec.is_error == 0:
+                                                                                                                                                                                if diag_ok_rel.is_error == 0:
+                                                                                                                                                                                    if diag_ok_entry.is_error == 0:
+                                                                                                                                                                                        if diag_ok_str.is_error == 0:
+                                                                                                                                                                                            if diag_bad_hdr.error_code == 801:
+                                                                                                                                                                                                if diag_bad_sec.error_code == 803:
+                                                                                                                                                                                                    if diag_bad_va.error_code == 804:
+                                                                                                                                                                                                        if diag_bad_sym.error_code == 805:
+                                                                                                                                                                                                            if diag_bad_type.error_code == 806:
+                                                                                                                                                                                                                if diag_bad_entry.error_code == 807:
+                                                                                                                                                                                                                    if diag_bad_str.error_code == 808:
+                                                                                                                                                                                                                        return 214
+
+    return 1

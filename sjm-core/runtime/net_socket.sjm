@@ -1,0 +1,56 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: Network Socket Primitives
+# Section 6.1: TCP Client/Server & Network Foundation
+# =========================================================================
+
+define choices for SocketState:
+    SocketClosed,
+    SocketListening,
+    SocketConnected,
+    SocketError
+
+define record SocketConnection:
+    socket_id as Int
+    port as Int
+    is_connected as Int
+    bytes_transferred as Int
+
+define record SocketStatus:
+    is_open as Int
+    status_code as Int
+
+to connect_tcp with host_id as Int, port_num as Int -> returns SocketConnection:
+    if port_num <= 0:
+        let err_conn be SocketConnection { socket_id: -1, port: port_num, is_connected: 0, bytes_transferred: 0 }
+        return err_conn
+    let ok_conn be SocketConnection { socket_id: 1, port: port_num, is_connected: 1, bytes_transferred: 0 }
+    return ok_conn
+
+to send_payload with conn as SocketConnection, byte_count as Int -> returns SocketConnection:
+    if conn.is_connected == 0:
+        return conn
+    let next_bytes be conn.bytes_transferred + byte_count
+    let updated be SocketConnection { socket_id: conn.socket_id, port: conn.port, is_connected: 1, bytes_transferred: next_bytes }
+    return updated
+
+to close_tcp with conn as SocketConnection -> returns SocketStatus:
+    if conn.is_connected == 1:
+        let closed be SocketStatus { is_open: 0, status_code: 200 }
+        return closed
+    let already_closed be SocketStatus { is_open: 0, status_code: 400 }
+    return already_closed
+
+to start application -> returns Int:
+    let conn0 be connect_tcp(1, 5432)
+    let conn1 be send_payload(conn0, 128)
+    let conn2 be send_payload(conn1, 256)
+    let status be close_tcp(conn2)
+
+    let bad_conn be connect_tcp(1, -1)
+
+    if conn0.is_connected == 1:
+        if conn2.bytes_transferred == 384:
+            if status.status_code == 200:
+                if bad_conn.is_connected == 0:
+                    return 701
+    return 1

@@ -1,0 +1,14 @@
+{
+  "module": "sjm-core/cli/sjm_driver.sjm",
+  "rust_reference": "crates/cli/sjm-cli/src/main.rs",
+  "l1_status": "PASS",
+  "l2_status": "PASS",
+  "l3_status": "PASS",
+  "l4_status": "N/A",
+  "l4_blocker": null,
+  "l5_status": "UNKNOWN",
+  "l5_contract": "pipeline",
+  "verdict": "UNKNOWN",
+  "last_verified": "2026-11-04T07:42:49Z"
+}
+

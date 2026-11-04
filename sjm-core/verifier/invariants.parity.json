@@ -1,0 +1,14 @@
+{
+  "module": "sjm-core/verifier/invariants.sjm",
+  "rust_reference": "crates/platform/verifier/src/invariants.rs",
+  "l1_status": "PASS",
+  "l2_status": "PASS",
+  "l3_status": "PASS",
+  "l4_status": "N/A",
+  "l4_blocker": null,
+  "l5_status": "UNKNOWN",
+  "l5_contract": "bisim-verdict",
+  "verdict": "UNKNOWN",
+  "last_verified": "2026-11-04T07:38:12Z"
+}
+

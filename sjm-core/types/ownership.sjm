@@ -1,0 +1,78 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Types: Ownership & Borrow Analysis
+# Phase 2: Types & Diagnostics Mirror (Compile-Time Semantic Analysis)
+# =========================================================================
+
+define choices for OwnershipState:
+    Owned,
+    Moved,
+    ImmutablyBorrowed,
+    MutablyBorrowed
+
+define record VariableOwnership:
+    var_id as Int
+    state as Int
+    active_borrows as Int
+    scope_level as Int
+
+define record OwnershipCheckResult:
+    is_valid as Int
+    diagnostic_code as Int
+
+to init_binding with id as Int, scope as Int -> returns VariableOwnership:
+    let binding be VariableOwnership { var_id: id, state: 0, active_borrows: 0, scope_level: scope }
+    return binding
+
+to track_move with binding as VariableOwnership -> returns OwnershipCheckResult:
+    # E105: Use after move
+    if binding.state == 1:
+        let err be OwnershipCheckResult { is_valid: 0, diagnostic_code: 105 }
+        return err
+    # Cannot move while borrowed (E107/E108)
+    if binding.active_borrows > 0:
+        let err be OwnershipCheckResult { is_valid: 0, diagnostic_code: 107 }
+        return err
+    let ok be OwnershipCheckResult { is_valid: 1, diagnostic_code: 0 }
+    return ok
+
+to track_borrow_immutable with binding as VariableOwnership -> returns OwnershipCheckResult:
+    # Cannot borrow moved value (E105)
+    if binding.state == 1:
+        let err be OwnershipCheckResult { is_valid: 0, diagnostic_code: 105 }
+        return err
+    # Cannot immutably borrow while mutably borrowed (E108)
+    if binding.state == 3:
+        let err be OwnershipCheckResult { is_valid: 0, diagnostic_code: 108 }
+        return err
+    let ok be OwnershipCheckResult { is_valid: 1, diagnostic_code: 0 }
+    return ok
+
+to track_borrow_mutable with binding as VariableOwnership -> returns OwnershipCheckResult:
+    # Cannot borrow moved value (E105)
+    if binding.state == 1:
+        let err be OwnershipCheckResult { is_valid: 0, diagnostic_code: 105 }
+        return err
+    # Aliasing XOR Mutability: Cannot borrow mutably if any borrows exist (E107)
+    if binding.active_borrows > 0:
+        let err be OwnershipCheckResult { is_valid: 0, diagnostic_code: 107 }
+        return err
+    let ok be OwnershipCheckResult { is_valid: 1, diagnostic_code: 0 }
+    return ok
+
+to execute_move with binding as VariableOwnership -> returns VariableOwnership:
+    let updated be VariableOwnership { var_id: binding.var_id, state: 1, active_borrows: 0, scope_level: binding.scope_level }
+    return updated
+
+to start application -> returns Int:
+    let b0 be init_binding(1, 1)
+    let move1 be track_move(b0)
+    let b1 be execute_move(b0)
+    let move2 be track_move(b1)
+    let borrow_attempt be track_borrow_immutable(b1)
+    if move1.is_valid == 1:
+        if move2.is_valid == 0:
+            if move2.diagnostic_code == 105:
+                if borrow_attempt.diagnostic_code == 105:
+                    return 203
+    return 1
+

@@ -1,0 +1,62 @@
+# =========================================================================
+# Sajimora Compiler Core (sjm-core) - Runtime: Byte Buffer Primitives
+# Section 3.3 & 3.4: Raw Byte Buffer Operations
+# =========================================================================
+
+define choices for ByteOrder:
+    OrderLittleEndian,
+    OrderBigEndian
+
+define record ByteBuffer:
+    buffer_id as Int
+    byte_count as Int
+    capacity as Int
+    cursor as Int
+    is_valid as Int
+
+define record ByteReadResult:
+    byte_value as Int
+    bytes_remaining as Int
+    is_success as Int
+
+to create_byte_buffer with initial_cap as Int -> returns ByteBuffer:
+    let mutable cap be initial_cap
+    if cap <= 0:
+        set cap to 32
+    let buf be ByteBuffer { buffer_id: 1, byte_count: 0, capacity: cap, cursor: 0, is_valid: 1 }
+    return buf
+
+to write_byte with buf as ByteBuffer, val as Int -> returns ByteBuffer:
+    let next_count be buf.byte_count + 1
+    let mutable next_cap be buf.capacity
+    if next_count > next_cap:
+        set next_cap to buf.capacity * 2
+    let updated be ByteBuffer { buffer_id: buf.buffer_id, byte_count: next_count, capacity: next_cap, cursor: buf.cursor, is_valid: 1 }
+    return updated
+
+to read_next_byte with buf as ByteBuffer -> returns ByteReadResult:
+    if buf.cursor >= buf.byte_count:
+        let eof be ByteReadResult { byte_value: -1, bytes_remaining: 0, is_success: 0 }
+        return eof
+    let rem1 be buf.byte_count - buf.cursor
+    let remaining be rem1 - 1
+    let ok be ByteReadResult { byte_value: 0, bytes_remaining: remaining, is_success: 1 }
+    return ok
+
+to reset_cursor with buf as ByteBuffer -> returns ByteBuffer:
+    let reset be ByteBuffer { buffer_id: buf.buffer_id, byte_count: buf.byte_count, capacity: buf.capacity, cursor: 0, is_valid: 1 }
+    return reset
+
+to start application -> returns Int:
+    let b0 be create_byte_buffer(16)
+    let b1 be write_byte(b0, 1)
+    let b2 be write_byte(b1, 2)
+    let b3 be write_byte(b2, 3)
+    let res_read be read_next_byte(b3)
+
+    if b3.byte_count == 3:
+        if b3.capacity == 16:
+            if res_read.is_success == 1:
+                if res_read.bytes_remaining == 2:
+                    return 201
+    return 1
