@@ -1,14 +1,14 @@
 {
   "schema": "sajimora-foundation-evidence-v1",
-  "generated_at_utc": "2026-11-04T14:51:01.807896+00:00",
+  "generated_at_utc": "2026-11-04T14:53:07.671600+00:00",
   "git": {
-    "commit": "ed5434126447bfb2d125d38a975d163f8f12dc81",
+    "commit": "e35b6118d0da606998bb594d67d6ac50d2c3dd53",
     "branch": "remediation/component7-bootstrap-2026-11-04"
   },
   "environment": {
     "platform": "Windows-11-10.0.26200-SP0",
     "sjm": "E:\\sajimora\\target\\debug\\sjm.exe",
-    "sjm_sha256": "51fa75d58178d2b05725a44e924608eccd61d250fb732628bfc92941643d2caa",
+    "sjm_sha256": "e77d3635143864a53a182df445af3484642fa580e43bebf3a71c1b302610f534",
     "proof_sha256": "231cf36afe93295749a964c700c4aab59ba2a283fc87ed7c4e9ef2de01c437ee",
     "reload_sha256": "7f0db8b5eabb01dd168e42ab5542443cbce54b3f5eceee7e13abea0174317690",
     "dynamic_sha256": "35c0d710034caa6c98a02f5c91231b139adf844db7f86ed5dc5aaef3c460d6a9"
