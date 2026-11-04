@@ -18,7 +18,7 @@
 | **Rust independence of final toolchain** | **FAIL / BLOCKED** | `sjm build` still uses Cranelift and can fall back to `rustc`; no Stage 2/3 exists. |
 | **Pure `.sjm` PE/COFF acceptance** | **BLOCKED** | Stage 0 AOT can produce and run a PE for the test harness, but the pure `.sjm` COFF/PE modules have no file-output channel and no generated-PE execution evidence. |
 
-The previous "Component 7 AUDIT RESOLVED / exit 212" claim is removed. `pure_pipeline.sjm` is now explicitly marked legacy/non-authoritative and returns failure (1), not 212.
+The previous "Component 7 AUDIT RESOLVED / exit 212" claim is removed. `pure_pipeline.sjm` is now explicitly marked legacy/non-authoritative and is rejected by the Stage 0 ambiguity guard; it no longer emits a false 212 success.
 
 ---
 
@@ -58,7 +58,7 @@ File: `sjm-core/codegen/pure_regalloc.sjm`
 | F12 ABI calls/args | **FIXED (conservative)** | Only callee-saved RBX/RSI/RDI/R12-R15 are allocated to user values, so calls cannot clobber them; each used register is saved/restored. Args 1-4 use RCX/RDX/R8/R9, args 5-6 are stored in the frame and read via `[rbp+48]`/`[rbp+56]`. A six-argument call test returns 21. |
 | F13 3-address/OpDiv/fallback | **FIXED** | 3-address arithmetic emits a move plus a 2-address operation; division emits `mov rax,dividend; cqo; idiv divisor` with the divisor moved out of RDX if needed; unsupported opcodes invalidate the code (`code_valid=0`) instead of becoming moves. |
 | F14 tautological assertions | **FIXED** | 20 bit-coded executable checks (`start application`, `:2234`), expected exit `1048575`. Mutation harness proves the suite is behavior-sensitive. |
-| F15 pipeline claims 212 | **FIXED (claim removed)** | `pure_pipeline.sjm` is marked LEGACY/NON-AUTHORITATIVE and returns failure; the false 212 claim is gone. |
+| F15 pipeline claims 212 | **FIXED (claim removed)** | `pure_pipeline.sjm` is marked LEGACY/NON-AUTHORITATIVE; Stage 0 now rejects its ambiguous untyped `.kind` access (candidates LexToken/PureSymbol/TypeDesc/ParsedNode). The false 212 claim is gone. |
 | F16 cqo clobbers RDX | **FIXED in authoritative path** | New lowering moves a divisor in RDX to R10 before `cqo`; mutation `division lowered to subtraction` is detected. Legacy pipeline is marked non-authoritative. |
 | F17 callee-save double count | **FIXED in authoritative path** | New frame layout counts only actual pushes, uses RBP-relative spill offsets below the saved area, and pads once for alignment. |
 | F18 encoder field mismatch | **PARTIALLY FIXED** | `pure_x86_emitter.sjm` now uses `target_label` for Jmp/Je/Jne/Call (`:584-596`), encodes `MRet` as `mov rax,src; ret` (`encode_mov_rr_ret`, `:469`), and self-tests the fields (`encoder_field_tests`, `:688`, exit 213). Opcode 27 is `mov rbp,rsp`; 25/26 are reserved. A single merged compiler unit is still blocked because Revision 3 has no import mechanism. |
@@ -154,7 +154,7 @@ Not completed (blocked):
 - `phase8_differential_parity_test.rs`: removed identical-literal differential proofs and the manifest test that accepted literal `PASS` strings. It now rejects an L3 PASS without a committed differential evidence file.
 - Deleted `dual_run_production_harness_test.rs` and `tests/fixtures/m3_equivalence_certificate.json` (hardcoded production/self-hosting certificates).
 - `bootstrap.sjm` now rejects unproven inputs and returns fail-closed `905`; it no longer returns the synthetic 805 success.
-- `pure_pipeline.sjm` is marked legacy and returns 1, not 212.
+- `pure_pipeline.sjm` is marked legacy; the new ambiguity guard rejects its untyped `.kind` access at codegen time, so it cannot emit the old false success.
 
 ### Tests now
 
@@ -203,8 +203,9 @@ python verification/component7/run_component7_tests.py
 # Fail-closed bootstrap module
 ./target/debug/sjm.exe run sjm-core/codegen/bootstrap.sjm          # 905
 
-# Legacy pipeline: must not be cited as evidence
-./target/debug/sjm.exe run sjm-core/codegen/pure_pipeline.sjm      # 1
+# Legacy pipeline: must not be cited as evidence; Stage 0 rejects its
+# ambiguous untyped `.kind` access (LexToken/PureSymbol/TypeDesc/ParsedNode)
+./target/debug/sjm.exe run sjm-core/codegen/pure_pipeline.sjm      # ambiguity error
 
 # Stage 0 checks + intended bootstrap blockers
 cargo test -p verifier --test self_hosting_bootstrap_harness_test
@@ -220,6 +221,7 @@ cargo test -p verifier --test phase8_differential_parity_test
 - Stage 0 type inference still loses record types for some `let` bindings; the new guard turns ambiguity into a hard error, and Component 7 avoids it with typed helpers. A full type-propagation fix in Stage 0 is desirable but not required for this gate.
 - The Stage 0 AOT backend depends on rust-lld/MSVC and `rustc` discovery; native builds are not portable to machines without those.
 - No `.sjm` file I/O means Stage 1 cannot read compiler sources today. This is the largest single blocker to self-hosting.
+- Legacy `pure_pipeline.sjm` does not compile under the stricter Stage 0 guard; it is intentionally outside the acceptance path and remains only as a preserved historical scaffold.
 - The in-language interpreter is a test oracle, not a production executor; it must not be cited as CPU execution of emitted machine code.
 
 ---
