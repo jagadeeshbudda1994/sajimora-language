@@ -7,6 +7,16 @@
 
 **Result:** Stage 1 is **BLOCKED** at the host-interface and frontend boundary. No Stage 1 compiler was fabricated. The exact limitations and evidence are below.
 
+> **Foundation update (2026-11-04):** Rows 1-3 (source input, artifact output,
+> dynamic buffer) are now **PASS** through the Stage 0 host extension
+> (`host_read_file`, `host_write_file`, `host_buf_*`), tested under JIT and
+> Windows AOT. See `RUNTIME-CAPABILITY-MATRIX.md`, `BOOTSTRAP-HOST-ABI.md`, and
+> `BOOTSTRAP-FOUNDATION-TESTS.md`. The Stage 1 verdict remains **BLOCKED**:
+> the real source-driven frontend, Stage 1 compiler, pure Stage 1/2/3 runtime,
+> Linux AOT host I/O, and sequential transcript are still missing.
+
+
+
 ---
 
 ## 1. Definitions

@@ -120,12 +120,12 @@ def capability_probes() -> list[dict[str, Any]]:
             '    read env "PATH" into p\n'
             "    let q be p\n"
             "    return q\n",
-            "read env is parsed but does not define a usable input variable.",
+            "read env is parsed but not lowered; approved input is host_read_file with io.fs.read.",
         ),
         probe(
             "print_not_user_callable",
             "to start application -> returns Int:\n    sjm_print_int(5)\n    return 7\n",
-            "There is no user-callable print/stdout primitive.",
+            "There is no user-callable print/stdout primitive; artifacts use host_write_file.",
         ),
         probe(
             "list_push_not_user_callable",
@@ -133,7 +133,7 @@ def capability_probes() -> list[dict[str, Any]]:
             "    let xs be List of Int [1, 2]\n"
             "    sjm_list_push(xs, 3)\n"
             "    return xs[0]\n",
-            "List push is not exposed to user code.",
+            "Internal sjm_list_push is not user-callable; approved growth is host_buf_push.",
         ),
         probe(
             "index_assignment_rejected",
@@ -141,7 +141,7 @@ def capability_probes() -> list[dict[str, Any]]:
             "    let xs be List of Int [1, 2]\n"
             "    set xs[1] to 3\n"
             "    return xs[1]\n",
-            "List index assignment is a syntax error; lists are immutable.",
+            "List index assignment is a syntax error; approved mutation is host_buf_set.",
         ),
         probe(
             "import_not_top_level",
@@ -155,6 +155,47 @@ def capability_probes() -> list[dict[str, Any]]:
             "to start application -> returns Int:\n"
             "    return 7\n",
             "A native library declaration is accepted but codegen never uses it; no extern call syntax exists.",
+        ),
+        probe(
+            "host_buf_dynamic",
+            """to start application -> returns Int:
+    let b be host_buf_new()
+    set b to host_buf_push(b, 10)
+    set b to host_buf_push(b, 20)
+    let n be host_buf_len(b)
+    let v be host_buf_get(b, 1)
+    let st be host_buf_set(b, 0, 5)
+    let v0 be host_buf_get(b, 0)
+    if n == 2:
+        if v == 20:
+            if st == 0:
+                if v0 == 5:
+                    return 77
+    return 1
+""",
+            "Approved dynamic buffer ABI (host_buf_*) is callable and mutable.",
+        ),
+        probe(
+            "host_file_capability_denied",
+            """to path -> returns List of Int:
+    return List of Int [0]
+
+to start application -> returns Int:
+    let res be host_read_file(path())
+    return 0
+""",
+            "host_read_file without io.fs.read is rejected at check time.",
+        ),
+        probe(
+            "host_file_capability_allowed",
+            """to path -> returns List of Int:
+    return List of Int [0]
+
+to start application with permission to read files -> returns Int:
+    let res be host_read_file(path())
+    return res[0]
+""",
+            "host_read_file with io.fs.read passes check (runtime status 1 for a missing path).",
         ),
     ]
 
@@ -188,6 +229,21 @@ def inspect_source_evidence() -> dict[str, Any]:
     )
     checks["service_template_is_static"] = contains(
         "crates/cli/sjm-cli/src/commands/build.rs", "RUNNER_TEMPLATE"
+    )
+    checks["host_builtins_in_typechecker"] = contains(
+        "crates/compiler/sajimora-types/src/checker.rs", "check_host_builtin"
+    )
+    checks["host_file_capability_mapping"] = contains(
+        "crates/compiler/sajimora-types/src/capability.rs", "host_read_file"
+    )
+    checks["host_runtime_jit"] = contains(
+        "crates/compiler/sajimora-codegen/src/standalone.rs", "host_read_file"
+    )
+    checks["host_runtime_aot"] = contains(
+        "crates/compiler/sajimora-codegen/src/native_object.rs", "compile_host_runtime"
+    )
+    checks["stage0_run_fail_closed"] = contains(
+        "crates/cli/sjm-cli/src/commands/run.rs", "Fail closed before any compilation"
     )
     return checks
 
@@ -505,11 +561,11 @@ def main() -> int:
         },
         "regressions": reg,
         "blockers": [
-            "No source input channel: read env is not lowered; no read file; no stdin/argv.",
-            "No artifact output channel: no write file, user stdout, FFI, or process API; only an integer exit code.",
-            "No dynamic buffer: lists are immutable and fixed; no push/index assignment.",
-            "No real frontend in .sjm: pure lexer/parser/typechecker are fixed test suites.",
+            "No real source-driven frontend in .sjm: pure lexer/parser/typechecker remain fixed test suites.",
             "No genuine Stage 1 compiler or sequential transcript.",
+            "Host file I/O and dynamic buffers exist only in the Stage 0 host; a pure Stage 1/2/3 runtime implementation is still required.",
+            "Linux AOT host I/O is not implemented (Windows kernel32 path only).",
+            "host_argc/host_arg and raw host_alloc/realloc/free are not exposed; the proof uses fixed paths and the growable buffer.",
             "Stage 0 still depends on Rust/Cranelift and can invoke rustc/rust-lld/MSVC.",
         ],
     }

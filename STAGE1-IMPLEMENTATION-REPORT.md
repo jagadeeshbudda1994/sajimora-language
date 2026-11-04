@@ -140,3 +140,27 @@ No existing passing gate regressed.
 The milestone is **not accepted as self-hosting**. Stage 0 → Stage 1, Stage 1 → Stage 2, Stage 2 → Stage 3, independent artifact generation, independent execution, anti-circular verification, clean-environment rebuild and Rust fallback detection are all **BLOCKED**.
 
 The repository does contain a verified Component 7 backend and a fail-closed evidence harness. Those are necessary building blocks, not a bootstrap.
+
+## 11. Foundation update (2026-11-04)
+
+The host-interface and dynamic-memory blockers in the original report are resolved for Stage 0:
+
+- `host_read_file`, `host_write_file`, `host_buf_new/push/len/get/set` are implemented in JIT and Windows AOT.
+- The external-file proof (`verification/foundation/foundation_compiler.sjm`) reads a real file, tokenizes into dynamically grown arrays, parses/evaluates, writes an artifact, and reloads it in a separate process under both backends.
+- Capability gating (`io.fs.read`/`io.fs.write`), bounds behavior, and Stage 0 parse/type fail-closed behavior are tested.
+
+Status of the original blocker register:
+
+| ID | Original blocker | Current status |
+|---|---|---|
+| B1 | No source input | **RESOLVED in Stage 0 host** (host_read_file) |
+| B2 | No artifact output | **RESOLVED in Stage 0 host** (host_write_file) |
+| B3 | No dynamic buffer | **RESOLVED in Stage 0 host** (host_buf_* + AOT growth) |
+| B4 | No real source-driven frontend | **BLOCKED** — still required |
+| B5 | No Stage 1 compiler/transcript | **BLOCKED** — still required |
+| B6 | Rust/Cranelift Stage 0 | **BLOCKED** — pure Stage 1/2/3 runtime still required |
+| B7 | Stage 0 run fail-open | **RESOLVED** (run.rs parse/type fail-closed + tests) |
+| B8 | No imports | **BLOCKED** — single-file compiler assembly still required |
+
+Stage 1 is **still not implemented**. The foundation removes the infrastructure blockers but does not compile a compiler. See `RUNTIME-CAPABILITY-MATRIX.md`.
+

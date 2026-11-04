@@ -1,6 +1,17 @@
 # Bootstrap Reproducibility and Minimal Host Interface
 
-**Status:** BLOCKED — see `BOOTSTRAP-EVIDENCE.json`.
+**Status:** Stage 1 still BLOCKED — see `BOOTSTRAP-EVIDENCE.json`. The host I/O/dynamic-memory foundation is implemented in Stage 0.
+
+> **Foundation update (2026-11-04):** The minimal interface proposed below is
+> now implemented in the Stage 0 host for Windows JIT/AOT: `host_read_file`,
+> `host_write_file`, and `host_buf_*`, with capability gating and dynamic
+> growth. The external-file feasibility proof passes under both backends. Stage 1
+> remains **BLOCKED**: there is still no source-driven Stage 1 compiler, no pure
+> Stage 1/2/3 runtime, no Linux AOT host I/O, and no sequential transcript. See
+> `BOOTSTRAP-HOST-ABI.md`, `RUNTIME-CAPABILITY-MATRIX.md`, and
+> `BOOTSTRAP-FOUNDATION-TESTS.md`.
+
+
 **Related:** `STAGE1-CAPABILITY-MATRIX.md`, `STAGE1-IMPLEMENTATION-REPORT.md`.
 
 This document defines what must be reproduced, why it cannot be reproduced today, and the smallest explicit host interface required to make Stage 1 possible. The interface is deliberately separate from compiler semantics.
@@ -52,7 +63,7 @@ A Stage 1 compiler must:
 3. Write a Stage 2 executable.
 4. Be independently executed to produce Stage 3.
 
-Revision 3 currently provides none of these:
+Before the foundation milestone, Revision 3 provided none of these. The Stage 0 host now provides file I/O and dynamic buffers; the pure Stage 1/2/3 runtime and a real source-driven frontend are still missing:
 
 - `read env` is parsed but not lowered (`Undefined variable 'p'` at codegen). There is no `read file`.
 - There is no file write, user stdout, or FFI call. The only program output is a 32-bit exit code.
