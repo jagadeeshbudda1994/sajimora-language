@@ -1,11 +1,13 @@
 pub mod expand;
 pub mod gate;
 pub mod grounding;
+pub mod knowledge_governor;
 pub mod slot_tagger;
 
 pub use expand::ExpandEngine;
 pub use gate::TruthGate;
 pub use grounding::Grounder;
+pub use knowledge_governor::{FilteringVerdict, KnowledgeGovernor, KnowledgeLevel};
 pub use slot_tagger::{IntentAction, IntentSlots, SlotTagger};
 
 #[cfg(test)]

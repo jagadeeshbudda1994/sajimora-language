@@ -1,0 +1,44 @@
+(* Sajimora Language EBNF Grammar (Milestone A1 - Level 1 Public Knowledge) *)
+
+SourceFile          ::= ( DefineItem | TopLevelFunction | IntentPrompt )* EOF ;
+
+DefineItem          ::= DefineChoices
+                      | DefineSchema
+                      | DefineRecord
+                      | DefineError
+                      | DefineNative
+                      | DefineService ;
+
+DefineChoices       ::= "define" "choices" "for" Ident ":" NEWLINE INDENT Ident ( "," Ident )* NEWLINE DEDENT ;
+
+DefineSchema        ::= "define" "schema" Ident [ "version" Integer ] ":" NEWLINE INDENT ( FieldDecl | UpcastBlock | DowncastBlock )* DEDENT ;
+
+DefineRecord        ::= "define" "record" Ident ":" NEWLINE INDENT ( FieldDecl )* DEDENT ;
+
+DefineError         ::= "define" "error" Ident ":" NEWLINE INDENT ( ErrorVariant )* DEDENT ;
+
+DefineService       ::= "define" "service" Ident [ "using" CapabilityList ] ":" NEWLINE INDENT ( RouteDecl )* DEDENT ;
+
+FieldDecl           ::= Ident ( "is" | "as" ) Type [ "," "default" Expr ] [ AliasClause ] NEWLINE ;
+
+AliasClause         ::= "(" "previously" StringLit "in" "version" Integer ")" ;
+
+UpcastBlock         ::= "upcast" "from" "version" Integer [ "as" Ident ] ":" NEWLINE INDENT Stmt* DEDENT ;
+
+DowncastBlock       ::= "downcast" "to" "version" Integer ":" NEWLINE INDENT Stmt* DEDENT ;
+
+RouteDecl           ::= "to" Ident "from" HttpMethod StringLit [ "with" "body" "as" Type ] "->" "returns" Type [ "or" Type ] ":" NEWLINE INDENT Stmt* DEDENT ;
+
+TopLevelFunction    ::= "to" Ident [ "with" ParamList ] "->" "returns" Type ":" NEWLINE INDENT Stmt* DEDENT ;
+
+Stmt                ::= LetStmt | AssignStmt | IfStmt | ForStmt | ReturnStmt | FailStmt | ConcurrencyStmt ;
+
+LetStmt             ::= "let" [ "mutable" ] Ident "be" Expr NEWLINE ;
+AssignStmt          ::= "set" Ident "to" Expr NEWLINE ;
+IfStmt              ::= "if" Expr ":" NEWLINE INDENT Stmt* DEDENT [ "otherwise" ":" NEWLINE INDENT Stmt* DEDENT ] ;
+ReturnStmt          ::= "return" Expr NEWLINE ;
+FailStmt            ::= "fail" "with" Expr NEWLINE ;
+
+Type                ::= "Int" | "Float" | "Text" | "Boolean" | "UUID" | "Timestamp" | Ident ;
+HttpMethod          ::= "GET" | "POST" | "PUT" | "PATCH" | "DELETE" ;
+

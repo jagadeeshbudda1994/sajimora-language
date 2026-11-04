@@ -1,0 +1,51 @@
+{
+  "milestone": "A0",
+  "name": "Sajimora Language SyntaxKind Inventory",
+  "total_kinds": 140,
+  "categories": {
+    "trivia": ["Whitespace", "Newline", "Comment", "Indent", "Dedent", "Error"],
+    "intent": ["IntentPrompt"],
+    "declarations": [
+      "KwDefine", "KwChoices", "KwFor", "KwSchema", "KwVersion", "KwError",
+      "KwNative", "KwLibrary", "KwService", "KwRecord", "KwStart", "KwApplication"
+    ],
+    "clauses_and_modifiers": [
+      "KwIs", "KwAs", "KwWith", "KwStatus", "KwSource", "KwIsolation",
+      "KwRequires", "KwCapabilities", "KwInProcess", "KwSubprocessWorker",
+      "KwUsing", "KwReturns", "KwDefault", "KwPreviously", "KwPublic", "KwPermission"
+    ],
+    "evolution": ["KwUpcast", "KwDowncast", "KwFrom", "KwTo"],
+    "control_flow": [
+      "KwIf", "KwOtherwise", "KwFail", "KwReturn", "KwFor", "KwEach", "KwOf", "KwBreak", "KwContinue"
+    ],
+    "concurrency_and_data": [
+      "KwRun", "KwConcurrently", "KwSend", "KwVia", "KwSave", "KwInto", "KwFind", "KwHas", "KwRecord", "KwWhere"
+    ],
+    "runtime_primitives": [
+      "KwRead", "KwSecret", "KwEnv", "KwConnect", "KwDatabase", "KwMailer", "KwServer", "KwPort", "KwMount"
+    ],
+    "http_verbs": ["KwGet", "KwPost", "KwPut", "KwPatch", "KwDelete"],
+    "literals": ["Ident", "StringLit", "IntLit", "FloatLit", "KwTrue", "KwFalse", "KwNull"],
+    "operators": [
+      "Colon", "Comma", "Dot", "LParen", "RParen", "LBracket", "RBracket", "LBrace", "RBrace",
+      "Arrow", "EqEq", "BangEq", "Lt", "LtEq", "Gt", "GtEq", "Plus", "Minus", "Star", "Slash", "Amp"
+    ],
+    "composite_nodes": [
+      "SourceFile", "ChoicesDecl", "SchemaDecl", "RecordDecl", "FieldDecl",
+      "AliasClause", "UpcastBlock", "DowncastBlock", "ErrorDecl", "ErrorVariant",
+      "NativeLibDecl", "NativeProperty", "ServiceDecl", "CapabilityList",
+      "RouteDecl", "ParamList", "Param", "FunctionDecl", "StartDecl", "Block"
+    ],
+    "statements": [
+      "LetStmt", "IfStmt", "ForInStmt", "ForRangeStmt", "BreakStmt", "ContinueStmt",
+      "FindStmt", "SaveStmt", "SendStmt", "ConcurrentStmt", "FailStmt", "ReturnStmt",
+      "AssignStmt", "ReadSecretStmt", "ReadEnvStmt", "ConnectDbStmt", "StartServerStmt"
+    ],
+    "expressions": [
+      "BinaryExpr", "UnaryExpr", "CallExpr", "MemberExpr", "IndexExpr",
+      "ListLitExpr", "MapLitExpr", "RecordQueryExpr", "LiteralExpr", "ParenExpr"
+    ],
+    "types": ["NamedType", "GenericType", "UnionType"]
+  }
+}
+

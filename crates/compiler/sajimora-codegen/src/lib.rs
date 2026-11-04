@@ -1,11 +1,41 @@
 pub mod aot;
 pub mod arena;
+pub mod collections_runtime;
+pub mod fs_runtime;
 pub mod jit;
+pub mod native_object;
+pub mod net_runtime;
+pub mod pg_wire;
 pub mod standalone;
+pub mod string_runtime;
 
 pub use aot::StandaloneAotEmitter;
 pub use arena::{sjm_arena_alloc, RequestArena};
+pub use collections_runtime::{
+    sjm_list_append, sjm_list_clear_all, sjm_list_create, sjm_list_destroy, sjm_list_pop_val,
+    sjm_list_set_val, sjm_map_create, sjm_map_destroy, sjm_map_drop_entry, sjm_map_fetch,
+    sjm_map_has_key, sjm_map_put, sjm_map_total, SjmMap, SjmMapEntry,
+};
+pub use fs_runtime::{
+    sjm_file_close, sjm_file_open_read, sjm_file_open_write, sjm_file_read, sjm_file_size,
+    sjm_file_write, sjm_path_is_safe,
+};
+pub use net_runtime::{
+    sjm_net_tcp_accept, sjm_net_tcp_close, sjm_net_tcp_connect, sjm_net_tcp_listen,
+    sjm_net_tcp_recv, sjm_net_tcp_send,
+};
+pub use pg_wire::{
+    build_pg_query, build_pg_startup_message, build_pg_terminate, parse_pg_message,
+    PgServerMessage, PG_PROTOCOL_VERSION_3,
+};
 pub use jit::{CompiledRouteFn, CraneliftCompiler, RouteResponse};
+pub use native_object::{find_linker, NativeObjectCompiler};
+pub use string_runtime::{
+    sjm_bytes_free, sjm_bytes_from_string, sjm_bytes_get, sjm_bytes_len, sjm_bytes_new,
+    sjm_bytes_push, sjm_bytes_to_string, sjm_string_concat, sjm_string_eq, sjm_string_find,
+    sjm_string_free, sjm_string_from_int, sjm_string_from_utf8, sjm_string_get_byte,
+    sjm_string_len, sjm_string_new, sjm_string_parse_int, sjm_string_slice, SjmBytes, SjmString,
+};
 pub use standalone::{
     has_panic_occurred, is_panic_abort, reset_panic_occurred, set_panic_abort, sjm_list_get,
     sjm_list_len, sjm_list_new, sjm_list_push, sjm_runtime_bounds_panic, SjmList,

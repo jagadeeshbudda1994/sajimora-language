@@ -163,4 +163,17 @@ impl SandboxedFs {
         file.flush()?;
         Ok(())
     }
+
+    /// Loads and verifies a Sajimora (.sjm) source module within the sandbox.
+    /// Strictly rejects non-.sjm extensions, directory traversal, and jail escapes.
+    pub fn load_module<P: AsRef<Path>>(&self, path: P) -> Result<String, SandboxFsError> {
+        let p = path.as_ref();
+        if p.extension().and_then(|s| s.to_str()) != Some("sjm") {
+            return Err(SandboxFsError::SecurityViolation(format!(
+                "Invalid module file '{}': only .sjm source modules may be loaded",
+                p.display()
+            )));
+        }
+        self.read_to_string(p)
+    }
 }

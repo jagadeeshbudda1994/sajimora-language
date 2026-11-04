@@ -1,0 +1,57 @@
+{
+  "milestone": "A0",
+  "name": "Sajimora Compiler Diagnostic Error Codes",
+  "codes": [
+    {
+      "code": "E101",
+      "name": "DuplicateIdentifier",
+      "description": "Variable identifier already defined in this block scope."
+    },
+    {
+      "code": "E103",
+      "name": "ReassignImmutable",
+      "description": "Binding was declared immutable and cannot be reassigned. Use 'let mutable'."
+    },
+    {
+      "code": "E104",
+      "name": "MissingReturn",
+      "description": "Function declares return type but does not return a value on all execution paths."
+    },
+    {
+      "code": "E105",
+      "name": "UseAfterMove",
+      "description": "Value was moved to another owner and is no longer valid."
+    },
+    {
+      "code": "E106",
+      "name": "LocalReferenceEscape",
+      "description": "Reference to local stack allocation cannot escape enclosing scope."
+    },
+    {
+      "code": "E107",
+      "name": "CannotBorrowMutWhileImmutBorrowed",
+      "description": "Cannot borrow as mutable because active immutable borrow exists."
+    },
+    {
+      "code": "E108",
+      "name": "CannotBorrowWhileMutBorrowed",
+      "description": "Cannot access or borrow because value is exclusively borrowed as mutable."
+    },
+    {
+      "code": "E109",
+      "name": "CannotMutateWhileBorrowed",
+      "description": "Cannot mutate value while active borrows exist."
+    },
+    {
+      "code": "E301",
+      "name": "CannotMutateDuringIteration",
+      "description": "Cannot mutate collection during an active 'for each' loop."
+    },
+    {
+      "code": "E302",
+      "name": "BreakContinueOutsideLoop",
+      "description": "Break or continue statement used outside of loop context."
+    }
+  ]
+}
+

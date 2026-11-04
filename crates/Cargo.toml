@@ -43,6 +43,7 @@ cranelift = "0.137.1"
 cranelift-jit = "0.137.1"
 cranelift-module = "0.137.1"
 cranelift-frontend = "0.137.1"
+cranelift-object = "0.137.1"
 
 # Platform & Verifier core dependencies
 tokio = { version = "1.53.1", features = ["full"] }
