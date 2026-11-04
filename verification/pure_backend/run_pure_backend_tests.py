@@ -182,6 +182,15 @@ def main():
         rejected = stages.get("c7_lower") == 9 and read_status(C7WORK / "c7_diag.txt") == 1
         unsupported_results.append({"file": src.name, "stages": stages, "fail_closed": rejected})
 
+    supported = []
+    for src, expected in ((ROOT / "verification" / "pure_backend" / "supported" / "if.sjm", 7),
+                          (ROOT / "verification" / "pure_backend" / "supported" / "loop.sjm", 10)):
+        prepare(src)
+        stages = pipeline()
+        got = read_int(C7WORK / "c7_result.txt")
+        supported.append({"file": src.name, "stages": stages, "c7_result": got,
+                          "expected": expected, "ok": got == expected and stages.get("c7_exec") == 0})
+
     malformed = []
     prepare(UNSUPPORTED / "malformed.sjm")
     p = run([STAGES["parser"][1]])
@@ -216,6 +225,7 @@ def main():
         "c7_matches_expected": c7_expected_ok == len(results),
         "emitter_invoked": emitter_ok == len(results),
         "unsupported_fail_closed": len(unsupported_results) == 4 and all(u["fail_closed"] for u in unsupported_results),
+        "supported_control_flow": all(s["ok"] for s in supported),
         "malformed_rejected": all(m["ok"] for m in malformed),
         "mutation_tests": mutations["status"] != "FAIL",
         "capacity_probe": capacity["pass"],
@@ -237,6 +247,7 @@ def main():
             "seconds": seconds,
     },
         "unsupported": unsupported_results,
+        "supported": supported,
         "malformed": malformed,
         "mutations": mutations,
         "capacity_probe": capacity,
