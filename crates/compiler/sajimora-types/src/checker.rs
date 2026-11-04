@@ -573,6 +573,46 @@ impl<'a> TypeChecker<'a> {
         }
     }
 
+    /// Host runtime builtins (Revision 3 host extension). These are explicit,
+    /// capability-gated calls, not ambient language magic.
+    fn check_host_builtin(&mut self, name: &str, args: &[HirType]) -> Option<HirType> {
+        let int_ty = HirType::Primitive(PrimitiveType::Int);
+        let list_int_ty = HirType::List(Box::new(int_ty.clone()));
+        let signature: Option<(Vec<HirType>, HirType)> = match name {
+            "host_buf_new" => Some((vec![], list_int_ty.clone())),
+            "host_buf_push" => Some((vec![list_int_ty.clone(), int_ty.clone()], list_int_ty.clone())),
+            "host_buf_len" => Some((vec![list_int_ty.clone()], int_ty.clone())),
+            "host_buf_get" => Some((vec![list_int_ty.clone(), int_ty.clone()], int_ty.clone())),
+            "host_buf_set" => Some((
+                vec![list_int_ty.clone(), int_ty.clone(), int_ty.clone()],
+                int_ty.clone(),
+            )),
+            "host_read_file" => Some((vec![list_int_ty.clone()], list_int_ty.clone())),
+            "host_write_file" => Some((vec![list_int_ty.clone(), list_int_ty.clone()], int_ty.clone())),
+            _ => None,
+        };
+        let (params, ret) = signature?;
+        if args.len() != params.len() {
+            self.errors.push(TypeError::TypeMismatch {
+                expected: format!("{} argument(s) for {}", params.len(), name),
+                found: format!("{}", args.len()),
+                span: None,
+            });
+            return Some(ret);
+        }
+        for (idx, (expected, found)) in params.iter().zip(args.iter()).enumerate() {
+            let compatible = expected == found || matches!(found, HirType::Unknown(_));
+            if !compatible {
+                self.errors.push(TypeError::TypeMismatch {
+                    expected: format!("{:?} (argument {})", expected, idx + 1),
+                    found: format!("{:?}", found),
+                    span: None,
+                });
+            }
+        }
+        Some(ret)
+    }
+
     fn check_expr(
         &mut self,
         expr: &ExprDef,
@@ -707,10 +747,13 @@ impl<'a> TypeChecker<'a> {
                 }
             }
             ExprDef::Call { func, args } => {
+                let mut arg_types = Vec::new();
                 for arg in args {
-                    self.check_expr(arg, scopes, ownership);
+                    arg_types.push(self.check_expr(arg, scopes, ownership));
                 }
-                if let Some(f) = self.table.functions.get(func) {
+                if let Some(ret) = self.check_host_builtin(func, &arg_types) {
+                    ret
+                } else if let Some(f) = self.table.functions.get(func) {
                     f.return_type.clone()
                 } else {
                     HirType::Unknown(func.clone())

@@ -90,6 +90,110 @@ pub unsafe extern "C" fn sjm_list_get(list: *const SjmList, idx: i64) -> i64 {
     *(*list).ptr.add(idx as usize)
 }
 
+fn sjm_list_from_vec(mut values: Vec<i64>) -> *mut SjmList {
+    if values.is_empty() {
+        values.push(0);
+    }
+    let ptr = values.as_mut_ptr();
+    let len = values.len() as i64;
+    let cap = values.capacity() as i64;
+    std::mem::forget(values);
+    Box::into_raw(Box::new(SjmList { ptr, len, cap }))
+}
+
+unsafe fn sjm_list_to_bytes(list: *const SjmList, stop_at_nul: bool) -> Vec<u8> {
+    if list.is_null() {
+        return Vec::new();
+    }
+    let len = (*list).len;
+    let data = (*list).ptr;
+    let mut out = Vec::with_capacity(len.max(0) as usize);
+    for i in 0..len {
+        let v = *data.add(i as usize);
+        if stop_at_nul && v == 0 {
+            break;
+        }
+        out.push((v & 0xFF) as u8);
+    }
+    out
+}
+
+/// Host runtime extension: dynamic byte buffer built on the List runtime.
+#[no_mangle]
+pub extern "C" fn host_buf_new() -> *mut SjmList {
+    unsafe { sjm_list_new(4) }
+}
+
+#[no_mangle]
+pub extern "C" fn host_buf_push(list: *mut SjmList, val: i64) -> *mut SjmList {
+    unsafe { sjm_list_push(list, val) };
+    list
+}
+
+#[no_mangle]
+pub extern "C" fn host_buf_len(list: *const SjmList) -> i64 {
+    unsafe { sjm_list_len(list) }
+}
+
+#[no_mangle]
+pub extern "C" fn host_buf_get(list: *const SjmList, idx: i64) -> i64 {
+    if list.is_null() {
+        return 0;
+    }
+    unsafe {
+        let len = (*list).len;
+        if idx < 0 || idx >= len {
+            return 0;
+        }
+        *(*list).ptr.add(idx as usize)
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn host_buf_set(list: *mut SjmList, idx: i64, val: i64) -> i64 {
+    if list.is_null() {
+        return 1;
+    }
+    unsafe {
+        let len = (*list).len;
+        if idx < 0 || idx >= len {
+            return 1;
+        }
+        *(*list).ptr.add(idx as usize) = val;
+    }
+    0
+}
+
+/// Read a file into `[status, byte0, byte1, ...]`. status 0 = success, 1 = error.
+#[no_mangle]
+pub extern "C" fn host_read_file(path: *const SjmList) -> *mut SjmList {
+    let path_bytes = unsafe { sjm_list_to_bytes(path, true) };
+    let path_str = String::from_utf8_lossy(&path_bytes);
+    match std::fs::read(path_str.as_ref()) {
+        Ok(data) => {
+            let mut values = Vec::with_capacity(data.len() + 1);
+            values.push(0);
+            for b in data {
+                values.push(b as i64);
+            }
+            sjm_list_from_vec(values)
+        }
+        Err(_) => sjm_list_from_vec(vec![1]),
+    }
+}
+
+/// Write bytes from a List<Int> (low byte of each element). 0 = success, 1 = error.
+#[no_mangle]
+pub extern "C" fn host_write_file(path: *const SjmList, data: *const SjmList) -> i64 {
+    let path_bytes = unsafe { sjm_list_to_bytes(path, true) };
+    let payload = unsafe { sjm_list_to_bytes(data, false) };
+    let path_str = String::from_utf8_lossy(&path_bytes);
+    match std::fs::write(path_str.as_ref(), payload) {
+        Ok(()) => 0,
+        Err(_) => 1,
+    }
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn sjm_record_new(num_fields: i64) -> *mut i64 {
     let count = if num_fields <= 0 {
@@ -149,6 +253,13 @@ impl StandaloneCompiler {
         );
         builder.symbol("sjm_print_int", sjm_print_int as *const u8);
         builder.symbol("sjm_print_bool", sjm_print_bool as *const u8);
+        builder.symbol("host_buf_new", host_buf_new as *const u8);
+        builder.symbol("host_buf_push", host_buf_push as *const u8);
+        builder.symbol("host_buf_len", host_buf_len as *const u8);
+        builder.symbol("host_buf_get", host_buf_get as *const u8);
+        builder.symbol("host_buf_set", host_buf_set as *const u8);
+        builder.symbol("host_read_file", host_read_file as *const u8);
+        builder.symbol("host_write_file", host_write_file as *const u8);
 
         let mut module = JITModule::new(builder);
         let mut func_ids = HashMap::new();
@@ -201,6 +312,74 @@ impl StandaloneCompiler {
                 .declare_function("sjm_list_get", Linkage::Import, &sig)
                 .map_err(|e| e.to_string())?;
             func_ids.insert("sjm_list_get".to_string(), f);
+        }
+
+        {
+            let mut sig = module.make_signature();
+            sig.returns.push(AbiParam::new(ptr_ty));
+            let f = module
+                .declare_function("host_buf_new", Linkage::Import, &sig)
+                .map_err(|e| e.to_string())?;
+            func_ids.insert("host_buf_new".to_string(), f);
+        }
+        {
+            let mut sig = module.make_signature();
+            sig.params.push(AbiParam::new(ptr_ty));
+            sig.params.push(AbiParam::new(types::I64));
+            sig.returns.push(AbiParam::new(ptr_ty));
+            let f = module
+                .declare_function("host_buf_push", Linkage::Import, &sig)
+                .map_err(|e| e.to_string())?;
+            func_ids.insert("host_buf_push".to_string(), f);
+        }
+        {
+            let mut sig = module.make_signature();
+            sig.params.push(AbiParam::new(ptr_ty));
+            sig.returns.push(AbiParam::new(types::I64));
+            let f = module
+                .declare_function("host_buf_len", Linkage::Import, &sig)
+                .map_err(|e| e.to_string())?;
+            func_ids.insert("host_buf_len".to_string(), f);
+        }
+        {
+            let mut sig = module.make_signature();
+            sig.params.push(AbiParam::new(ptr_ty));
+            sig.params.push(AbiParam::new(types::I64));
+            sig.returns.push(AbiParam::new(types::I64));
+            let f = module
+                .declare_function("host_buf_get", Linkage::Import, &sig)
+                .map_err(|e| e.to_string())?;
+            func_ids.insert("host_buf_get".to_string(), f);
+        }
+        {
+            let mut sig = module.make_signature();
+            sig.params.push(AbiParam::new(ptr_ty));
+            sig.params.push(AbiParam::new(types::I64));
+            sig.params.push(AbiParam::new(types::I64));
+            sig.returns.push(AbiParam::new(types::I64));
+            let f = module
+                .declare_function("host_buf_set", Linkage::Import, &sig)
+                .map_err(|e| e.to_string())?;
+            func_ids.insert("host_buf_set".to_string(), f);
+        }
+        {
+            let mut sig = module.make_signature();
+            sig.params.push(AbiParam::new(ptr_ty));
+            sig.returns.push(AbiParam::new(ptr_ty));
+            let f = module
+                .declare_function("host_read_file", Linkage::Import, &sig)
+                .map_err(|e| e.to_string())?;
+            func_ids.insert("host_read_file".to_string(), f);
+        }
+        {
+            let mut sig = module.make_signature();
+            sig.params.push(AbiParam::new(ptr_ty));
+            sig.params.push(AbiParam::new(ptr_ty));
+            sig.returns.push(AbiParam::new(types::I64));
+            let f = module
+                .declare_function("host_write_file", Linkage::Import, &sig)
+                .map_err(|e| e.to_string())?;
+            func_ids.insert("host_write_file".to_string(), f);
         }
 
         Ok(Self {

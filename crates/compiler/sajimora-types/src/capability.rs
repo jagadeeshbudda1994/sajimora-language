@@ -103,7 +103,9 @@ impl<'a> CapabilityChecker<'a> {
                                     });
                                 }
                             }
-                        } else if !self.table.native_libs.contains_key(callee_name) {
+                        } else if !self.table.native_libs.contains_key(callee_name)
+                            && !is_host_builtin(callee_name)
+                        {
                             // Unresolved external function call cannot be assumed capability-free
                             self.errors.push(TypeError::UndeclaredCapabilityCaller {
                                 caller: format!("public function '{}'", name),
@@ -124,6 +126,7 @@ impl<'a> CapabilityChecker<'a> {
                     for callee_name in func_callees {
                         if !self.table.functions.contains_key(callee_name)
                             && !self.table.native_libs.contains_key(callee_name)
+                            && !is_host_builtin(callee_name)
                         {
                             self.errors.push(TypeError::UndeclaredCapabilityCaller {
                                 caller: format!("private function '{}'", name),
@@ -153,6 +156,7 @@ impl<'a> CapabilityChecker<'a> {
             for callee_name in &startup_callees {
                 if !self.table.functions.contains_key(callee_name)
                     && !self.table.native_libs.contains_key(callee_name)
+                    && !is_host_builtin(callee_name)
                 {
                     self.errors.push(TypeError::UndeclaredCapabilityCaller {
                         caller: "application entry point".to_string(),
@@ -301,6 +305,17 @@ impl<'a> CapabilityChecker<'a> {
                     "db_save" | "db_delete" => {
                         caps.insert("db.write".to_string());
                     }
+                    "host_read_file" => {
+                        caps.insert("io.fs.read".to_string());
+                    }
+                    "host_write_file" => {
+                        caps.insert("io.fs.write".to_string());
+                    }
+                    "host_buf_new"
+                    | "host_buf_push"
+                    | "host_buf_len"
+                    | "host_buf_get"
+                    | "host_buf_set" => {}
                     other => {
                         // User-defined or library function call
                         callees.insert(other.to_string());
@@ -346,6 +361,21 @@ impl<'a> CapabilityChecker<'a> {
             }
         }
     }
+}
+
+/// Builtins provided by the explicit host runtime extension. They are not
+/// user-defined functions, but they are also not unresolved externals.
+pub fn is_host_builtin(name: &str) -> bool {
+    matches!(
+        name,
+        "host_buf_new"
+            | "host_buf_push"
+            | "host_buf_len"
+            | "host_buf_get"
+            | "host_buf_set"
+            | "host_read_file"
+            | "host_write_file"
+    )
 }
 
 /// Checks whether `required` capability is satisfied by the `declared` capability set.

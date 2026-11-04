@@ -77,6 +77,84 @@ impl NativeObjectCompiler {
                 sig.params.push(AbiParam::new(types::I64));
                 sig.returns.push(AbiParam::new(types::I64));
             }
+            "host_buf_new" => {
+                sig.returns.push(AbiParam::new(ptr_ty));
+            }
+            "host_buf_push" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I64));
+                sig.returns.push(AbiParam::new(ptr_ty));
+            }
+            "host_buf_len" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(types::I64));
+            }
+            "host_buf_get" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I64));
+                sig.returns.push(AbiParam::new(types::I64));
+            }
+            "host_buf_set" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I64));
+                sig.params.push(AbiParam::new(types::I64));
+                sig.returns.push(AbiParam::new(types::I64));
+            }
+            "host_read_file" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(ptr_ty));
+            }
+            "host_write_file" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(types::I64));
+            }
+            "CreateFileA" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I32));
+                sig.params.push(AbiParam::new(types::I32));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I32));
+                sig.params.push(AbiParam::new(types::I32));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(ptr_ty));
+            }
+            "GetFileSize" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(types::I32));
+            }
+            "ReadFile" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I32));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(types::I32));
+            }
+            "WriteFile" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I32));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(types::I32));
+            }
+            "CloseHandle" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(types::I32));
+            }
+            "HeapFree" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I32));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.returns.push(AbiParam::new(types::I32));
+            }
+            "RtlMoveMemory" => {
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(ptr_ty));
+                sig.params.push(AbiParam::new(types::I64));
+            }
             "ExitProcess" => {
                 sig.params.push(AbiParam::new(types::I32));
             }
@@ -99,6 +177,13 @@ impl NativeObjectCompiler {
                 | "sjm_list_push"
                 | "sjm_list_len"
                 | "sjm_list_get"
+                | "host_buf_new"
+                | "host_buf_push"
+                | "host_buf_len"
+                | "host_buf_get"
+                | "host_buf_set"
+                | "host_read_file"
+                | "host_write_file"
         );
         let linkage = if is_builtin {
             Linkage::Export
@@ -228,6 +313,10 @@ impl NativeObjectCompiler {
     fn compile_builtin_list_push(&mut self) -> Result<(), String> {
         let ptr_ty = self.module.target_config().pointer_type();
         let push_id = self.ensure_runtime_fn("sjm_list_push")?;
+        let heap_get_id = self.ensure_runtime_fn("GetProcessHeap")?;
+        let heap_alloc_id = self.ensure_runtime_fn("HeapAlloc")?;
+        let heap_free_id = self.ensure_runtime_fn("HeapFree")?;
+        let move_id = self.ensure_runtime_fn("RtlMoveMemory")?;
 
         let mut ctx = self.module.make_context();
         ctx.func.signature.params.push(AbiParam::new(ptr_ty));
@@ -252,16 +341,43 @@ impl NativeObjectCompiler {
         let trusted = cranelift::codegen::ir::MemFlagsData::trusted();
         let len = builder.ins().load(types::I64, trusted, list, 8);
         let cap = builder.ins().load(types::I64, trusted, list, 16);
+        let eight = builder.ins().iconst(types::I64, 8);
         let is_full = builder
             .ins()
             .icmp(IntCC::SignedGreaterThanOrEqual, len, cap);
+        let grow_b = builder.create_block();
         let do_b = builder.create_block();
-        builder.ins().brif(is_full, ret_b, &[], do_b, &[]);
+        builder.ins().brif(is_full, grow_b, &[], do_b, &[]);
+
+        builder.seal_block(grow_b);
+        builder.switch_to_block(grow_b);
+        let heap_get = self.module.declare_func_in_func(heap_get_id, builder.func);
+        let call_heap = builder.ins().call(heap_get, &[]);
+        let heap = builder.inst_results(call_heap)[0];
+        let new_cap = builder.ins().iadd(cap, cap);
+        let new_bytes = builder.ins().imul(new_cap, eight);
+        let flags = builder.ins().iconst(types::I32, 8);
+        let alloc_fn = self.module.declare_func_in_func(heap_alloc_id, builder.func);
+        let call_alloc = builder
+            .ins()
+            .call(alloc_fn, &[heap, flags, new_bytes]);
+        let new_data = builder.inst_results(call_alloc)[0];
+        let old_data = builder.ins().load(ptr_ty, trusted, list, 0);
+        let copy_bytes = builder.ins().imul(len, eight);
+        let move_fn = self.module.declare_func_in_func(move_id, builder.func);
+        builder
+            .ins()
+            .call(move_fn, &[new_data, old_data, copy_bytes]);
+        let free_flags = builder.ins().iconst(types::I32, 0);
+        let free_fn = self.module.declare_func_in_func(heap_free_id, builder.func);
+        builder.ins().call(free_fn, &[heap, free_flags, old_data]);
+        builder.ins().store(trusted, new_data, list, 0);
+        builder.ins().store(trusted, new_cap, list, 16);
+        builder.ins().jump(do_b, &[]);
 
         builder.seal_block(do_b);
         builder.switch_to_block(do_b);
         let data = builder.ins().load(ptr_ty, trusted, list, 0);
-        let eight = builder.ins().iconst(types::I64, 8);
         let off = builder.ins().imul(len, eight);
         let addr = builder.ins().iadd(data, off);
         builder.ins().store(trusted, val, addr, 0);
@@ -325,6 +441,7 @@ impl NativeObjectCompiler {
     fn compile_builtin_list_get(&mut self) -> Result<(), String> {
         let ptr_ty = self.module.target_config().pointer_type();
         let get_id = self.ensure_runtime_fn("sjm_list_get")?;
+        let exit_id = self.ensure_runtime_fn("ExitProcess")?;
 
         let mut ctx = self.module.make_context();
         ctx.func.signature.params.push(AbiParam::new(ptr_ty));
@@ -367,6 +484,9 @@ impl NativeObjectCompiler {
 
         builder.seal_block(zero_b);
         builder.switch_to_block(zero_b);
+        let exit_fn = self.module.declare_func_in_func(exit_id, builder.func);
+        let abort_code = builder.ins().iconst(types::I32, 134);
+        builder.ins().call(exit_fn, &[abort_code]);
         let zero = builder.ins().iconst(types::I64, 0);
         builder.ins().return_(&[zero]);
 
@@ -374,6 +494,540 @@ impl NativeObjectCompiler {
         self.module
             .define_function(get_id, &mut ctx)
             .map_err(|e| format!("Failed to define sjm_list_get: {}", e))?;
+        self.module.clear_context(&mut ctx);
+        Ok(())
+    }
+
+    fn compile_host_runtime(&mut self) -> Result<(), String> {
+        self.compile_host_buf_new()?;
+        self.compile_host_buf_push()?;
+        self.compile_host_buf_len()?;
+        self.compile_host_buf_get()?;
+        self.compile_host_buf_set()?;
+        if self.func_ids.contains_key("host_read_file") {
+            self.compile_host_read_file()?;
+        }
+        if self.func_ids.contains_key("host_write_file") {
+            self.compile_host_write_file()?;
+        }
+        Ok(())
+    }
+
+    fn compile_host_buf_new(&mut self) -> Result<(), String> {
+        let ptr_ty = self.module.target_config().pointer_type();
+        let list_new_id = self.ensure_runtime_fn("sjm_list_new")?;
+        let host_id = self.ensure_runtime_fn("host_buf_new")?;
+        let mut ctx = self.module.make_context();
+        ctx.func.signature.returns.push(AbiParam::new(ptr_ty));
+        let mut func_ctx = FunctionBuilderContext::new();
+        let mut builder = FunctionBuilder::new(&mut ctx.func, &mut func_ctx);
+        let entry = builder.create_block();
+        builder.switch_to_block(entry);
+        builder.seal_block(entry);
+        let callee = self.module.declare_func_in_func(list_new_id, builder.func);
+        let cap = builder.ins().iconst(types::I64, 4);
+        let call = builder.ins().call(callee, &[cap]);
+        let list = builder.inst_results(call)[0];
+        builder.ins().return_(&[list]);
+        builder.finalize(self.module.target_config());
+        self.module
+            .define_function(host_id, &mut ctx)
+            .map_err(|e| format!("Failed to define host_buf_new: {}", e))?;
+        self.module.clear_context(&mut ctx);
+        Ok(())
+    }
+
+    fn compile_host_buf_push(&mut self) -> Result<(), String> {
+        let ptr_ty = self.module.target_config().pointer_type();
+        let push_id = self.ensure_runtime_fn("sjm_list_push")?;
+        let host_id = self.ensure_runtime_fn("host_buf_push")?;
+        let mut ctx = self.module.make_context();
+        ctx.func.signature.params.push(AbiParam::new(ptr_ty));
+        ctx.func.signature.params.push(AbiParam::new(types::I64));
+        ctx.func.signature.returns.push(AbiParam::new(ptr_ty));
+        let mut func_ctx = FunctionBuilderContext::new();
+        let mut builder = FunctionBuilder::new(&mut ctx.func, &mut func_ctx);
+        let entry = builder.create_block();
+        builder.append_block_params_for_function_params(entry);
+        builder.switch_to_block(entry);
+        builder.seal_block(entry);
+        let list = builder.block_params(entry)[0];
+        let val = builder.block_params(entry)[1];
+        let callee = self.module.declare_func_in_func(push_id, builder.func);
+        builder.ins().call(callee, &[list, val]);
+        builder.ins().return_(&[list]);
+        builder.finalize(self.module.target_config());
+        self.module
+            .define_function(host_id, &mut ctx)
+            .map_err(|e| format!("Failed to define host_buf_push: {}", e))?;
+        self.module.clear_context(&mut ctx);
+        Ok(())
+    }
+
+    fn compile_host_buf_len(&mut self) -> Result<(), String> {
+        let ptr_ty = self.module.target_config().pointer_type();
+        let len_id = self.ensure_runtime_fn("sjm_list_len")?;
+        let host_id = self.ensure_runtime_fn("host_buf_len")?;
+        let mut ctx = self.module.make_context();
+        ctx.func.signature.params.push(AbiParam::new(ptr_ty));
+        ctx.func.signature.returns.push(AbiParam::new(types::I64));
+        let mut func_ctx = FunctionBuilderContext::new();
+        let mut builder = FunctionBuilder::new(&mut ctx.func, &mut func_ctx);
+        let entry = builder.create_block();
+        builder.append_block_params_for_function_params(entry);
+        builder.switch_to_block(entry);
+        builder.seal_block(entry);
+        let list = builder.block_params(entry)[0];
+        let callee = self.module.declare_func_in_func(len_id, builder.func);
+        let call = builder.ins().call(callee, &[list]);
+        let len = builder.inst_results(call)[0];
+        builder.ins().return_(&[len]);
+        builder.finalize(self.module.target_config());
+        self.module
+            .define_function(host_id, &mut ctx)
+            .map_err(|e| format!("Failed to define host_buf_len: {}", e))?;
+        self.module.clear_context(&mut ctx);
+        Ok(())
+    }
+
+    fn compile_host_buf_get(&mut self) -> Result<(), String> {
+        let ptr_ty = self.module.target_config().pointer_type();
+        let host_id = self.ensure_runtime_fn("host_buf_get")?;
+        let mut ctx = self.module.make_context();
+        ctx.func.signature.params.push(AbiParam::new(ptr_ty));
+        ctx.func.signature.params.push(AbiParam::new(types::I64));
+        ctx.func.signature.returns.push(AbiParam::new(types::I64));
+        let mut func_ctx = FunctionBuilderContext::new();
+        let mut builder = FunctionBuilder::new(&mut ctx.func, &mut func_ctx);
+        let entry = builder.create_block();
+        builder.append_block_params_for_function_params(entry);
+        builder.switch_to_block(entry);
+        builder.seal_block(entry);
+        let list = builder.block_params(entry)[0];
+        let idx = builder.block_params(entry)[1];
+        let zero_b = builder.create_block();
+        let body_b = builder.create_block();
+        let zero_ptr = builder.ins().iconst(ptr_ty, 0);
+        let is_null = builder.ins().icmp(IntCC::Equal, list, zero_ptr);
+        builder.ins().brif(is_null, zero_b, &[], body_b, &[]);
+        builder.seal_block(body_b);
+        builder.switch_to_block(body_b);
+        let trusted = cranelift::codegen::ir::MemFlagsData::trusted();
+        let len = builder.ins().load(types::I64, trusted, list, 8);
+        let zero = builder.ins().iconst(types::I64, 0);
+        let is_neg = builder.ins().icmp(IntCC::SignedLessThan, idx, zero);
+        let is_high = builder.ins().icmp(IntCC::SignedGreaterThanOrEqual, idx, len);
+        let bad = builder.ins().bor(is_neg, is_high);
+        let ok_b = builder.create_block();
+        builder.ins().brif(bad, zero_b, &[], ok_b, &[]);
+        builder.seal_block(ok_b);
+        builder.switch_to_block(ok_b);
+        let data = builder.ins().load(ptr_ty, trusted, list, 0);
+        let eight = builder.ins().iconst(types::I64, 8);
+        let off = builder.ins().imul(idx, eight);
+        let addr = builder.ins().iadd(data, off);
+        let val = builder.ins().load(types::I64, trusted, addr, 0);
+        builder.ins().return_(&[val]);
+        builder.seal_block(zero_b);
+        builder.switch_to_block(zero_b);
+        let zero_ret = builder.ins().iconst(types::I64, 0);
+        builder.ins().return_(&[zero_ret]);
+        builder.finalize(self.module.target_config());
+        self.module
+            .define_function(host_id, &mut ctx)
+            .map_err(|e| format!("Failed to define host_buf_get: {}", e))?;
+        self.module.clear_context(&mut ctx);
+        Ok(())
+    }
+
+    fn compile_host_buf_set(&mut self) -> Result<(), String> {
+        let ptr_ty = self.module.target_config().pointer_type();
+        let host_id = self.ensure_runtime_fn("host_buf_set")?;
+        let mut ctx = self.module.make_context();
+        ctx.func.signature.params.push(AbiParam::new(ptr_ty));
+        ctx.func.signature.params.push(AbiParam::new(types::I64));
+        ctx.func.signature.params.push(AbiParam::new(types::I64));
+        ctx.func.signature.returns.push(AbiParam::new(types::I64));
+        let mut func_ctx = FunctionBuilderContext::new();
+        let mut builder = FunctionBuilder::new(&mut ctx.func, &mut func_ctx);
+        let entry = builder.create_block();
+        builder.append_block_params_for_function_params(entry);
+        builder.switch_to_block(entry);
+        builder.seal_block(entry);
+        let list = builder.block_params(entry)[0];
+        let idx = builder.block_params(entry)[1];
+        let val = builder.block_params(entry)[2];
+        let bad_b = builder.create_block();
+        let body_b = builder.create_block();
+        let zero_ptr = builder.ins().iconst(ptr_ty, 0);
+        let is_null = builder.ins().icmp(IntCC::Equal, list, zero_ptr);
+        builder.ins().brif(is_null, bad_b, &[], body_b, &[]);
+        builder.seal_block(body_b);
+        builder.switch_to_block(body_b);
+        let trusted = cranelift::codegen::ir::MemFlagsData::trusted();
+        let len = builder.ins().load(types::I64, trusted, list, 8);
+        let zero = builder.ins().iconst(types::I64, 0);
+        let is_neg = builder.ins().icmp(IntCC::SignedLessThan, idx, zero);
+        let is_high = builder.ins().icmp(IntCC::SignedGreaterThanOrEqual, idx, len);
+        let bad = builder.ins().bor(is_neg, is_high);
+        let ok_b = builder.create_block();
+        builder.ins().brif(bad, bad_b, &[], ok_b, &[]);
+        builder.seal_block(ok_b);
+        builder.switch_to_block(ok_b);
+        let data = builder.ins().load(ptr_ty, trusted, list, 0);
+        let eight = builder.ins().iconst(types::I64, 8);
+        let off = builder.ins().imul(idx, eight);
+        let addr = builder.ins().iadd(data, off);
+        builder.ins().store(trusted, val, addr, 0);
+        let zero_result = builder.ins().iconst(types::I64, 0);
+        builder.ins().return_(&[zero_result]);
+        builder.seal_block(bad_b);
+        builder.switch_to_block(bad_b);
+        let one = builder.ins().iconst(types::I64, 1);
+        builder.ins().return_(&[one]);
+        builder.finalize(self.module.target_config());
+        self.module
+            .define_function(host_id, &mut ctx)
+            .map_err(|e| format!("Failed to define host_buf_set: {}", e))?;
+        self.module.clear_context(&mut ctx);
+        Ok(())
+    }
+
+    fn compile_host_read_file(&mut self) -> Result<(), String> {
+        let ptr_ty = self.module.target_config().pointer_type();
+        let host_id = self.ensure_runtime_fn("host_read_file")?;
+        let create_id = self.ensure_runtime_fn("CreateFileA")?;
+        let size_id = self.ensure_runtime_fn("GetFileSize")?;
+        let read_id = self.ensure_runtime_fn("ReadFile")?;
+        let close_id = self.ensure_runtime_fn("CloseHandle")?;
+        let heap_get_id = self.ensure_runtime_fn("GetProcessHeap")?;
+        let heap_alloc_id = self.ensure_runtime_fn("HeapAlloc")?;
+        let heap_free_id = self.ensure_runtime_fn("HeapFree")?;
+        let list_new_id = self.ensure_runtime_fn("sjm_list_new")?;
+
+        let mut ctx = self.module.make_context();
+        ctx.func.signature.params.push(AbiParam::new(ptr_ty));
+        ctx.func.signature.returns.push(AbiParam::new(ptr_ty));
+        let mut func_ctx = FunctionBuilderContext::new();
+        let mut builder = FunctionBuilder::new(&mut ctx.func, &mut func_ctx);
+        let entry = builder.create_block();
+        builder.append_block_params_for_function_params(entry);
+        builder.switch_to_block(entry);
+        builder.seal_block(entry);
+        let path_list = builder.block_params(entry)[0];
+        let trusted = cranelift::codegen::ir::MemFlagsData::trusted();
+        let null_ptr = builder.ins().iconst(ptr_ty, 0);
+        let minus_one_ptr = builder.ins().iconst(ptr_ty, -1);
+        let zero64 = builder.ins().iconst(types::I64, 0);
+        let one64 = builder.ins().iconst(types::I64, 1);
+        let eight64 = builder.ins().iconst(types::I64, 8);
+        let zero32 = builder.ins().iconst(types::I32, 0);
+        let invalid_size = builder.ins().iconst(types::I32, -1);
+        let generic_read = builder.ins().iconst(types::I32, -2147483648i64);
+        let share_read = builder.ins().iconst(types::I32, 1);
+        let open_existing = builder.ins().iconst(types::I32, 3);
+        let attr_normal = builder.ins().iconst(types::I32, 0x80);
+        let heap_zero = builder.ins().iconst(types::I32, 8);
+
+        let open_b = builder.create_block();
+        let alloc_b = builder.create_block();
+        let close_err_b = builder.create_block();
+        let err_b = builder.create_block();
+        let expand_b = builder.create_block();
+        builder.append_block_param(expand_b, types::I64);
+        let body_b = builder.create_block();
+        let done_b = builder.create_block();
+
+        let is_null = builder.ins().icmp(IntCC::Equal, path_list, null_ptr);
+        builder.ins().brif(is_null, err_b, &[], open_b, &[]);
+        builder.seal_block(open_b);
+        builder.switch_to_block(open_b);
+        let path_data = builder.ins().load(ptr_ty, trusted, path_list, 0);
+        let path_len = builder.ins().load(types::I64, trusted, path_list, 8);
+        let heap_get_path = self.module.declare_func_in_func(heap_get_id, builder.func);
+        let call_heap_path = builder.ins().call(heap_get_path, &[]);
+        let heap_path = builder.inst_results(call_heap_path)[0];
+        let alloc_path = self.module.declare_func_in_func(heap_alloc_id, builder.func);
+        let path_alloc_bytes = builder.ins().iadd(path_len, one64);
+        let call_path_alloc = builder.ins().call(
+            alloc_path,
+            &[heap_path, heap_zero, path_alloc_bytes],
+        );
+        let path_bytes = builder.inst_results(call_path_alloc)[0];
+        let path_pack_b = builder.create_block();
+        builder.append_block_param(path_pack_b, types::I64);
+        let path_path_pack_body = builder.create_block();
+        let path_pack_done = builder.create_block();
+        builder.ins().jump(path_pack_b, &[zero64.into()]);
+        builder.switch_to_block(path_pack_b);
+        let pi = builder.block_params(path_pack_b)[0];
+        let pack_full = builder.ins().icmp(IntCC::SignedGreaterThanOrEqual, pi, path_len);
+        builder.ins().brif(pack_full, path_pack_done, &[], path_path_pack_body, &[]);
+        builder.seal_block(path_path_pack_body);
+        builder.switch_to_block(path_path_pack_body);
+        let src_off = builder.ins().imul(pi, eight64);
+        let src_addr = builder.ins().iadd(path_data, src_off);
+        let char_val = builder.ins().load(types::I64, trusted, src_addr, 0);
+        let char_byte = builder.ins().ireduce(types::I8, char_val);
+        let dst_addr = builder.ins().iadd(path_bytes, pi);
+        builder.ins().store(trusted, char_byte, dst_addr, 0);
+        let pnext = builder.ins().iadd(pi, one64);
+        builder.ins().jump(path_pack_b, &[pnext.into()]);
+        builder.seal_block(path_pack_b);
+        builder.seal_block(path_pack_done);
+        builder.switch_to_block(path_pack_done);
+        let create = self.module.declare_func_in_func(create_id, builder.func);
+        let call_create = builder.ins().call(
+            create,
+            &[
+                path_bytes,
+                generic_read,
+                share_read,
+                null_ptr,
+                open_existing,
+                attr_normal,
+                null_ptr,
+            ],
+        );
+        let handle = builder.inst_results(call_create)[0];
+        let free_path = self.module.declare_func_in_func(heap_free_id, builder.func);
+        builder.ins().call(free_path, &[heap_path, zero32, path_bytes]);
+        let open_failed = builder.ins().icmp(IntCC::Equal, handle, minus_one_ptr);
+        let size_or_err = builder.create_block();
+        builder.ins().brif(open_failed, err_b, &[], size_or_err, &[]);
+        builder.seal_block(size_or_err);
+        builder.switch_to_block(size_or_err);
+        let size_call = self.module.declare_func_in_func(size_id, builder.func);
+        let call_size = builder.ins().call(size_call, &[handle, null_ptr]);
+        let size32 = builder.inst_results(call_size)[0];
+        let size_failed = builder.ins().icmp(IntCC::Equal, size32, invalid_size);
+        builder.ins().brif(size_failed, close_err_b, &[], alloc_b, &[]);
+        builder.seal_block(close_err_b);
+        builder.switch_to_block(close_err_b);
+        let close_err = self.module.declare_func_in_func(close_id, builder.func);
+        builder.ins().call(close_err, &[handle]);
+        builder.ins().jump(err_b, &[]);
+        builder.seal_block(alloc_b);
+        builder.switch_to_block(alloc_b);
+        let size64 = builder.ins().uextend(types::I64, size32);
+        let cap = builder.ins().iadd(size64, one64);
+        let new_fn = self.module.declare_func_in_func(list_new_id, builder.func);
+        let call_new = builder.ins().call(new_fn, &[cap]);
+        let list = builder.inst_results(call_new)[0];
+        let data = builder.ins().load(ptr_ty, trusted, list, 0);
+        let heap_get = self.module.declare_func_in_func(heap_get_id, builder.func);
+        let call_heap = builder.ins().call(heap_get, &[]);
+        let heap = builder.inst_results(call_heap)[0];
+        let alloc_fn = self.module.declare_func_in_func(heap_alloc_id, builder.func);
+        let call_scratch = builder.ins().call(alloc_fn, &[heap, heap_zero, eight64]);
+        let scratch = builder.inst_results(call_scratch)[0];
+        let read_fn = self.module.declare_func_in_func(read_id, builder.func);
+        builder
+            .ins()
+            .call(read_fn, &[handle, data, size32, scratch, null_ptr]);
+
+        let size_m1 = builder.ins().isub(size64, one64);
+        builder.ins().jump(expand_b, &[size_m1.into()]);
+        builder.switch_to_block(expand_b);
+        let i = builder.block_params(expand_b)[0];
+        let is_done = builder.ins().icmp(IntCC::SignedLessThan, i, zero64);
+        builder.ins().brif(is_done, done_b, &[], body_b, &[]);
+        builder.seal_block(body_b);
+        builder.switch_to_block(body_b);
+        let byte_addr = builder.ins().iadd(data, i);
+        let byte = builder.ins().load(types::I8, trusted, byte_addr, 0);
+        let byte64 = builder.ins().uextend(types::I64, byte);
+        let off = builder.ins().imul(i, eight64);
+        let dest = builder.ins().iadd(data, off);
+        builder.ins().store(trusted, byte64, dest, 8);
+        let next = builder.ins().isub(i, one64);
+        builder.ins().jump(expand_b, &[next.into()]);
+        builder.seal_block(expand_b);
+        builder.seal_block(done_b);
+        builder.switch_to_block(done_b);
+        builder.ins().store(trusted, zero64, data, 0);
+        builder.ins().store(trusted, cap, list, 8);
+        let close_ok = self.module.declare_func_in_func(close_id, builder.func);
+        builder.ins().call(close_ok, &[handle]);
+        let free_fn = self.module.declare_func_in_func(heap_free_id, builder.func);
+        builder.ins().call(free_fn, &[heap, zero32, scratch]);
+        builder.ins().return_(&[list]);
+        builder.seal_block(err_b);
+        builder.switch_to_block(err_b);
+        let err_new = self.module.declare_func_in_func(list_new_id, builder.func);
+        let call_err = builder.ins().call(err_new, &[one64]);
+        let err_list = builder.inst_results(call_err)[0];
+        let err_data = builder.ins().load(ptr_ty, trusted, err_list, 0);
+        builder.ins().store(trusted, one64, err_data, 0);
+        builder.ins().store(trusted, one64, err_list, 8);
+        builder.ins().return_(&[err_list]);
+
+        builder.finalize(self.module.target_config());
+        self.module
+            .define_function(host_id, &mut ctx)
+            .map_err(|e| format!("Failed to define host_read_file: {}", e))?;
+        self.module.clear_context(&mut ctx);
+        Ok(())
+    }
+
+    fn compile_host_write_file(&mut self) -> Result<(), String> {
+        let ptr_ty = self.module.target_config().pointer_type();
+        let host_id = self.ensure_runtime_fn("host_write_file")?;
+        let create_id = self.ensure_runtime_fn("CreateFileA")?;
+        let write_id = self.ensure_runtime_fn("WriteFile")?;
+        let close_id = self.ensure_runtime_fn("CloseHandle")?;
+        let heap_get_id = self.ensure_runtime_fn("GetProcessHeap")?;
+        let heap_alloc_id = self.ensure_runtime_fn("HeapAlloc")?;
+        let heap_free_id = self.ensure_runtime_fn("HeapFree")?;
+
+        let mut ctx = self.module.make_context();
+        ctx.func.signature.params.push(AbiParam::new(ptr_ty));
+        ctx.func.signature.params.push(AbiParam::new(ptr_ty));
+        ctx.func.signature.returns.push(AbiParam::new(types::I64));
+        let mut func_ctx = FunctionBuilderContext::new();
+        let mut builder = FunctionBuilder::new(&mut ctx.func, &mut func_ctx);
+        let entry = builder.create_block();
+        builder.append_block_params_for_function_params(entry);
+        builder.switch_to_block(entry);
+        builder.seal_block(entry);
+        let path_list = builder.block_params(entry)[0];
+        let data_list = builder.block_params(entry)[1];
+        let trusted = cranelift::codegen::ir::MemFlagsData::trusted();
+        let null_ptr = builder.ins().iconst(ptr_ty, 0);
+        let minus_one_ptr = builder.ins().iconst(ptr_ty, -1);
+        let zero64 = builder.ins().iconst(types::I64, 0);
+        let one64 = builder.ins().iconst(types::I64, 1);
+        let eight64 = builder.ins().iconst(types::I64, 8);
+        let zero32 = builder.ins().iconst(types::I32, 0);
+        let generic_write = builder.ins().iconst(types::I32, 0x40000000);
+        let create_always = builder.ins().iconst(types::I32, 2);
+        let attr_normal = builder.ins().iconst(types::I32, 0x80);
+        let heap_zero = builder.ins().iconst(types::I32, 8);
+
+        let open_b = builder.create_block();
+        let setup_b = builder.create_block();
+        let pack_b = builder.create_block();
+        builder.append_block_param(pack_b, types::I64);
+        let body_b = builder.create_block();
+        let write_b = builder.create_block();
+        let ret_ok_b = builder.create_block();
+        let ret_err_b = builder.create_block();
+
+        let path_null = builder.ins().icmp(IntCC::Equal, path_list, null_ptr);
+        let data_null = builder.ins().icmp(IntCC::Equal, data_list, null_ptr);
+        let any_null = builder.ins().bor(path_null, data_null);
+        builder.ins().brif(any_null, ret_err_b, &[], open_b, &[]);
+        builder.seal_block(open_b);
+        builder.switch_to_block(open_b);
+        let path_data = builder.ins().load(ptr_ty, trusted, path_list, 0);
+        let path_len = builder.ins().load(types::I64, trusted, path_list, 8);
+        let heap_get_path = self.module.declare_func_in_func(heap_get_id, builder.func);
+        let call_heap_path = builder.ins().call(heap_get_path, &[]);
+        let heap_path = builder.inst_results(call_heap_path)[0];
+        let alloc_path = self.module.declare_func_in_func(heap_alloc_id, builder.func);
+        let path_alloc_bytes = builder.ins().iadd(path_len, one64);
+        let call_path_alloc = builder.ins().call(
+            alloc_path,
+            &[heap_path, heap_zero, path_alloc_bytes],
+        );
+        let path_bytes = builder.inst_results(call_path_alloc)[0];
+        let path_pack_b = builder.create_block();
+        builder.append_block_param(path_pack_b, types::I64);
+        let path_path_pack_body = builder.create_block();
+        let path_pack_done = builder.create_block();
+        builder.ins().jump(path_pack_b, &[zero64.into()]);
+        builder.switch_to_block(path_pack_b);
+        let pi = builder.block_params(path_pack_b)[0];
+        let pack_full = builder.ins().icmp(IntCC::SignedGreaterThanOrEqual, pi, path_len);
+        builder.ins().brif(pack_full, path_pack_done, &[], path_path_pack_body, &[]);
+        builder.seal_block(path_path_pack_body);
+        builder.switch_to_block(path_path_pack_body);
+        let src_off = builder.ins().imul(pi, eight64);
+        let src_addr = builder.ins().iadd(path_data, src_off);
+        let char_val = builder.ins().load(types::I64, trusted, src_addr, 0);
+        let char_byte = builder.ins().ireduce(types::I8, char_val);
+        let dst_addr = builder.ins().iadd(path_bytes, pi);
+        builder.ins().store(trusted, char_byte, dst_addr, 0);
+        let pnext = builder.ins().iadd(pi, one64);
+        builder.ins().jump(path_pack_b, &[pnext.into()]);
+        builder.seal_block(path_pack_b);
+        builder.seal_block(path_pack_done);
+        builder.switch_to_block(path_pack_done);
+        let create = self.module.declare_func_in_func(create_id, builder.func);
+        let call_create = builder.ins().call(
+            create,
+            &[
+                path_bytes,
+                generic_write,
+                zero32,
+                null_ptr,
+                create_always,
+                attr_normal,
+                null_ptr,
+            ],
+        );
+        let handle = builder.inst_results(call_create)[0];
+        let free_path = self.module.declare_func_in_func(heap_free_id, builder.func);
+        builder.ins().call(free_path, &[heap_path, zero32, path_bytes]);
+        let open_failed = builder.ins().icmp(IntCC::Equal, handle, minus_one_ptr);
+        builder.ins().brif(open_failed, ret_err_b, &[], setup_b, &[]);
+
+        builder.seal_block(setup_b);
+        builder.switch_to_block(setup_b);
+        let data = builder.ins().load(ptr_ty, trusted, data_list, 0);
+        let len = builder.ins().load(types::I64, trusted, data_list, 8);
+        let heap_get = self.module.declare_func_in_func(heap_get_id, builder.func);
+        let call_heap = builder.ins().call(heap_get, &[]);
+        let heap = builder.inst_results(call_heap)[0];
+        let alloc_fn = self.module.declare_func_in_func(heap_alloc_id, builder.func);
+        let temp_len = builder.ins().iadd(len, one64);
+        let call_temp = builder.ins().call(alloc_fn, &[heap, heap_zero, temp_len]);
+        let temp = builder.inst_results(call_temp)[0];
+        let call_scratch = builder.ins().call(alloc_fn, &[heap, heap_zero, eight64]);
+        let scratch = builder.inst_results(call_scratch)[0];
+
+        builder.ins().jump(pack_b, &[zero64.into()]);
+        builder.switch_to_block(pack_b);
+        let i = builder.block_params(pack_b)[0];
+        let packed = builder.ins().icmp(IntCC::SignedGreaterThanOrEqual, i, len);
+        builder.ins().brif(packed, write_b, &[], body_b, &[]);
+        builder.seal_block(body_b);
+        builder.switch_to_block(body_b);
+        let off = builder.ins().imul(i, eight64);
+        let src = builder.ins().iadd(data, off);
+        let val = builder.ins().load(types::I64, trusted, src, 0);
+        let byte = builder.ins().ireduce(types::I8, val);
+        let dst = builder.ins().iadd(temp, i);
+        builder.ins().store(trusted, byte, dst, 0);
+        let next = builder.ins().iadd(i, one64);
+        builder.ins().jump(pack_b, &[next.into()]);
+        builder.seal_block(pack_b);
+        builder.seal_block(write_b);
+        builder.switch_to_block(write_b);
+        let len32 = builder.ins().ireduce(types::I32, len);
+        let write_fn = self.module.declare_func_in_func(write_id, builder.func);
+        let call_write = builder
+            .ins()
+            .call(write_fn, &[handle, temp, len32, scratch, null_ptr]);
+        let written = builder.inst_results(call_write)[0];
+        let failed = builder.ins().icmp(IntCC::Equal, written, zero32);
+        let close_fn = self.module.declare_func_in_func(close_id, builder.func);
+        builder.ins().call(close_fn, &[handle]);
+        let free_fn = self.module.declare_func_in_func(heap_free_id, builder.func);
+        builder.ins().call(free_fn, &[heap, zero32, temp]);
+        builder.ins().call(free_fn, &[heap, zero32, scratch]);
+        builder.ins().brif(failed, ret_err_b, &[], ret_ok_b, &[]);
+        builder.seal_block(ret_ok_b);
+        builder.switch_to_block(ret_ok_b);
+        builder.ins().return_(&[zero64]);
+        builder.seal_block(ret_err_b);
+        builder.switch_to_block(ret_err_b);
+        builder.ins().return_(&[one64]);
+
+        builder.finalize(self.module.target_config());
+        self.module
+            .define_function(host_id, &mut ctx)
+            .map_err(|e| format!("Failed to define host_write_file: {}", e))?;
         self.module.clear_context(&mut ctx);
         Ok(())
     }
@@ -462,6 +1116,17 @@ impl NativeObjectCompiler {
         if self.func_ids.contains_key("sjm_record_new") {
             self.compile_builtin_record_new()?;
         }
+        if self.func_ids.contains_key("host_buf_new")
+            || self.func_ids.contains_key("host_buf_push")
+            || self.func_ids.contains_key("host_buf_len")
+            || self.func_ids.contains_key("host_buf_get")
+            || self.func_ids.contains_key("host_buf_set")
+            || self.func_ids.contains_key("host_read_file")
+            || self.func_ids.contains_key("host_write_file")
+        {
+            self.compile_host_runtime()?;
+        }
+
         // List literals/indexing require the list runtime to be defined in-object.
         if self.func_ids.contains_key("sjm_list_new")
             || self.func_ids.contains_key("sjm_list_push")
@@ -897,6 +1562,18 @@ impl NativeObjectCompiler {
                 }
             }
             ExprDef::Call { func, args } => {
+                if matches!(
+                    func.as_str(),
+                    "host_buf_new"
+                        | "host_buf_push"
+                        | "host_buf_len"
+                        | "host_buf_get"
+                        | "host_buf_set"
+                        | "host_read_file"
+                        | "host_write_file"
+                ) {
+                    self.ensure_runtime_fn(func)?;
+                }
                 let mut arg_vals = Vec::new();
                 for a in args {
                     arg_vals.push(self.compile_expr(builder, ctx, ptr_ty, a)?);
