@@ -1,0 +1,189 @@
+{
+  "timestamp": "2026-11-05T10:48:02",
+  "modules": [
+    {
+      "module": "frontend",
+      "source": "sjm-core\\frontend\\frontend.sjm",
+      "stages": {
+        "parser": {
+          "exit": 0,
+          "seconds": 28.22,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "checker": {
+          "exit": 0,
+          "seconds": 25.17,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_lower": {
+          "exit": 0,
+          "seconds": 24.3,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_native": {
+          "exit": 0,
+          "seconds": 94.27,
+          "stderr_tail": "",
+          "timeout": false
+        }
+      },
+      "c7_diag": 0,
+      "native_diag": 0,
+      "native_artifact": 140800,
+      "ir_bytes": 440839,
+      "blocked": null
+    },
+    {
+      "module": "checker",
+      "source": "sjm-core\\frontend\\checker.sjm",
+      "stages": {
+        "parser": {
+          "exit": 0,
+          "seconds": 19.44,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "checker": {
+          "exit": 0,
+          "seconds": 18.43,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_lower": {
+          "exit": 0,
+          "seconds": 17.55,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_native": {
+          "exit": 0,
+          "seconds": 71.05,
+          "stderr_tail": "",
+          "timeout": false
+        }
+      },
+      "c7_diag": 0,
+      "native_diag": 0,
+      "native_artifact": 121344,
+      "ir_bytes": 376521,
+      "blocked": null
+    },
+    {
+      "module": "lowerer",
+      "source": "sjm-core\\frontend\\lowerer.sjm",
+      "stages": {
+        "parser": {
+          "exit": 0,
+          "seconds": 11.27,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "checker": {
+          "exit": 0,
+          "seconds": 10.65,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_lower": {
+          "exit": 0,
+          "seconds": 10.34,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_native": {
+          "exit": 0,
+          "seconds": 45.45,
+          "stderr_tail": "",
+          "timeout": false
+        }
+      },
+      "c7_diag": 0,
+      "native_diag": 0,
+      "native_artifact": 99328,
+      "ir_bytes": 308257,
+      "blocked": null
+    },
+    {
+      "module": "c7_lower",
+      "source": "sjm-core\\frontend\\c7_lower.sjm",
+      "stages": {
+        "parser": {
+          "exit": 0,
+          "seconds": 24.88,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "checker": {
+          "exit": 0,
+          "seconds": 47.51,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_lower": {
+          "exit": 0,
+          "seconds": 54.52,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_native": {
+          "exit": 0,
+          "seconds": 220.89,
+          "stderr_tail": "",
+          "timeout": false
+        }
+      },
+      "c7_diag": 0,
+      "native_diag": 0,
+      "native_artifact": 137728,
+      "ir_bytes": 418623,
+      "blocked": null
+    },
+    {
+      "module": "c7_native",
+      "source": "sjm-core\\frontend\\c7_native.sjm",
+      "stages": {
+        "parser": {
+          "exit": 0,
+          "seconds": 110.46,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "checker": {
+          "exit": 0,
+          "seconds": 108.28,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_lower": {
+          "exit": 0,
+          "seconds": 103.08,
+          "stderr_tail": "",
+          "timeout": false
+        },
+        "c7_native": {
+          "exit": 0,
+          "seconds": 298.59,
+          "stderr_tail": "",
+          "timeout": false
+        }
+      },
+      "c7_diag": 0,
+      "native_diag": 0,
+      "native_artifact": 157696,
+      "ir_bytes": 484868,
+      "blocked": null
+    }
+  ],
+  "compiled": [
+    "frontend",
+    "checker",
+    "lowerer",
+    "c7_lower",
+    "c7_native"
+  ],
+  "blocked": {},
+  "missing_tools": []
+}

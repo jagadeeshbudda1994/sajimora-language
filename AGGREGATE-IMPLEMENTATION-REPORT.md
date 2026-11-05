@@ -29,7 +29,7 @@ Through `frontend.sjm -> checker.sjm -> c7_lower.sjm -> c7_native.sjm`
 | `lowerer.sjm` | 308,257 | 99,328 | 0 |
 | `checker.sjm` | 376,521 | 121,344 | 0 |
 | `frontend.sjm` | 440,839 | 140,800 | 0 |
-| `c7_lower.sjm` | 418,379 | 137,728 | 0 |
+| `c7_lower.sjm` | 418,623 | 137,728 | 0 |
 | `c7_native.sjm` (composed compiler) | 484,868 | 157,696 | 0 |
 
 `c7_lower.sjm` compiling itself is the deepest single check here; the composed

@@ -11,37 +11,96 @@
       "pe_valid": "205/205",
       "imports_minimal": "205/205",
       "malformed_rejected": "20/20",
-      "ir_fail_closed": {"opcode_99": true, "truncated": true, "bad_call_target": true},
+      "ir_fail_closed": {
+        "opcode_99": true,
+        "truncated": true,
+        "bad_call_target": true
+      },
       "deterministic": true,
-      "registrations": {"phase0": "PASS", "backend_differential": "PASS", "foundation": "PASS", "frontend": "PASS"},
+      "registrations": {
+        "phase0": "PASS",
+        "backend_differential": "PASS",
+        "foundation": "PASS",
+        "frontend": "PASS"
+      },
       "status": "PASS"
     },
     "records": {
-      "lowering": {"command": "python verification/aggregate/record/run_record_tests.py", "checks": 13, "pass": 13},
-      "native": {"command": "python verification/aggregate/record/run_record_native_tests.py", "fixtures": 5, "pass": 5,
-        "results": {"one_field": 7, "many_fields": 24, "params_returns": 30, "assignment": 9, "nested": 2},
-        "stage0_comparison": "matches for 4 fixtures; nested is a documented Stage 0 parser limitation"}
+      "lowering": {
+        "command": "python verification/aggregate/record/run_record_tests.py",
+        "checks": 13,
+        "pass": 13
+      },
+      "native": {
+        "command": "python verification/aggregate/record/run_record_native_tests.py",
+        "fixtures": 5,
+        "pass": 5,
+        "results": {
+          "one_field": 7,
+          "many_fields": 24,
+          "params_returns": 30,
+          "assignment": 9,
+          "nested": 2
+        },
+        "stage0_comparison": "matches for 4 fixtures; nested is a documented Stage 0 parser limitation"
+      }
     },
     "lists": {
       "command": "python verification/aggregate/list/run_list_tests.py",
       "checks": 19,
       "pass": 19,
-      "sizes": [0, 1, 64, 1000, 100000],
-      "features": ["growth", "aliasing", "get/set", "bounds", "list params/returns", "11 arguments", "loop break/continue", "unary negative"],
+      "sizes": [
+        0,
+        1,
+        64,
+        1000,
+        100000
+      ],
+      "features": [
+        "growth",
+        "aliasing",
+        "get/set",
+        "bounds",
+        "list params/returns",
+        "11 arguments",
+        "loop break/continue",
+        "unary negative"
+      ],
       "ir_shape": "15 integers per instruction on every fixture"
     },
     "host_calls": {
       "command": "python verification/aggregate/host/run_host_call_tests.py",
       "checks": 5,
       "pass": 5,
-      "results": {"read_file": "native 16 == Stage 0", "write_file": "native 0 == Stage 0, bytes [1,2,3]", "read_write": "native 26 == Stage 0", "buf_control": 5, "reserved_namespace": "PASS"}
+      "results": {
+        "read_file": "native 16 == Stage 0",
+        "write_file": "native 0 == Stage 0, bytes [1,2,3]",
+        "read_write": "native 26 == Stage 0",
+        "buf_control": 5,
+        "reserved_namespace": "PASS"
+      }
     },
     "file_io": {
       "command": "python verification/aggregate/native/run_file_io_tests.py",
       "checks": 7,
       "pass": 7,
-      "cases": ["780B read", "empty read", "100000B read", "missing path status 1", "300B write + read-back byte-exact", "scalar imports ExitProcess only", "deterministic rebuild"],
-      "imports_file_artifact": ["ExitProcess", "CreateFileA", "GetFileSizeEx", "ReadFile", "WriteFile", "CloseHandle"]
+      "cases": [
+        "780B read",
+        "empty read",
+        "100000B read",
+        "missing path status 1",
+        "300B write + read-back byte-exact",
+        "scalar imports ExitProcess only",
+        "deterministic rebuild"
+      ],
+      "imports_file_artifact": [
+        "ExitProcess",
+        "CreateFileA",
+        "GetFileSizeEx",
+        "ReadFile",
+        "WriteFile",
+        "CloseHandle"
+      ]
     },
     "interpreter_probes": {
       "aggregate_ir": "python verification/aggregate/probe_aggregate_ir.py 10/10",
@@ -53,13 +112,33 @@
   "real_module_compilation": {
     "pipeline": "frontend.sjm -> checker.sjm -> c7_lower.sjm -> c7_native.sjm",
     "modules": {
-      "lowerer.sjm": {"status": "COMPILED", "ir_bytes": 308257, "pe_bytes": 99328},
-      "checker.sjm": {"status": "COMPILED", "ir_bytes": 376521, "pe_bytes": 121344},
-      "frontend.sjm": {"status": "COMPILED", "ir_bytes": 440839, "pe_bytes": 140800},
-      "c7_lower.sjm": {"status": "COMPILED", "ir_bytes": 418379, "pe_bytes": 137728},
-      "c7_native.sjm": {"status": "COMPILED", "ir_bytes": 484868, "pe_bytes": 157696}
+      "lowerer.sjm": {
+        "status": "COMPILED",
+        "ir_bytes": 308257,
+        "pe_bytes": 99328
+      },
+      "checker.sjm": {
+        "status": "COMPILED",
+        "ir_bytes": 376521,
+        "pe_bytes": 121344
+      },
+      "frontend.sjm": {
+        "status": "COMPILED",
+        "ir_bytes": 440839,
+        "pe_bytes": 140800
+      },
+      "c7_lower.sjm": {
+        "status": "COMPILED",
+        "ir_bytes": 418623,
+        "pe_bytes": 137728
+      },
+      "c7_native.sjm": {
+        "status": "COMPILED",
+        "ir_bytes": 484868,
+        "pe_bytes": 157696
+      }
     },
-    "evidence": "verification/aggregate/module_compile.json"
+    "evidence": "verification/aggregate/module_compile.json (single run, all five modules)"
   },
   "bootstrap": {
     "stage1": {
