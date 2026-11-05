@@ -35,7 +35,16 @@
 # 14 Jmp(target), 15 Je(target), 16 Jne(target), 17 Call(callee),
 # 18 Ret, 19 Push(src), 20 Pop(dest), 21 SubRsp(imm), 22 AddRsp(imm),
 # 23 Cqo, 24 Idiv(src), 25 MovMRSP([rsp+off],src),
-# 26 MovRMSP(dest,[rsp+off]), 27 MovRbpRsp.
+# 26 MovRMSP(dest,[rsp+off]), 27 MovRbpRsp,
+# 28 MovRMB(dest,[base+disp]) (dest=dest, src=base, aux=disp),
+# 29 MovMRB([base+disp],src) (dest=base, src=src, aux=disp).
+#
+# Record IR ops 16/17/18 lower to a runtime helper call plus ops 28/29:
+#   RecordAlloc  -> MovRI RCX,n ; Call rt_rec_alloc(-1001) ; move RAX to dest
+#   FieldStore   -> 29 with base=handle, src=value, disp=byte offset
+#   FieldLoad    -> 28 with dest=dest, base=handle, disp=byte offset
+# Runtime helper callee IDs live in a reserved negative namespace; user
+# functions are non-negative indices, so they can never collide.
 
 # Physical registers
 # 0 RAX, 1 RCX, 2 RDX, 3 R8, 4 R9, 5 R10, 6 R11, 7 RBX,
@@ -59,6 +68,7 @@ define record Func:
     a5s as Vec
     a6s as Vec
     callees as Vec
+    aexts as Vec
     params as Vec
     block_first as Vec
     block_len as Vec
@@ -121,6 +131,7 @@ define record Machine:
     fn_first as Vec
     fn_count as Vec
     mem as Vec
+    heap as Int
     rf as RegFile
     cur_fn as Int
     pc as Int
@@ -173,7 +184,7 @@ to zero_vec -> returns Vec:
 # -------------------------------------------------------------------------
 
 to make_empty_func -> returns Func:
-    return Func { vreg_count: 0, inst_count: 0, block_count: 0, param_count: 0, ops: zero_vec(), dsts: zero_vec(), src1s: zero_vec(), src2s: zero_vec(), imms: zero_vec(), a3s: zero_vec(), a4s: zero_vec(), a5s: zero_vec(), a6s: zero_vec(), callees: zero_vec(), params: zero_vec(), block_first: zero_vec(), block_len: zero_vec(), block_succ1: zero_vec(), block_succ2: zero_vec() }
+    return Func { vreg_count: 0, inst_count: 0, block_count: 0, param_count: 0, ops: zero_vec(), dsts: zero_vec(), src1s: zero_vec(), src2s: zero_vec(), imms: zero_vec(), a3s: zero_vec(), a4s: zero_vec(), a5s: zero_vec(), a6s: zero_vec(), callees: zero_vec(), aexts: zero_vec(), params: zero_vec(), block_first: zero_vec(), block_len: zero_vec(), block_succ1: zero_vec(), block_succ2: zero_vec() }
 
 to func_vregs with f as Func, n as Int -> returns Func:
     let vc be f.vreg_count
@@ -189,13 +200,14 @@ to func_vregs with f as Func, n as Int -> returns Func:
     let a4v be f.a4s
     let a5v be f.a5s
     let a6v be f.a6s
+    let aev be f.aexts
     let clv be f.callees
     let pv be f.params
     let bfv be f.block_first
     let blv be f.block_len
     let bs1v be f.block_succ1
     let bs2v be f.block_succ2
-    return Func { vreg_count: n, inst_count: ic, block_count: bc, param_count: pc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, params: pv, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
+    return Func { vreg_count: n, inst_count: ic, block_count: bc, param_count: pc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, aexts: aev, params: pv, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
 
 to func_inst with f as Func, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int -> returns Func:
     let vc be f.vreg_count
@@ -211,6 +223,7 @@ to func_inst with f as Func, op as Int, d as Int, s1 as Int, s2 as Int, imm as I
     let a4v0 be f.a4s
     let a5v0 be f.a5s
     let a6v0 be f.a6s
+    let aev0 be f.aexts
     let clv0 be f.callees
     let pv be f.params
     let bfv be f.block_first
@@ -228,7 +241,7 @@ to func_inst with f as Func, op as Int, d as Int, s1 as Int, s2 as Int, imm as I
     let a6v1 be vset(a6v0, ic, a6)
     let clv1 be vset(clv0, ic, callee)
     let nic be ic + 1
-    return Func { vreg_count: vc, inst_count: nic, block_count: bc, param_count: pc, ops: ov1, dsts: dv1, src1s: s1v1, src2s: s2v1, imms: iv1, a3s: a3v1, a4s: a4v1, a5s: a5v1, a6s: a6v1, callees: clv1, params: pv, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
+    return Func { vreg_count: vc, inst_count: nic, block_count: bc, param_count: pc, ops: ov1, dsts: dv1, src1s: s1v1, src2s: s2v1, imms: iv1, a3s: a3v1, a4s: a4v1, a5s: a5v1, a6s: a6v1, callees: clv1, aexts: aev0, params: pv, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
 
 to func_param with f as Func, v as Int -> returns Func:
     let vc be f.vreg_count
@@ -244,6 +257,7 @@ to func_param with f as Func, v as Int -> returns Func:
     let a4v be f.a4s
     let a5v be f.a5s
     let a6v be f.a6s
+    let aev be f.aexts
     let clv be f.callees
     let pv0 be f.params
     let bfv be f.block_first
@@ -252,7 +266,7 @@ to func_param with f as Func, v as Int -> returns Func:
     let bs2v be f.block_succ2
     let pv1 be vset(pv0, pc, v)
     let npc be pc + 1
-    return Func { vreg_count: vc, inst_count: ic, block_count: bc, param_count: npc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, params: pv1, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
+    return Func { vreg_count: vc, inst_count: ic, block_count: bc, param_count: npc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, aexts: aev, params: pv1, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
 
 to func_block with f as Func, first as Int, len as Int, succ1 as Int, succ2 as Int -> returns Func:
     let vc be f.vreg_count
@@ -268,6 +282,7 @@ to func_block with f as Func, first as Int, len as Int, succ1 as Int, succ2 as I
     let a4v be f.a4s
     let a5v be f.a5s
     let a6v be f.a6s
+    let aev be f.aexts
     let clv be f.callees
     let pv be f.params
     let bfv0 be f.block_first
@@ -279,7 +294,55 @@ to func_block with f as Func, first as Int, len as Int, succ1 as Int, succ2 as I
     let bs1v1 be vset(bs1v0, bc, succ1)
     let bs2v1 be vset(bs2v0, bc, succ2)
     let nbc be bc + 1
-    return Func { vreg_count: vc, inst_count: ic, block_count: nbc, param_count: pc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, params: pv, block_first: bfv1, block_len: blv1, block_succ1: bs1v1, block_succ2: bs2v1 }
+    return Func { vreg_count: vc, inst_count: ic, block_count: nbc, param_count: pc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, aexts: aev, params: pv, block_first: bfv1, block_len: blv1, block_succ1: bs1v1, block_succ2: bs2v1 }
+
+# Extra call arguments (IR a7..a11, absolute argument indices 6..10) live in
+# one flat vector: instruction i owns slots [i*5 .. i*5+4]. Keeping one vector
+# avoids five parallel vectors while still aligning 1:1 with the IR text
+# format's five trailing integers.
+to xarg_idx with i as Int, k as Int -> returns Int:
+    return i * 5 + (k - 6)
+
+to aext_get with f as Func, i as Int, k as Int -> returns Int:
+    return vec_get(f.aexts, xarg_idx(i, k))
+
+# Set one extra argument for the most recently appended instruction. k may be
+# the absolute argument index (6..10) or a 0-based position within the extra
+# arguments (0..4, mapping to absolute 6..10). Invalid indices are ignored;
+# this is a builder, not a validator.
+to func_xarg with f as Func, k as Int, v as Int -> returns Func:
+    if f.inst_count <= 0:
+        return f
+    let mut_a be k
+    let mutable abs be mut_a
+    if k <= 4:
+        set abs to k + 6
+    if abs < 6:
+        return f
+    if abs > 10:
+        return f
+    let idx be xarg_idx(f.inst_count - 1, abs)
+    let na be vset(f.aexts, idx, v)
+    let vc be f.vreg_count
+    let ic be f.inst_count
+    let bc be f.block_count
+    let pc be f.param_count
+    let ov be f.ops
+    let dv be f.dsts
+    let s1v be f.src1s
+    let s2v be f.src2s
+    let iv be f.imms
+    let a3v be f.a3s
+    let a4v be f.a4s
+    let a5v be f.a5s
+    let a6v be f.a6s
+    let clv be f.callees
+    let pv be f.params
+    let bfv be f.block_first
+    let blv be f.block_len
+    let bs1v be f.block_succ1
+    let bs2v be f.block_succ2
+    return Func { vreg_count: vc, inst_count: ic, block_count: bc, param_count: pc, ops: ov, dsts: dv, src1s: s1v, src2s: s2v, imms: iv, a3s: a3v, a4s: a4v, a5s: a5v, a6s: a6v, callees: clv, aexts: na, params: pv, block_first: bfv, block_len: blv, block_succ1: bs1v, block_succ2: bs2v }
 
 # -------------------------------------------------------------------------
 # Liveness over dynamically sized per-block live sets. Each set has one
@@ -406,6 +469,16 @@ to compute_liveness with f as Func -> returns Liveness:
                     set lv to live_mark_use(lv, b, vec_get(a5v, i))
                 if argc >= 6:
                     set lv to live_mark_use(lv, b, vec_get(a6v, i))
+                if argc >= 7:
+                    set lv to live_mark_use(lv, b, aext_get(f, i, 6))
+                if argc >= 8:
+                    set lv to live_mark_use(lv, b, aext_get(f, i, 7))
+                if argc >= 9:
+                    set lv to live_mark_use(lv, b, aext_get(f, i, 8))
+                if argc >= 10:
+                    set lv to live_mark_use(lv, b, aext_get(f, i, 9))
+                if argc >= 11:
+                    set lv to live_mark_use(lv, b, aext_get(f, i, 10))
                 if d != 99:
                     set lv to live_mark_def(lv, b, d)
             if op == 15:
@@ -761,6 +834,16 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
                 set a to interval_use(a, i, vec_get(a5v, i))
             if argc >= 6:
                 set a to interval_use(a, i, vec_get(a6v, i))
+            if argc >= 7:
+                set a to interval_use(a, i, aext_get(f, i, 6))
+            if argc >= 8:
+                set a to interval_use(a, i, aext_get(f, i, 7))
+            if argc >= 9:
+                set a to interval_use(a, i, aext_get(f, i, 8))
+            if argc >= 10:
+                set a to interval_use(a, i, aext_get(f, i, 9))
+            if argc >= 11:
+                set a to interval_use(a, i, aext_get(f, i, 10))
             if d != 99:
                 set a to interval_def(a, i, d)
         if op == 15:
@@ -1034,6 +1117,12 @@ to abi_reg with k as Int -> returns Int:
         return 4
     return 99
 
+# Reserved virtual callee IDs for runtime helpers. User functions occupy the
+# non-negative index space, so runtime helper IDs are negative and cannot
+# collide. rt_rec_alloc(field_count in RCX) -> zeroed handle in RAX.
+to rt_rec_alloc_id -> returns Int:
+    return 0 - 1001
+
 to spill_off with a as Alloc, v as Int -> returns Int:
     let cc be a.callee_count
     let sl be alloc_slot(a, v)
@@ -1232,6 +1321,10 @@ to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
 
     if op == 14:
         let argc be imm
+        if argc < 0:
+            set cc to code_invalid(cc)
+        if argc > 11:
+            set cc to code_invalid(cc)
         for k from 0 to argc:
             let mutable av be s1
             if k == 1:
@@ -1244,6 +1337,8 @@ to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
                 set av to a5
             if k == 5:
                 set av to a6
+            if k >= 6:
+                set av to aext_get(f, i, k)
             if k < 4:
                 let ab be abi_reg(k)
                 if alloc_spill(a, av) == 1:
@@ -1284,11 +1379,80 @@ to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
         set cc to emit_epilogue(a, cc)
 
     if op == 16:
-        set cc to code_invalid(cc)
+        # RecordAlloc(d, field_count): rt_rec_alloc(field_count) -> handle.
+        # RCX carries the argument, RAX the handle; no user value lives in a
+        # caller-saved register, so the helper call cannot clobber a value.
+        if d < 0:
+            set cc to code_invalid(cc)
+        if imm < 0:
+            set cc to code_invalid(cc)
+        set cc to emit(cc, 1, 1, 0, imm)
+        set cc to emit(cc, 17, 0, 0, rt_rec_alloc_id())
+        if alloc_spill(a, d) == 1:
+            let off be spill_off(a, d)
+            set cc to emit(cc, 3, 0, 0, off)
+        otherwise:
+            let p be alloc_phys(a, d)
+            if p != 0:
+                set cc to emit(cc, 0, p, 0, 0)
+
     if op == 17:
-        set cc to code_invalid(cc)
+        # FieldStore(handle, value, byte_offset): machine op 29.
+        # Spilled operands are materialized in R10 (base) / R11 (value);
+        # neither is in the allocatable pool, so they never alias.
+        if s1 < 0:
+            set cc to code_invalid(cc)
+        if s2 < 0:
+            set cc to code_invalid(cc)
+        if imm < 0:
+            set cc to code_invalid(cc)
+        let sp_b be alloc_spill(a, s1)
+        let sp_v be alloc_spill(a, s2)
+        let mut_b be 0
+        let mutable br be mut_b
+        if sp_b == 1:
+            set br to 5
+            let off be spill_off(a, s1)
+            set cc to emit(cc, 2, 5, 0, off)
+        otherwise:
+            set br to alloc_phys(a, s1)
+        let mut_v be 0
+        let mutable vr be mut_v
+        if sp_v == 1:
+            set vr to 6
+            let off be spill_off(a, s2)
+            set cc to emit(cc, 2, 6, 0, off)
+        otherwise:
+            set vr to alloc_phys(a, s2)
+        set cc to emit(cc, 29, br, vr, imm)
+
     if op == 18:
-        set cc to code_invalid(cc)
+        # FieldLoad(dest, handle, byte_offset): machine op 28.
+        # A spilled base is loaded into R10; a spilled destination is produced
+        # in R11 and then written to its spill slot.
+        if d < 0:
+            set cc to code_invalid(cc)
+        if s1 < 0:
+            set cc to code_invalid(cc)
+        if imm < 0:
+            set cc to code_invalid(cc)
+        let sp_b be alloc_spill(a, s1)
+        let mut_b be 0
+        let mutable br be mut_b
+        if sp_b == 1:
+            set br to 5
+            let off be spill_off(a, s1)
+            set cc to emit(cc, 2, 5, 0, off)
+        otherwise:
+            set br to alloc_phys(a, s1)
+        if alloc_spill(a, d) == 1:
+            set cc to emit(cc, 28, 6, br, imm)
+            let offd be spill_off(a, d)
+            set cc to emit(cc, 3, 0, 6, offd)
+        otherwise:
+            let pd be alloc_phys(a, d)
+            set cc to emit(cc, 28, pd, br, imm)
+
     if op == 19:
         set cc to code_invalid(cc)
     if op == 99:
@@ -1507,14 +1671,24 @@ to mem_set with mem as Vec, addr as Int, val as Int -> returns Vec:
     let idx be q / 8
     return vec_set(mem, idx, val)
 
+# Record heap: a bump pointer into machine memory. Arena blocks are 16-byte
+# aligned, never freed, and live as long as the Machine. The base leaves the
+# stack region (rsp starts at 65536 and grows down) well below the address.
+to heap_base -> returns Int:
+    return 1000000
+
+to heap_align with n as Int -> returns Int:
+    let q be (n + 15) / 16
+    return q * 16
+
 to make_machine_with with code as Code, first as Vec, count as Vec -> returns Machine:
-    return Machine { code: code, fn_first: first, fn_count: count, mem: zero_vec(), rf: make_rf(), cur_fn: 0, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: zero_vec(), ret_pc: zero_vec(), steps: 0 }
+    return Machine { code: code, fn_first: first, fn_count: count, mem: zero_vec(), heap: heap_base(), rf: make_rf(), cur_fn: 0, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: zero_vec(), ret_pc: zero_vec(), steps: 0 }
 
 to machine_halt with m as Machine -> returns Machine:
-    return Machine { code: m.code, fn_first: m.fn_first, fn_count: m.fn_count, mem: m.mem, rf: m.rf, cur_fn: m.cur_fn, pc: m.pc, halted: 1, bad_op: m.bad_op, depth: m.depth, ret_fn: m.ret_fn, ret_pc: m.ret_pc, steps: m.steps }
+    return Machine { code: m.code, fn_first: m.fn_first, fn_count: m.fn_count, mem: m.mem, heap: m.heap, rf: m.rf, cur_fn: m.cur_fn, pc: m.pc, halted: 1, bad_op: m.bad_op, depth: m.depth, ret_fn: m.ret_fn, ret_pc: m.ret_pc, steps: m.steps }
 
 to machine_bad with m as Machine -> returns Machine:
-    return Machine { code: m.code, fn_first: m.fn_first, fn_count: m.fn_count, mem: m.mem, rf: m.rf, cur_fn: m.cur_fn, pc: m.pc, halted: 1, bad_op: 1, depth: m.depth, ret_fn: m.ret_fn, ret_pc: m.ret_pc, steps: m.steps }
+    return Machine { code: m.code, fn_first: m.fn_first, fn_count: m.fn_count, mem: m.mem, heap: m.heap, rf: m.rf, cur_fn: m.cur_fn, pc: m.pc, halted: 1, bad_op: 1, depth: m.depth, ret_fn: m.ret_fn, ret_pc: m.ret_pc, steps: m.steps }
 
 to machine_step with m as Machine -> returns Machine:
     if m.halted == 1:
@@ -1536,6 +1710,8 @@ to machine_step with m as Machine -> returns Machine:
     let code be m.code
     let mutable rf be m.rf
     let mutable mem be m.mem
+    let mut_h be m.heap
+    let mutable heapv be mut_h
     let mutable fnv be fnv0
     let mutable pcv be m.pc
     let mutable halted be 0
@@ -1625,21 +1801,43 @@ to machine_step with m as Machine -> returns Machine:
         if a != b:
             set newpc to aux
     if opx == 17:
-        if aux < 0:
-            set bad to 1
-            set halted to 1
-        otherwise:
-            if aux >= fcount:
+        if aux == rt_rec_alloc_id():
+            # rt_rec_alloc(field_count in RCX) -> zeroed handle in RAX.
+            # Leaf helper: no return-address push, no stack frame; the block
+            # is 16-byte aligned with at least 8 bytes even when empty.
+            let nf be reg_get(rf, 1)
+            if nf < 0:
                 set bad to 1
                 set halted to 1
             otherwise:
-                set rfn to vset(rfn, depth, fnv)
-                set rpc to vset(rpc, depth, nextpc)
-                set depth to depth + 1
-                let sp be reg_get(rf, 14)
-                set rf to reg_set(rf, 14, sp - 8)
-                set fnv to aux
-                set newpc to 0
+                let raw be nf * 8
+                let mut_s be raw
+                let mutable sz be mut_s
+                if sz < 8:
+                    set sz to 8
+                let asz be heap_align(sz)
+                let h be heapv
+                let lastaddr be h + asz - 8
+                let widx be (lastaddr - 512) / 8
+                set mem to vec_set(mem, widx, 0)
+                set rf to reg_set(rf, 0, h)
+                set heapv to h + asz
+        otherwise:
+            if aux < 0:
+                set bad to 1
+                set halted to 1
+            otherwise:
+                if aux >= fcount:
+                    set bad to 1
+                    set halted to 1
+                otherwise:
+                    set rfn to vset(rfn, depth, fnv)
+                    set rpc to vset(rpc, depth, nextpc)
+                    set depth to depth + 1
+                    let sp be reg_get(rf, 14)
+                    set rf to reg_set(rf, 14, sp - 8)
+                    set fnv to aux
+                    set newpc to 0
     if opx == 18:
         if depth <= 0:
             set halted to 1
@@ -1702,16 +1900,52 @@ to machine_step with m as Machine -> returns Machine:
     if opx == 27:
         let sp be reg_get(rf, 14)
         set rf to reg_set(rf, 15, sp)
+    if opx == 28:
+        # mov dest, [base + disp]
+        if dest < 0:
+            set bad to 1
+            set halted to 1
+        if dest > 15:
+            set bad to 1
+            set halted to 1
+        if src < 0:
+            set bad to 1
+            set halted to 1
+        if src > 15:
+            set bad to 1
+            set halted to 1
+        let basev be reg_get(rf, src)
+        let addr be basev + aux
+        let v be mem_get(mem, addr)
+        set rf to reg_set(rf, dest, v)
+    if opx == 29:
+        # mov [base + disp], src
+        if dest < 0:
+            set bad to 1
+            set halted to 1
+        if dest > 15:
+            set bad to 1
+            set halted to 1
+        if src < 0:
+            set bad to 1
+            set halted to 1
+        if src > 15:
+            set bad to 1
+            set halted to 1
+        let basev be reg_get(rf, dest)
+        let addr be basev + aux
+        let v be reg_get(rf, src)
+        set mem to mem_set(mem, addr, v)
     if opx < 0:
         set bad to 1
         set halted to 1
-    if opx >= 28:
+    if opx >= 30:
         set bad to 1
         set halted to 1
 
     if halted == 0:
         set pcv to newpc
-    return Machine { code: code, fn_first: m.fn_first, fn_count: m.fn_count, mem: mem, rf: rf, cur_fn: fnv, pc: pcv, halted: halted, bad_op: bad, depth: depth, ret_fn: rfn, ret_pc: rpc, steps: nsteps }
+    return Machine { code: code, fn_first: m.fn_first, fn_count: m.fn_count, mem: mem, heap: heapv, rf: rf, cur_fn: fnv, pc: pcv, halted: halted, bad_op: bad, depth: depth, ret_fn: rfn, ret_pc: rpc, steps: nsteps }
 
 define record RunOut:
     ro_value as Int
@@ -1732,7 +1966,7 @@ to run_out with code as Code, first as Vec, count as Vec, entry as Int, args as 
             let sp be reg_get(rf, 14)
             let addr be sp + 40 + (i - 4) * 8
             set mem to mem_set(mem, addr, av)
-    let mutable m be Machine { code: code, fn_first: first, fn_count: count, mem: mem, rf: rf, cur_fn: entry, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: m0.ret_fn, ret_pc: m0.ret_pc, steps: 0 }
+    let mutable m be Machine { code: code, fn_first: first, fn_count: count, mem: mem, heap: m0.heap, rf: rf, cur_fn: entry, pc: 0, halted: 0, bad_op: 0, depth: 0, ret_fn: m0.ret_fn, ret_pc: m0.ret_pc, steps: 0 }
     let mutable steps be 0
     for step from 0 to max_steps:
         if m.halted == 1:
