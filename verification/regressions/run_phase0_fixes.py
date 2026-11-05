@@ -52,6 +52,9 @@ def main() -> int:
         ("not_one.sjm", 0, "not 1 is false"),
         ("not_cmp_true.sjm", 0, "not (1 < 2) is false"),
         ("not_cmp_false.sjm", 1, "not (1 > 2) is true"),
+        ("not_boolvar_true.sjm", 0, "not true-variable is false"),
+        ("not_boolvar_false.sjm", 1, "not false-variable is true"),
+        ("bool_local.sjm", 1, "Boolean local used directly in a condition"),
         ("break_good.sjm", 12, "break/continue inside a loop still work"),
     ]
     results = []
