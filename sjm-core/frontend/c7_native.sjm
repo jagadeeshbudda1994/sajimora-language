@@ -1123,6 +1123,25 @@ to abi_reg with k as Int -> returns Int:
 to rt_rec_alloc_id -> returns Int:
     return 0 - 1001
 
+# List helpers mirror the native stubs: a handle points at a 3-word header
+# {data pointer, length, capacity}; data lives in the same bump arena; push
+# keeps the handle stable and doubles capacity; get/set on null or an
+# out-of-range index return 0/1 without writing.
+to rt_buf_new_id -> returns Int:
+    return 0 - 1002
+
+to rt_buf_push_id -> returns Int:
+    return 0 - 1003
+
+to rt_buf_len_id -> returns Int:
+    return 0 - 1004
+
+to rt_buf_get_id -> returns Int:
+    return 0 - 1005
+
+to rt_buf_set_id -> returns Int:
+    return 0 - 1006
+
 to spill_off with a as Alloc, v as Int -> returns Int:
     let cc be a.callee_count
     let sl be alloc_slot(a, v)
@@ -1823,21 +1842,97 @@ to machine_step with m as Machine -> returns Machine:
                 set rf to reg_set(rf, 0, h)
                 set heapv to h + asz
         otherwise:
-            if aux < 0:
-                set bad to 1
-                set halted to 1
+            if aux == rt_buf_new_id():
+                # Header at heapv (3 words), data at the next 16-byte
+                # boundary with capacity 4. Touching the last data word
+                # zero-fills everything in between through vec_set.
+                let h be heapv
+                let dp be heap_align(h + 24)
+                let ncap be 4
+                let dend be dp + ncap * 8
+                let hw be (h - 512) / 8
+                let mutable m2 be mem
+                set m2 to vec_set(m2, hw, dp)
+                set m2 to vec_set(m2, hw + 1, 0)
+                set m2 to vec_set(m2, hw + 2, ncap)
+                set m2 to vec_set(m2, (dend - 512) / 8 - 1, 0)
+                set mem to m2
+                set heapv to dend
+                set rf to reg_set(rf, 0, h)
             otherwise:
-                if aux >= fcount:
-                    set bad to 1
-                    set halted to 1
+                if aux == rt_buf_push_id():
+                    let h be reg_get(rf, 1)
+                    let val be reg_get(rf, 2)
+                    if h == 0:
+                        set bad to 1
+                        set halted to 1
+                    otherwise:
+                        let n be mem_get(mem, h + 8)
+                        let cp be mem_get(mem, h + 16)
+                        if n >= cp:
+                            let ncap be cp + cp
+                            let ndp be heapv
+                            let dend be ndp + ncap * 8
+                            let oldp be mem_get(mem, h)
+                            let mutable m2 be mem
+                            for j from 0 to n:
+                                set m2 to vec_set(m2, (ndp - 512) / 8 + j, mem_get(m2, oldp + j * 8))
+                            set m2 to vec_set(m2, (dend - 512) / 8 - 1, 0)
+                            set m2 to vec_set(m2, (h - 512) / 8, ndp)
+                            set m2 to vec_set(m2, (h - 512) / 8 + 2, ncap)
+                            set mem to m2
+                            set heapv to dend
+                        let dp be mem_get(mem, h)
+                        set mem to mem_set(mem, dp + n * 8, val)
+                        set mem to mem_set(mem, h + 8, n + 1)
+                        set rf to reg_set(rf, 0, h)
                 otherwise:
-                    set rfn to vset(rfn, depth, fnv)
-                    set rpc to vset(rpc, depth, nextpc)
-                    set depth to depth + 1
-                    let sp be reg_get(rf, 14)
-                    set rf to reg_set(rf, 14, sp - 8)
-                    set fnv to aux
-                    set newpc to 0
+                    if aux == rt_buf_len_id():
+                        let h be reg_get(rf, 1)
+                        let mutable n be 0
+                        if h != 0:
+                            set n to mem_get(mem, h + 8)
+                        set rf to reg_set(rf, 0, n)
+                    otherwise:
+                        if aux == rt_buf_get_id():
+                            let h be reg_get(rf, 1)
+                            let idx be reg_get(rf, 2)
+                            let mutable v be 0
+                            if h != 0:
+                                let n be mem_get(mem, h + 8)
+                                if idx >= 0 and idx < n:
+                                    let dp be mem_get(mem, h)
+                                    set v to mem_get(mem, dp + idx * 8)
+                            set rf to reg_set(rf, 0, v)
+                        otherwise:
+                            if aux == rt_buf_set_id():
+                                let h be reg_get(rf, 1)
+                                let idx be reg_get(rf, 2)
+                                let val be reg_get(rf, 3)
+                                let mutable st be 1
+                                if h != 0:
+                                    let n be mem_get(mem, h + 8)
+                                    if idx >= 0 and idx < n:
+                                        let dp be mem_get(mem, h)
+                                        set mem to mem_set(mem, dp + idx * 8, val)
+                                        set st to 0
+                                set rf to reg_set(rf, 0, st)
+                            otherwise:
+                                if aux < 0:
+                                    set bad to 1
+                                    set halted to 1
+                                otherwise:
+                                    if aux >= fcount:
+                                        set bad to 1
+                                        set halted to 1
+                                    otherwise:
+                                        set rfn to vset(rfn, depth, fnv)
+                                        set rpc to vset(rpc, depth, nextpc)
+                                        set depth to depth + 1
+                                        let sp be reg_get(rf, 14)
+                                        set rf to reg_set(rf, 14, sp - 8)
+                                        set fnv to aux
+                                        set newpc to 0
     if opx == 18:
         if depth <= 0:
             set halted to 1
