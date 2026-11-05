@@ -2842,8 +2842,10 @@ to append_inst with buf as CodeBuffer, inst as EncodedInst -> returns CodeBuffer
 #
 # Reads the lowered C7 IR, rebuilds each function, reuses CFG liveness,
 # interval allocation and ABI lowering, encodes real x86-64 bytes through the
-# pure emitter, resolves local branches and function-call relocations, builds
-# a PE32+ image with a kernel32!ExitProcess import, and writes native.exe.
+# pure emitter, resolves local branches and function-call relocations (user
+# indices and the reserved runtime-ID namespace), appends hand-emitted runtime
+# stubs, builds a PE32+ image with .text/.idata/.data/.bss and a
+# kernel32!ExitProcess import, and writes native.exe.
 # No Cranelift, Rust code generation, interpreter or Stage 0 execution is
 # involved in the generated program.
 # =========================================================================
@@ -2861,6 +2863,16 @@ define record NG:
     ng_calls as Int
     ng_n as Int
     ng_ok as Int
+
+define record RT:
+    rt_bytes as List of Int
+    rt_rec as Int
+    rt_new as Int
+    rt_push as Int
+    rt_len as Int
+    rt_get as Int
+    rt_set as Int
+    rt_ok as Int
 
 to path_c7ir -> returns List of Int:
     return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 105, 114, 46, 116, 120, 116, 0]
@@ -2952,6 +2964,34 @@ to any_reg_ok with v as Int, vc as Int -> returns Int:
         return 1
     return vreg_ok(v, vc)
 
+# Reserved runtime callee IDs.  User functions keep indices 0..nf-1; the
+# native driver remaps these negative IDs to hand-emitted stub offsets, so a
+# runtime ID can never collide with a user function index.
+#   -1001 rt_rec_alloc(field_count) -> handle
+#   -1002 rt_buf_new()              -> handle
+#   -1003 rt_buf_push(h, v)         -> handle
+#   -1004 rt_buf_len(h)             -> len (null -> 0)
+#   -1005 rt_buf_get(h, i)          -> value or 0
+#   -1006 rt_buf_set(h, i, v)       -> 0 ok / 1 out of range
+to rt_callee_ok with v as Int, nf as Int -> returns Int:
+    if v >= 0:
+        if v < nf:
+            return 1
+        return 0
+    if v == 0 - 1001:
+        return 1
+    if v == 0 - 1002:
+        return 1
+    if v == 0 - 1003:
+        return 1
+    if v == 0 - 1004:
+        return 1
+    if v == 0 - 1005:
+        return 1
+    if v == 0 - 1006:
+        return 1
+    return 0
+
 # -------------------------------------------------------------------------
 # Byte and integer serialization helpers.
 # -------------------------------------------------------------------------
@@ -3042,8 +3082,119 @@ to pe_align with n as Int, a as Int -> returns Int:
     return n + a - r
 
 # -------------------------------------------------------------------------
+# Native runtime stubs (hand-emitted x86-64, no assembler).
+#
+# Every stub is a leaf for the Windows x64 scalar ABI: args in RCX/RDX/R8,
+# result RAX, only caller-saved registers touched (RAX/RCX/RDX/R8/R9/R10/R11),
+# no frame.  The call site already owns 32 bytes of shadow space, which
+# rt_buf_push reuses for its two spilled arguments.
+#
+# Arena state lives in .data:  [cursor:u64][limit:u64], both image RVAs.
+#   arena_take  (custom convention: RAX = rounded bytes -> RAX = absolute
+#                pointer, or RAX = 0 when the block would pass the limit;
+#                clobbers RDX/R8/R9/R11, preserves RCX/R10)
+#   rt_rec_alloc(RCX=field_count) -> RAX 16-aligned zeroed block,
+#                max(8, 8*field_count) bytes rounded to 16; abort 134 on
+#                exhaustion.
+#   rt_buf_new() -> header {data,len,cap} with cap 4, len 0.
+#   rt_buf_push(RCX=h, RDX=v) -> h; grows by doubling through the arena and
+#                copies the live prefix; abort 134 on null handle/exhaustion.
+#   rt_buf_len(RCX=h) -> len, 0 for null.
+#   rt_buf_get(RCX=h, RDX=i) -> value, 0 for null/negative/out-of-range.
+#   rt_buf_set(RCX=h, RDX=i, R8=v) -> 0 written, 1 for null/negative/OOB.
+#
+# The six RIP-relative displacements are zero in these byte lists and are
+# patched by patch_rt_stubs once the .data/.idata RVAs are known.  Internal
+# calls target arena_take at stub-blob offset 0, so their rel32 bytes are
+# final and placement-independent (the blob is appended as one unit).
+# arena_take clobbers R11: it adds IMAGE_BASE (0x140000000, fixed; the image
+# has no ASLR/relocation table) to the arena RVA before returning a pointer.
+# Total blob: 412 bytes; offsets per stub: arena_take 0/52, rt_rec_alloc
+# 52/53, rt_buf_new 105/72, rt_buf_push 177/157, rt_buf_len 334/13,
+# rt_buf_get 347/30, rt_buf_set 377/35.  build_rt asserts the layout.
+# -------------------------------------------------------------------------
+
+to rt_blob_arena -> returns List of Int:
+    return List of Int [72, 139, 21, 0, 0, 0, 0, 76, 139, 5, 0, 0, 0, 0, 76, 139, 202, 76, 3, 200, 77, 59, 200, 119, 24, 76, 137, 13, 0, 0, 0, 0, 72, 139, 194, 73, 187, 0, 0, 0, 64, 1, 0, 0, 0, 73, 3, 195, 195, 51, 192, 195]
+
+to rt_blob_rec -> returns List of Int:
+    return List of Int [72, 139, 193, 72, 193, 224, 3, 72, 131, 248, 8, 115, 5, 184, 8, 0, 0, 0, 72, 131, 192, 15, 72, 131, 224, 240, 232, 173, 255, 255, 255, 72, 133, 192, 116, 1, 195, 185, 134, 0, 0, 0, 72, 131, 236, 40, 255, 21, 0, 0, 0, 0, 204]
+
+to rt_blob_new -> returns List of Int:
+    return List of Int [184, 32, 0, 0, 0, 232, 141, 255, 255, 255, 72, 133, 192, 116, 41, 72, 139, 200, 184, 32, 0, 0, 0, 232, 123, 255, 255, 255, 72, 133, 192, 116, 23, 72, 137, 1, 72, 199, 65, 8, 0, 0, 0, 0, 72, 199, 65, 16, 4, 0, 0, 0, 72, 139, 193, 195, 185, 134, 0, 0, 0, 72, 131, 236, 40, 255, 21, 0, 0, 0, 0, 204]
+
+to rt_blob_push -> returns List of Int:
+    return List of Int [72, 131, 236, 16, 72, 137, 12, 36, 72, 137, 84, 36, 8, 72, 133, 201, 116, 123, 72, 139, 65, 8, 72, 139, 81, 16, 72, 59, 194, 117, 83, 72, 139, 194, 72, 209, 224, 72, 131, 248, 4, 115, 5, 184, 4, 0, 0, 0, 76, 139, 208, 72, 193, 224, 3, 232, 19, 255, 255, 255, 72, 133, 192, 116, 76, 76, 139, 216, 72, 139, 12, 36, 72, 139, 81, 8, 76, 139, 1, 69, 51, 201, 76, 59, 202, 115, 13, 75, 139, 4, 200, 75, 137, 4, 203, 73, 255, 193, 235, 238, 72, 139, 12, 36, 76, 137, 25, 76, 137, 81, 16, 72, 139, 194, 76, 139, 25, 72, 139, 84, 36, 8, 73, 137, 20, 195, 72, 255, 192, 72, 137, 65, 8, 72, 139, 193, 72, 131, 196, 16, 195, 185, 134, 0, 0, 0, 72, 131, 236, 40, 255, 21, 0, 0, 0, 0, 204]
+
+to rt_blob_len -> returns List of Int:
+    return List of Int [72, 133, 201, 116, 5, 72, 139, 65, 8, 195, 51, 192, 195]
+
+to rt_blob_get -> returns List of Int:
+    return List of Int [72, 133, 201, 116, 22, 72, 133, 210, 120, 17, 72, 139, 65, 8, 72, 59, 208, 115, 8, 72, 139, 9, 72, 139, 4, 209, 195, 51, 192, 195]
+
+to rt_blob_set -> returns List of Int:
+    return List of Int [51, 192, 72, 133, 201, 116, 22, 72, 133, 210, 120, 17, 76, 139, 73, 8, 73, 59, 209, 115, 8, 72, 139, 9, 76, 137, 4, 209, 195, 184, 1, 0, 0, 0, 195]
+
+to build_rt -> returns RT:
+    let mutable b be host_buf_new()
+    set b to bappend(b, rt_blob_arena())
+    let o_rec be host_buf_len(b)
+    set b to bappend(b, rt_blob_rec())
+    let o_new be host_buf_len(b)
+    set b to bappend(b, rt_blob_new())
+    let o_push be host_buf_len(b)
+    set b to bappend(b, rt_blob_push())
+    let o_len be host_buf_len(b)
+    set b to bappend(b, rt_blob_len())
+    let o_get be host_buf_len(b)
+    set b to bappend(b, rt_blob_get())
+    let o_set be host_buf_len(b)
+    set b to bappend(b, rt_blob_set())
+    let total be host_buf_len(b)
+    let mutable ok be 1
+    if total != 412:
+        set ok to 0
+    if o_rec != 52 or o_new != 105 or o_push != 177 or o_len != 334 or o_get != 347 or o_set != 377:
+        set ok to 0
+    return RT { rt_bytes: b, rt_rec: o_rec, rt_new: o_new, rt_push: o_push, rt_len: o_len, rt_get: o_get, rt_set: o_set, rt_ok: ok }
+
+to rt_stub_local with rt as RT, id as Int -> returns Int:
+    if id == 0 - 1001:
+        return rt.rt_rec
+    if id == 0 - 1002:
+        return rt.rt_new
+    if id == 0 - 1003:
+        return rt.rt_push
+    if id == 0 - 1004:
+        return rt.rt_len
+    if id == 0 - 1005:
+        return rt.rt_get
+    if id == 0 - 1006:
+        return rt.rt_set
+    return 0 - 1
+
+# Patch the RIP-relative arena cursor/limit references and the three
+# ExitProcess(134) call sites.  Field offsets are within the 412-byte blob:
+#   cursor load 3, limit load 10, cursor store 28,
+#   abort call sites 100 (rec_alloc), 172 (buf_new), 329 (buf_push).
+to patch_rt_stubs with text as List of Int, base as Int, data_rva as Int, iat_rva as Int -> returns List of Int:
+    let mutable b be text
+    set b to poke32(b, base + 3, data_rva - (4096 + base + 3 + 4))
+    set b to poke32(b, base + 10, data_rva + 8 - (4096 + base + 10 + 4))
+    set b to poke32(b, base + 28, data_rva - (4096 + base + 28 + 4))
+    set b to poke32(b, base + 100, iat_rva - (4096 + base + 100 + 4))
+    set b to poke32(b, base + 172, iat_rva - (4096 + base + 172 + 4))
+    set b to poke32(b, base + 329, iat_rva - (4096 + base + 329 + 4))
+    return b
+
+# -------------------------------------------------------------------------
 # PE32+ image.
 # -------------------------------------------------------------------------
+# Section order is fixed: .text, .idata, .data, .bss.
+#   .text  code + runtime stubs + entry stub (RX)
+#   .idata import descriptor/ILT/IAT/hint-name/DLL-name (RW, initialized)
+#   .data  16 bytes: arena cursor/limit image RVAs (RW, initialized)
+#   .bss   64 MiB zero-raw arena (RW, uninitialized, loader-zeroed)
 # .idata relative layout:
 #   0   import descriptor (OriginalFirstThunk, TimeDateStamp, ForwarderChain,
 #       Name, FirstThunk), then a zero descriptor
@@ -3073,14 +3224,16 @@ to build_idata with idata_rva as Int -> returns List of Int:
     set b to bappend(b, dll)
     return b
 
-to build_pe with text as List of Int, stub_off as Int, idata_rva as Int -> returns List of Int:
+to build_pe with text as List of Int, stub_off as Int, idata_rva as Int, data_rva as Int, arena_rva as Int -> returns List of Int:
     let text_len be host_buf_len(text)
     let text_raw be pe_align(text_len, 512)
     let idata be build_idata(idata_rva)
     let idata_len be host_buf_len(idata)
     let idata_raw be pe_align(idata_len, 512)
     let idata_raw_off be 512 + text_raw
-    let image_size be pe_align(idata_rva + idata_len, 4096)
+    let data_raw_off be idata_raw_off + idata_raw
+    let bss_size be 67108864
+    let image_size be pe_align(arena_rva + bss_size, 4096)
     let entry be 4096 + stub_off
     let mutable h be host_buf_new()
     for i from 0 to 512:
@@ -3093,7 +3246,7 @@ to build_pe with text as List of Int, stub_off as Int, idata_rva as Int -> retur
     set h to poke8(h, 66, 0)
     set h to poke8(h, 67, 0)
     set h to poke16(h, 68, 34404)
-    set h to poke16(h, 70, 2)
+    set h to poke16(h, 70, 4)
     set h to poke32(h, 72, 0)
     set h to poke32(h, 76, 0)
     set h to poke32(h, 80, 0)
@@ -3104,8 +3257,8 @@ to build_pe with text as List of Int, stub_off as Int, idata_rva as Int -> retur
     set h to poke8(h, opt + 2, 0)
     set h to poke8(h, opt + 3, 0)
     set h to poke32(h, opt + 4, text_raw)
-    set h to poke32(h, opt + 8, idata_raw)
-    set h to poke32(h, opt + 12, 0)
+    set h to poke32(h, opt + 8, idata_raw + 512)
+    set h to poke32(h, opt + 12, bss_size)
     set h to poke32(h, opt + 16, entry)
     set h to poke32(h, opt + 20, 4096)
     set h to poke64(h, opt + 24, 5368709120)
@@ -3149,10 +3302,35 @@ to build_pe with text as List of Int, stub_off as Int, idata_rva as Int -> retur
     set h to poke32(h, sec2 + 16, idata_raw)
     set h to poke32(h, sec2 + 20, idata_raw_off)
     set h to poke32(h, sec2 + 36, 3221225536)
+    let sec3 be 408
+    let dname be List of Int [46, 100, 97, 116, 97, 0, 0, 0]
+    for i from 0 to 8:
+        set h to poke8(h, sec3 + i, host_buf_get(dname, i))
+    set h to poke32(h, sec3 + 8, 16)
+    set h to poke32(h, sec3 + 12, data_rva)
+    set h to poke32(h, sec3 + 16, 512)
+    set h to poke32(h, sec3 + 20, data_raw_off)
+    set h to poke32(h, sec3 + 36, 3221225536)
+    let sec4 be 448
+    let zname be List of Int [46, 98, 115, 115, 0, 0, 0, 0]
+    for i from 0 to 8:
+        set h to poke8(h, sec4 + i, host_buf_get(zname, i))
+    set h to poke32(h, sec4 + 8, bss_size)
+    set h to poke32(h, sec4 + 12, arena_rva)
+    set h to poke32(h, sec4 + 16, 0)
+    set h to poke32(h, sec4 + 20, data_raw_off + 512)
+    set h to poke32(h, sec4 + 36, 3221225600)
     let mutable out be bappend(h, text)
     set out to bpad_to(out, 512 + text_raw)
     set out to bappend(out, idata)
     set out to bpad_to(out, idata_raw_off + idata_raw)
+    let mutable dbytes be host_buf_new()
+    for i from 0 to 16:
+        set dbytes to host_buf_push(dbytes, 0)
+    let d0 be poke64(dbytes, 0, arena_rva)
+    let d1 be poke64(d0, 8, arena_rva + bss_size)
+    set out to bappend(out, d1)
+    set out to bpad_to(out, data_raw_off + 512)
     return out
 
 # -------------------------------------------------------------------------
@@ -3199,7 +3377,7 @@ to emit_func with ng as NG, c as Code, nf as Int, fi as Int -> returns NG:
             let st be poke32(text2, field, rel)
             set ng2 to NG { ng_text: text2, ng_first: first2, ng_call_off: ng2.ng_call_off, ng_call_fn: ng2.ng_call_fn, ng_calls: ng2.ng_calls, ng_n: ng2.ng_n, ng_ok: ng2.ng_ok }
         if op == 17:
-            if aux < 0 or aux >= nf:
+            if rt_callee_ok(aux, nf) == 0:
                 return ng_fail(ng2)
             let call_off be base + vec_get(offs, i) + 1
             let co be vset(ng2.ng_call_off, ng2.ng_calls, call_off)
@@ -3221,7 +3399,7 @@ to write_ndiag with ok as Int -> returns Int:
     let b3 be host_buf_push(b2, 10)
     return host_write_file(path_ndiag(), b3)
 
-to write_meta with ng as NG, text_len as Int, stub_off as Int, idata_rva as Int, file_size as Int -> returns Int:
+to write_meta with ng as NG, text_len as Int, stub_off as Int, idata_rva as Int, file_size as Int, rt_base as Int, data_rva as Int, arena_rva as Int -> returns Int:
     let b be host_buf_new()
     let st be List of Int [83, 84, 65, 84, 85, 83, 32, 49, 10]
     let mutable o be cat_buf(b, st)
@@ -3238,6 +3416,12 @@ to write_meta with ng as NG, text_len as Int, stub_off as Int, idata_rva as Int,
     set o to append_int(o, ng.ng_calls)
     set o to host_buf_push(o, 32)
     set o to append_int(o, file_size)
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, 4096 + rt_base)
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, data_rva)
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, arena_rva)
     set o to host_buf_push(o, 10)
     return host_write_file(path_nmeta(), o)
 
@@ -3315,7 +3499,7 @@ to start application with permission to read files, write files -> returns Int:
             set p to r10.p
             if r10.ok == 0:
                 set ok to 0
-            if r1.v < 0 or r1.v > 15:
+            if r1.v < 0 or r1.v > 18:
                 set ok to 0
             if r1.v == 14:
                 if r2.v != 99:
@@ -3341,7 +3525,7 @@ to start application with permission to read files, write files -> returns Int:
                 if r5.v >= 6:
                     if vreg_ok(r9.v, rvc.v) == 0:
                         set ok to 0
-                if r10.v < 0 or r10.v >= nf:
+                if rt_callee_ok(r10.v, nf) == 0:
                     set ok to 0
             otherwise:
                 if any_reg_ok(r2.v, rvc.v) == 0:
@@ -3399,28 +3583,47 @@ to start application with permission to read files, write files -> returns Int:
     if ok == 0 or ng.ng_ok == 0:
         let dg be write_ndiag(0)
         return 9
-    let stub_off be host_buf_len(ng.ng_text)
+    let rt_base be host_buf_len(ng.ng_text)
+    let rt as RT be build_rt()
+    if rt.rt_ok == 0:
+        let dg be write_ndiag(0)
+        return 9
+    let text_rt be bappend(ng.ng_text, rt.rt_bytes)
+    let stub_off be host_buf_len(text_rt)
     let stub be List of Int [72, 131, 228, 240, 72, 131, 236, 32, 232, 0, 0, 0, 0, 137, 193, 72, 131, 196, 32, 255, 21, 0, 0, 0, 0, 204]
-    let text2 be bappend(ng.ng_text, stub)
+    let text2 be bappend(text_rt, stub)
     let text_len be host_buf_len(text2)
     let idata_rva be pe_align(4096 + text_len, 4096)
+    let idata_len be host_buf_len(build_idata(0))
+    let data_rva be pe_align(idata_rva + idata_len, 4096)
+    let arena_rva be pe_align(data_rva + 16, 4096)
+    let iat_rva be idata_rva + 56
     let start_off be vec_get(ng.ng_first, nf - 1)
     let start_rel be start_off - (stub_off + 13)
     let s1 be poke32(text2, stub_off + 9, start_rel)
-    let iat_rva be idata_rva + 56
     let exit_disp be iat_rva - (4096 + stub_off + 25)
-    let s2 be poke32(text2, stub_off + 21, exit_disp)
+    let s2 be poke32(s1, stub_off + 21, exit_disp)
+    let mutable text3 be patch_rt_stubs(s2, rt_base, data_rva, iat_rva)
     for k from 0 to ng.ng_calls:
         let co be vec_get(ng.ng_call_off, k)
         let cf be vec_get(ng.ng_call_fn, k)
-        let rel be vec_get(ng.ng_first, cf) - (co + 4)
+        let mutable target be 0
+        if cf >= 0:
+            set target to vec_get(ng.ng_first, cf)
+        otherwise:
+            let lo be rt_stub_local(rt, cf)
+            if lo < 0:
+                let dg be write_ndiag(0)
+                return 9
+            set target to rt_base + lo
+        let rel be target - (co + 4)
         if rel < 0 - 2147483648 or rel > 2147483647:
             let dg be write_ndiag(0)
             return 9
-        let st be poke32(text2, co, rel)
-    let pe be build_pe(text2, stub_off, idata_rva)
+        set text3 to poke32(text3, co, rel)
+    let pe be build_pe(text3, stub_off, idata_rva, data_rva, arena_rva)
     let wr be host_write_file(path_native(), pe)
-    let meta be write_meta(ng, text_len, stub_off, idata_rva, host_buf_len(pe))
+    let meta be write_meta(ng, text_len, stub_off, idata_rva, host_buf_len(pe), rt_base, data_rva, arena_rva)
     let dg be write_ndiag(1)
     if wr != 0:
         return 4
