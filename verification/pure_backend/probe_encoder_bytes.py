@@ -64,7 +64,13 @@ CASES = [
     (37, 26, 7, 0, 0, 24, 0),
     (38, 26, 13, 0, 0, 256, 0),
     (39, 27, 0, 0, 0, 0, 0),
-    (40, 28, 0, 0, 0, 0, 0),
+    (40, 28, 0, 7, 0, 16, 0),
+    (45, 28, 13, 10, 0, 128, 0),
+    (46, 29, 7, 13, 0, 127, 0),
+    (47, 29, 10, 13, 0, 256, 0),
+    (48, 28, 0, 16, 0, 0, 0),
+    (49, 29, 7, 0, 0, -1, 0),
+    (50, 30, 0, 0, 0, 0, 0),
     (41, 99, 0, 0, 0, 0, 0),
     (42, 0, 16, 0, 0, 0, 0),
     (43, 25, 0, 7, 0, -1, 0),
@@ -178,6 +184,18 @@ def ref_bytes(case) -> tuple[int, bytes]:
                          modrm(2, h, 4), 0x24]) + u32(off)
     if op == 27:
         return 1, bytes([0x48, 0x89, 0xE5])
+    if op in (28, 29):
+        reg_field = ph(d if op == 28 else s)
+        base_hw = ph(s if op == 28 else d)
+        if reg_field is None or base_hw is None or off < 0:
+            return 0, b""
+        rex_b = rex(1, reg_field, base_hw)
+        sib = b"$" if (base_hw & 7) == 4 else b""
+        if off <= 127:
+            return 1, bytes([rex_b, 0x8B if op == 28 else 0x89,
+                             modrm(1, reg_field, base_hw)]) + sib + bytes([off])
+        return 1, bytes([rex_b, 0x8B if op == 28 else 0x89,
+                         modrm(2, reg_field, base_hw)]) + sib + u32(off)
     return 0, b""
 
 
