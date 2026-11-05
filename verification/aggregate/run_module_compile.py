@@ -35,6 +35,8 @@ MODULES = {
     "checker": ROOT / "sjm-core" / "frontend" / "checker.sjm",
     "lowerer": ROOT / "sjm-core" / "frontend" / "lowerer.sjm",
     "c7_lower": ROOT / "sjm-core" / "frontend" / "c7_lower.sjm",
+    "c7_native": ROOT / "sjm-core" / "frontend" / "c7_native.sjm",
+    "c7_exec": ROOT / "sjm-core" / "frontend" / "c7_exec.sjm",
 }
 
 STAGES = [

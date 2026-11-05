@@ -87,6 +87,8 @@ ORACLE = {
     "sum11": 4242,
     # firstbig([3,-1,12,5])=12, firstbig([1,2,3])=-1, counts 3 and 3
     "list_loop_break": 4242,
+    # push unary -1 and (0-5): -(-1) + -(-5) + len 2 == 8
+    "unary_negative": 8,
 }
 
 
@@ -289,6 +291,7 @@ TESTS = [
     ("list_funcs", "list params/returns and empty-list arguments"),
     ("sum11", "11-argument calls: direct, pressure and recursion"),
     ("list_loop_break", "lists in loops with break/continue"),
+    ("unary_negative", "unary minus values pushed into a list keep Int type"),
 ]
 STRESS = {"push100000"}
 
@@ -334,6 +337,15 @@ def check_ir_shape(name, funcs):
         want_user = 2 if name == "build64" else 1
         if len(user) != want_user:
             raise AssertionError(f"start user call count {len(user)}, want {want_user}")
+    elif name == "unary_negative":
+        push = helper_calls(funcs[0]["body"], -1003)
+        if len(push) != 2:
+            raise AssertionError(f"push count {len(push)}, want 2")
+        subs = [i for i in funcs[0]["body"] if i[0] == 3]
+        if len(subs) < 2:
+            raise AssertionError(f"unary-minus subtract count {len(subs)}, want >= 2")
+        if not all(i[3] >= 0 for i in subs):
+            raise AssertionError("unary minus is missing an operand vreg")
     elif name in ("alias", "index_write", "bounds"):
         if not helper_calls(funcs[0]["body"], -1005):
             raise AssertionError("index reads not lowered to -1005")

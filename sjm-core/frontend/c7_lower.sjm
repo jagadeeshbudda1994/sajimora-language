@@ -1229,6 +1229,23 @@ define record ENV:
     e_rtyp as List of Int
     e_rtype as List of Int
 
+define record MI:
+    op as Int
+    d as Int
+    s1 as Int
+    s2 as Int
+    imm as Int
+    a3 as Int
+    a4 as Int
+    a5 as Int
+    a6 as Int
+    callee as Int
+    a7 as Int
+    a8 as Int
+    a9 as Int
+    a10 as Int
+    a11 as Int
+
 define record CA:
     ca_cs as CS
     ca_regs as List of Int
@@ -1475,7 +1492,7 @@ to cs_scope_exit with cs as CS, n as Int -> returns CS:
 # Call arguments 1..6 live in s1,s2,a3,a4,a5,a6 and arguments 7..11 in
 # a7..a11; every other opcode pads a7..a11 with zeros. Blocks stay four
 # integers each.
-to cs_emit15 with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int, a7 as Int, a8 as Int, a9 as Int, a10 as Int, a11 as Int -> returns CS:
+to cs_emit15 with cs as CS, m as MI -> returns CS:
     if cs.c_ok == 0:
         return cs
     if cs.c_open == 0:
@@ -1483,41 +1500,42 @@ to cs_emit15 with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as In
     if cs.c_term == 1:
         return cs
     let mutable b be cs.c_body
-    set b to append_int(b, op)
+    set b to append_int(b, m.op)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, d)
+    set b to append_int(b, m.d)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, s1)
+    set b to append_int(b, m.s1)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, s2)
+    set b to append_int(b, m.s2)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, imm)
+    set b to append_int(b, m.imm)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a3)
+    set b to append_int(b, m.a3)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a4)
+    set b to append_int(b, m.a4)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a5)
+    set b to append_int(b, m.a5)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a6)
+    set b to append_int(b, m.a6)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, callee)
+    set b to append_int(b, m.callee)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a7)
+    set b to append_int(b, m.a7)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a8)
+    set b to append_int(b, m.a8)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a9)
+    set b to append_int(b, m.a9)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a10)
+    set b to append_int(b, m.a10)
     set b to host_buf_push(b, 32)
-    set b to append_int(b, a11)
+    set b to append_int(b, m.a11)
     set b to host_buf_push(b, 10)
     let ni be cs.c_insts + 1
     return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: b, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: ni, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_emit with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int -> returns CS:
-    return cs_emit15(cs, op, d, s1, s2, imm, a3, a4, a5, a6, callee, 0, 0, 0, 0, 0)
+    let m be MI { op: op, d: d, s1: s1, s2: s2, imm: imm, a3: a3, a4: a4, a5: a5, a6: a6, callee: callee, a7: 0, a8: 0, a9: 0, a10: 0, a11: 0 }
+    return cs_emit15(cs, m)
 
 # Call emission picks the wide form only when arguments 7..11 exist; the
 # argument vector holds every lowered argument in source order.
@@ -1539,7 +1557,8 @@ to cs_emit_call with cs as CS, d as Int, regs as List of Int, cnt as Int, callee
         let a8 be cs_arg_at(regs, 8, cnt)
         let a9 be cs_arg_at(regs, 9, cnt)
         let a10 be cs_arg_at(regs, 10, cnt)
-        return cs_emit15(cs, 14, d, a0, a1, cnt, a2, a3, a4, a5, callee, a6, a7, a8, a9, a10)
+        let m be MI { op: 14, d: d, s1: a0, s2: a1, imm: cnt, a3: a2, a4: a3, a5: a4, a6: a5, callee: callee, a7: a6, a8: a7, a9: a8, a10: a9, a11: a10 }
+        return cs_emit15(cs, m)
     return cs_emit(cs, 14, d, a0, a1, cnt, a2, a3, a4, a5, callee)
 
 to cs_param with cs as CS, reg as Int -> returns CS:
@@ -1981,7 +2000,7 @@ to lower_expr with cs as CS, fenv as ENV, node as Int -> returns CV:
                 return CV { cv_cs: csx, cv_reg: -1 }
             let d be cs_fresh(csx)
             let cs2 be cs_emit(d.cv_cs, 3, d.cv_reg, z.cv_reg, x.cv_reg, 0, 0, 0, 0, 0, 0)
-            return CV { cv_cs: cs2, cv_reg: d.cv_reg }
+            return CV { cv_cs: cs_set_vtype(cs2, d.cv_reg, 1), cv_reg: d.cv_reg }
         if op == 2:
             let x be lower_expr(cs, fenv, ast_b(ast, node))
             let csx be x.cv_cs
@@ -1990,7 +2009,7 @@ to lower_expr with cs as CS, fenv as ENV, node as Int -> returns CV:
             let z be cs_const(csx, 0)
             let d be cs_fresh(z.cv_cs)
             let cs2 be cs_emit(d.cv_cs, 6, d.cv_reg, x.cv_reg, z.cv_reg, 0, 0, 0, 0, 0, 0)
-            return CV { cv_cs: cs2, cv_reg: d.cv_reg }
+            return CV { cv_cs: cs_set_vtype(cs2, d.cv_reg, 2), cv_reg: d.cv_reg }
         return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
     if k == 14:
         return lower_binary(cs, fenv, node)
@@ -2346,11 +2365,18 @@ to start application with permission to read files, write files -> returns Int:
                                     set bad to 1
                                 set fc to ast_next(ast, fc)
                 otherwise:
-                    if k == 35:
-                        set start_node to cur
-                        set scount to scount + 1
+                    if k == 34:
+                        # Choice declarations are type-only and carry no
+                        # runtime value; they are accepted and skipped. Any
+                        # choice value used in an expression still fails
+                        # closed in lower_expr.
+                        set bad to bad
                     otherwise:
-                        set bad to 1
+                        if k == 35:
+                            set start_node to cur
+                            set scount to scount + 1
+                        otherwise:
+                            set bad to 1
             set cur to ast_next(ast, cur)
     if bad == 1 or scount != 1:
         let dg be write_c7_diag(0)

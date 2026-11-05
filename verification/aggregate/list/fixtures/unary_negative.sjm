@@ -1,0 +1,6 @@
+to start application -> returns Int:
+    let xs be List of Int []
+    let a be host_buf_push(xs, -1)
+    let b be host_buf_push(a, 0 - 5)
+    let n be host_buf_len(b)
+    return 0 - b[0] + 0 - b[1] + n
