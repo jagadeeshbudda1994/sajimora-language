@@ -1,0 +1,95 @@
+{
+  "schema": "sajimora-aggregate-differential-evidence-v1",
+  "date": "2026-11-05",
+  "suites": {
+    "scalar_native_corpus": {
+      "command": "python verification/pure_backend/run_native_tests.py",
+      "programs": 205,
+      "native_equals_expected": "205/205",
+      "native_equals_interpreter": "205/205",
+      "native_equals_stage0": "205/205",
+      "pe_valid": "205/205",
+      "imports_minimal": "205/205",
+      "malformed_rejected": "20/20",
+      "ir_fail_closed": {"opcode_99": true, "truncated": true, "bad_call_target": true},
+      "deterministic": true,
+      "registrations": {"phase0": "PASS", "backend_differential": "PASS", "foundation": "PASS", "frontend": "PASS"},
+      "status": "PASS"
+    },
+    "records": {
+      "lowering": {"command": "python verification/aggregate/record/run_record_tests.py", "checks": 13, "pass": 13},
+      "native": {"command": "python verification/aggregate/record/run_record_native_tests.py", "fixtures": 5, "pass": 5,
+        "results": {"one_field": 7, "many_fields": 24, "params_returns": 30, "assignment": 9, "nested": 2},
+        "stage0_comparison": "matches for 4 fixtures; nested is a documented Stage 0 parser limitation"}
+    },
+    "lists": {
+      "command": "python verification/aggregate/list/run_list_tests.py",
+      "checks": 19,
+      "pass": 19,
+      "sizes": [0, 1, 64, 1000, 100000],
+      "features": ["growth", "aliasing", "get/set", "bounds", "list params/returns", "11 arguments", "loop break/continue", "unary negative"],
+      "ir_shape": "15 integers per instruction on every fixture"
+    },
+    "host_calls": {
+      "command": "python verification/aggregate/host/run_host_call_tests.py",
+      "checks": 5,
+      "pass": 5,
+      "results": {"read_file": "native 16 == Stage 0", "write_file": "native 0 == Stage 0, bytes [1,2,3]", "read_write": "native 26 == Stage 0", "buf_control": 5, "reserved_namespace": "PASS"}
+    },
+    "file_io": {
+      "command": "python verification/aggregate/native/run_file_io_tests.py",
+      "checks": 7,
+      "pass": 7,
+      "cases": ["780B read", "empty read", "100000B read", "missing path status 1", "300B write + read-back byte-exact", "scalar imports ExitProcess only", "deterministic rebuild"],
+      "imports_file_artifact": ["ExitProcess", "CreateFileA", "GetFileSizeEx", "ReadFile", "WriteFile", "CloseHandle"]
+    },
+    "interpreter_probes": {
+      "aggregate_ir": "python verification/aggregate/probe_aggregate_ir.py 10/10",
+      "list_helpers": "python verification/aggregate/probe_list_interpreter.py value 10099901 == oracle",
+      "encoder_bytes": "python verification/pure_backend/probe_encoder_bytes.py 50/50",
+      "regalloc_self_test": "exit 1048575 (unchanged)"
+    }
+  },
+  "real_module_compilation": {
+    "pipeline": "frontend.sjm -> checker.sjm -> c7_lower.sjm -> c7_native.sjm",
+    "modules": {
+      "lowerer.sjm": {"status": "COMPILED", "ir_bytes": 308257, "pe_bytes": 99328},
+      "checker.sjm": {"status": "COMPILED", "ir_bytes": 376521, "pe_bytes": 121344},
+      "frontend.sjm": {"status": "COMPILED", "ir_bytes": 440839, "pe_bytes": 140800},
+      "c7_lower.sjm": {"status": "COMPILED", "ir_bytes": 418379, "pe_bytes": 137728},
+      "c7_native.sjm": {"status": "COMPILED", "ir_bytes": 484868, "pe_bytes": 157696}
+    },
+    "evidence": "verification/aggregate/module_compile.json"
+  },
+  "bootstrap": {
+    "stage1": {
+      "description": "tool binaries built by the Stage 0 host from the real sources",
+      "sha256": {
+        "frontend": "5b9d1b127781ae856e5488ecf236efe067e3d6675a2826c78381f1deb337a970",
+        "checker": "8d07061d8c95074632f24669e99ba42cc6b594619943a4f1cbcebc884fb89735",
+        "c7_lower": "8d3a550abbd8d88e9ed6de5e0e4e86e6a596bcc24c9522dbc814042102102935",
+        "c7_native": "813b431815371c159a53dcbefee5b8f0ddac9fc857d57cb04ec5d2335a64d1db"
+      }
+    },
+    "stage2": {
+      "description": "tool binaries produced by running the Stage 1 toolchain on the same sources",
+      "sha256": {
+        "frontend": "4d485767df68ae4f0541eb6392137470385be1ba7c08b2c9bce81fa81b4b3559",
+        "checker": "2356d0559746e9cd6770328d860d15a998e05b1585d908fdff32fff7e2dde5f8",
+        "c7_lower": "e8cfcbc0636dfb160348c7b36a29b67fe46d11221ab3b51380ce196ab1fa4da7",
+        "c7_native": "c872b86ab06b20c1f6332137b34ff96afa4c5b356edbf8acfe9592a0bafa684d"
+      },
+      "build_status": "all four compiled with STATUS 0"
+    },
+    "stage2_execution": {
+      "status": "BLOCKED",
+      "finding": "the C7-built checker aborts (ExitProcess 134) during a file read even on a minimal source; the C7-built frontend processes a 73 KB source but also aborts (134) after writing a 515 KB AST",
+      "instrumented_evidence": "the abort is rt_buf_push's growth path; the list handle had become image_base+0x4A (low 32), consistent with an arena-cursor wrap caused by a corrupted list capacity",
+      "contrast": "the Stage 1 checker (same Sajimora source, host-Cranelift build) processes the same inputs successfully",
+      "not_caused_by": "arena initialization (cursor 0x21000, limit 0x4021000, 64 MiB), file stubs (small-program file tests pass), or the interpreter",
+      "status_stage3": "NOT RUN (Stage 2 is not functional; no fixed point)",
+      "self_hosting_claim": false
+    }
+  },
+  "status": "aggregate foundation PASS; real modules compile; bootstrap Stage 2 execution BLOCKED by a C7 backend corruption in large programs"
+}

@@ -1,8 +1,36 @@
 # Stage 1 Bootstrap Master Report
 
-**Final status: BLOCKED. No self-hosting is claimed.**
-Baseline: `bcb7337`. Evidence: `STAGE1-BOOTSTRAP-EVIDENCE.json`,
-`STAGE1-BASELINE-EVIDENCE.json`, `STAGE1-FEATURE-COVERAGE.json`.
+**Final status: BLOCKED at Stage 2 execution. No self-hosting is claimed.**
+Baseline: `bcb7337`; aggregate update at `f423a6d`. Evidence:
+`STAGE1-BOOTSTRAP-EVIDENCE.json`, `STAGE1-BASELINE-EVIDENCE.json`,
+`STAGE1-FEATURE-COVERAGE.json`, `AGGREGATE-DIFFERENTIAL-EVIDENCE.json`.
+
+## 2026-11-05 update — aggregate foundation implemented; bootstrap attempted
+
+The original blocker (the lowerer rejected records/lists/host calls) is
+resolved. The aggregate foundation now passes its full acceptance:
+
+- records 13/13 lowering and 5/5 native (== Stage 0);
+- lists 19/19 native (0/1/64/1000/100000 elements, growth, alias, bounds);
+- 11-argument calls, host buffer helpers and native file I/O (7/7,
+  byte-exact write/read, six kernel32 imports);
+- scalar corpus 205/205 native == expected == interpreter == Stage 0,
+  malformed 20/20, deterministic, all gates true.
+
+All real compiler modules now compile natively through the C7 pipeline:
+`lowerer.sjm` (99,328 B PE), `checker.sjm` (121,344 B),
+`frontend.sjm` (140,800 B), `c7_lower.sjm` (137,728 B, self-compilation) and
+the composed `c7_native.sjm` (157,696 B). Stage 2 binaries were then produced
+by the Stage 1 toolchain with STATUS 0.
+
+The chain is blocked at **Stage 2 execution**: the C7-built checker aborts
+(`ExitProcess 134`) inside `rt_buf_push` growth during a file read even on a
+minimal source; instrumented evidence shows a list handle of
+`image_base + 0x4A`, consistent with an arena-cursor wrap from a corrupted
+list capacity. The host-built Stage 1 checker handles the same input. The
+C7-built frontend also aborts after processing a 73 KB source. Stage 3 and
+the fixed point were not attempted. See `AGGREGATE-IMPLEMENTATION-REPORT.md`
+and `AGGREGATE-DIFFERENTIAL-EVIDENCE.json`.
 
 ## 1. Headline
 

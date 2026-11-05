@@ -1,0 +1,94 @@
+{
+  "schema": "sajimora-aggregate-abi-verification-v1",
+  "date": "2026-11-05",
+  "baseline_commits": ["a697a53", "78a5497", "ec5da99", "95622f6", "f423a6d"],
+  "ir": {
+    "fields_per_instruction": 15,
+    "layout": "op d s1 s2 imm a3 a4 a5 a6 callee a7 a8 a9 a10 a11",
+    "block_fields": 4,
+    "call_args_max": 11,
+    "extra_call_args": "arguments 7..11 in Func.aexts, lowered to [rsp+32+8*(k-4)]",
+    "discard_destination": -1,
+    "destination_rule": "dest >= 0 is a real vreg; any other negative dest fails closed",
+    "verified_by": [
+      "verification/aggregate/list/run_list_tests.py (15-integer shape on every fixture)",
+      "verification/pure_backend/run_native_tests.py (malformed IR fail-closed: opcode_99, truncated, bad_call_target)"
+    ]
+  },
+  "record": {
+    "representation": "8-byte handle to an arena block",
+    "field_offset": "8 * declaration index",
+    "allocation_ir": "op16 RecordAlloc(dest, field_count) -> Call -1001 -> RAX",
+    "store_ir": "op17 FieldStore(handle, value, 8*index) -> machine op 29",
+    "load_ir": "op18 FieldLoad(dest, handle, 8*index) -> machine op 28",
+    "alignment": 16,
+    "minimum_block_bytes": 8,
+    "zeroed": true,
+    "whole_record_assignment": "handle copy (op1)",
+    "field_assignment": "rejected by lowering and checker",
+    "verified_by": [
+      "verification/aggregate/record/run_record_tests.py 13/13",
+      "verification/aggregate/record/run_record_native_tests.py 5/5 (native == Stage 0)"
+    ]
+  },
+  "list": {
+    "representation": "handle -> {data pointer, length, capacity}",
+    "initial_capacity": 4,
+    "growth": "doubling through the bump arena; old block not reused",
+    "push_returns": "same handle",
+    "len_null": 0,
+    "get_out_of_range": 0,
+    "set_out_of_range": 1,
+    "push_null_or_exhaustion": "ExitProcess(134)",
+    "element_abi": "List of Int only (8-byte elements); List of record fails closed",
+    "index_operator_lowering": "checked get (-1005), so out-of-range reads yield 0",
+    "stage0_index_operator_difference": "Stage 0 [] raises FATAL RUNTIME PANIC [E303]; Stage 0 host_buf_get returns 0",
+    "verified_by": [
+      "verification/aggregate/list/run_list_tests.py 19/19 (0,1,64,1000,100000 elements, growth, alias, bounds, 11 args)",
+      "verification/aggregate/probe_list_interpreter.py value 10099901",
+      "verification/aggregate/native/run_file_io_tests.py 7/7"
+    ]
+  },
+  "runtime": {
+    "reserved_ids": {
+      "-1001": "rt_rec_alloc",
+      "-1002": "host_buf_new / rt_buf_new",
+      "-1003": "host_buf_push / rt_buf_push",
+      "-1004": "host_buf_len / rt_buf_len",
+      "-1005": "host_buf_get / rt_buf_get",
+      "-1006": "host_buf_set / rt_buf_set",
+      "-1007": "host_read_file / rt_read_file",
+      "-1008": "host_write_file / rt_write_file"
+    },
+    "base_blob": {"bytes": 412, "helpers": "arena_take, rec_alloc, buf_new/push/len/get/set"},
+    "file_blob": {"bytes": 692, "asm": "verification/aggregate/native/file_stubs.asm", "relocations": 18, "labels": {"rt_read_file": 0, "rt_write_file": 388}},
+    "file_imports": ["ExitProcess", "CreateFileA", "GetFileSizeEx", "ReadFile", "WriteFile", "CloseHandle"],
+    "file_semantics": {
+      "read": "returns [status] + bytes; status 0 success / 1 error",
+      "write": "path stops at NUL, data low bytes, returns 0 success / 1 error"
+    },
+    "interpreter": {
+      "list_helpers": "-1002..-1006 implemented with matching semantics",
+      "file_helpers": "not implemented (fail closed)"
+    }
+  },
+  "pe": {
+    "type": "PE32+",
+    "machine": "x64",
+    "image_base": "0x140000000",
+    "aslr": false,
+    "relocation_table": false,
+    "sections": [".text", ".idata", ".data", ".bss"],
+    "arena_bytes": 67108864,
+    "data_bytes": 16,
+    "imports_scalar": ["kernel32!ExitProcess"],
+    "imports_file_io": ["kernel32!ExitProcess", "kernel32!CreateFileA", "kernel32!GetFileSizeEx", "kernel32!ReadFile", "kernel32!WriteFile", "kernel32!CloseHandle"],
+    "deterministic_rebuild": true,
+    "verified_by": [
+      "verification/pure_backend/inspect_pe.py",
+      "dumpbin -headers/-imports",
+      "verification/aggregate/run_native_runtime_tests.py STATUS PASS"
+    ]
+  },
+  "status": "PASS for records, lists, strings-not-in-scope, file I/O, 11 arguments and the scalar regression corpus; no Stage 1 self-hosting claim"
+}
