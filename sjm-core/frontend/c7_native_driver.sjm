@@ -1,0 +1,588 @@
+# =========================================================================
+# Component 7 native artifact driver.
+#
+# Reads the lowered C7 IR, rebuilds each function, reuses CFG liveness,
+# interval allocation and ABI lowering, encodes real x86-64 bytes through the
+# pure emitter, resolves local branches and function-call relocations, builds
+# a PE32+ image with a kernel32!ExitProcess import, and writes native.exe.
+# No Cranelift, Rust code generation, interpreter or Stage 0 execution is
+# involved in the generated program.
+# =========================================================================
+
+define record IR:
+    v as Int
+    p as Int
+    ok as Int
+
+define record NG:
+    ng_text as List of Int
+    ng_first as Vec
+    ng_call_off as Vec
+    ng_call_fn as Vec
+    ng_calls as Int
+    ng_n as Int
+    ng_ok as Int
+
+to path_c7ir -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 105, 114, 46, 116, 120, 116, 0]
+
+to path_native -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 110, 97, 116, 105, 118, 101, 46, 101, 120, 101, 0]
+
+to path_ndiag -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 110, 97, 116, 105, 118, 101, 95, 100, 105, 97, 103, 46, 116, 120, 116, 0]
+
+to path_nmeta -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 110, 97, 116, 105, 118, 101, 95, 109, 101, 116, 97, 46, 116, 120, 116, 0]
+
+to item_at with xs as List of Int, i as Int -> returns Int:
+    return host_buf_get(xs, i)
+
+to cat_buf with dst as List of Int, src as List of Int -> returns List of Int:
+    let mutable b be dst
+    let n be host_buf_len(src)
+    for i from 0 to n:
+        set b to host_buf_push(b, host_buf_get(src, i))
+    return b
+
+to append_int with out as List of Int, n as Int -> returns List of Int:
+    if n == 0:
+        return host_buf_push(out, 48)
+    let mutable b be out
+    let mutable x be n
+    if x < 0:
+        set b to host_buf_push(b, 45)
+        set x to 0 - x
+    let tmp be host_buf_new()
+    let mutable t be tmp
+    for k from 0 to 30:
+        if x > 0:
+            let d be x - (x / 10) * 10
+            set t to host_buf_push(t, d + 48)
+            set x to x / 10
+    let ln be host_buf_len(t)
+    let last be ln - 1
+    for k from 0 to ln:
+        set b to host_buf_push(b, host_buf_get(t, last - k))
+    return b
+
+to ir_skip_ws with src as List of Int, p as Int, n as Int -> returns Int:
+    let mutable i be p
+    let mutable go be 1
+    for k from 0 to n:
+        if go == 1:
+            if i < n:
+                let c be item_at(src, i + 1)
+                if c == 32 or c == 10 or c == 13 or c == 9:
+                    set i to i + 1
+                otherwise:
+                    set go to 0
+            otherwise:
+                set go to 0
+    return i
+
+to ir_int with src as List of Int, p as Int, n as Int -> returns IR:
+    let mutable i be ir_skip_ws(src, p, n)
+    let mutable sign be 1
+    if i < n:
+        if item_at(src, i + 1) == 45:
+            set sign to 0 - 1
+            set i to i + 1
+    let mutable v be 0
+    let mutable got be 0
+    for k from 0 to n:
+        if i >= n:
+            break
+        let c be item_at(src, i + 1)
+        if c < 48 or c > 57:
+            break
+        set v to v * 10 + c - 48
+        set i to i + 1
+        set got to 1
+    return IR { v: (sign * v), p: i, ok: got }
+
+to vreg_ok with v as Int, vc as Int -> returns Int:
+    if v < 0:
+        return 0
+    if v >= vc:
+        return 0
+    return 1
+
+to any_reg_ok with v as Int, vc as Int -> returns Int:
+    if v == 0 - 1:
+        return 1
+    return vreg_ok(v, vc)
+
+# -------------------------------------------------------------------------
+# Byte and integer serialization helpers.
+# -------------------------------------------------------------------------
+
+to bpush with out as List of Int, v as Int -> returns List of Int:
+    let mutable x be v
+    let q be x / 256
+    let mut_r be x - q * 256
+    let mutable r be mut_r
+    if r < 0:
+        set r to r + 256
+    return host_buf_push(out, r)
+
+to b16 with out as List of Int, v as Int -> returns List of Int:
+    let mutable b be bpush(out, v)
+    set b to bpush(b, v / 256)
+    return b
+
+to b32 with out as List of Int, v as Int -> returns List of Int:
+    let mutable b be bpush(out, split_u32_b0(v))
+    set b to bpush(b, split_u32_b1(v))
+    set b to bpush(b, split_u32_b2(v))
+    set b to bpush(b, split_u32_b3(v))
+    return b
+
+to b64 with out as List of Int, v as Int -> returns List of Int:
+    let mutable b be bpush(out, split_u64_byte(v, 0))
+    set b to bpush(b, split_u64_byte(v, 1))
+    set b to bpush(b, split_u64_byte(v, 2))
+    set b to bpush(b, split_u64_byte(v, 3))
+    set b to bpush(b, split_u64_byte(v, 4))
+    set b to bpush(b, split_u64_byte(v, 5))
+    set b to bpush(b, split_u64_byte(v, 6))
+    set b to bpush(b, split_u64_byte(v, 7))
+    return b
+
+to poke8 with buf as List of Int, off as Int, v as Int -> returns List of Int:
+    let q be v / 256
+    let mut_r be v - q * 256
+    let mutable r be mut_r
+    if r < 0:
+        set r to r + 256
+    let st be host_buf_set(buf, off, r)
+    return buf
+
+to poke16 with buf as List of Int, off as Int, v as Int -> returns List of Int:
+    let mutable b be poke8(buf, off, v)
+    set b to poke8(b, off + 1, v / 256)
+    return b
+
+to poke32 with buf as List of Int, off as Int, v as Int -> returns List of Int:
+    let mutable b be poke8(buf, off, split_u32_b0(v))
+    set b to poke8(b, off + 1, split_u32_b1(v))
+    set b to poke8(b, off + 2, split_u32_b2(v))
+    set b to poke8(b, off + 3, split_u32_b3(v))
+    return b
+
+to poke64 with buf as List of Int, off as Int, v as Int -> returns List of Int:
+    let mutable b be poke8(buf, off, split_u64_byte(v, 0))
+    set b to poke8(b, off + 1, split_u64_byte(v, 1))
+    set b to poke8(b, off + 2, split_u64_byte(v, 2))
+    set b to poke8(b, off + 3, split_u64_byte(v, 3))
+    set b to poke8(b, off + 4, split_u64_byte(v, 4))
+    set b to poke8(b, off + 5, split_u64_byte(v, 5))
+    set b to poke8(b, off + 6, split_u64_byte(v, 6))
+    set b to poke8(b, off + 7, split_u64_byte(v, 7))
+    return b
+
+to bappend with dst as List of Int, src as List of Int -> returns List of Int:
+    let mutable b be dst
+    let n be host_buf_len(src)
+    for i from 0 to n:
+        set b to host_buf_push(b, host_buf_get(src, i))
+    return b
+
+to bpad_to with out as List of Int, target as Int -> returns List of Int:
+    let mutable b be out
+    let n be host_buf_len(b)
+    for i from n to target:
+        set b to host_buf_push(b, 0)
+    return b
+
+to pe_align with n as Int, a as Int -> returns Int:
+    let q be n / a
+    let r be n - q * a
+    if r == 0:
+        return n
+    return n + a - r
+
+# -------------------------------------------------------------------------
+# PE32+ image.
+# -------------------------------------------------------------------------
+# .idata relative layout:
+#   0   import descriptor (OriginalFirstThunk, TimeDateStamp, ForwarderChain,
+#       Name, FirstThunk), then a zero descriptor
+#   40  ILT (one hint/name pointer + zero)
+#   56  IAT (same, patched by the loader)
+#   72  hint/name: u16 0, "ExitProcess\0"
+#   86  "kernel32.dll\0"
+# All pointers are image RVAs.
+
+to build_idata with idata_rva as Int -> returns List of Int:
+    let out be host_buf_new()
+    let mutable b be b32(out, idata_rva + 40)
+    set b to b32(b, 0)
+    set b to b32(b, 0)
+    set b to b32(b, idata_rva + 86)
+    set b to b32(b, idata_rva + 56)
+    for i from 0 to 20:
+        set b to host_buf_push(b, 0)
+    set b to b64(b, idata_rva + 72)
+    set b to b64(b, 0)
+    set b to b64(b, idata_rva + 72)
+    set b to b64(b, 0)
+    set b to b16(b, 0)
+    let ex be List of Int [69, 120, 105, 116, 80, 114, 111, 99, 101, 115, 115, 0]
+    set b to bappend(b, ex)
+    let dll be List of Int [107, 101, 114, 110, 101, 108, 51, 50, 46, 100, 108, 108, 0]
+    set b to bappend(b, dll)
+    return b
+
+to build_pe with text as List of Int, stub_off as Int, idata_rva as Int -> returns List of Int:
+    let text_len be host_buf_len(text)
+    let text_raw be pe_align(text_len, 512)
+    let idata be build_idata(idata_rva)
+    let idata_len be host_buf_len(idata)
+    let idata_raw be pe_align(idata_len, 512)
+    let idata_raw_off be 512 + text_raw
+    let image_size be pe_align(idata_rva + idata_len, 4096)
+    let entry be 4096 + stub_off
+    let mutable h be host_buf_new()
+    for i from 0 to 512:
+        set h to host_buf_push(h, 0)
+    set h to poke8(h, 0, 77)
+    set h to poke8(h, 1, 90)
+    set h to poke32(h, 60, 64)
+    set h to poke8(h, 64, 80)
+    set h to poke8(h, 65, 69)
+    set h to poke8(h, 66, 0)
+    set h to poke8(h, 67, 0)
+    set h to poke16(h, 68, 34404)
+    set h to poke16(h, 70, 2)
+    set h to poke32(h, 72, 0)
+    set h to poke32(h, 76, 0)
+    set h to poke32(h, 80, 0)
+    set h to poke16(h, 84, 240)
+    set h to poke16(h, 86, 34)
+    let opt be 88
+    set h to poke16(h, opt, 523)
+    set h to poke8(h, opt + 2, 0)
+    set h to poke8(h, opt + 3, 0)
+    set h to poke32(h, opt + 4, text_raw)
+    set h to poke32(h, opt + 8, idata_raw)
+    set h to poke32(h, opt + 12, 0)
+    set h to poke32(h, opt + 16, entry)
+    set h to poke32(h, opt + 20, 4096)
+    set h to poke64(h, opt + 24, 5368709120)
+    set h to poke32(h, opt + 32, 4096)
+    set h to poke32(h, opt + 36, 512)
+    set h to poke16(h, opt + 40, 6)
+    set h to poke16(h, opt + 42, 0)
+    set h to poke16(h, opt + 44, 0)
+    set h to poke16(h, opt + 46, 0)
+    set h to poke16(h, opt + 48, 6)
+    set h to poke16(h, opt + 50, 0)
+    set h to poke32(h, opt + 52, 0)
+    set h to poke32(h, opt + 56, image_size)
+    set h to poke32(h, opt + 60, 512)
+    set h to poke32(h, opt + 64, 0)
+    set h to poke16(h, opt + 68, 3)
+    set h to poke16(h, opt + 70, 0)
+    set h to poke64(h, opt + 72, 1048576)
+    set h to poke64(h, opt + 80, 4096)
+    set h to poke64(h, opt + 88, 1048576)
+    set h to poke64(h, opt + 96, 4096)
+    set h to poke32(h, opt + 104, 0)
+    set h to poke32(h, opt + 108, 16)
+    set h to poke32(h, opt + 120, idata_rva)
+    set h to poke32(h, opt + 124, 40)
+    let sec be 328
+    let tname be List of Int [46, 116, 101, 120, 116, 0, 0, 0]
+    for i from 0 to 8:
+        set h to poke8(h, sec + i, host_buf_get(tname, i))
+    set h to poke32(h, sec + 8, text_len)
+    set h to poke32(h, sec + 12, 4096)
+    set h to poke32(h, sec + 16, text_raw)
+    set h to poke32(h, sec + 20, 512)
+    set h to poke32(h, sec + 36, 1610612768)
+    let sec2 be 368
+    let iname be List of Int [46, 105, 100, 97, 116, 97, 0, 0]
+    for i from 0 to 8:
+        set h to poke8(h, sec2 + i, host_buf_get(iname, i))
+    set h to poke32(h, sec2 + 8, idata_len)
+    set h to poke32(h, sec2 + 12, idata_rva)
+    set h to poke32(h, sec2 + 16, idata_raw)
+    set h to poke32(h, sec2 + 20, idata_raw_off)
+    set h to poke32(h, sec2 + 36, 3221225536)
+    let mutable out be bappend(h, text)
+    set out to bpad_to(out, 512 + text_raw)
+    set out to bappend(out, idata)
+    set out to bpad_to(out, idata_raw_off + idata_raw)
+    return out
+
+# -------------------------------------------------------------------------
+# Per-function encoding and relocation.
+# -------------------------------------------------------------------------
+
+to ng_fail with ng as NG -> returns NG:
+    return NG { ng_text: ng.ng_text, ng_first: ng.ng_first, ng_call_off: ng.ng_call_off, ng_call_fn: ng.ng_call_fn, ng_calls: ng.ng_calls, ng_n: ng.ng_n, ng_ok: 0 }
+
+to emit_func with ng as NG, c as Code, nf as Int, fi as Int -> returns NG:
+    let n be c.code_count
+    let base be host_buf_len(ng.ng_text)
+    let mutable buf as CodeBuffer be make_code_buffer(64)
+    let mutable offs be zero_vec()
+    let mutable lens be zero_vec()
+    let mutable ok be ng.ng_ok
+    for i from 0 to n:
+        let op be code_op(c, i)
+        let d be code_dest(c, i)
+        let s be code_src(c, i)
+        let aux be code_aux(c, i)
+        set offs to vset(offs, i, buf.byte_count)
+        let mi be make_machine_inst(i, op, d, s, aux, aux, aux, 0, 0)
+        let ei as EncodedInst be encode_machine_inst(mi)
+        if ei.is_valid == 0:
+            set ok to 0
+        set lens to vset(lens, i, ei.len)
+        set buf to append_inst(buf, ei)
+    if ok == 0:
+        return ng_fail(ng)
+    let text2 be bappend(ng.ng_text, buf.bytes)
+    let first2 be vset(ng.ng_first, fi, base)
+    let mutable ng2 be NG { ng_text: text2, ng_first: first2, ng_call_off: ng.ng_call_off, ng_call_fn: ng.ng_call_fn, ng_calls: ng.ng_calls, ng_n: ng.ng_n, ng_ok: 1 }
+    for i from 0 to n:
+        let op be code_op(c, i)
+        let aux be code_aux(c, i)
+        if op == 14 or op == 15 or op == 16:
+            if aux < 0 or aux >= n:
+                return ng_fail(ng2)
+            let rel be vec_get(offs, aux) - (vec_get(offs, i) + vec_get(lens, i))
+            if rel < 0 - 2147483648 or rel > 2147483647:
+                return ng_fail(ng2)
+            let field be base + vec_get(offs, i) + (vec_get(lens, i) - 4)
+            let st be poke32(text2, field, rel)
+            set ng2 to NG { ng_text: text2, ng_first: first2, ng_call_off: ng2.ng_call_off, ng_call_fn: ng2.ng_call_fn, ng_calls: ng2.ng_calls, ng_n: ng2.ng_n, ng_ok: ng2.ng_ok }
+        if op == 17:
+            if aux < 0 or aux >= nf:
+                return ng_fail(ng2)
+            let call_off be base + vec_get(offs, i) + 1
+            let co be vset(ng2.ng_call_off, ng2.ng_calls, call_off)
+            let cf be vset(ng2.ng_call_fn, ng2.ng_calls, aux)
+            let nc be ng2.ng_calls + 1
+            set ng2 to NG { ng_text: text2, ng_first: first2, ng_call_off: co, ng_call_fn: cf, ng_calls: nc, ng_n: ng2.ng_n, ng_ok: ng2.ng_ok }
+    return ng2
+
+# -------------------------------------------------------------------------
+# Diagnostics and meta.
+# -------------------------------------------------------------------------
+
+to write_ndiag with ok as Int -> returns Int:
+    let b be host_buf_new()
+    let st be List of Int [83, 84, 65, 84, 85, 83, 32]
+    let b1 be cat_buf(b, st)
+    let status be 1 - ok
+    let b2 be append_int(b1, status)
+    let b3 be host_buf_push(b2, 10)
+    return host_write_file(path_ndiag(), b3)
+
+to write_meta with ng as NG, text_len as Int, stub_off as Int, idata_rva as Int, file_size as Int -> returns Int:
+    let b be host_buf_new()
+    let st be List of Int [83, 84, 65, 84, 85, 83, 32, 49, 10]
+    let mutable o be cat_buf(b, st)
+    set o to append_int(o, ng.ng_n)
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, text_len)
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, pe_align(text_len, 512))
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, idata_rva)
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, 4096 + stub_off)
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, ng.ng_calls)
+    set o to host_buf_push(o, 32)
+    set o to append_int(o, file_size)
+    set o to host_buf_push(o, 10)
+    return host_write_file(path_nmeta(), o)
+
+# -------------------------------------------------------------------------
+# Driver.
+# -------------------------------------------------------------------------
+
+to start application with permission to read files, write files -> returns Int:
+    let src be host_read_file(path_c7ir())
+    if item_at(src, 0) != 0:
+        let dg be write_ndiag(0)
+        return 9
+    let n0 be host_buf_len(src)
+    let n be n0 - 1
+    let r0 as IR be ir_int(src, 0, n)
+    let nf be r0.v
+    let mutable p be r0.p
+    if r0.ok == 0:
+        let dg be write_ndiag(0)
+        return 9
+    if nf < 1:
+        let dg be write_ndiag(0)
+        return 9
+    let mutable ng be NG { ng_text: host_buf_new(), ng_first: zero_vec(), ng_call_off: zero_vec(), ng_call_fn: zero_vec(), ng_calls: 0, ng_n: nf, ng_ok: 1 }
+    let mutable ok be 1
+    for fi from 0 to nf:
+        let rpc as IR be ir_int(src, p, n)
+        set p to rpc.p
+        let rvc as IR be ir_int(src, p, n)
+        set p to rvc.p
+        let ric as IR be ir_int(src, p, n)
+        set p to ric.p
+        let rbc as IR be ir_int(src, p, n)
+        set p to rbc.p
+        if rbc.ok == 0:
+            set ok to 0
+        if rpc.v < 0 or rpc.v > 6:
+            set ok to 0
+        if rvc.v < 0:
+            set ok to 0
+        if ric.v < 0:
+            set ok to 0
+        if rbc.v < 1:
+            set ok to 0
+        let mutable f be make_empty_func()
+        set f to func_vregs(f, rvc.v)
+        for i from 0 to rpc.v:
+            let rv as IR be ir_int(src, p, n)
+            set p to rv.p
+            if rv.ok == 0:
+                set ok to 0
+            if vreg_ok(rv.v, rvc.v) == 0:
+                set ok to 0
+            set f to func_param(f, rv.v)
+        for i from 0 to ric.v:
+            let r1 as IR be ir_int(src, p, n)
+            set p to r1.p
+            let r2 as IR be ir_int(src, p, n)
+            set p to r2.p
+            let r3 as IR be ir_int(src, p, n)
+            set p to r3.p
+            let r4 as IR be ir_int(src, p, n)
+            set p to r4.p
+            let r5 as IR be ir_int(src, p, n)
+            set p to r5.p
+            let r6 as IR be ir_int(src, p, n)
+            set p to r6.p
+            let r7 as IR be ir_int(src, p, n)
+            set p to r7.p
+            let r8 as IR be ir_int(src, p, n)
+            set p to r8.p
+            let r9 as IR be ir_int(src, p, n)
+            set p to r9.p
+            let r10 as IR be ir_int(src, p, n)
+            set p to r10.p
+            if r10.ok == 0:
+                set ok to 0
+            if r1.v < 0 or r1.v > 15:
+                set ok to 0
+            if r1.v == 14:
+                if r2.v != 99:
+                    if vreg_ok(r2.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v < 0 or r5.v > 6:
+                    set ok to 0
+                if r5.v >= 1:
+                    if vreg_ok(r3.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 2:
+                    if vreg_ok(r4.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 3:
+                    if vreg_ok(r6.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 4:
+                    if vreg_ok(r7.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 5:
+                    if vreg_ok(r8.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 6:
+                    if vreg_ok(r9.v, rvc.v) == 0:
+                        set ok to 0
+                if r10.v < 0 or r10.v >= nf:
+                    set ok to 0
+            otherwise:
+                if any_reg_ok(r2.v, rvc.v) == 0:
+                    set ok to 0
+                if any_reg_ok(r3.v, rvc.v) == 0:
+                    set ok to 0
+                if any_reg_ok(r4.v, rvc.v) == 0:
+                    set ok to 0
+            if r1.v == 12:
+                if r5.v < 0 or r5.v >= rbc.v:
+                    set ok to 0
+            if r1.v == 13:
+                if r5.v < 0 or r5.v >= rbc.v:
+                    set ok to 0
+                if r6.v < 0 or r6.v >= rbc.v:
+                    set ok to 0
+            set f to func_inst(f, r1.v, r2.v, r3.v, r4.v, r5.v, r6.v, r7.v, r8.v, r9.v, r10.v)
+        for b from 0 to rbc.v:
+            let b1 as IR be ir_int(src, p, n)
+            set p to b1.p
+            let b2 as IR be ir_int(src, p, n)
+            set p to b2.p
+            let b3 as IR be ir_int(src, p, n)
+            set p to b3.p
+            let b4 as IR be ir_int(src, p, n)
+            set p to b4.p
+            if b4.ok == 0:
+                set ok to 0
+            if b1.v < 0 or b2.v < 0:
+                set ok to 0
+            if b1.v + b2.v > ric.v:
+                set ok to 0
+            if b3.v < 0 - 1 or b3.v >= rbc.v:
+                set ok to 0
+            if b4.v < 0 - 1 or b4.v >= rbc.v:
+                set ok to 0
+            set f to func_block(f, b1.v, b2.v, b3.v, b4.v)
+        if ok == 1:
+            let lv as Liveness be compute_liveness(f)
+            if lv.is_valid == 0:
+                set ok to 0
+            otherwise:
+                let a0 as Alloc be allocate_func(f, lv)
+                if a0.is_valid == 0:
+                    set ok to 0
+                otherwise:
+                    let a as Alloc be compute_frame(f, a0)
+                    let c as Code be lower_func(f, a)
+                    if c.code_valid == 0:
+                        set ok to 0
+                    otherwise:
+                        set ng to emit_func(ng, c, nf, fi)
+                        if ng.ng_ok == 0:
+                            set ok to 0
+    if ok == 0 or ng.ng_ok == 0:
+        let dg be write_ndiag(0)
+        return 9
+    let stub_off be host_buf_len(ng.ng_text)
+    let stub be List of Int [72, 131, 228, 240, 72, 131, 236, 32, 232, 0, 0, 0, 0, 137, 193, 72, 131, 196, 32, 255, 21, 0, 0, 0, 0, 204]
+    let text2 be bappend(ng.ng_text, stub)
+    let text_len be host_buf_len(text2)
+    let idata_rva be pe_align(4096 + text_len, 4096)
+    let start_off be vec_get(ng.ng_first, nf - 1)
+    let start_rel be start_off - (stub_off + 13)
+    let s1 be poke32(text2, stub_off + 9, start_rel)
+    let iat_rva be idata_rva + 56
+    let exit_disp be iat_rva - (4096 + stub_off + 25)
+    let s2 be poke32(text2, stub_off + 21, exit_disp)
+    for k from 0 to ng.ng_calls:
+        let co be vec_get(ng.ng_call_off, k)
+        let cf be vec_get(ng.ng_call_fn, k)
+        let rel be vec_get(ng.ng_first, cf) - (co + 4)
+        if rel < 0 - 2147483648 or rel > 2147483647:
+            let dg be write_ndiag(0)
+            return 9
+        let st be poke32(text2, co, rel)
+    let pe be build_pe(text2, stub_off, idata_rva)
+    let wr be host_write_file(path_native(), pe)
+    let meta be write_meta(ng, text_len, stub_off, idata_rva, host_buf_len(pe))
+    let dg be write_ndiag(1)
+    if wr != 0:
+        return 4
+    return 0

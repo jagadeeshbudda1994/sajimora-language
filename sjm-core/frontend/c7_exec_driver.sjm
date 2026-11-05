@@ -273,7 +273,7 @@ to run_long with code as Code, first as Vec, count as Vec, entry as Int -> retur
 
 to code_bad_buffer -> returns CodeBuffer:
     let b be make_code_buffer(64)
-    return CodeBuffer { byte_count: 0, inst_count: 0, checksum: 0, last_byte: 0, capacity: b.capacity, is_valid: 0 }
+    return CodeBuffer { bytes: b.bytes, byte_count: 0, inst_count: 0, checksum: 0, last_byte: 0, capacity: b.capacity, is_valid: 0 }
 
 to emit_code with c as Code, first as Vec -> returns CodeBuffer:
     let n be c.code_count

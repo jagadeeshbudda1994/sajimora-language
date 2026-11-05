@@ -1869,6 +1869,7 @@ define record EncodedInst:
     is_valid as Int
 
 define record CodeBuffer:
+    bytes as List of Int
     byte_count as Int
     inst_count as Int
     checksum as Int
@@ -1928,7 +1929,7 @@ to make_code_buffer with initial_cap as Int -> returns CodeBuffer:
     let mutable cap be initial_cap
     if cap <= 0:
         set cap to 64
-    let buf be CodeBuffer { byte_count: 0, inst_count: 0, checksum: 0, last_byte: 0, capacity: cap, is_valid: 1 }
+    let buf be CodeBuffer { byte_count: 0, inst_count: 0, checksum: 0, last_byte: 0, capacity: cap, is_valid: 1, bytes: host_buf_new() }
     return buf
 
 # -------------------------------------------------------------------------
@@ -1968,32 +1969,23 @@ to split_u32_b3 with val as Int -> returns Int:
     return mod256(s3)
 
 to split_u64_byte with val as Int, byte_idx as Int -> returns Int:
-    let mutable v be val
-    if v < 0:
-        set v to 0 - v
-    let mutable cur be v
-    if byte_idx == 0:
-        return mod256(cur)
-    set cur to cur / 256
-    if byte_idx == 1:
-        return mod256(cur)
-    set cur to cur / 256
-    if byte_idx == 2:
-        return mod256(cur)
-    set cur to cur / 256
-    if byte_idx == 3:
-        return mod256(cur)
-    set cur to cur / 256
-    if byte_idx == 4:
-        return mod256(cur)
-    set cur to cur / 256
-    if byte_idx == 5:
-        return mod256(cur)
-    set cur to cur / 256
-    if byte_idx == 6:
-        return mod256(cur)
-    set cur to cur / 256
-    return mod256(cur)
+    let mutable cur be val
+    let mutable idx be 0
+    let mutable result be 0
+    for k from 0 to 9:
+        let q be cur / 256
+        let r0 be cur - q * 256
+        let mutable r be r0
+        let mutable qq be q
+        if r < 0:
+            set r to r + 256
+            set qq to q - 1
+        if idx == byte_idx:
+            set result to r
+            break
+        set cur to qq
+        set idx to idx + 1
+    return result
 
 # -------------------------------------------------------------------------
 # Register Mapping: PhysRegId (Component 7) to Hardware Register ID
@@ -2193,40 +2185,40 @@ to encode_cmp_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
 
 # 11. Condition Setters: sete / setne / setl / setg / setle / setge
 to encode_sete with dest_hw as Int -> returns EncodedInst:
-    let modrm be encode_modrm(3, 0, dest_hw)
-    if dest_hw >= 8:
-        return make_inst4(65, 15, 148, modrm)
-    return make_inst3(15, 148, modrm)
+    let setrm be encode_modrm(3, 0, 0)
+    let zxrm be encode_modrm(3, dest_hw, 0)
+    let zrex be calc_rex(1, dest_hw, 0)
+    return make_inst7(15, 148, setrm, zrex, 15, 182, zxrm)
 
 to encode_setne with dest_hw as Int -> returns EncodedInst:
-    let modrm be encode_modrm(3, 0, dest_hw)
-    if dest_hw >= 8:
-        return make_inst4(65, 15, 149, modrm)
-    return make_inst3(15, 149, modrm)
+    let setrm be encode_modrm(3, 0, 0)
+    let zxrm be encode_modrm(3, dest_hw, 0)
+    let zrex be calc_rex(1, dest_hw, 0)
+    return make_inst7(15, 149, setrm, zrex, 15, 182, zxrm)
 
 to encode_setl with dest_hw as Int -> returns EncodedInst:
-    let modrm be encode_modrm(3, 0, dest_hw)
-    if dest_hw >= 8:
-        return make_inst4(65, 15, 156, modrm)
-    return make_inst3(15, 156, modrm)
+    let setrm be encode_modrm(3, 0, 0)
+    let zxrm be encode_modrm(3, dest_hw, 0)
+    let zrex be calc_rex(1, dest_hw, 0)
+    return make_inst7(15, 156, setrm, zrex, 15, 182, zxrm)
 
 to encode_setg with dest_hw as Int -> returns EncodedInst:
-    let modrm be encode_modrm(3, 0, dest_hw)
-    if dest_hw >= 8:
-        return make_inst4(65, 15, 159, modrm)
-    return make_inst3(15, 159, modrm)
+    let setrm be encode_modrm(3, 0, 0)
+    let zxrm be encode_modrm(3, dest_hw, 0)
+    let zrex be calc_rex(1, dest_hw, 0)
+    return make_inst7(15, 159, setrm, zrex, 15, 182, zxrm)
 
 to encode_setle with dest_hw as Int -> returns EncodedInst:
-    let modrm be encode_modrm(3, 0, dest_hw)
-    if dest_hw >= 8:
-        return make_inst4(65, 15, 158, modrm)
-    return make_inst3(15, 158, modrm)
+    let setrm be encode_modrm(3, 0, 0)
+    let zxrm be encode_modrm(3, dest_hw, 0)
+    let zrex be calc_rex(1, dest_hw, 0)
+    return make_inst7(15, 158, setrm, zrex, 15, 182, zxrm)
 
 to encode_setge with dest_hw as Int -> returns EncodedInst:
-    let modrm be encode_modrm(3, 0, dest_hw)
-    if dest_hw >= 8:
-        return make_inst4(65, 15, 157, modrm)
-    return make_inst3(15, 157, modrm)
+    let setrm be encode_modrm(3, 0, 0)
+    let zxrm be encode_modrm(3, dest_hw, 0)
+    let zrex be calc_rex(1, dest_hw, 0)
+    return make_inst7(15, 157, setrm, zrex, 15, 182, zxrm)
 
 # 12. Unconditional jump: jmp rel32: 0xE9 <4 bytes rel>
 to encode_jmp with rel32 as Int -> returns EncodedInst:
@@ -2477,13 +2469,37 @@ to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
 # Byte Buffer Accumulation and Serialization
 # -------------------------------------------------------------------------
 
+to append_encoded_bytes with out as List of Int, inst as EncodedInst -> returns List of Int:
+    let mutable b be out
+    if inst.len >= 1:
+        set b to host_buf_push(b, inst.b0)
+    if inst.len >= 2:
+        set b to host_buf_push(b, inst.b1)
+    if inst.len >= 3:
+        set b to host_buf_push(b, inst.b2)
+    if inst.len >= 4:
+        set b to host_buf_push(b, inst.b3)
+    if inst.len >= 5:
+        set b to host_buf_push(b, inst.b4)
+    if inst.len >= 6:
+        set b to host_buf_push(b, inst.b5)
+    if inst.len >= 7:
+        set b to host_buf_push(b, inst.b6)
+    if inst.len >= 8:
+        set b to host_buf_push(b, inst.b7)
+    if inst.len >= 9:
+        set b to host_buf_push(b, inst.b8)
+    if inst.len >= 10:
+        set b to host_buf_push(b, inst.b9)
+    return b
+
 to append_inst with buf as CodeBuffer, inst as EncodedInst -> returns CodeBuffer:
     if buf.is_valid == 0:
         return buf
     if inst.is_valid == 0:
-        return CodeBuffer { byte_count: buf.byte_count, inst_count: buf.inst_count, checksum: buf.checksum, last_byte: buf.last_byte, capacity: buf.capacity, is_valid: 0 }
+        return CodeBuffer { byte_count: buf.byte_count, inst_count: buf.inst_count, checksum: buf.checksum, last_byte: buf.last_byte, capacity: buf.capacity, is_valid: 0, bytes: buf.bytes }
     if inst.len < 0 or inst.len > 10:
-        return CodeBuffer { byte_count: buf.byte_count, inst_count: buf.inst_count, checksum: buf.checksum, last_byte: buf.last_byte, capacity: buf.capacity, is_valid: 0 }
+        return CodeBuffer { byte_count: buf.byte_count, inst_count: buf.inst_count, checksum: buf.checksum, last_byte: buf.last_byte, capacity: buf.capacity, is_valid: 0, bytes: buf.bytes }
     let new_total be buf.byte_count + inst.len
     let new_count be buf.inst_count + 1
     let mutable next_cap be buf.capacity
@@ -2525,7 +2541,8 @@ to append_inst with buf as CodeBuffer, inst as EncodedInst -> returns CodeBuffer
         set c to c * 31 + inst.b9
         set last to inst.b9
 
-    let updated be CodeBuffer { byte_count: new_total, inst_count: new_count, checksum: c, last_byte: last, capacity: next_cap, is_valid: 1 }
+    let nb be append_encoded_bytes(buf.bytes, inst)
+    let updated be CodeBuffer { byte_count: new_total, inst_count: new_count, checksum: c, last_byte: last, capacity: next_cap, is_valid: 1, bytes: nb }
     return updated
 
 # =========================================================================
@@ -2803,7 +2820,7 @@ to run_long with code as Code, first as Vec, count as Vec, entry as Int -> retur
 
 to code_bad_buffer -> returns CodeBuffer:
     let b be make_code_buffer(64)
-    return CodeBuffer { byte_count: 0, inst_count: 0, checksum: 0, last_byte: 0, capacity: b.capacity, is_valid: 0 }
+    return CodeBuffer { bytes: b.bytes, byte_count: 0, inst_count: 0, checksum: 0, last_byte: 0, capacity: b.capacity, is_valid: 0 }
 
 to emit_code with c as Code, first as Vec -> returns CodeBuffer:
     let n be c.code_count

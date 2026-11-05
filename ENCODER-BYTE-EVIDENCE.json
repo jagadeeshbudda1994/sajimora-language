@@ -1,0 +1,403 @@
+{
+  "schema": "sajimora-encoder-bytes-v1",
+  "cases": 44,
+  "results": [
+    {
+      "id": 1,
+      "opcode": 0,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4889d8",
+      "actual_hex": "4889d8",
+      "ok": true
+    },
+    {
+      "id": 2,
+      "opcode": 0,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4d89fc",
+      "actual_hex": "4d89fc",
+      "ok": true
+    },
+    {
+      "id": 3,
+      "opcode": 1,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "48b82a00000000000000",
+      "actual_hex": "48b82a00000000000000",
+      "ok": true
+    },
+    {
+      "id": 4,
+      "opcode": 1,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "49bcffffffffffffffff",
+      "actual_hex": "49bcffffffffffffffff",
+      "ok": true
+    },
+    {
+      "id": 5,
+      "opcode": 2,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "488b45f8",
+      "actual_hex": "488b45f8",
+      "ok": true
+    },
+    {
+      "id": 6,
+      "opcode": 2,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4c8b6580",
+      "actual_hex": "4c8b6580",
+      "ok": true
+    },
+    {
+      "id": 7,
+      "opcode": 2,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "488b8d7fffffff",
+      "actual_hex": "488b8d7fffffff",
+      "ok": true
+    },
+    {
+      "id": 8,
+      "opcode": 3,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "48895df8",
+      "actual_hex": "48895df8",
+      "ok": true
+    },
+    {
+      "id": 9,
+      "opcode": 3,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4c89bd00ffffff",
+      "actual_hex": "4c89bd00ffffff",
+      "ok": true
+    },
+    {
+      "id": 10,
+      "opcode": 4,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4801d1",
+      "actual_hex": "4801d1",
+      "ok": true
+    },
+    {
+      "id": 11,
+      "opcode": 5,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4d29c4",
+      "actual_hex": "4d29c4",
+      "ok": true
+    },
+    {
+      "id": 12,
+      "opcode": 6,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "480fafca",
+      "actual_hex": "480fafca",
+      "ok": true
+    },
+    {
+      "id": 13,
+      "opcode": 7,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4d39fc",
+      "actual_hex": "4d39fc",
+      "ok": true
+    },
+    {
+      "id": 14,
+      "opcode": 8,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "0f94c0480fb6c0",
+      "actual_hex": "0f94c0480fb6c0",
+      "ok": true
+    },
+    {
+      "id": 15,
+      "opcode": 9,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "0f95c0480fb6d8",
+      "actual_hex": "0f95c0480fb6d8",
+      "ok": true
+    },
+    {
+      "id": 16,
+      "opcode": 10,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "0f9cc04c0fb6e0",
+      "actual_hex": "0f9cc04c0fb6e0",
+      "ok": true
+    },
+    {
+      "id": 17,
+      "opcode": 11,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "0f9ec04c0fb6f8",
+      "actual_hex": "0f9ec04c0fb6f8",
+      "ok": true
+    },
+    {
+      "id": 18,
+      "opcode": 12,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "0f9fc0480fb6c8",
+      "actual_hex": "0f9fc0480fb6c8",
+      "ok": true
+    },
+    {
+      "id": 19,
+      "opcode": 13,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "0f9dc0480fb6e8",
+      "actual_hex": "0f9dc0480fb6e8",
+      "ok": true
+    },
+    {
+      "id": 20,
+      "opcode": 14,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "e910000000",
+      "actual_hex": "e910000000",
+      "ok": true
+    },
+    {
+      "id": 21,
+      "opcode": 14,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "e9f0ffffff",
+      "actual_hex": "e9f0ffffff",
+      "ok": true
+    },
+    {
+      "id": 22,
+      "opcode": 15,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "0f8420000000",
+      "actual_hex": "0f8420000000",
+      "ok": true
+    },
+    {
+      "id": 23,
+      "opcode": 16,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "0f85e0ffffff",
+      "actual_hex": "0f85e0ffffff",
+      "ok": true
+    },
+    {
+      "id": 24,
+      "opcode": 17,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "e864000000",
+      "actual_hex": "e864000000",
+      "ok": true
+    },
+    {
+      "id": 25,
+      "opcode": 18,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "c3",
+      "actual_hex": "c3",
+      "ok": true
+    },
+    {
+      "id": 26,
+      "opcode": 18,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4889d8c3",
+      "actual_hex": "4889d8c3",
+      "ok": true
+    },
+    {
+      "id": 27,
+      "opcode": 19,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "53",
+      "actual_hex": "53",
+      "ok": true
+    },
+    {
+      "id": 28,
+      "opcode": 19,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4157",
+      "actual_hex": "4157",
+      "ok": true
+    },
+    {
+      "id": 29,
+      "opcode": 20,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "5e",
+      "actual_hex": "5e",
+      "ok": true
+    },
+    {
+      "id": 30,
+      "opcode": 21,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4881ec30000000",
+      "actual_hex": "4881ec30000000",
+      "ok": true
+    },
+    {
+      "id": 31,
+      "opcode": 22,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4881c430000000",
+      "actual_hex": "4881c430000000",
+      "ok": true
+    },
+    {
+      "id": 32,
+      "opcode": 23,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4899",
+      "actual_hex": "4899",
+      "ok": true
+    },
+    {
+      "id": 33,
+      "opcode": 24,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "48f7f9",
+      "actual_hex": "48f7f9",
+      "ok": true
+    },
+    {
+      "id": 34,
+      "opcode": 24,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "49f7ff",
+      "actual_hex": "49f7ff",
+      "ok": true
+    },
+    {
+      "id": 35,
+      "opcode": 25,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "48895c2418",
+      "actual_hex": "48895c2418",
+      "ok": true
+    },
+    {
+      "id": 36,
+      "opcode": 25,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4c89bc2400010000",
+      "actual_hex": "4c89bc2400010000",
+      "ok": true
+    },
+    {
+      "id": 37,
+      "opcode": 26,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "488b5c2418",
+      "actual_hex": "488b5c2418",
+      "ok": true
+    },
+    {
+      "id": 38,
+      "opcode": 26,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4c8bbc2400010000",
+      "actual_hex": "4c8bbc2400010000",
+      "ok": true
+    },
+    {
+      "id": 39,
+      "opcode": 27,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4889e5",
+      "actual_hex": "4889e5",
+      "ok": true
+    },
+    {
+      "id": 40,
+      "opcode": 28,
+      "expected_valid": 0,
+      "actual_valid": 0,
+      "expected_hex": "",
+      "actual_hex": "",
+      "ok": true
+    },
+    {
+      "id": 41,
+      "opcode": 99,
+      "expected_valid": 0,
+      "actual_valid": 0,
+      "expected_hex": "",
+      "actual_hex": "",
+      "ok": true
+    },
+    {
+      "id": 42,
+      "opcode": 0,
+      "expected_valid": 0,
+      "actual_valid": 0,
+      "expected_hex": "",
+      "actual_hex": "",
+      "ok": true
+    },
+    {
+      "id": 43,
+      "opcode": 25,
+      "expected_valid": 0,
+      "actual_valid": 0,
+      "expected_hex": "",
+      "actual_hex": "",
+      "ok": true
+    },
+    {
+      "id": 44,
+      "opcode": 21,
+      "expected_valid": 0,
+      "actual_valid": 0,
+      "expected_hex": "",
+      "actual_hex": "",
+      "ok": true
+    }
+  ],
+  "all_pass": true
+}
