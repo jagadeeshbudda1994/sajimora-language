@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Host file-call lowering and fail-closed verification for Component 7.
+"""Host file-call lowering and native execution for Component 7.
 
 `host_read_file` -> reserved callee -1007 and `host_write_file` -> -1008 are
-lowered by `c7_lower.sjm`, but the native runtime for file I/O does not exist
-yet (no PE import, no stub). The contract enforced here is therefore:
+lowered by `c7_lower.sjm` and executed by the native Win32 stubs. The contract
+enforced here is:
 
   parser/checker/c7_lower accept the program and emit a Call to the reserved
-  ID with the right argument count, and
-  c7_native + c7_exec fail closed (exit 9, STATUS 1, no native.exe artifact).
+  ID with the right argument count;
+  c7_native compiles a PE artifact whose imports cover the file API, and the
+  artifact's exit code matches the independently prepared files and Stage 0;
+  the C7 interpreter still fails closed (no host file access in the machine).
 
 The list helpers (-1002..-1006) are exercised end-to-end by the sibling
 verification/aggregate/list/run_list_tests.py suite; here they act as the
@@ -155,26 +157,71 @@ def check_host_lowering(name: str) -> str:
             raise AssertionError(f"call {callee} argc {inst[4]}, want {argc}")
         if inst[2] < 0:
             raise AssertionError(f"call {callee} has an empty first argument slot")
-    native_ok = native_fail_closed()
-    if not native_ok:
-        raise AssertionError("c7_native did not fail closed")
+    n_rc, n_status, has_artifact = native_compile()
+    if n_rc != 0 or n_status != 0 or not has_artifact:
+        raise AssertionError(f"c7_native exit {n_rc} STATUS {n_status} artifact={has_artifact}")
+    expected, note = prepare_native_inputs(name)
+    s0 = stage0_exit(name)
+    if s0 != expected:
+        raise AssertionError(f"Stage 0 exit {s0}, want {expected} ({note})")
+    prepare_native_inputs(name)  # Stage 0 may rewrite the fixture's files
+    got = subprocess.run([str(C7_WORK / "native.exe")], cwd=str(ROOT), timeout=300).returncode
+    if got != expected:
+        raise AssertionError(f"native exit {got}, want {expected} ({note})")
+    verify_native_outputs(name)
     exec_rc = run([STAGES["c7_exec"][1]])
     if exec_rc.returncode == 0 or status_line(C7_WORK / "c7_run_diag.txt") != 1:
         raise AssertionError(
             f"c7_exec exit {exec_rc.returncode} "
             f"STATUS {status_line(C7_WORK / 'c7_run_diag.txt')}, want 9/1")
-    return (f"call {callee} argc {argc} lowered; native fail-closed (exit 9, STATUS 1, "
-            f"no artifact); interpreter has no helper yet (exit 9, STATUS 1)")
+    return (f"call {callee} argc {argc} lowered; native exit {got} == Stage 0; "
+            f"artifact imports file API; interpreter fails closed (9/1)")
 
 
-def native_fail_closed() -> bool:
+def native_compile() -> tuple[int, int | None, bool]:
     exe = C7_WORK / "native.exe"
     diag = C7_WORK / "native_diag.txt"
     for p in (exe, diag, C7_WORK / "native_meta.txt"):
         if p.exists():
             p.unlink()
-    p = run([STAGES["c7_native"][1]], timeout=600)
-    return p.returncode == 9 and status_line(diag) == 1 and not exe.exists()
+    rc = run([STAGES["c7_native"][1]], timeout=600)
+    return rc.returncode, status_line(diag), exe.exists()
+
+
+def prepare_native_inputs(name: str) -> tuple[int, str]:
+    if name == "read_file":
+        (ROOT / "in.txt").write_bytes(b"native host io\n")
+        return len(b"native host io\n") + 1, "host_buf_len([0]+bytes)"
+    if name == "write_file":
+        out = ROOT / "out.txt"
+        if out.exists():
+            out.unlink()
+        return 0, "host_write_file status"
+    if name == "read_write":
+        data = b"roundtrip through native\n"
+        (ROOT / "io.txt").write_bytes(data)
+        return len(data) + 1, "read length + write status"
+    raise AssertionError(f"no native inputs for {name}")
+
+
+def verify_native_outputs(name: str) -> None:
+    if name == "write_file":
+        got = (ROOT / "out.txt").read_bytes()
+        if got != bytes([1, 2, 3]):
+            raise AssertionError(f"out.txt bytes {list(got)}, want [1,2,3]")
+    if name == "read_write":
+        got = (ROOT / "io.txt").read_bytes()
+        want = b"\x00roundtrip through native\n"  # host_read_file list starts with status 0
+        if got != want:
+            raise AssertionError(f"io.txt roundtrip {got!r}, want {want!r}")
+
+
+def stage0_exit(name: str) -> int | None:
+    src = FIXTURES / f"{name}.sjm"
+    p = run([find_sjm(), "run", src])
+    import re
+    m = re.search(r"Exit Status Code:\s*(-?\d+)", (p.stdout or "") + (p.stderr or ""))
+    return int(m.group(1)) if m else None
 
 
 def check_buf_control() -> str:
@@ -217,7 +264,7 @@ def alloc_probe(callee: int) -> str:
     return ir_module(insts, 4)
 
 
-def probe_stage(stage: str):
+def probe_stage(stage: str, execute: bool = True):
     for p in (C7_WORK / "native.exe", C7_WORK / "native_diag.txt",
               C7_WORK / "c7_result.txt", C7_WORK / "c7_run_diag.txt"):
         if p.exists():
@@ -227,7 +274,7 @@ def probe_stage(stage: str):
         diag = status_line(C7_WORK / "native_diag.txt")
         exe = (C7_WORK / "native.exe").exists()
         value = None
-        if rc.returncode == 0 and exe:
+        if execute and rc.returncode == 0 and exe:
             value = subprocess.run([str(C7_WORK / "native.exe")], cwd=str(ROOT),
                                    timeout=120).returncode
         return rc.returncode, diag, value
@@ -248,14 +295,23 @@ def check_reserved_namespace() -> str:
     e_rc, e_status, e_val = probe_stage("c7_exec")
     if e_rc != 0 or e_status != 0 or e_val != 1:
         raise AssertionError(f"c7_exec -1001 probe: exit {e_rc} STATUS {e_status} value {e_val}")
-    # -1007 has no runtime stub: both backends must fail closed.
-    (C7_WORK / "c7ir.txt").write_text(alloc_probe(-1007), encoding="utf-8")
-    n_rc, n_status, _ = probe_stage("c7_native")
-    if n_rc != 9 or n_status != 1 or (C7_WORK / "native.exe").exists():
-        raise AssertionError(f"native -1007 probe: exit {n_rc} STATUS {n_status}, want 9/1 no artifact")
-    e_rc, e_status, _ = probe_stage("c7_exec")
-    if e_rc != 9 or e_status != 1:
-        raise AssertionError(f"c7_exec -1007 probe: exit {e_rc} STATUS {e_status}, want 9/1")
+    # -1007/-1008 are implemented natively: the reader accepts them and the
+    # artifact imports the file API. The probe passes an invalid handle, so it
+    # is compiled but not executed.
+    for callee in (-1007, -1008):
+        (C7_WORK / "c7ir.txt").write_text(alloc_probe(callee), encoding="utf-8")
+        n_rc, n_status, n_val = probe_stage("c7_native", execute=False)
+        if n_rc != 0 or n_status != 0 or n_val is not None:
+            raise AssertionError(f"native {callee} probe: exit {n_rc} STATUS {n_status}")
+        sys.path.insert(0, str(ROOT / "verification" / "pure_backend"))
+        import inspect_pe
+        funcs = [f["name"] for imp in inspect_pe.validate(C7_WORK / "native.exe")["imports"]
+                 for f in imp["functions"] if isinstance(f, dict)]
+        if "CreateFileA" not in funcs:
+            raise AssertionError(f"native {callee} artifact imports {funcs}")
+        e_rc, e_status, _ = probe_stage("c7_exec")
+        if e_rc != 9 or e_status != 1:
+            raise AssertionError(f"c7_exec {callee} probe: exit {e_rc} STATUS {e_status}, want 9/1")
     # Any other negative ID is outside the reserved namespace.
     (C7_WORK / "c7ir.txt").write_text(alloc_probe(-1009), encoding="utf-8")
     n_rc, n_status, _ = probe_stage("c7_native")
@@ -265,7 +321,8 @@ def check_reserved_namespace() -> str:
     if e_rc != 9 or e_status != 1:
         raise AssertionError(f"c7_exec -1009 probe: exit {e_rc} STATUS {e_status}, want 9/1")
     return ("reserved namespace: -1001 accepted by native+interpreter, "
-            "-1007 rejected by both (no stub), -1009 rejected by both")
+            "-1007/-1008 compiled (file imports) with interpreter fail-closed, "
+            "-1009 rejected by both")
 
 
 def main() -> int:

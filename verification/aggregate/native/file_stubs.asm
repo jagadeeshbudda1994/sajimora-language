@@ -52,6 +52,8 @@ rt_read_file PROC
     add     rax, 16
     mov     rcx, rax
     call    arena_take
+    test    rax, rax
+    jz      rf_fail
     mov     [rsp+68h], rax              ; NUL-terminated path buffer
 
     mov     rcx, [rsp+60h]
@@ -98,6 +100,8 @@ rf_path_done:
     add     rax, 16
     mov     rcx, rax
     call    arena_take
+    test    rax, rax
+    jz      rf_close_fail
     mov     [rsp+80h], rax              ; read buffer
 
     mov     rcx, [rsp+60h]
@@ -156,6 +160,8 @@ rt_write_file PROC
     add     rax, 16
     mov     rcx, rax
     call    arena_take
+    test    rax, rax
+    jz      wf_fail
     mov     [rsp+70h], rax              ; path buffer
 
     mov     rcx, [rsp+60h]
@@ -191,6 +197,8 @@ wf_path_done:
     add     rax, 16
     mov     rcx, rax
     call    arena_take
+    test    rax, rax
+    jz      wf_close_fail
     mov     [rsp+78h], rax              ; data buffer
 
     mov     rcx, [rsp+68h]

@@ -34,7 +34,7 @@ ML64 = Path(
 EXPECTED_REL32 = 0x0004
 
 
-def parse_coff(path: Path) -> tuple[bytes, list[dict]]:
+def parse_coff(path: Path) -> tuple[bytes, list[dict], dict]:
     data = path.read_bytes()
     machine, nsec, _ts, sym_ptr, nsym, opt_hdr, _chars = struct.unpack_from("<HHIIIHH", data, 0)
     if machine != 0x8664:
@@ -94,7 +94,12 @@ def parse_coff(path: Path) -> tuple[bytes, list[dict]]:
         name = syms[symidx]["name"]
         patches.append({"offset": va, "symbol": name})
 
-    return raw, patches
+    labels = {
+        s["name"]: s["value"]
+        for s in syms
+        if s["section"] == sections.index(text) + 1 and s["name"] in ("rt_read_file", "rt_write_file")
+    }
+    return raw, patches, labels
 
 
 def main() -> int:
@@ -105,12 +110,13 @@ def main() -> int:
     if p.returncode != 0:
         print("FAIL: ml64", p.stdout, p.stderr)
         return 2
-    raw, patches = parse_coff(OBJ)
+    raw, patches, labels = parse_coff(OBJ)
     out = {
         "source": str(ASM.relative_to(HERE.parents[2])),
         "bytes": list(raw),
         "length": len(raw),
         "patches": patches,
+        "labels": labels,
         "symbols": sorted({p["symbol"] for p in patches}),
     }
     OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")

@@ -30,6 +30,15 @@
     0,
     0,
     72,
+    133,
+    192,
+    15,
+    132,
+    69,
+    1,
+    0,
+    0,
+    72,
     137,
     68,
     36,
@@ -133,7 +142,7 @@
     255,
     15,
     132,
-    208,
+    217,
     0,
     0,
     0,
@@ -160,7 +169,7 @@
     192,
     15,
     132,
-    170,
+    179,
     0,
     0,
     0,
@@ -198,6 +207,15 @@
     200,
     232,
     0,
+    0,
+    0,
+    0,
+    72,
+    133,
+    192,
+    15,
+    132,
+    133,
     0,
     0,
     0,
@@ -405,6 +423,15 @@
     0,
     0,
     72,
+    133,
+    192,
+    15,
+    132,
+    249,
+    0,
+    0,
+    0,
+    72,
     137,
     68,
     36,
@@ -505,7 +532,7 @@
     255,
     15,
     132,
-    139,
+    144,
     0,
     0,
     0,
@@ -535,6 +562,11 @@
     0,
     0,
     0,
+    72,
+    133,
+    192,
+    116,
+    102,
     72,
     137,
     68,
@@ -662,81 +694,85 @@
     0,
     195
   ],
-  "length": 660,
+  "length": 692,
   "patches": [
     {
       "offset": 24,
       "symbol": "arena_take"
     },
     {
-      "offset": 122,
+      "offset": 131,
       "symbol": "CreateFileA"
     },
     {
-      "offset": 151,
+      "offset": 160,
       "symbol": "GetFileSizeEx"
     },
     {
-      "offset": 164,
+      "offset": 173,
       "symbol": "rt_buf_new"
     },
     {
-      "offset": 179,
+      "offset": 188,
       "symbol": "rt_buf_push"
     },
     {
-      "offset": 196,
+      "offset": 205,
       "symbol": "arena_take"
     },
     {
-      "offset": 237,
+      "offset": 255,
       "symbol": "ReadFile"
     },
     {
-      "offset": 285,
+      "offset": 303,
       "symbol": "rt_buf_push"
     },
     {
-      "offset": 316,
+      "offset": 334,
       "symbol": "CloseHandle"
-    },
-    {
-      "offset": 340,
-      "symbol": "CloseHandle"
-    },
-    {
-      "offset": 345,
-      "symbol": "rt_buf_new"
     },
     {
       "offset": 358,
+      "symbol": "CloseHandle"
+    },
+    {
+      "offset": 363,
+      "symbol": "rt_buf_new"
+    },
+    {
+      "offset": 376,
       "symbol": "rt_buf_push"
     },
     {
-      "offset": 399,
+      "offset": 417,
       "symbol": "arena_take"
     },
     {
-      "offset": 494,
+      "offset": 521,
       "symbol": "CreateFileA"
     },
     {
-      "offset": 530,
+      "offset": 557,
       "symbol": "arena_take"
     },
     {
-      "offset": 607,
+      "offset": 639,
       "symbol": "WriteFile"
     },
     {
-      "offset": 622,
+      "offset": 654,
       "symbol": "CloseHandle"
     },
     {
-      "offset": 643,
+      "offset": 675,
       "symbol": "CloseHandle"
     }
   ],
+  "labels": {
+    "rt_read_file": 0,
+    "rt_write_file": 388
+  },
   "symbols": [
     "CloseHandle",
     "CreateFileA",

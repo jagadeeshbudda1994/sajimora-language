@@ -479,7 +479,7 @@ to compute_liveness with f as Func -> returns Liveness:
                     set lv to live_mark_use(lv, b, aext_get(f, i, 9))
                 if argc >= 11:
                     set lv to live_mark_use(lv, b, aext_get(f, i, 10))
-                if d != 99:
+                if d >= 0:
                     set lv to live_mark_def(lv, b, d)
             if op == 15:
                 set lv to live_mark_use(lv, b, s1)
@@ -844,7 +844,7 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
                 set a to interval_use(a, i, aext_get(f, i, 9))
             if argc >= 11:
                 set a to interval_use(a, i, aext_get(f, i, 10))
-            if d != 99:
+            if d >= 0:
                 set a to interval_def(a, i, d)
         if op == 15:
             set a to interval_use(a, i, s1)
@@ -1378,7 +1378,7 @@ to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
                     let p be alloc_phys(a, av)
                     set cc to emit(cc, 3, 0, p, rbp_off)
         set cc to emit(cc, 17, 0, argc, callee)
-        if d != 99:
+        if d >= 0:
             if alloc_spill(a, d) == 1:
                 let off be spill_off(a, d)
                 set cc to emit(cc, 3, 0, 0, off)
