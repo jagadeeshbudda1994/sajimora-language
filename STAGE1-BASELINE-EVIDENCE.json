@@ -1,0 +1,90 @@
+{
+  "schema": "sajimora-stage1-baseline-v1",
+  "git_head": "bcb7337b4403b71c4fe44cfc3b2887761b83a7a3",
+  "branch": "remediation/component7-bootstrap-2026-11-04",
+  "recovery_bundle": {
+    "path": "C:/Users/jagad/.qoder/tmp/sajimora-stage1-recovery-bcb7337.bundle",
+    "sha256": "6477fb1ebe081da346785d90e8c8c6dbfb7aaf68099387b3eb90831a3c3b5e27",
+    "bytes": 24743954
+  },
+  "working_tree": {
+    "dirty_entries": 67,
+    "note": "pre-existing unrelated ai-engine/editor/model changes plus regenerated evidence files; never staged by Stage 1 analysis"
+  },
+  "suites": {
+    "native_acceptance": {
+      "status": "PASS",
+      "valid": 205,
+      "malformed": 20,
+      "native_matches_expected": 205,
+      "native_matches_interpreter": 205,
+      "native_matches_stage0": 205,
+      "pe_valid": 205,
+      "imports_minimal": 205,
+      "deterministic": true,
+      "gates_all_true": true
+    },
+    "backend_differential": "PASS",
+    "phase0": "PASS",
+    "foundation": "PASS (14/14)",
+    "frontend": "PASS"
+  },
+  "native_evidence_git_commit": "bcb7337b4403b71c4fe44cfc3b2887761b83a7a3",
+  "source_diff_b11d5b1_to_head_sjm_core": "empty",
+  "compiler_sources": {
+    "sjm-core/frontend/frontend.sjm": {
+      "sha256": "3c7c1e552f78a2b2b765c411d6aac27ba87f6177a5945eae9c57427f0b97d3ab",
+      "lines": 2616,
+      "records": 14,
+      "functions": 120,
+      "host_buf_calls": 191,
+      "host_io_calls": 8,
+      "list_int_uses": 89
+    },
+    "sjm-core/frontend/checker.sjm": {
+      "sha256": "9af247c026ad9835680b854c936cc73ee84afcb2cc338994aa1af95afe7598da",
+      "lines": 2148,
+      "records": 18,
+      "functions": 121,
+      "host_buf_calls": 175,
+      "host_io_calls": 7,
+      "list_int_uses": 90
+    },
+    "sjm-core/frontend/c7_lower.sjm": {
+      "sha256": "7aec13cfe63fc76e64876742634c064c4a2fd1dd024d3f94f69e2f74ebaae48c",
+      "lines": 1878,
+      "records": 18,
+      "functions": 91,
+      "host_buf_calls": 174,
+      "host_io_calls": 7,
+      "list_int_uses": 84
+    },
+    "sjm-core/frontend/c7_native.sjm": {
+      "sha256": "364916bd7c0eb045a66902c0cf25c3e0f31ab45f68561ac4b3899615549f3607",
+      "lines": 3135,
+      "records": 13,
+      "functions": 163,
+      "host_buf_calls": 65,
+      "host_io_calls": 4,
+      "list_int_uses": 52
+    },
+    "sjm-core/codegen/pure_regalloc.sjm": {
+      "sha256": "4a0d05d23d45f61212439ba1fb34fa94ab216a2fe591fcbb5c07b199232a954d",
+      "lines": 2156,
+      "records": 8,
+      "functions": 99,
+      "host_buf_calls": 12,
+      "host_io_calls": 0,
+      "list_int_uses": 1
+    },
+    "sjm-core/codegen/pure_x86_emitter.sjm": {
+      "sha256": "8d57572cf0c0848d210e3138445d899105f33df601a174661413d942c9919259",
+      "lines": 1127,
+      "records": 3,
+      "functions": 58,
+      "host_buf_calls": 18,
+      "host_io_calls": 0,
+      "list_int_uses": 3
+    }
+  }
+}

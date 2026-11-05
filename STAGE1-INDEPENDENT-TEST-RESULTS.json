@@ -1,0 +1,115 @@
+{
+  "schema": "sajimora-stage1-independent-tests-v1",
+  "baseline_suites": {
+    "native_acceptance": {
+      "status": "PASS",
+      "valid": 205,
+      "malformed": 20,
+      "native_matches_expected": 205,
+      "native_matches_interpreter": 205,
+      "native_matches_stage0": 205,
+      "pe_valid": 205,
+      "imports_minimal": 205,
+      "deterministic": true,
+      "gates_all_true": true
+    },
+    "backend_differential": "PASS",
+    "phase0": "PASS",
+    "foundation": "PASS (14/14)",
+    "frontend": "PASS"
+  },
+  "compiler_source_probes": [
+    {
+      "file": "sjm-core/frontend/frontend.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    },
+    {
+      "file": "sjm-core/frontend/c7_lower.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    },
+    {
+      "file": "sjm-core/codegen/pure_regalloc.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    },
+    {
+      "file": "sjm-core/runtime/dynamic_list.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    },
+    {
+      "file": "verification/pure_backend/unsupported/record.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    }
+  ],
+  "native_runtime_imports": [
+    {
+      "dll": "kernel32.dll",
+      "functions": [
+        "ExitProcess"
+      ]
+    }
+  ],
+  "stage1_artifacts": {
+    "verification/bootstrap/stage1_compiler.exe": null,
+    "verification/bootstrap/stage2_compiler.exe": null,
+    "verification/bootstrap/stage3_compiler.exe": null,
+    "note": "no genuine Stage 1/2/3 artifacts; stale target/stage*.exe are rustc mocks rejected by AUDIT-2026-11-04 and earlier reports"
+  },
+  "adversarial_findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "summary": "Native results are observed only through signed 32-bit ExitProcess codes; compiler artifacts must be verified by byte output, not exit codes."
+    },
+    {
+      "id": "F2",
+      "severity": "HIGH",
+      "summary": "Native/backend harness skip flags can produce PASS with skipped builds/regressions; the final committed run did not skip, but the gate is too permissive."
+    },
+    {
+      "id": "F3",
+      "severity": "MEDIUM",
+      "summary": "run_pure_backend_tests.py compares results modulo 256; the authoritative native/backend harnesses use exact equality."
+    },
+    {
+      "id": "F4",
+      "severity": "MEDIUM",
+      "summary": "Malformed rejection conflates parser/checker/lowerer exit 9 without always asserting STATUS and no artifact."
+    },
+    {
+      "id": "F5",
+      "severity": "MEDIUM",
+      "summary": "No native boundary tests for >6 args, huge functions, or deep recursion; corpus max is 2 params."
+    },
+    {
+      "id": "F6",
+      "severity": "LOW",
+      "summary": "Evidence was generated at b11d5b1; HEAD sources are unchanged but the working tree is dirty from baseline evidence regeneration."
+    },
+    {
+      "id": "F7",
+      "severity": "LOW",
+      "summary": "205 artifacts yield 200 distinct hashes and only 2 sizes; structural gates alone would not distinguish a template producer."
+    },
+    {
+      "id": "F8",
+      "severity": "INFO",
+      "summary": "LANGUAGE-LOWERING-CAPABILITY-MATRIX.md and SELF-COMPILATION-FEASIBILITY.md contain stale line counts/status from before CFG/native completion."
+    }
+  ],
+  "verdict": "BLOCKED: the native subset is independently credible, but no Stage 1 compiler exists and aggregate/file outputs are not observable through the current exit-code-only channel."
+}

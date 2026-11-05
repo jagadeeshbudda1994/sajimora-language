@@ -1,0 +1,114 @@
+# Stage 1 Bootstrap Master Report
+
+**Final status: BLOCKED. No self-hosting is claimed.**
+Baseline: `bcb7337`. Evidence: `STAGE1-BOOTSTRAP-EVIDENCE.json`,
+`STAGE1-BASELINE-EVIDENCE.json`, `STAGE1-FEATURE-COVERAGE.json`.
+
+## 1. Headline
+
+- Baseline is green: **205/205** native differential, 20/20 malformed, 44/44
+  encoder bytes, 8/8 mutations, foundation 14/14, frontend PASS.
+- The actual compiler sources are parseable and typecheckable by the current
+  frontend: **parser=0, checker=0** for `frontend.sjm`, `c7_lower.sjm`,
+  `pure_regalloc.sjm`, `dynamic_list.sjm`.
+- They fail at the C7 lowerer: **exit 9, `STATUS 1`**. No Stage 1 compiler,
+  Stage 2, Stage 3, bootstrap transcript, or clean bootstrap exists.
+- **Agents completed: 2/8** (Wave 1 requirements + independent audit).
+  **Features implemented: 0.** **Compiler source files changed: 0.**
+  **Merge conflicts: 0.**
+
+## 2. What was actually done
+
+1. Verified HEAD and working tree; created a recovery bundle outside the repo
+   (SHA-256 `2bb6b538…`, 24.8 MB).
+2. Re-ran the complete baseline acceptance suite (all green) with hardened
+   skip/comparison gates.
+3. Agent 1 audit: per-module language requirements, dependency graph, minimum
+   feature set, exact unsupported constructs.
+4. Agent 8 audit: independent baseline inspection, adversarial findings,
+   stale-artifact rejection, Stage 1 test plan.
+5. Reproduced the blocker against real sources and recorded exact exits.
+6. Defined the required aggregate ABI/runtime contract
+   (`STAGE1-ABI-DESIGN.md`) and per-feature designs.
+7. Rejected the pre-existing `target/stage*.exe` files as rustc/PDB mocks.
+
+## 3. Why Stage 1 is blocked
+
+The native-path compiler source is **13,060 lines, 652 functions, 74 record
+definitions, 635 `host_buf_*` calls, 26 file I/O calls, 319 `List of Int`
+uses**, with records up to 25 fields nested two levels and returned by value
+from most functions, and up to 11 parameters.
+
+The current C7 value model is scalar:
+
+- `c7_lower` rejects top-level `define record`/`define choices`
+  (`c7_lower.sjm:1826-1839`), record construction/field access/member chains,
+  list literals/indexing, host calls, non-Int returns and >6 parameters
+  (`1738`, `1456`, `1743`, `1843`, `1858`).
+- IR ops 16–19 (RecordAlloc/FieldStore/FieldLoad/Trap) are invalidated
+  (`pure_regalloc.sjm:1286-1293`); the frame is 8-byte scalar slots.
+- The generated PE imports only `kernel32!ExitProcess`; there is no heap,
+  list/buffer or file runtime.
+
+This is not a missing test or a small opcode gap. It is a missing **aggregate
+handle value/ABI layer and native runtime**. Implementing it touches the
+checker field table, lowerer, call encoding, native runtime, import table and
+PE/entry initialization simultaneously; the mission's Wave 1 rule forbids
+starting feature agents against an undefined execution interface.
+
+## 4. Acceptance status
+
+| Criterion | Status |
+|---|---|
+| Actual compiler source analysis | **PASS** (`STAGE1-LANGUAGE-REQUIREMENTS.md`) |
+| Records | **BLOCKED** |
+| Dynamic lists | **BLOCKED** |
+| Strings | **DEFERRED** — zero string literals in the native-path sources |
+| File I/O | **BLOCKED** |
+| Frontend feature coverage | **PARTIAL** — parse/check pass, lowering fails |
+| Native runtime integration | **BLOCKED** |
+| Real compiler source compiled by Stage 0 | **PARTIAL** — Stage 0 builds the four subset stages, but the result cannot compile those sources |
+| Stage 1 compiles Stage 2 | **BLOCKED** |
+| Stage 2 compiles Stage 3 | **BLOCKED** |
+| Clean environment bootstrap | **BLOCKED** |
+| Deterministic compiler behavior | **PARTIAL** — native subset PASS; no Stage 1 |
+| No hidden Rust/Cranelift codegen fallback | **PASS** for native subset; N/A/BLOCKED for Stage 1 |
+| No synthetic bootstrap artifacts | **PASS** — none produced; stale Rust mocks rejected |
+| Existing regression suites | **PASS** |
+
+**Overall: BLOCKED.**
+
+## 5. Deliverables
+
+Analysis/evidence: `STAGE1-LANGUAGE-REQUIREMENTS.md`,
+`STAGE1-FEATURE-DEPENDENCY-GRAPH.json`, `STAGE1-UNSUPPORTED-FEATURES.md`,
+`STAGE1-ADVERSARIAL-AUDIT.md`, `STAGE1-INDEPENDENT-TEST-RESULTS.json`,
+`STAGE1-FEATURE-COVERAGE.json`, `STAGE1-BASELINE-EVIDENCE.json`,
+`STAGE1-BOOTSTRAP-EVIDENCE.json`.
+
+Design contracts: `STAGE1-ABI-DESIGN.md`, `STAGE1-NATIVE-INTEGRATION.md`,
+`RECORD-IMPLEMENTATION-DESIGN.md`, `LIST-IMPLEMENTATION-DESIGN.md`,
+`STRING-RUNTIME-DESIGN.md`, `STAGE1-HOST-RUNTIME.md`,
+`FRONTEND-STAGE1-GAP-REPORT.md`.
+
+Process: `STAGE1-AGENT-INTEGRATION-REPORT.md`, `STAGE1-INDEPENDENCE-AUDIT.md`,
+`STAGE1-CLEAN-BOOTSTRAP-REPORT.md`.
+
+## 6. Required next implementation (ordered)
+
+1. Aggregate handle ABI + native runtime (arena, list buffers, file I/O,
+   kernel32 import table) per `STAGE1-ABI-DESIGN.md`.
+2. `c7_lower`: top-level record/choices, field tables, constructors/member
+   chains, list literals/indexing, host calls, annotated lets, >6 args.
+3. Native integration and PE/runtime init; preserve the validated scalar
+   allocator, relocations and PE writer.
+4. Four-stage Stage 1 build harness compiling the real sources; byte-exact
+   output verification, not exit codes.
+5. Stage 1→2→3, clean environment, anti-circular and no-fallback audit.
+
+## 7. Explicit non-claims
+
+- Stage 1 is **not implemented**.
+- Stage 1/2/3 do not exist.
+- No self-hosting, complete independence, or bootstrap chain is claimed.
+- The `target/stage*.exe` rustc mocks are not evidence.

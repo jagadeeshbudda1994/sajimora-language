@@ -1,0 +1,101 @@
+{
+  "schema": "sajimora-stage1-feature-coverage-v1",
+  "verdict": "BLOCKED",
+  "compiler_path": [
+    "frontend.sjm",
+    "checker.sjm",
+    "c7_lower.sjm",
+    "c7_native.sjm (pure_regalloc + pure_x86_emitter + driver)"
+  ],
+  "counts": {
+    "native_path_lines": 13060,
+    "records": 74,
+    "functions": 652,
+    "host_buf_calls": 635,
+    "host_io_calls": 26,
+    "list_int_uses": 319,
+    "max_params": 11
+  },
+  "features": {
+    "integer_bool_control_flow_calls_recursion": {
+      "required": true,
+      "implemented": true,
+      "status": "PASS (native subset)"
+    },
+    "records": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "c7_lower rejects top-level define record; IR ops 16-19 invalidated; scalar 8-byte frame; no aggregate ABI"
+    },
+    "dynamic_lists_and_host_buffers": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "no List of Int lowering, indexing, or host_buf runtime in generated PE"
+    },
+    "strings_text": {
+      "required": false,
+      "implemented": false,
+      "status": "DEFERRED",
+      "note": "no string literals in the four native-path stages; diagnostics use byte lists"
+    },
+    "host_file_io": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "no host_read_file/host_write_file lowering; native PE imports only ExitProcess"
+    },
+    "member_access_nested_records": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "lower_expr has no MemberExpr/IndexExpr lowering"
+    },
+    "annotated_let_types": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "note": "parser records the annotation; lowerer ignores it and has no record type table"
+    },
+    "more_than_6_parameters": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "c7_lower gates at 6; IR call record has 6 argument slots"
+    },
+    "top_level_record_choices_declarations": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "driver only accepts Func(30) and Start(35); records(32)/choices(34) set bad=1"
+    },
+    "frontend_parser_typechecker_on_compiler_sources": {
+      "required": true,
+      "implemented": true,
+      "status": "PASS (parse+check, no lowering)",
+      "evidence": "all probes parser=0 checker=0"
+    },
+    "native_runtime_heap_list_file": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "generated PE has no heap/list/file runtime or imports beyond ExitProcess"
+    },
+    "stage0_to_stage1": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED"
+    },
+    "stage1_to_stage2": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED"
+    },
+    "stage2_to_stage3": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED"
+    }
+  }
+}

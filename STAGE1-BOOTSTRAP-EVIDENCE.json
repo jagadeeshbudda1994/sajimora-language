@@ -1,0 +1,176 @@
+{
+  "schema": "sajimora-stage1-bootstrap-evidence-v1",
+  "git_commit": "bcb7337b4403b71c4fe44cfc3b2887761b83a7a3",
+  "generated_at_utc": "2026-11-05T00:00:00Z",
+  "status": "BLOCKED",
+  "baseline": "PASS",
+  "source_probes": [
+    {
+      "file": "sjm-core/frontend/frontend.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    },
+    {
+      "file": "sjm-core/frontend/c7_lower.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    },
+    {
+      "file": "sjm-core/codegen/pure_regalloc.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    },
+    {
+      "file": "sjm-core/runtime/dynamic_list.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    },
+    {
+      "file": "verification/pure_backend/unsupported/record.sjm",
+      "parser_exit": 0,
+      "checker_exit": 0,
+      "c7_lower_exit": 9,
+      "lower_diag": "STATUS 1"
+    }
+  ],
+  "features": {
+    "integer_bool_control_flow_calls_recursion": {
+      "required": true,
+      "implemented": true,
+      "status": "PASS (native subset)"
+    },
+    "records": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "c7_lower rejects top-level define record; IR ops 16-19 invalidated; scalar 8-byte frame; no aggregate ABI"
+    },
+    "dynamic_lists_and_host_buffers": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "no List of Int lowering, indexing, or host_buf runtime in generated PE"
+    },
+    "strings_text": {
+      "required": false,
+      "implemented": false,
+      "status": "DEFERRED",
+      "note": "no string literals in the four native-path stages; diagnostics use byte lists"
+    },
+    "host_file_io": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "no host_read_file/host_write_file lowering; native PE imports only ExitProcess"
+    },
+    "member_access_nested_records": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "lower_expr has no MemberExpr/IndexExpr lowering"
+    },
+    "annotated_let_types": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "note": "parser records the annotation; lowerer ignores it and has no record type table"
+    },
+    "more_than_6_parameters": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "c7_lower gates at 6; IR call record has 6 argument slots"
+    },
+    "top_level_record_choices_declarations": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "driver only accepts Func(30) and Start(35); records(32)/choices(34) set bad=1"
+    },
+    "frontend_parser_typechecker_on_compiler_sources": {
+      "required": true,
+      "implemented": true,
+      "status": "PASS (parse+check, no lowering)",
+      "evidence": "all probes parser=0 checker=0"
+    },
+    "native_runtime_heap_list_file": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED",
+      "blocker": "generated PE has no heap/list/file runtime or imports beyond ExitProcess"
+    },
+    "stage0_to_stage1": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED"
+    },
+    "stage1_to_stage2": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED"
+    },
+    "stage2_to_stage3": {
+      "required": true,
+      "implemented": false,
+      "status": "BLOCKED"
+    }
+  },
+  "stages": {
+    "stage0": {
+      "status": "PASS",
+      "role": "Rust/Cranelift bootstrap host; reference only"
+    },
+    "stage1": {
+      "status": "BLOCKED",
+      "reason": "no source-driven Stage 1 compiler: c7_lower rejects records/lists/member access/host calls; native runtime absent"
+    },
+    "stage2": {
+      "status": "BLOCKED",
+      "reason": "requires Stage 1"
+    },
+    "stage3": {
+      "status": "BLOCKED",
+      "reason": "requires Stage 2"
+    }
+  },
+  "blockers": [
+    "Aggregate value model (records up to 25 fields, nested, returned by value) is not represented by the scalar C7 IR/frame/ABI.",
+    "No native heap/list runtime; generated PE imports only kernel32!ExitProcess while compiler sources issue 605 host_buf_* calls and 26 file I/O calls.",
+    "c7_lower rejects top-level define record/choices and Int-only/6-parameter gates block the real sources.",
+    "No source-driven compiler driver that compiles the compiler source without Stage 0.",
+    "Stage 1/2/3 artifacts and bootstrap transcript do not exist; stale Rust stage mocks are rejected."
+  ],
+  "stale_artifacts": [
+    {
+      "path": "target/stage1_sjm_compiler.exe",
+      "sha256": "118290eda1ae03678af7a1d6f4f713e81feeaaebd5693ad1c7cc992c20af2397",
+      "bytes": 3072,
+      "verdict": "REJECTED: rustc/PDB output, not a Sajimora compiler"
+    },
+    {
+      "path": "target/stage2_compiler.exe",
+      "sha256": "143fe624b7c717b6df5841bca69723d589e60cdef4367c07a934d3b8d7ea7b57",
+      "bytes": 2560,
+      "verdict": "REJECTED: identical rustc mock"
+    },
+    {
+      "path": "target/stage3_compiler.exe",
+      "sha256": "143fe624b7c717b6df5841bca69723d589e60cdef4367c07a934d3b8d7ea7b57",
+      "bytes": 2560,
+      "verdict": "REJECTED: identical rustc mock"
+    }
+  ],
+  "commands": [
+    "python verification/pure_backend/run_native_tests.py",
+    "cp sjm-core/frontend/frontend.sjm verification/frontend/work/input.sjm; target/frontend/frontend.exe; target/frontend/checker.exe; target/frontend/c7_lower.exe"
+  ],
+  "verdict": "BLOCKED: Stage 1 is not implemented; no Stage 0 -> 1 -> 2 -> 3 chain exists."
+}

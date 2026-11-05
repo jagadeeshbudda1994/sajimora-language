@@ -1,12 +1,11 @@
 {
   "schema": "sajimora-native-artifact-v1",
-  "generated_at_utc": "2026-11-05T01:00:51Z",
-  "git_commit": "b11d5b192d20954af0f3c0d8f2ffdc126fff72ca",
+  "generated_at_utc": "2026-11-05T01:35:25Z",
+  "git_commit": "bcb7337b4403b71c4fe44cfc3b2887761b83a7a3",
   "toolchain": {
     "host_compiler": "E:\\sajimora\\target\\debug\\sjm.exe",
     "host_compiler_sha256": "48f45ab5d640301a60e3bf73aa5568bb076ab72f05f99789f98bfee7d9359989",
-    "dumpbin": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\dumpbin.exe",
-    "dumpbin_version": "14.44.35229.0"
+    "dumpbin": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\dumpbin.exe"
   },
   "builds": [
     {
@@ -14,7 +13,7 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "628c2f1fea63b619b50614d711bcf208e7c8dacdc193d2aff0ad3fe51ee638ce",
+      "binary_sha256": "24a6853b54df40ef9d1208e0d277d953bcb7558471bfad5975bcf5ed22d861e4",
       "binary_bytes": 72704
     },
     {
@@ -22,7 +21,7 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "e6fe125fb40af58fd9feddbece5ee8ff491aad0a06c8908aba28cae199d61e34",
+      "binary_sha256": "b86a79c36ea0cb9d622e2d3a75724c9d9186dc04104b7f6fa33546ce4df85819",
       "binary_bytes": 67584
     },
     {
@@ -30,7 +29,7 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "99b431deb50371e4216f3ada20fb041b1abb3fee40b19b211a174dcd5394c90b",
+      "binary_sha256": "46fd56b131ea35ece067c63bc48c2649db02e0f859448d4684c4513c62dbdd0f",
       "binary_bytes": 63488
     },
     {
@@ -38,7 +37,7 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "61e63a33e0dcb4f4572e251f66b087e0a64e31067407151b46d5cd5a0dcfc03d",
+      "binary_sha256": "1730dd6307592285db136883ab60ae8ab49c577e87f7e33b60427ff8f768bef8",
       "binary_bytes": 51712
     },
     {
@@ -46,14 +45,14 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "aff6ae3d4cee1ed3a59620f869b781e4521c248446360e54c86c8b83b566caf9",
+      "binary_sha256": "82ff93e5212679e57cb6468338f9e80652c669081fab106db2aeca3a4079233e",
       "binary_bytes": 56832
     }
   ],
   "corpus": {
     "valid": 205,
     "malformed": 20,
-    "seconds": 78.0,
+    "seconds": 89.5,
     "by_category": {
       "arithmetic": {
         "passed": 30,
@@ -101,8 +100,7 @@
     "native_matches_interpreter": 205,
     "native_matches_stage0": 205,
     "pe_valid": 205,
-    "imports_minimal": 205,
-    "manifest_sha256": "1153a72cb7e44edc349809c2d3f1af12db35921067a4cf7e64c240a33b787c3d"
+    "imports_minimal": 205
   },
   "malformed_results": [
     {
@@ -308,6 +306,7 @@
   "deterministic": true,
   "gates": {
     "native_builds": true,
+    "acceptance_run_not_skipped": true,
     "native_composition_clean": true,
     "corpus_ge_100": true,
     "native_generated": true,
@@ -322,7 +321,8 @@
     "supported_native": true,
     "ir_fail_closed": true,
     "deterministic": true,
-    "existing_regressions": true
+    "existing_regressions": true,
+    "required_regressions_recorded": true
   },
   "status": "PASS",
   "artifacts": "target/native-artifacts",
@@ -388,8 +388,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "89c09bc9118f35fe879f3c84d16eff18f17485a68279827f8db37a2ff445565e"
+      }
     },
     {
       "file": "arith_001.sjm",
@@ -433,8 +432,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c3f0d1df6005a50ba26e093ccc156b5a03368d2f251e7a9b6e16e5a1e2877409"
+      }
     },
     {
       "file": "arith_002.sjm",
@@ -478,8 +476,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a681b1d27d061b4d8d94031a4ced9d78903b175522f048aa528c189e7a5652af"
+      }
     },
     {
       "file": "arith_003.sjm",
@@ -523,8 +520,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7ce70093e58724d7b002250e691545002ddd778052fda406eebb7b31a05eb239"
+      }
     },
     {
       "file": "arith_004.sjm",
@@ -568,8 +564,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "251bdd287d72b4324025166c627a251f9d292b11ec7f2855da1bc9b35d08c217"
+      }
     },
     {
       "file": "arith_005.sjm",
@@ -613,8 +608,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "277adc3b7ec6b639f43a5adbaace88ff76218bcc38b6491ac739531739bd49e1"
+      }
     },
     {
       "file": "arith_006.sjm",
@@ -658,8 +652,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e7ca01f64bf8ca5f5e72cd4d94c2292ec0a8d8f138e148911cf86ddfcbe75f70"
+      }
     },
     {
       "file": "arith_007.sjm",
@@ -703,8 +696,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "644ec0821e54007d06db16dbd8391a3bab10ea252d04eb71ae7d107217d071c5"
+      }
     },
     {
       "file": "arith_008.sjm",
@@ -748,8 +740,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "f225ff1d0c5430b8a5b2734adb8aaead6f38dae18a46d06708774f82f15b5975"
+      }
     },
     {
       "file": "arith_009.sjm",
@@ -793,8 +784,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "2e9fc3942e1b170eb96a541af847b6e0d17e5f366aaa8f516f13389556fb607b"
+      }
     },
     {
       "file": "arith_010.sjm",
@@ -838,8 +828,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c1af185902fc6132e72d959992433fa3f27e0fde3a829d9b7eebd84772145a6d"
+      }
     },
     {
       "file": "arith_011.sjm",
@@ -883,8 +872,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c66d5d0673bb0b8581a594cc6579298a19d568b801962e2a75d00a4e0e80c5ee"
+      }
     },
     {
       "file": "arith_012.sjm",
@@ -928,8 +916,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e257026635c443829b14f1b87a6a0c9b7d2ef1af3c7b2030372a9fc50accb2c0"
+      }
     },
     {
       "file": "arith_013.sjm",
@@ -973,8 +960,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "729a6d8b19d874af1db2e74dfc37130bffd026c5fa3c1af912c1a519fe28c3e0"
+      }
     },
     {
       "file": "arith_014.sjm",
@@ -1018,8 +1004,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "5a376b8c3ef0c3a83897d876c470dc6e28fff5eb327516bea678b93b836aac06"
+      }
     },
     {
       "file": "arith_015.sjm",
@@ -1063,8 +1048,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c751a47350295e39422fcb0b694039fa0889052d02d628499ad233e9c98f509d"
+      }
     },
     {
       "file": "arith_016.sjm",
@@ -1108,8 +1092,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "f1d3a46d6c892384661fcfa7524bbee0e95a10488fbe0ba47c5be54f4899c674"
+      }
     },
     {
       "file": "arith_017.sjm",
@@ -1153,8 +1136,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "cafa9a8cb06b6581d372868c9dfa1947f0a6e174295c7606117f800bedbd786b"
+      }
     },
     {
       "file": "arith_018.sjm",
@@ -1198,8 +1180,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "aab8118929930dbe5a122199981de94b77585e37ecbcc370ca9fc4aa48678997"
+      }
     },
     {
       "file": "arith_019.sjm",
@@ -1243,8 +1224,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a89dedae867d56b18d0f0dba44f57fe52295e92c7e13499102016aebfca7f01a"
+      }
     },
     {
       "file": "arith_020.sjm",
@@ -1288,8 +1268,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1189d888ebaa2a5a78cfbbc044081cef83968600098be875ccdbd62e7adde17f"
+      }
     },
     {
       "file": "arith_021.sjm",
@@ -1333,8 +1312,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1e0b21636cb154b9ed0037c850f6c911777c470eef72cb76687897c1f73ee3b6"
+      }
     },
     {
       "file": "arith_022.sjm",
@@ -1378,8 +1356,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "d52e5821756da6d0fb0a9313369a9387eeadf92f3af83b0245cce2faccadd020"
+      }
     },
     {
       "file": "arith_023.sjm",
@@ -1423,8 +1400,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7b745cf36178f02a2e5680bd2d114c3fd468121a9551ddf8f4439455bcea658f"
+      }
     },
     {
       "file": "arith_024.sjm",
@@ -1468,8 +1444,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e347363a9dde7ac6db0766c03caa0d1b915ab9a71caf5513e5b7452a6c9cd73e"
+      }
     },
     {
       "file": "arith_025.sjm",
@@ -1513,8 +1488,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "039bd6b7de35824a7fa6e8c032829ed935faf73159c7c94c76b5e7d52d29ef8b"
+      }
     },
     {
       "file": "arith_026.sjm",
@@ -1558,8 +1532,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7298fd666f2e4826f39733df86121abb7ab158d0f10f8199a87bf3b79787224f"
+      }
     },
     {
       "file": "arith_027.sjm",
@@ -1603,8 +1576,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "cc5bf2a412cf3e09c55c1f0e8b02b7ad78d6379fd659b521696af9732381e1d9"
+      }
     },
     {
       "file": "arith_028.sjm",
@@ -1648,8 +1620,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "f42e130f1cb4df3d119bc385a33ba087b35df13c30067d763ee80706767146a6"
+      }
     },
     {
       "file": "arith_029.sjm",
@@ -1693,8 +1664,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "b49099628849570dc94c9bafabc0eca8da874deaa29951e4a7cb1bad44617adf"
+      }
     },
     {
       "file": "if_000.sjm",
@@ -1738,8 +1708,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "26427887bb0e14d0f686633c2e7348b9007dc77daca7f5e2cab890920d6a8ad6"
+      }
     },
     {
       "file": "if_001.sjm",
@@ -1783,8 +1752,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "bd66475feb6fac07d00d39244041138df2715501c60e857cb8fe9b031b29c3e6"
+      }
     },
     {
       "file": "if_002.sjm",
@@ -1828,8 +1796,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "8862c3b61e604cb8d823044708791f4cdc24e0a9284860939aa28457f0a85797"
+      }
     },
     {
       "file": "if_003.sjm",
@@ -1873,8 +1840,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "def97a91a8bf0b1aa11adb49410fe1e9b3593892bdb1d8b4466ee003d3ed6ab0"
+      }
     },
     {
       "file": "if_004.sjm",
@@ -1918,8 +1884,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "2e9270ed7fd1ff01a4ab1083acf754f12e26da178bb9c01be89b2c9d70c04841"
+      }
     },
     {
       "file": "if_005.sjm",
@@ -1963,8 +1928,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "b87c731b33201696f3b50cc99cd677468253d3b19a24d97aec083d81daf57256"
+      }
     },
     {
       "file": "if_006.sjm",
@@ -2008,8 +1972,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4f827e2ab64a92eca0d13616a42e68c065a3c143c0b81ef9327bbac3592d61ef"
+      }
     },
     {
       "file": "if_007.sjm",
@@ -2053,8 +2016,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1f0ae18f268be94526bda356aaf795c354f7cf5db1c855359198a2df31941e6b"
+      }
     },
     {
       "file": "if_008.sjm",
@@ -2098,8 +2060,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4f0393777bdccf6e8781435a3ab8c94c6ea7aabb0b2a7634235a310d6c62c818"
+      }
     },
     {
       "file": "if_009.sjm",
@@ -2143,8 +2104,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e7bcc03cb081b643a7519e75ff4cd1290b1a544754c72f68057b567adcb73deb"
+      }
     },
     {
       "file": "if_010.sjm",
@@ -2188,8 +2148,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ef496a66169695fa11cdb7341ed6c1293b242fe2860773998e9fd1f713e6d71b"
+      }
     },
     {
       "file": "if_011.sjm",
@@ -2233,8 +2192,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e26e587fbef69dd55d8f1cbc40abb86f1029332c2394bb3da775e558062c174b"
+      }
     },
     {
       "file": "if_012.sjm",
@@ -2278,8 +2236,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "166bb2e73a5b071790cdab46f3dd2b5ae39e27749c9abaaf7a0eae7d575261da"
+      }
     },
     {
       "file": "if_013.sjm",
@@ -2323,8 +2280,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "8542ad9118246f8cc30c41a8b9946cb1c4c63ef7761642f3c3a13587925d86a7"
+      }
     },
     {
       "file": "if_014.sjm",
@@ -2368,8 +2324,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ca850b5da224620745dd1eee0b133c054b563ae1f121006aa1c2ba40907c0230"
+      }
     },
     {
       "file": "if_015.sjm",
@@ -2413,8 +2368,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "907f3bdb1555789f9181d627755a9806729815fa26d095adb7e243337936a0c4"
+      }
     },
     {
       "file": "if_016.sjm",
@@ -2458,8 +2412,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "bb862f0101ca5cf7b36c15ff693b281f0b8bd38e135eec63fd9626f91de8398e"
+      }
     },
     {
       "file": "if_017.sjm",
@@ -2503,8 +2456,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a270b36a59792238f1d6338479ae193e8a2880ca58ba25c19725e1b518b8280c"
+      }
     },
     {
       "file": "if_018.sjm",
@@ -2548,8 +2500,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7aba671f3ce9649d154c6a9037f8458ca76efba431a4fbd3677609958f944d59"
+      }
     },
     {
       "file": "if_019.sjm",
@@ -2593,8 +2544,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4c83cefafe67442198e882bae816bc97967b08c65096f3c030f41f693c054a9c"
+      }
     },
     {
       "file": "if_020.sjm",
@@ -2638,8 +2588,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "569e35cac1a7b7d3213453a7db8fba8b3de584e46d2ddecb74d8e10f457ce938"
+      }
     },
     {
       "file": "if_021.sjm",
@@ -2683,8 +2632,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "32d05623b6541ed2e48ff7127905b01e54511428de4d2ba7335b78f556fe3967"
+      }
     },
     {
       "file": "if_022.sjm",
@@ -2728,8 +2676,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "6f054793063611da06a77469875144b3efda4d13fc35222ad5de6a0ed1efb896"
+      }
     },
     {
       "file": "if_023.sjm",
@@ -2773,8 +2720,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "3131d08a71e608705b91c12cf9c257422bc4b4e06cdccb3d5a8ff663fd0d4b35"
+      }
     },
     {
       "file": "if_024.sjm",
@@ -2818,8 +2764,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "98954a451d96d58fa3a3e0a88fe464b8ab28c154f4cde070104833d4530a7ae9"
+      }
     },
     {
       "file": "if_025.sjm",
@@ -2863,8 +2808,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ccb3976b30b80cd42ba2f61764a1f73277b0df1d8043e267ff2ec2b9acccf38f"
+      }
     },
     {
       "file": "if_026.sjm",
@@ -2908,8 +2852,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "d47c15515387c692ae21d9a94d57a194ad749534324c71afce3a396850b1f266"
+      }
     },
     {
       "file": "if_027.sjm",
@@ -2953,8 +2896,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a06ba93e582639d236671f863dd88a252d077575884cefbf452e5b89f64dfcfe"
+      }
     },
     {
       "file": "if_028.sjm",
@@ -2998,8 +2940,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1925d5767cb96183060bed066559a11de47346795d4475a33f971400e2750cb2"
+      }
     },
     {
       "file": "if_029.sjm",
@@ -3043,8 +2984,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "969d2c74fade7d58ad4d9dcd844c3b9c571552de5729d218d0699c769d5fdee6"
+      }
     },
     {
       "file": "loop_000.sjm",
@@ -3088,8 +3028,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c32a0e75cc0902c688279ef4415a6d2fe3fb1177fd03092341a141f321da5fd4"
+      }
     },
     {
       "file": "loop_001.sjm",
@@ -3133,8 +3072,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "97c6ae8829b90f601f5ca11621fcef9fdfbbb0772bf7d0eac2bed3864fc78990"
+      }
     },
     {
       "file": "loop_002.sjm",
@@ -3178,8 +3116,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "0437f43a2f31d7071223d38c07763d07743c367e6c37f6d71ed4198f66d1ab11"
+      }
     },
     {
       "file": "loop_003.sjm",
@@ -3223,8 +3160,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "9b08378c6174dce9b9a702709429bc235f4dadcc10a0321837ec85f8f49a88d6"
+      }
     },
     {
       "file": "loop_004.sjm",
@@ -3268,8 +3204,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "051ec0ae7eed09dab550d819f160f39c120111cc59f810e8ce5eb934cbf349ce"
+      }
     },
     {
       "file": "loop_005.sjm",
@@ -3313,8 +3248,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "eb5f65628abb17acb9b248ef9d5f380f27aa70a165a9d60f0b6045f5fd7a707a"
+      }
     },
     {
       "file": "loop_006.sjm",
@@ -3358,8 +3292,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "37ef2eda384a8745340ac197577191493187b73da96a092e9d4f6bdb1e2780bc"
+      }
     },
     {
       "file": "loop_007.sjm",
@@ -3403,8 +3336,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "5b786336cfa50a1c6c1de4cfd06e1b75672842500de244d3867d0521f38b4c4b"
+      }
     },
     {
       "file": "loop_008.sjm",
@@ -3448,8 +3380,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "fda412e5b729e38ee734ff012e2b3d1291665b856257150ee828645b0d07619e"
+      }
     },
     {
       "file": "loop_009.sjm",
@@ -3493,8 +3424,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c0b9c069d86e7201c968038c76417d0228e8e26cf3bcb27e9b943b2d9470c983"
+      }
     },
     {
       "file": "loop_010.sjm",
@@ -3538,8 +3468,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "3e0652dcb740d1587166f26925eca52fd150d74569d6ef93b0cbba2073a191dd"
+      }
     },
     {
       "file": "loop_011.sjm",
@@ -3583,8 +3512,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "5d1ee431be2d3ba33ac1bf6dd5fc500ba52ec06050b3035228b638dea6b98826"
+      }
     },
     {
       "file": "loop_012.sjm",
@@ -3628,8 +3556,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "42b526901a28c4003d71247d43f3f1bfe14abd275a3ee83d8efc84beeda20058"
+      }
     },
     {
       "file": "loop_013.sjm",
@@ -3673,8 +3600,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "d8aa26ae117ea5cdb968f3420e331d150e7d42cbe4e86d00280740a9ff55fe59"
+      }
     },
     {
       "file": "loop_014.sjm",
@@ -3718,8 +3644,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "d571f570300cbbc4c9b3d93919b7cf624ab4e7d140dd73f6bb2b40ac9d2d8915"
+      }
     },
     {
       "file": "loop_015.sjm",
@@ -3763,8 +3688,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e89c32d609c9a8b3bf6e8eb26e44429b5f41e924e5313c62a6883bb9551d11cb"
+      }
     },
     {
       "file": "loop_016.sjm",
@@ -3808,8 +3732,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e3c17bf3b85d0417f9330c4026e4d5af3d429bb5540ba2c03b3ddb3d71af5f12"
+      }
     },
     {
       "file": "loop_017.sjm",
@@ -3853,8 +3776,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "24f43432b0c36c634aa9e64b4a2e27be14ad255a81a20b24b2297dc06a5cf7a7"
+      }
     },
     {
       "file": "loop_018.sjm",
@@ -3898,8 +3820,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a52a87bc38aafb60bf31bdae9988cd067194902a95f51f2fcc857fe0e2e416bc"
+      }
     },
     {
       "file": "loop_019.sjm",
@@ -3943,8 +3864,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "fdd38f0600c98f195e986181f696c1141b2f708b92d8ccd868110742bac6c63b"
+      }
     },
     {
       "file": "nested_000.sjm",
@@ -3988,8 +3908,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "3f3ad901b9c9ddfd6b0b1a89bfaba959e568e647f6b059d19f3e1c39704006aa"
+      }
     },
     {
       "file": "nested_001.sjm",
@@ -4033,8 +3952,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "2b1ad7c20f1b25b1f7de7bae5deeffd3185714132180f9793374ec281b454682"
+      }
     },
     {
       "file": "nested_002.sjm",
@@ -4078,8 +3996,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "72046d0421c5b7aa73e8ce76ef3c70946c48a315e6aab99f93d04164d72e6917"
+      }
     },
     {
       "file": "nested_003.sjm",
@@ -4123,8 +4040,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c417e4b254a93b5c0d638328df1fbb8dd5c5a24b5fb473bc4cae880623d4e850"
+      }
     },
     {
       "file": "nested_004.sjm",
@@ -4168,8 +4084,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "6c6a7d0a1a4a972319256812b2e4d0ddfefdf2ca355cdc68ea61b42e6ac844d9"
+      }
     },
     {
       "file": "nested_005.sjm",
@@ -4213,8 +4128,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "40eb9729e696ed8be41d772fa46490ed4d2719a4976446aacfc911b38f993c7c"
+      }
     },
     {
       "file": "nested_006.sjm",
@@ -4258,8 +4172,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "198e34419e797b7673b10f30965aef96f080a3f5961f4b5a4e88960de2be2164"
+      }
     },
     {
       "file": "nested_007.sjm",
@@ -4303,8 +4216,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c14d735875c299708e32708749ae75536cdf0dc17961e15a8012a61d2872ff1a"
+      }
     },
     {
       "file": "nested_008.sjm",
@@ -4348,8 +4260,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "76ea56308db8ef1801eabd71cd808b9c27edefbfaf966f622a118c6c5cc9a4ee"
+      }
     },
     {
       "file": "nested_009.sjm",
@@ -4393,8 +4304,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1d21ff98ac1e469dd31f71ea53eb095c4e3bcebc6d6d2489e184aa8028ed7134"
+      }
     },
     {
       "file": "bc_000.sjm",
@@ -4438,8 +4348,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a49852987712885bc6494a48b065d01a766738ba8cce431971f9e5dc792a76e5"
+      }
     },
     {
       "file": "bc_001.sjm",
@@ -4483,8 +4392,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1730b6cf9176dc92d862647283f6a1798150aef6d1e21f73e7955bc3123b2956"
+      }
     },
     {
       "file": "bc_002.sjm",
@@ -4528,8 +4436,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "cf5558466fca0ddd706d6552abce76bbc589ef39fc9ee4c963c62b0c6b37cfe8"
+      }
     },
     {
       "file": "bc_003.sjm",
@@ -4573,8 +4480,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "41d65cb6f940328067d8d3e9dd9a7d5c011d9502bb49da10cd5fb0cf7bbb329b"
+      }
     },
     {
       "file": "bc_004.sjm",
@@ -4618,8 +4524,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "9a08f9a9268e5ab66c4ea9ba3442d36a9c5d0f8a9699aa3673f5f4f288046ccc"
+      }
     },
     {
       "file": "bc_005.sjm",
@@ -4663,8 +4568,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "2e91f7189b871efe2cc01e0b0dbee1183a8a01715a7216e3d8b01c106ec2bcfe"
+      }
     },
     {
       "file": "bc_006.sjm",
@@ -4708,8 +4612,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "37d532f963fdc86e27accc9aebcf736021e8f979ac26bafc696f9c06048ce099"
+      }
     },
     {
       "file": "bc_007.sjm",
@@ -4753,8 +4656,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a98efe8231a40dd5d46837f9441ec8c955f9df52938d0fc9e0e5c525db69fb41"
+      }
     },
     {
       "file": "bc_008.sjm",
@@ -4798,8 +4700,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "77a55c7da2d4d8f2d0c8fc1bb97d0ed1ee111a1f304dfd5f7c188cb0fb31f960"
+      }
     },
     {
       "file": "bc_009.sjm",
@@ -4843,8 +4744,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "2fe77e48a9427875aacfe106ef49bd279a0a4b12be493d0b5f7fb2b7747e4410"
+      }
     },
     {
       "file": "funcs_000.sjm",
@@ -4888,8 +4788,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ae73ca6164ce40f0f88dea09103a2262ea79ee2ff06de07e3ca3f15a89a947e2"
+      }
     },
     {
       "file": "funcs_001.sjm",
@@ -4933,8 +4832,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "b03441b70acfb16ba8eadb49574053c42a91750085a5f60d1f462428d828e734"
+      }
     },
     {
       "file": "funcs_002.sjm",
@@ -4978,8 +4876,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "bbc06abd5332b9a49be5795b68a25d32d47eb80470996eb62b6c982349249a9a"
+      }
     },
     {
       "file": "funcs_003.sjm",
@@ -5023,8 +4920,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "d65d28b346bfc833fc7d9cf2a330755402273bc64c0738b5e21181335c136417"
+      }
     },
     {
       "file": "funcs_004.sjm",
@@ -5068,8 +4964,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "0399e11a0d04b7b6993ecf75b43cc26e9fe0e13323c46b3092e517d0a96eee5d"
+      }
     },
     {
       "file": "funcs_005.sjm",
@@ -5113,8 +5008,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "2a786e184004e45a62f80fa6a24a26dea9dec256a1b6e2ea57445f6fbdbd1047"
+      }
     },
     {
       "file": "funcs_006.sjm",
@@ -5158,8 +5052,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "f87bb77d622d5b4eb2547d716e62077aabae69fcf25b7058f36ae5d74fad1fff"
+      }
     },
     {
       "file": "funcs_007.sjm",
@@ -5203,8 +5096,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ef1062b50b6881683773060a589b2233940c2bed49fa48bcb8e652f4c542a7fe"
+      }
     },
     {
       "file": "funcs_008.sjm",
@@ -5248,8 +5140,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "b6a599e2efad808d48179c7d8a8915b42b10b47202caac15bba57b7d0c99e566"
+      }
     },
     {
       "file": "funcs_009.sjm",
@@ -5293,8 +5184,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c29a5e4f05a251d57859ad9d25d53ec46b54648faf14a10bf643441add55f48f"
+      }
     },
     {
       "file": "funcs_010.sjm",
@@ -5338,8 +5228,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ffd8ef2a102621a746ea401013641843b1966856829ea7e6cd10f0a3621a7b98"
+      }
     },
     {
       "file": "funcs_011.sjm",
@@ -5383,8 +5272,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c761598fb0ff2bf1890fa5f506def3e0354960e827fa92717e4e0950e77d37b9"
+      }
     },
     {
       "file": "funcs_012.sjm",
@@ -5428,8 +5316,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a16d4ea6a20a44236bb81f34dbbfcab393f7b9f0edc99d69ba2e474f67ebf331"
+      }
     },
     {
       "file": "funcs_013.sjm",
@@ -5473,8 +5360,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7ae60518819317c08a64ec1ecd0ff5a5056b35e0a8b5c4be00dcff005b981156"
+      }
     },
     {
       "file": "funcs_014.sjm",
@@ -5518,8 +5404,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "0fe5db3d5842ca0073c1ce6283ea326bf170293b4b162e4dd786c112c0f780b2"
+      }
     },
     {
       "file": "funcs_015.sjm",
@@ -5563,8 +5448,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c922d45c6ede46e62a8719870bf0d533d1480e92f016f3bb70ba17f0b8dbd5fe"
+      }
     },
     {
       "file": "funcs_016.sjm",
@@ -5608,8 +5492,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "5664b94ee45a6bf4fa176663f2ed7847aaaf78b03d279300e49b50ae426c312a"
+      }
     },
     {
       "file": "funcs_017.sjm",
@@ -5653,8 +5536,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4c5579775cc06667a368e69e521127163cf1dfb919d6116cb69671c347cc0336"
+      }
     },
     {
       "file": "funcs_018.sjm",
@@ -5698,8 +5580,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "f971d41c9d16fd0aadd57b67aa0b01c92e8d876092b5736cf536aed75930401d"
+      }
     },
     {
       "file": "funcs_019.sjm",
@@ -5743,8 +5624,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "13f29dc2eb2457e1550d2c7662dbf16397fa2bb23cc7db7accc2aa46559ac6da"
+      }
     },
     {
       "file": "funcs_020.sjm",
@@ -5788,8 +5668,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "2436d88a1a77e4c10805b6cd5ca144387fa69340e8055ebedc057e1d405c8a9e"
+      }
     },
     {
       "file": "funcs_021.sjm",
@@ -5833,8 +5712,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "f7642a5cd61ad3436264e2117388c170e054a7cd1e359c5cdf5a6f1b7e51d3fc"
+      }
     },
     {
       "file": "funcs_022.sjm",
@@ -5878,8 +5756,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "d329d9eeccf039e22c1edb52f439fe47b74fbc811458af6818371fa279b47ffc"
+      }
     },
     {
       "file": "funcs_023.sjm",
@@ -5923,8 +5800,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "dda3a9a03122845cf91044a1fa2ef8d990166fb8268eb65a3511f6393ed985f1"
+      }
     },
     {
       "file": "funcs_024.sjm",
@@ -5968,8 +5844,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "8b49559c8cc849be6610ce1b36cfc30951cd957dc279a3f61ecaa49fa5c0ef75"
+      }
     },
     {
       "file": "funcs_025.sjm",
@@ -6013,8 +5888,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c9b34b66d7390a0ba6225432b80dbf55933845b132a95a7679e0356732c5fdbc"
+      }
     },
     {
       "file": "funcs_026.sjm",
@@ -6058,8 +5932,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "61bb9eeae052b9bd8f24a119577948d8b169cccbe579a6500cf443e01ff6536a"
+      }
     },
     {
       "file": "funcs_027.sjm",
@@ -6103,8 +5976,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "21cc312b1b07e363664c2f7818a5e1de7e4279317d0e750c2c91454bc09c5916"
+      }
     },
     {
       "file": "funcs_028.sjm",
@@ -6148,8 +6020,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "36604834c1a23cdd84ab92f031545632c3f9db8c82f6a6eaccedfdd6fd1c3ff1"
+      }
     },
     {
       "file": "funcs_029.sjm",
@@ -6193,8 +6064,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "435e2d899855ce9afd822f4219f1b858c7d5f25ff8c24e7893da59595e1cb4d9"
+      }
     },
     {
       "file": "rec_000.sjm",
@@ -6238,8 +6108,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4ecc1915a4c688e8be336492b648beaa260536afec489d618020cefc9fd87298"
+      }
     },
     {
       "file": "rec_001.sjm",
@@ -6283,8 +6152,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "952f23274274abc0188c294ad51f107a846dbbef354c4409a927ef7f6f435ae7"
+      }
     },
     {
       "file": "rec_002.sjm",
@@ -6328,8 +6196,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "121db8c50778b3c66d26bde0392240cf9f99fecf89a95135ad2f81158e69931b"
+      }
     },
     {
       "file": "rec_003.sjm",
@@ -6373,8 +6240,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "823de511345f058074e285bc2c3adb95067982e81bb4f25f979e0afd573965f2"
+      }
     },
     {
       "file": "rec_004.sjm",
@@ -6418,8 +6284,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4669f7f9cd356b717c2143c6148ee1fb0d3909207b2f9e591fbb69a49d867bea"
+      }
     },
     {
       "file": "rec_005.sjm",
@@ -6463,8 +6328,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "445f2350045a36c2461f3ab61cde90dfb7dec83ec91928cd9b55cca4d2c5687d"
+      }
     },
     {
       "file": "rec_006.sjm",
@@ -6508,8 +6372,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "b95989b98b91ce05728fa4deae9132a77ddaec0e3106e8c93701b965416be429"
+      }
     },
     {
       "file": "rec_007.sjm",
@@ -6553,8 +6416,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "81b1f1f76fbec6c62ee383908f576d2788efdf2a0ea5dc06c9c4ae8e2445510a"
+      }
     },
     {
       "file": "rec_008.sjm",
@@ -6598,8 +6460,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "5f61df2ec5b3b5d65413e7df9044bbab128584b119dd8ff93afecf5839e90e64"
+      }
     },
     {
       "file": "rec_009.sjm",
@@ -6643,8 +6504,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "b016e8ef71608216bdc5067cc51b4c942ff2aa71f0320adc13e37604eb9efbdb"
+      }
     },
     {
       "file": "rec_010.sjm",
@@ -6688,8 +6548,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e10d12166b81ad67ba29bc4d4e1790df3ab74b2b1013a80ee66c781024a6cf39"
+      }
     },
     {
       "file": "rec_011.sjm",
@@ -6733,8 +6592,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "952f23274274abc0188c294ad51f107a846dbbef354c4409a927ef7f6f435ae7"
+      }
     },
     {
       "file": "rec_012.sjm",
@@ -6778,8 +6636,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a8e617178b00e5e1689b81df4b368829aad73a56b060b6e7e3485f1bea4fc160"
+      }
     },
     {
       "file": "rec_013.sjm",
@@ -6823,8 +6680,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4d1162206acd9f34e328f065e4ae618652de50e5a54d1e9d1ff15e82232ee5e1"
+      }
     },
     {
       "file": "rec_014.sjm",
@@ -6868,8 +6724,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "8fed43052c7a4b6e67ceb34a89a72927ae8ca9ed66a0c6135dd0d78041108b2c"
+      }
     },
     {
       "file": "rec_015.sjm",
@@ -6913,8 +6768,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e10d12166b81ad67ba29bc4d4e1790df3ab74b2b1013a80ee66c781024a6cf39"
+      }
     },
     {
       "file": "rec_016.sjm",
@@ -6958,8 +6812,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "b95989b98b91ce05728fa4deae9132a77ddaec0e3106e8c93701b965416be429"
+      }
     },
     {
       "file": "rec_017.sjm",
@@ -7003,8 +6856,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "35c52d5c994c5b991303589e91d6cde72b24d82d42c1a456a0cb21164d076b86"
+      }
     },
     {
       "file": "rec_018.sjm",
@@ -7048,8 +6900,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4290a43a55249f7d261f5367d4d979050b5016f8f02e1f93bae08459eb02bb01"
+      }
     },
     {
       "file": "rec_019.sjm",
@@ -7093,8 +6944,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4bd4c5dedee3520dd366271c1b28fe690a000f8274b9080b94929b4358928595"
+      }
     },
     {
       "file": "rec_020.sjm",
@@ -7138,8 +6988,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ee47570c507d2007001dc967a0a07a803f8f0644a43c614e179ad47c17878132"
+      }
     },
     {
       "file": "rec_021.sjm",
@@ -7183,8 +7032,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "d3f836693c347fdadd0bb2ef6b94463e3bd69ff91dad8c27b9d8177a4000dc83"
+      }
     },
     {
       "file": "rec_022.sjm",
@@ -7228,8 +7076,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a16004387ef73a4b5bc72cd4286ed5f6410d42f1a334f4dba3f2ec7b44042917"
+      }
     },
     {
       "file": "rec_023.sjm",
@@ -7273,8 +7120,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4cb125a13827c3d9979527ddceef84b3e5107eb8467412ae57fa1df9fbe8f1ec"
+      }
     },
     {
       "file": "rec_024.sjm",
@@ -7318,8 +7164,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "f54830e95e96983692ccfc89fa75becb59673affd7d6aff809d166acd7e5ae02"
+      }
     },
     {
       "file": "press_000.sjm",
@@ -7363,8 +7208,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "bdb3c90909e4045804ff22e45e6a10fc8b7b66b58e6fc0387f4fab710080e2f7"
+      }
     },
     {
       "file": "press_001.sjm",
@@ -7408,8 +7252,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "f52abd2c7945df3b965754d46993abc18b4d6372d6182c899403893bc0a0d855"
+      }
     },
     {
       "file": "press_002.sjm",
@@ -7453,8 +7296,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "b70acea74f2ae95d8a27f60d6cc802f4e36278e32bbf1278e852b47fbb15053e"
+      }
     },
     {
       "file": "press_003.sjm",
@@ -7498,8 +7340,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "52f79b422c141f2c454977b74e8e7ad2f03b538be3cf9c5a6b7ca1aa925afe0c"
+      }
     },
     {
       "file": "press_004.sjm",
@@ -7543,8 +7384,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ff7e14dbab391034f534610308a3053496ebc66097cae672d9a9b7b0ff55f818"
+      }
     },
     {
       "file": "press_005.sjm",
@@ -7588,8 +7428,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4d965dbde493023bf656fc6cf3fc7f7ceaa5acac25ad0ce22ba4075ecc6e10eb"
+      }
     },
     {
       "file": "press_006.sjm",
@@ -7633,8 +7472,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "208be9a5b603297f2a0e8f7536760299f43aa47eb8c908eb3317a72df5514e05"
+      }
     },
     {
       "file": "press_007.sjm",
@@ -7678,8 +7516,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ddd4c95497dae6cd4ba246f7c2d791a1f37aa091e4abeea1aa2471cccd9ea380"
+      }
     },
     {
       "file": "press_008.sjm",
@@ -7723,8 +7560,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "9b1f5c9ffc5c9432b2821fbca3d3c1f4293f7a98df4ff97d6e6fa73c4babb1ac"
+      }
     },
     {
       "file": "press_009.sjm",
@@ -7768,8 +7604,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ceb661a0ea1b19945abbb755340ec376a4322ad5d9b38f783c9a9e69c5b9651c"
+      }
     },
     {
       "file": "press_010.sjm",
@@ -7813,8 +7648,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "40a402d6e37014884408e8f65d02e4b2557bc3817f0732ae1a33af0780802495"
+      }
     },
     {
       "file": "press_011.sjm",
@@ -7858,8 +7692,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4f1661b3da8134fcc051ca312f9c3b48f7559e4fb3196870a6a135e09da74071"
+      }
     },
     {
       "file": "press_012.sjm",
@@ -7903,8 +7736,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "314232d88965793c63c6026ea041bedae081da90cd327c89acb7fd372a5d1fec"
+      }
     },
     {
       "file": "press_013.sjm",
@@ -7948,8 +7780,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "8d507270ebaf66b78859dab90151998e4e95ea9b6b307511486f2d5e2e620c61"
+      }
     },
     {
       "file": "press_014.sjm",
@@ -7993,8 +7824,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4213d7ebcc0f99eb81af49a3b4eaf893d4283e8ec3fae681737733c0344ae9b8"
+      }
     },
     {
       "file": "press_015.sjm",
@@ -8038,8 +7868,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "baf04cfad1de8b61300ac83a3e50ca9b6002edc5a2232f15b6ebebc620f68a97"
+      }
     },
     {
       "file": "press_016.sjm",
@@ -8083,8 +7912,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "2036d2b4287e5405298780652a330b9d065818eee427e510526c63659987bd73"
+      }
     },
     {
       "file": "press_017.sjm",
@@ -8128,8 +7956,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "5ea892ae75d389e01f69f574a63e4024bb7ab4758cda13960eaa969d4fc71c8b"
+      }
     },
     {
       "file": "press_018.sjm",
@@ -8173,8 +8000,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7a9a1430accefb26a64355a13828d768189983faa064bc1f809be2970e1786e7"
+      }
     },
     {
       "file": "press_019.sjm",
@@ -8218,8 +8044,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "5fd286674e6703bed2b099cdbc3b44af344eb9aa7bdcfc6b3a1422e9ce8dcc30"
+      }
     },
     {
       "file": "pressc_000.sjm",
@@ -8263,8 +8088,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1cb2ac845451842b538a562696a5ec77b9da15dde87cbb5d43ae1bee5736105d"
+      }
     },
     {
       "file": "pressc_001.sjm",
@@ -8308,8 +8132,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ee6adfac16be0a071e6840f60c4e6e5d2ae40f772b28be9c91ab1346aec3440c"
+      }
     },
     {
       "file": "pressc_002.sjm",
@@ -8353,8 +8176,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1168992874eb653dd0aa71bbd1753bc5eb61f72488d75dfda8fc70f50148c261"
+      }
     },
     {
       "file": "pressc_003.sjm",
@@ -8398,8 +8220,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "07e37884075542fb086e5f565fea4a6d3744375e82e60b9d8081af22c74bc370"
+      }
     },
     {
       "file": "pressc_004.sjm",
@@ -8443,8 +8264,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "0d4e610fc1dba8a18e7ca0d6b0bb29eb535ebd2980c76e83aa52b83fc28de3f7"
+      }
     },
     {
       "file": "pressc_005.sjm",
@@ -8488,8 +8308,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "19b9482b3bf549675e89bfefcb58402ab5f621f19c544765f2c1f575fa96fb80"
+      }
     },
     {
       "file": "pressc_006.sjm",
@@ -8533,8 +8352,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "ae9502d6d226daec870e3b52e94285e35f9c513bd00200d21e58e21af0131fb3"
+      }
     },
     {
       "file": "pressc_007.sjm",
@@ -8578,8 +8396,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "e58f1ce0ac18699928d2bccf2d9199649a891d9c2d49543b04e2eedce8385b27"
+      }
     },
     {
       "file": "pressc_008.sjm",
@@ -8623,8 +8440,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "dc41a3e7190072ec2e86d3ff36e66fd08f59e10a80c1efe3763a713283c12022"
+      }
     },
     {
       "file": "pressc_009.sjm",
@@ -8668,8 +8484,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1aa5c74dea844c49cd8dcbe12d823e8de3fed7a7bdca80d3740e2bbfd372786e"
+      }
     },
     {
       "file": "edge_000.sjm",
@@ -8713,8 +8528,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "eeb1a6ce28b8983de4bb23eb0c1b8df77c80e08017af4cd39c38954a4dd47904"
+      }
     },
     {
       "file": "edge_001.sjm",
@@ -8758,8 +8572,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "3b9e431e411741c0b3a988943ebdd0b123337f3890196420a7143c2983124bcf"
+      }
     },
     {
       "file": "edge_002.sjm",
@@ -8803,8 +8616,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "c3d9720feeb412b6f2bf61b751d68a95a77581c8f792c1601af1a9e48498f6c9"
+      }
     },
     {
       "file": "edge_003.sjm",
@@ -8848,8 +8660,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7e255d4d96bb3e9e0aeea27c170096c0fbda847dddf607a6059de6b98cf09544"
+      }
     },
     {
       "file": "edge_004.sjm",
@@ -8893,8 +8704,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "19a2813426d243cb4e7cbe8e8ffc428e3e249e68bf427bd12fa22364eb4bead5"
+      }
     },
     {
       "file": "edge_005.sjm",
@@ -8938,8 +8748,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4b520178b48d1a0678c0b7191a24f380aaa290a1811af205d1f99438b207d498"
+      }
     },
     {
       "file": "edge_006.sjm",
@@ -8983,8 +8792,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1625a519b20157920eb7e71e531323ffd0159bbfc7759ba3247d0bf0ebfa475e"
+      }
     },
     {
       "file": "edge_007.sjm",
@@ -9028,8 +8836,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "88b0d190ac48e97f44e32f7f43470684580dd38d5f19c34034da6ecb105a8504"
+      }
     },
     {
       "file": "edge_008.sjm",
@@ -9073,8 +8880,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "19f8bacaa372fcb83420857d72c1c22bf51fff838770b151af8a8809b876ecac"
+      }
     },
     {
       "file": "edge_009.sjm",
@@ -9118,8 +8924,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7e255d4d96bb3e9e0aeea27c170096c0fbda847dddf607a6059de6b98cf09544"
+      }
     },
     {
       "file": "edge_010.sjm",
@@ -9163,8 +8968,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "a828d1b9f0cf761e9f88f76191775bc67330bb20f1fc07d4f7a2758614cd1067"
+      }
     },
     {
       "file": "edge_011.sjm",
@@ -9208,8 +9012,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7ecbc0c8ed0f04a25f16dbd0d1458d831d6b83e14eff75c0dfa2f727b44c72ce"
+      }
     },
     {
       "file": "edge_012.sjm",
@@ -9253,8 +9056,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "8421023d54926c42bb873ed4ed535a2bff4bd6a873e93ca9894a3eff4bd6d5bd"
+      }
     },
     {
       "file": "edge_013.sjm",
@@ -9298,8 +9100,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "85dd709a2344af6b674352ef23cf7f37229ee864565091354e112b098b8934e3"
+      }
     },
     {
       "file": "edge_014.sjm",
@@ -9343,8 +9144,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "50397ab1e69115794a037801c2035a012297d8d5e485f80dd261bd509536b288"
+      }
     },
     {
       "file": "edge_015.sjm",
@@ -9388,8 +9188,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "7e255d4d96bb3e9e0aeea27c170096c0fbda847dddf607a6059de6b98cf09544"
+      }
     },
     {
       "file": "edge_016.sjm",
@@ -9433,8 +9232,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "4305022f953482ca6434c825fe902692366631790b89a9b1cc643e30c8bef67c"
+      }
     },
     {
       "file": "edge_017.sjm",
@@ -9478,8 +9276,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "3ccca3f656c390a8f2062f6c6fe9bf854a491396051143e62db2bc830f6ccb9e"
+      }
     },
     {
       "file": "edge_018.sjm",
@@ -9523,8 +9320,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "d7126e48e285507d23e89e65a6051343463193b5ea0e474511d81be012c16bd3"
+      }
     },
     {
       "file": "edge_019.sjm",
@@ -9568,16 +9364,7 @@
         "ok": true,
         "headers_ok": true,
         "imports_ok": true
-      },
-      "source_sha256": "1e297b1656cf4fac9a76138959de0f5df138a7eb29e6e6a2620360a1631cedd6"
+      }
     }
-  ],
-  "reproduce": {
-    "corpus": "python verification/pure_backend/generate_backend_corpus.py --seed 20261106 --out target/backend-corpus",
-    "native_differential": "python verification/pure_backend/run_native_tests.py",
-    "encoder_bytes": "python verification/pure_backend/probe_encoder_bytes.py",
-    "independence": "python verification/pure_backend/check_independence.py",
-    "phase0": "python verification/regressions/run_phase0_fixes.py",
-    "phase0_native": "python verification/regressions/run_phase0_native.py"
-  }
+  ]
 }

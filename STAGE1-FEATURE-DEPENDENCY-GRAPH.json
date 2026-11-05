@@ -1,0 +1,130 @@
+{
+  "schema": "sajimora-stage1-dependency-graph-v1",
+  "nodes": {
+    "frontend.sjm": {
+      "role": "lexer/parser/AST artifact writer",
+      "needed_for_native_path": true,
+      "status": "parse/check PASS; lower BLOCKED",
+      "features": [
+        "records",
+        "lists",
+        "host_buf",
+        "host_file_io",
+        "recursion"
+      ]
+    },
+    "checker.sjm": {
+      "role": "source typechecker",
+      "needed_for_native_path": true,
+      "status": "parse/check PASS; lower BLOCKED",
+      "features": [
+        "records",
+        "lists",
+        "host_buf",
+        "host_file_io",
+        "recursion"
+      ]
+    },
+    "c7_lower.sjm": {
+      "role": "source -> C7 IR",
+      "needed_for_native_path": true,
+      "status": "compiles the Int subset only; real sources exit 9",
+      "features": [
+        "records",
+        "lists",
+        "member access",
+        "indexing",
+        "host calls",
+        ">6 params"
+      ]
+    },
+    "c7_native.sjm": {
+      "role": "C7 IR -> machine bytes -> PE32+",
+      "needed_for_native_path": true,
+      "status": "Int subset PASS; aggregate/runtime BLOCKED",
+      "features": [
+        "records ABI",
+        "list runtime",
+        "file runtime",
+        "imports"
+      ]
+    },
+    "pure_regalloc.sjm": {
+      "role": "CFG liveness, linear scan, ABI lowering, interpreter",
+      "needed_for_native_path": true,
+      "status": "Int subset PASS",
+      "features": [
+        "records",
+        "aggregate ABI"
+      ]
+    },
+    "pure_x86_emitter.sjm": {
+      "role": "x86-64 bytes",
+      "needed_for_native_path": true,
+      "status": "PASS for scalar ops 0-27",
+      "features": []
+    },
+    "lowerer.sjm": {
+      "role": "textual Stage 0 lowerer (proof only)",
+      "needed_for_native_path": false,
+      "status": "not in native path"
+    },
+    "pure_ir.sjm": {
+      "role": "IR mirror",
+      "needed_for_native_path": false,
+      "status": "not used by native driver"
+    },
+    "pure_coff_writer.sjm": {
+      "role": "legacy COFF writer",
+      "needed_for_native_path": false,
+      "status": "not used"
+    },
+    "pure_pe_linker.sjm": {
+      "role": "legacy PE linker",
+      "needed_for_native_path": false,
+      "status": "not used"
+    },
+    "pure_pipeline.sjm": {
+      "role": "legacy demo",
+      "needed_for_native_path": false,
+      "status": "explicitly LEGACY/NON-AUTHORITATIVE; fails to compile (ambiguous field kind)"
+    }
+  },
+  "edges": [
+    [
+      "frontend.sjm",
+      "checker.sjm",
+      "writes AST/token artifacts"
+    ],
+    [
+      "frontend.sjm",
+      "c7_lower.sjm",
+      "writes AST/token artifacts"
+    ],
+    [
+      "checker.sjm",
+      "c7_lower.sjm",
+      "must exit 0 before lowering"
+    ],
+    [
+      "c7_lower.sjm",
+      "c7_native.sjm",
+      "writes c7ir.txt"
+    ],
+    [
+      "c7_native.sjm",
+      "native.exe",
+      "text+idata PE32+"
+    ]
+  ],
+  "required_feature_order": [
+    "records",
+    "top-level declarations",
+    "List of Int + host_buf runtime",
+    "host file I/O runtime",
+    ">6 params",
+    "annotated record lets",
+    "nested member access"
+  ],
+  "blocking_interface": "aggregate value model + native runtime; scalar IR/frame/ABI cannot express 22-25 field nested records or host buffers"
+}
