@@ -384,6 +384,48 @@ to encode_mov_rm_sp with dest_hw as Int, offset as Int -> returns EncodedInst:
     let d3 be split_u32_b3(offset)
     return make_inst8(rex, 139, modrm32, 36, d0, d1, d2, d3)
 
+# 4d. mov reg, [base + disp] (machine op 28):
+#     REX.W 0x8B /r, mod=01 disp8 for disp 0..127, mod=10 disp32 otherwise;
+#     SIB 0x24 when base3 == 4 (RSP/R12); REX.B for base >= 8.
+to encode_mov_rm_base with dest_hw as Int, base_hw as Int, disp as Int -> returns EncodedInst:
+    let rex be calc_rex(1, dest_hw, base_hw)
+    let base_div be base_hw / 8
+    let base3 be base_hw - base_div * 8
+    if disp <= 127:
+        let modrm8 be encode_modrm(1, dest_hw, base_hw)
+        if base3 == 4:
+            return make_inst5(rex, 139, modrm8, 36, disp)
+        return make_inst4(rex, 139, modrm8, disp)
+    let modrm32 be encode_modrm(2, dest_hw, base_hw)
+    let d0 be split_u32_b0(disp)
+    let d1 be split_u32_b1(disp)
+    let d2 be split_u32_b2(disp)
+    let d3 be split_u32_b3(disp)
+    if base3 == 4:
+        return make_inst8(rex, 139, modrm32, 36, d0, d1, d2, d3)
+    return make_inst7(rex, 139, modrm32, d0, d1, d2, d3)
+
+# 4e. mov [base + disp], reg (machine op 29):
+#     REX.W 0x89 /r, mod=01 disp8 for disp 0..127, mod=10 disp32 otherwise;
+#     SIB 0x24 when base3 == 4 (RSP/R12); REX.B for base >= 8.
+to encode_mov_mr_base with base_hw as Int, src_hw as Int, disp as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, base_hw)
+    let base_div be base_hw / 8
+    let base3 be base_hw - base_div * 8
+    if disp <= 127:
+        let modrm8 be encode_modrm(1, src_hw, base_hw)
+        if base3 == 4:
+            return make_inst5(rex, 137, modrm8, 36, disp)
+        return make_inst4(rex, 137, modrm8, disp)
+    let modrm32 be encode_modrm(2, src_hw, base_hw)
+    let d0 be split_u32_b0(disp)
+    let d1 be split_u32_b1(disp)
+    let d2 be split_u32_b2(disp)
+    let d3 be split_u32_b3(disp)
+    if base3 == 4:
+        return make_inst8(rex, 137, modrm32, 36, d0, d1, d2, d3)
+    return make_inst7(rex, 137, modrm32, d0, d1, d2, d3)
+
 # 5. add reg, reg: 0x48 0x01 <modrm> (reg=src, rm=dest)
 to encode_add_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
     let rex be calc_rex(1, src_hw, dest_hw)
@@ -555,7 +597,7 @@ to phys_ok with reg as Int -> returns Int:
 to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
     if inst.is_valid == 0:
         return make_invalid_inst()
-    if inst.opcode < 0 or inst.opcode > 27:
+    if inst.opcode < 0 or inst.opcode > 29:
         return make_invalid_inst()
 
     # MMovRR (0): mov reg_d, reg_s
@@ -697,6 +739,22 @@ to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
     # MMovRbpRsp (27)
     if inst.opcode == 27:
         return encode_mov_rbp_rsp()
+
+    # MMovRMB (28): reg_d <- [base + disp]
+    if inst.opcode == 28:
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        if inst.stack_offset < 0:
+            return make_invalid_inst()
+        return encode_mov_rm_base(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg), inst.stack_offset)
+
+    # MMovMRB (29): [base + disp] <- reg_s
+    if inst.opcode == 29:
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        if inst.stack_offset < 0:
+            return make_invalid_inst()
+        return encode_mov_mr_base(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg), inst.stack_offset)
 
     return make_invalid_inst()
 
@@ -866,7 +924,7 @@ to encoder_extended_tests -> returns Int:
     if es2.b5 != 1:
         return 19
     # Unsupported opcodes must invalidate, never fall through to RET.
-    let bad be make_machine_inst(4, 28, 0, 0, 0, 0, 0, 1, 1)
+    let bad be make_machine_inst(4, 30, 0, 0, 0, 0, 0, 1, 1)
     let eb as EncodedInst be encode_machine_inst(bad)
     if eb.is_valid != 0:
         return 20
@@ -914,7 +972,241 @@ to encoder_extended_tests -> returns Int:
         return 34
     return 0
 
+to encoder_aggregate_mem_tests -> returns Int:
+    # Op 28: mov r8, [rbx + 16]  -> 4C 8B 43 10
+    let a1 be make_machine_inst(1, 28, 3, 7, 0, 16, 0, 1, 1)
+    let e1 as EncodedInst be encode_machine_inst(a1)
+    if e1.is_valid != 1:
+        return 1
+    if e1.len != 4:
+        return 2
+    if e1.b0 != 76:
+        return 3
+    if e1.b1 != 139:
+        return 4
+    if e1.b2 != 67:
+        return 5
+    if e1.b3 != 16:
+        return 6
+    # Op 28 disp32, base R12, dest R13: mov r13, [r12 + 128]
+    #   -> 4D 8B AC 24 80 00 00 00 (REX.W+R+B, SIB 0x24)
+    let a2 be make_machine_inst(2, 28, 11, 10, 0, 128, 0, 1, 1)
+    let e2 as EncodedInst be encode_machine_inst(a2)
+    if e2.is_valid != 1:
+        return 7
+    if e2.len != 8:
+        return 8
+    if e2.b0 != 77:
+        return 9
+    if e2.b1 != 139:
+        return 10
+    if e2.b2 != 172:
+        return 11
+    if e2.b3 != 36:
+        return 12
+    if e2.b4 != 128:
+        return 13
+    if e2.b5 != 0:
+        return 14
+    if e2.b6 != 0:
+        return 15
+    if e2.b7 != 0:
+        return 16
+    # Op 28 disp8, base RSP: mov r13, [rsp + 24] -> 4C 8B 6C 24 18
+    let a3 be make_machine_inst(3, 28, 11, 14, 0, 24, 0, 1, 1)
+    let e3 as EncodedInst be encode_machine_inst(a3)
+    if e3.is_valid != 1:
+        return 17
+    if e3.len != 5:
+        return 18
+    if e3.b0 != 76:
+        return 19
+    if e3.b1 != 139:
+        return 20
+    if e3.b2 != 108:
+        return 21
+    if e3.b3 != 36:
+        return 22
+    if e3.b4 != 24:
+        return 23
+    # Op 28 disp8 upper bound, base R15: mov rax, [r15 + 127] -> 49 8B 47 7F
+    let a4 be make_machine_inst(4, 28, 0, 13, 0, 127, 0, 1, 1)
+    let e4 as EncodedInst be encode_machine_inst(a4)
+    if e4.is_valid != 1:
+        return 24
+    if e4.len != 4:
+        return 25
+    if e4.b0 != 73:
+        return 26
+    if e4.b1 != 139:
+        return 27
+    if e4.b2 != 71:
+        return 28
+    if e4.b3 != 127:
+        return 29
+    # Op 28 disp32 without SIB: mov rax, [rbx + 256] -> 48 8B 83 00 01 00 00
+    let a5 be make_machine_inst(5, 28, 0, 7, 0, 256, 0, 1, 1)
+    let e5 as EncodedInst be encode_machine_inst(a5)
+    if e5.is_valid != 1:
+        return 30
+    if e5.len != 7:
+        return 31
+    if e5.b0 != 72:
+        return 32
+    if e5.b2 != 131:
+        return 33
+    if e5.b3 != 0:
+        return 34
+    if e5.b4 != 1:
+        return 35
+    # Op 28 base RBP with disp 0: mov rax, [rbp + 0] -> 48 8B 45 00
+    let a6 be make_machine_inst(6, 28, 0, 15, 0, 0, 0, 1, 1)
+    let e6 as EncodedInst be encode_machine_inst(a6)
+    if e6.is_valid != 1:
+        return 36
+    if e6.len != 4:
+        return 37
+    if e6.b2 != 69:
+        return 38
+    if e6.b3 != 0:
+        return 39
+    # Op 29: mov [r15 + 127], r8 -> 4D 89 47 7F
+    let s1 be make_machine_inst(7, 29, 13, 3, 0, 127, 0, 1, 1)
+    let f1 as EncodedInst be encode_machine_inst(s1)
+    if f1.is_valid != 1:
+        return 40
+    if f1.len != 4:
+        return 41
+    if f1.b0 != 77:
+        return 42
+    if f1.b1 != 137:
+        return 43
+    if f1.b2 != 71:
+        return 44
+    if f1.b3 != 127:
+        return 45
+    # Op 29 disp32, base R12, value R13: mov [r12 + 128], r13
+    #   -> 4D 89 AC 24 80 00 00 00
+    let s2 be make_machine_inst(8, 29, 10, 11, 0, 128, 0, 1, 1)
+    let f2 as EncodedInst be encode_machine_inst(s2)
+    if f2.is_valid != 1:
+        return 46
+    if f2.len != 8:
+        return 47
+    if f2.b0 != 77:
+        return 48
+    if f2.b1 != 137:
+        return 49
+    if f2.b2 != 172:
+        return 50
+    if f2.b3 != 36:
+        return 51
+    if f2.b4 != 128:
+        return 52
+    if f2.b5 != 0:
+        return 53
+    if f2.b6 != 0:
+        return 54
+    if f2.b7 != 0:
+        return 55
+    # Op 29 disp 0 with SIB: mov [r12 + 0], r13 -> 4D 89 6C 24 00
+    let s3 be make_machine_inst(9, 29, 10, 11, 0, 0, 0, 1, 1)
+    let f3 as EncodedInst be encode_machine_inst(s3)
+    if f3.is_valid != 1:
+        return 56
+    if f3.len != 5:
+        return 57
+    if f3.b0 != 77:
+        return 58
+    if f3.b1 != 137:
+        return 59
+    if f3.b2 != 108:
+        return 60
+    if f3.b3 != 36:
+        return 61
+    if f3.b4 != 0:
+        return 62
+    # Op 29 disp8, base RBX: mov [rbx + 8], r13 -> 4C 89 6B 08
+    let s4 be make_machine_inst(10, 29, 7, 11, 0, 8, 0, 1, 1)
+    let f4 as EncodedInst be encode_machine_inst(s4)
+    if f4.is_valid != 1:
+        return 63
+    if f4.len != 4:
+        return 64
+    if f4.b0 != 76:
+        return 65
+    if f4.b1 != 137:
+        return 66
+    if f4.b2 != 107:
+        return 67
+    if f4.b3 != 8:
+        return 68
+    # Fail closed: invalid base register id (16) for both ops.
+    let x1 be make_machine_inst(11, 28, 0, 16, 0, 8, 0, 1, 1)
+    let g1 as EncodedInst be encode_machine_inst(x1)
+    if g1.is_valid != 0:
+        return 69
+    if g1.len != 0:
+        return 70
+    let x2 be make_machine_inst(12, 29, 16, 0, 0, 8, 0, 1, 1)
+    let g2 as EncodedInst be encode_machine_inst(x2)
+    if g2.is_valid != 0:
+        return 71
+    if g2.len != 0:
+        return 72
+    # Fail closed: invalid value/dest register id and negative displacement.
+    let x3 be make_machine_inst(13, 28, 99, 7, 0, 8, 0, 1, 1)
+    let g3 as EncodedInst be encode_machine_inst(x3)
+    if g3.is_valid != 0:
+        return 73
+    let x4 be make_machine_inst(14, 29, 7, 99, 0, 8, 0, 1, 1)
+    let g4 as EncodedInst be encode_machine_inst(x4)
+    if g4.is_valid != 0:
+        return 74
+    let x5 be make_machine_inst(15, 28, 0, 7, 0, -1, 0, 1, 1)
+    let g5 as EncodedInst be encode_machine_inst(x5)
+    if g5.is_valid != 0:
+        return 75
+    if g5.len != 0:
+        return 76
+    let x6 be make_machine_inst(16, 29, 7, 0, 0, -1, 0, 1, 1)
+    let g6 as EncodedInst be encode_machine_inst(x6)
+    if g6.is_valid != 0:
+        return 77
+    if g6.len != 0:
+        return 78
+    # Buffer accumulation: 4 + 5 = 9 bytes, last byte 0x18.
+    let buf0 be make_code_buffer(32)
+    let buf1 as CodeBuffer be append_inst(buf0, e1)
+    let buf2 as CodeBuffer be append_inst(buf1, e3)
+    if buf2.byte_count != 9:
+        return 79
+    if buf2.inst_count != 2:
+        return 80
+    if buf2.last_byte != 24:
+        return 81
+    let bb be buf2.bytes
+    if host_buf_len(bb) != 9:
+        return 82
+    if host_buf_get(bb, 0) != 76:
+        return 83
+    if host_buf_get(bb, 3) != 16:
+        return 84
+    if host_buf_get(bb, 4) != 76:
+        return 85
+    if host_buf_get(bb, 6) != 108:
+        return 86
+    if host_buf_get(bb, 8) != 24:
+        return 87
+    return 0
+
 to start application -> returns Int:
+    # ---------------------------------------------------------------------
+    # Aggregate field access encodings (ops 28/29): base+disp loads/stores.
+    # ---------------------------------------------------------------------
+    let agg be encoder_aggregate_mem_tests()
+    if agg != 0:
+        return 500 + agg
     # ---------------------------------------------------------------------
     # Extended encoder checks: stack-relative memory and fail-closed opcodes.
     # ---------------------------------------------------------------------

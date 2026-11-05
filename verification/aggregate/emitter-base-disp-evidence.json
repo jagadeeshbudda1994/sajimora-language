@@ -1,0 +1,35 @@
+{
+  "schema": "sajimora-emitter-base-disp-v1",
+  "scope": "Machine opcodes 28 (MMovRMB) and 29 (MMovMRB) in sjm-core/codegen/pure_x86_emitter.sjm",
+  "encoding_model": "Intel SDM: REX.W (+R for reg field, +B for base rm), ModRM mod=01 disp8 for disp 0..127, mod=10 disp32 otherwise, SIB 0x24 when (base & 7) == 4; opcode 0x8B for load-to-reg, 0x89 for store-from-reg",
+  "machine_fields": {
+    "op28": "dest_reg = destination physical reg, src_reg = base physical reg, stack_offset = displacement",
+    "op29": "dest_reg = base physical reg, src_reg = value physical reg, stack_offset = displacement"
+  },
+  "embedded_tests": "encoder_aggregate_mem_tests() in the emitter; failures return 500 + rc, success keeps the module exit status 213",
+  "commands": [
+    "target/debug/sjm.exe check sjm-core/codegen/pure_x86_emitter.sjm -> exit 0, 0 errors",
+    "target/debug/sjm.exe run sjm-core/codegen/pure_x86_emitter.sjm -> exit status 213"
+  ],
+  "cases": [
+    {"op": 28, "dest_phys": 3, "src_phys": 7, "disp": 16, "bytes": "4c8b4310", "note": "dest R8, base RBX, disp8"},
+    {"op": 28, "dest_phys": 11, "src_phys": 10, "disp": 128, "bytes": "4d8bac2480000000", "note": "dest R13, base R12, disp32, SIB 0x24, REX.B"},
+    {"op": 28, "dest_phys": 11, "src_phys": 14, "disp": 24, "bytes": "4c8b6c2418", "note": "dest R13, base RSP, disp8, SIB 0x24"},
+    {"op": 28, "dest_phys": 0, "src_phys": 13, "disp": 127, "bytes": "498b477f", "note": "dest RAX, base R15, disp8 upper bound"},
+    {"op": 28, "dest_phys": 0, "src_phys": 7, "disp": 256, "bytes": "488b8300010000", "note": "dest RAX, base RBX, disp32, no SIB"},
+    {"op": 28, "dest_phys": 0, "src_phys": 15, "disp": 0, "bytes": "488b4500", "note": "dest RAX, base RBP, disp 0"},
+    {"op": 29, "dest_phys": 13, "src_phys": 3, "disp": 127, "bytes": "4d89477f", "note": "base R15, value R8, disp8"},
+    {"op": 29, "dest_phys": 10, "src_phys": 11, "disp": 128, "bytes": "4d89ac2480000000", "note": "base R12, value R13, disp32, SIB 0x24"},
+    {"op": 29, "dest_phys": 10, "src_phys": 11, "disp": 0, "bytes": "4d896c2400", "note": "base R12, value R13, disp 0 with SIB"},
+    {"op": 29, "dest_phys": 7, "src_phys": 11, "disp": 8, "bytes": "4c896b08", "note": "base RBX, value R13, disp8"}
+  ],
+  "invalid_cases": [
+    {"op": 28, "dest_phys": 0, "src_phys": 16, "disp": 8, "reason": "base physical id 16 out of range"},
+    {"op": 29, "dest_phys": 16, "src_phys": 0, "disp": 8, "reason": "base physical id 16 out of range"},
+    {"op": 28, "dest_phys": 99, "src_phys": 7, "disp": 8, "reason": "RegSpilled (99) dest rejected"},
+    {"op": 29, "dest_phys": 7, "src_phys": 99, "disp": 8, "reason": "RegSpilled (99) value rejected"},
+    {"op": 28, "dest_phys": 0, "src_phys": 7, "disp": -1, "reason": "negative displacement"},
+    {"op": 29, "dest_phys": 7, "src_phys": 0, "disp": -1, "reason": "negative displacement"}
+  ],
+  "independent_check": "All 16 cases were reproduced with a separate Python model of the SDM rules (generated probe driver + byte comparison); every byte matched, invalid cases produced is_valid = 0 and len = 0."
+}
