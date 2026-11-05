@@ -507,6 +507,20 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             failures.append(("index_set_syntax_gap", str(exc)))
             print(f"FAIL index_set_syntax_gap: {exc}")
+        try:
+            note = check_lower_fail_closed("too_many_params")
+            passed += 1
+            print(f"PASS too_many_params: {note}")
+        except Exception as exc:  # noqa: BLE001
+            failures.append(("too_many_params", str(exc)))
+            print(f"FAIL too_many_params: {exc}")
+        try:
+            note = check_lower_fail_closed("bool_list")
+            passed += 1
+            print(f"PASS bool_list: {note}")
+        except Exception as exc:  # noqa: BLE001
+            failures.append(("bool_list", str(exc)))
+            print(f"FAIL bool_list: {exc}")
 
     total = passed + len(failures) + skipped
     print(f"\n{total} checks run, {passed} passed, {len(failures)} failed, {skipped} skipped")
@@ -632,6 +646,22 @@ def check_syntax_gap(sjm: Path) -> str:
         raise AssertionError(f"Stage 0 error not the documented syntax error: {err}")
     return ("grammar gap documented: `set xs[0] to v` rejected by frontend.sjm (error 1013) "
             "and by Stage 0 (UnexpectedToken KwTo/LBracket); use host_buf_set instead")
+
+
+def check_lower_fail_closed(name: str) -> str:
+    """parser + checker accept, c7_lower must reject with STATUS 1."""
+    prepare(name)
+    p = run([STAGES["parser"][1]])
+    c = run([STAGES["checker"][1]])
+    lo = run([STAGES["c7_lower"][1]])
+    if p.returncode != 0:
+        raise AssertionError(f"parser exit {p.returncode}")
+    if c.returncode != 0:
+        raise AssertionError(f"checker exit {c.returncode}")
+    if lo.returncode != 9 or status_line(C7_WORK / "c7_diag.txt") != 1:
+        raise AssertionError(
+            f"c7_lower exit {lo.returncode} STATUS {status_line(C7_WORK / 'c7_diag.txt')}, want 9/1")
+    return "parser/checker accept, c7_lower fails closed (STATUS 1)"
 
 
 if __name__ == "__main__":
