@@ -1,0 +1,9 @@
+to start application -> returns Int:
+    let mutable s be 0
+    for i from 0 to 10:
+        if i == 3:
+            continue
+        if i == 6:
+            break
+        set s to (s + i)
+    return s

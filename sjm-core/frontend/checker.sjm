@@ -1107,6 +1107,7 @@ define record TC:
     t_vcount as Int
     t_scope as Int
     t_cur_ret as Int
+    t_loop as Int
     t_perm as Int
     t_errors as Int
     t_e_lines as List of Int
@@ -1174,16 +1175,28 @@ to pprog_head with g as PProg -> returns Int:
     return g.head
 
 to tc_new with ast as Ast, src as List of Int, t as Toks -> returns TC:
-    return TC { t_ast: ast, t_src: src, t_tok: t, t_f_tok: host_buf_new(), t_f_node: host_buf_new(), t_f_ret: host_buf_new(), t_f_cnt: host_buf_new(), t_fcount: 0, t_r_tok: host_buf_new(), t_r_first: host_buf_new(), t_r_cnt: host_buf_new(), t_rcount: 0, t_v_tok: host_buf_new(), t_v_code: host_buf_new(), t_v_mut: host_buf_new(), t_v_scope: host_buf_new(), t_vcount: 0, t_scope: 0, t_cur_ret: 0, t_perm: 0, t_errors: 0, t_e_lines: host_buf_new(), t_e_cols: host_buf_new(), t_e_codes: host_buf_new() }
+    return TC { t_ast: ast, t_src: src, t_tok: t, t_f_tok: host_buf_new(), t_f_node: host_buf_new(), t_f_ret: host_buf_new(), t_f_cnt: host_buf_new(), t_fcount: 0, t_r_tok: host_buf_new(), t_r_first: host_buf_new(), t_r_cnt: host_buf_new(), t_rcount: 0, t_v_tok: host_buf_new(), t_v_code: host_buf_new(), t_v_mut: host_buf_new(), t_v_scope: host_buf_new(), t_vcount: 0, t_scope: 0, t_cur_ret: 0, t_loop: 0, t_perm: 0, t_errors: 0, t_e_lines: host_buf_new(), t_e_cols: host_buf_new(), t_e_codes: host_buf_new() }
 
 to tc_copy with tc as TC -> returns TC:
-    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: tc.t_vcount, t_scope: tc.t_scope, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: tc.t_vcount, t_scope: tc.t_scope, t_cur_ret: tc.t_cur_ret, t_loop: tc.t_loop, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
 
 to tc_with_scope with tc as TC, scope as Int, vcount as Int -> returns TC:
-    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: vcount, t_scope: scope, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: vcount, t_scope: scope, t_cur_ret: tc.t_cur_ret, t_loop: tc.t_loop, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
 
 to tc_with_cur with tc as TC, cur as Int -> returns TC:
-    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: tc.t_vcount, t_scope: tc.t_scope, t_cur_ret: cur, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: tc.t_vcount, t_scope: tc.t_scope, t_cur_ret: cur, t_loop: tc.t_loop, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+
+to tc_with_loop with tc as TC, loop as Int -> returns TC:
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: tc.t_vcount, t_scope: tc.t_scope, t_cur_ret: tc.t_cur_ret, t_loop: loop, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+
+to tc_loop_enter with tc as TC -> returns TC:
+    return tc_with_loop(tc, tc.t_loop + 1)
+
+to tc_loop_exit with tc as TC -> returns TC:
+    let mutable n be tc.t_loop - 1
+    if n < 0:
+        set n to 0
+    return tc_with_loop(tc, n)
 
 to tc_err with tc as TC, code as Int, tp as Int -> returns TC:
     let mutable li be 0
@@ -1195,7 +1208,7 @@ to tc_err with tc as TC, code as Int, tp as Int -> returns TC:
     let nc be host_buf_push(tc.t_e_cols, co)
     let nd be host_buf_push(tc.t_e_codes, code)
     let ne be tc.t_errors + 1
-    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: tc.t_vcount, t_scope: tc.t_scope, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: ne, t_e_lines: nl, t_e_cols: nc, t_e_codes: nd }
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: tc.t_v_tok, t_v_code: tc.t_v_code, t_v_mut: tc.t_v_mut, t_v_scope: tc.t_v_scope, t_vcount: tc.t_vcount, t_scope: tc.t_scope, t_cur_ret: tc.t_cur_ret, t_loop: tc.t_loop, t_perm: tc.t_perm, t_errors: ne, t_e_lines: nl, t_e_cols: nc, t_e_codes: nd }
 
 to tc_enter with tc as TC -> returns TC:
     return tc_with_scope(tc, tc.t_scope + 1, tc.t_vcount)
@@ -1214,7 +1227,7 @@ to tc_exit with tc as TC -> returns TC:
     return tc_with_scope(tc, tc.t_scope - 1, n)
 
 to tc_reset_vars with tc as TC -> returns TC:
-    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: host_buf_new(), t_v_code: host_buf_new(), t_v_mut: host_buf_new(), t_v_scope: host_buf_new(), t_vcount: 0, t_scope: 0, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: host_buf_new(), t_v_code: host_buf_new(), t_v_mut: host_buf_new(), t_v_scope: host_buf_new(), t_vcount: 0, t_scope: 0, t_cur_ret: tc.t_cur_ret, t_loop: tc.t_loop, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
 
 to tc_truncate with tc as TC, n as Int, scope as Int -> returns TC:
     let mutable a be host_buf_new()
@@ -1226,7 +1239,7 @@ to tc_truncate with tc as TC, n as Int, scope as Int -> returns TC:
         set c to host_buf_push(c, host_buf_get(tc.t_v_code, i))
         set m to host_buf_push(m, host_buf_get(tc.t_v_mut, i))
         set s to host_buf_push(s, host_buf_get(tc.t_v_scope, i))
-    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: a, t_v_code: c, t_v_mut: m, t_v_scope: s, t_vcount: n, t_scope: scope, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: a, t_v_code: c, t_v_mut: m, t_v_scope: s, t_vcount: n, t_scope: scope, t_cur_ret: tc.t_cur_ret, t_loop: tc.t_loop, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
 
 to tc_store with xs as List of Int, idx as Int, val as Int -> returns List of Int:
     if idx < host_buf_len(xs):
@@ -1239,7 +1252,7 @@ to tc_bind with tc as TC, name_tok as Int, code as Int, is_mut as Int -> returns
     let nc be tc_store(tc.t_v_code, tc.t_vcount, code)
     let nm be tc_store(tc.t_v_mut, tc.t_vcount, is_mut)
     let ns be tc_store(tc.t_v_scope, tc.t_vcount, tc.t_scope)
-    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: nt, t_v_code: nc, t_v_mut: nm, t_v_scope: ns, t_vcount: (tc.t_vcount + 1), t_scope: tc.t_scope, t_cur_ret: tc.t_cur_ret, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
+    return TC { t_ast: tc.t_ast, t_src: tc.t_src, t_tok: tc.t_tok, t_f_tok: tc.t_f_tok, t_f_node: tc.t_f_node, t_f_ret: tc.t_f_ret, t_f_cnt: tc.t_f_cnt, t_fcount: tc.t_fcount, t_r_tok: tc.t_r_tok, t_r_first: tc.t_r_first, t_r_cnt: tc.t_r_cnt, t_rcount: tc.t_rcount, t_v_tok: nt, t_v_code: nc, t_v_mut: nm, t_v_scope: ns, t_vcount: (tc.t_vcount + 1), t_scope: tc.t_scope, t_cur_ret: tc.t_cur_ret, t_loop: tc.t_loop, t_perm: tc.t_perm, t_errors: tc.t_errors, t_e_lines: tc.t_e_lines, t_e_cols: tc.t_e_cols, t_e_codes: tc.t_e_codes }
 
 to tok_same with src as List of Int, t as Toks, i as Int, j as Int -> returns Int:
     if i < 0 or j < 0:
@@ -1421,7 +1434,7 @@ to collect_records with tc as TC, head as Int -> returns TC:
             let nt be host_buf_push(tc3.t_r_tok, nm)
             let nf be host_buf_push(tc3.t_r_first, ast_b(ast, head))
             let nc be host_buf_push(tc3.t_r_cnt, ast_c(ast, head))
-            let tc4 be TC { t_ast: tc3.t_ast, t_src: tc3.t_src, t_tok: tc3.t_tok, t_f_tok: tc3.t_f_tok, t_f_node: tc3.t_f_node, t_f_ret: tc3.t_f_ret, t_f_cnt: tc3.t_f_cnt, t_fcount: tc3.t_fcount, t_r_tok: nt, t_r_first: nf, t_r_cnt: nc, t_rcount: (tc3.t_rcount + 1), t_v_tok: tc3.t_v_tok, t_v_code: tc3.t_v_code, t_v_mut: tc3.t_v_mut, t_v_scope: tc3.t_v_scope, t_vcount: tc3.t_vcount, t_scope: tc3.t_scope, t_cur_ret: tc3.t_cur_ret, t_perm: tc3.t_perm, t_errors: tc3.t_errors, t_e_lines: tc3.t_e_lines, t_e_cols: tc3.t_e_cols, t_e_codes: tc3.t_e_codes }
+            let tc4 be TC { t_ast: tc3.t_ast, t_src: tc3.t_src, t_tok: tc3.t_tok, t_f_tok: tc3.t_f_tok, t_f_node: tc3.t_f_node, t_f_ret: tc3.t_f_ret, t_f_cnt: tc3.t_f_cnt, t_fcount: tc3.t_fcount, t_r_tok: nt, t_r_first: nf, t_r_cnt: nc, t_rcount: (tc3.t_rcount + 1), t_v_tok: tc3.t_v_tok, t_v_code: tc3.t_v_code, t_v_mut: tc3.t_v_mut, t_v_scope: tc3.t_v_scope, t_vcount: tc3.t_vcount, t_scope: tc3.t_scope, t_cur_ret: tc3.t_cur_ret, t_loop: tc3.t_loop, t_perm: tc3.t_perm, t_errors: tc3.t_errors, t_e_lines: tc3.t_e_lines, t_e_cols: tc3.t_e_cols, t_e_codes: tc3.t_e_codes }
             return collect_records(tc4, ast_next(ast, head))
         let tc3 be tc_err(tc, 2010, nm)
         return collect_records(tc3, ast_next(ast, head))
@@ -1443,14 +1456,14 @@ to collect_funs with tc as TC, head as Int -> returns TC:
             let nn be host_buf_push(rtc.t_f_node, head)
             let nr be host_buf_push(rtc.t_f_ret, rr.tr_code)
             let np be host_buf_push(rtc.t_f_cnt, pc)
-            let tc3 be TC { t_ast: rtc.t_ast, t_src: rtc.t_src, t_tok: rtc.t_tok, t_f_tok: nt, t_f_node: nn, t_f_ret: nr, t_f_cnt: np, t_fcount: (rtc.t_fcount + 1), t_r_tok: rtc.t_r_tok, t_r_first: rtc.t_r_first, t_r_cnt: rtc.t_r_cnt, t_rcount: rtc.t_rcount, t_v_tok: rtc.t_v_tok, t_v_code: rtc.t_v_code, t_v_mut: rtc.t_v_mut, t_v_scope: rtc.t_v_scope, t_vcount: rtc.t_vcount, t_scope: rtc.t_scope, t_cur_ret: rtc.t_cur_ret, t_perm: rtc.t_perm, t_errors: rtc.t_errors, t_e_lines: rtc.t_e_lines, t_e_cols: rtc.t_e_cols, t_e_codes: rtc.t_e_codes }
+            let tc3 be TC { t_ast: rtc.t_ast, t_src: rtc.t_src, t_tok: rtc.t_tok, t_f_tok: nt, t_f_node: nn, t_f_ret: nr, t_f_cnt: np, t_fcount: (rtc.t_fcount + 1), t_r_tok: rtc.t_r_tok, t_r_first: rtc.t_r_first, t_r_cnt: rtc.t_r_cnt, t_rcount: rtc.t_rcount, t_v_tok: rtc.t_v_tok, t_v_code: rtc.t_v_code, t_v_mut: rtc.t_v_mut, t_v_scope: rtc.t_v_scope, t_vcount: rtc.t_vcount, t_scope: rtc.t_scope, t_cur_ret: rtc.t_cur_ret, t_loop: rtc.t_loop, t_perm: rtc.t_perm, t_errors: rtc.t_errors, t_e_lines: rtc.t_e_lines, t_e_cols: rtc.t_e_cols, t_e_codes: rtc.t_e_codes }
             return collect_funs(tc3, ast_next(ast, head))
         let tc2 be tc_err(tc, 2010, nm)
         return collect_funs(tc2, ast_next(ast, head))
     if k == 35:
         let perm be ast_c(ast, head)
         let tc2 as TC be tc_copy(tc)
-        let tc3 be TC { t_ast: tc2.t_ast, t_src: tc2.t_src, t_tok: tc2.t_tok, t_f_tok: tc2.t_f_tok, t_f_node: tc2.t_f_node, t_f_ret: tc2.t_f_ret, t_f_cnt: tc2.t_f_cnt, t_fcount: tc2.t_fcount, t_r_tok: tc2.t_r_tok, t_r_first: tc2.t_r_first, t_r_cnt: tc2.t_r_cnt, t_rcount: tc2.t_rcount, t_v_tok: tc2.t_v_tok, t_v_code: tc2.t_v_code, t_v_mut: tc2.t_v_mut, t_v_scope: tc2.t_v_scope, t_vcount: tc2.t_vcount, t_scope: tc2.t_scope, t_cur_ret: tc2.t_cur_ret, t_perm: perm, t_errors: tc2.t_errors, t_e_lines: tc2.t_e_lines, t_e_cols: tc2.t_e_cols, t_e_codes: tc2.t_e_codes }
+        let tc3 be TC { t_ast: tc2.t_ast, t_src: tc2.t_src, t_tok: tc2.t_tok, t_f_tok: tc2.t_f_tok, t_f_node: tc2.t_f_node, t_f_ret: tc2.t_f_ret, t_f_cnt: tc2.t_f_cnt, t_fcount: tc2.t_fcount, t_r_tok: tc2.t_r_tok, t_r_first: tc2.t_r_first, t_r_cnt: tc2.t_r_cnt, t_rcount: tc2.t_rcount, t_v_tok: tc2.t_v_tok, t_v_code: tc2.t_v_code, t_v_mut: tc2.t_v_mut, t_v_scope: tc2.t_v_scope, t_vcount: tc2.t_vcount, t_scope: tc2.t_scope, t_cur_ret: tc2.t_cur_ret, t_loop: tc2.t_loop, t_perm: perm, t_errors: tc2.t_errors, t_e_lines: tc2.t_e_lines, t_e_cols: tc2.t_e_cols, t_e_codes: tc2.t_e_codes }
         return collect_funs(tc3, ast_next(ast, head))
     return collect_funs(tc, ast_next(ast, head))
 
@@ -1845,8 +1858,10 @@ to check_stmt with tc as TC, node as Int -> returns TC:
         let nm be ast_a(ast, node)
         let t1 be tc_enter(tc2)
         let b1 be tc_bind(t1, nm, 1, 0)
-        let c1 be check_stmts(b1, ast_d(ast, node))
-        return tc_exit(c1)
+        let l1 be tc_loop_enter(b1)
+        let c1 be check_stmts(l1, ast_d(ast, node))
+        let e1 be tc_loop_exit(c1)
+        return tc_exit(e1)
     if k == 24:
         let cr be check_expr(tc, ast_b(ast, node))
         let mutable tc2 be cr.tr_tc
@@ -1859,8 +1874,10 @@ to check_stmt with tc as TC, node as Int -> returns TC:
         let nm be ast_a(ast, node)
         let t1 be tc_enter(tc2)
         let b1 be tc_bind(t1, nm, elem, 0)
-        let c1 be check_stmts(b1, ast_c(ast, node))
-        return tc_exit(c1)
+        let l1 be tc_loop_enter(b1)
+        let c1 be check_stmts(l1, ast_c(ast, node))
+        let e1 be tc_loop_exit(c1)
+        return tc_exit(e1)
     if k == 25:
         let er be check_expr(tc, ast_a(ast, node))
         let mutable tc2 be er.tr_tc
@@ -1875,6 +1892,14 @@ to check_stmt with tc as TC, node as Int -> returns TC:
     if k == 26:
         let er be check_expr(tc, ast_a(ast, node))
         return er.tr_tc
+    if k == 27:
+        if tc.t_loop <= 0:
+            return tc_err(tc, 2015, tp)
+        return tc
+    if k == 28:
+        if tc.t_loop <= 0:
+            return tc_err(tc, 2016, tp)
+        return tc
     return tc
 
 to check_stmts with tc as TC, head as Int -> returns TC:

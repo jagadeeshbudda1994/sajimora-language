@@ -924,17 +924,29 @@ impl StandaloneCompiler {
                         BinaryOp::Sub => Ok(builder.ins().isub(lhs, rhs)),
                         BinaryOp::Mul => Ok(builder.ins().imul(lhs, rhs)),
                         BinaryOp::Div => Ok(builder.ins().sdiv(lhs, rhs)),
-                        BinaryOp::Eq => Ok(builder.ins().icmp(IntCC::Equal, lhs, rhs)),
-                        BinaryOp::NotEq => Ok(builder.ins().icmp(IntCC::NotEqual, lhs, rhs)),
-                        BinaryOp::Lt => Ok(builder.ins().icmp(IntCC::SignedLessThan, lhs, rhs)),
-                        BinaryOp::LtEq => {
-                            Ok(builder.ins().icmp(IntCC::SignedLessThanOrEqual, lhs, rhs))
+                        BinaryOp::Eq => {
+                            let cmp = builder.ins().icmp(IntCC::Equal, lhs, rhs);
+                            Ok(builder.ins().uextend(types::I64, cmp))
                         }
-                        BinaryOp::Gt => Ok(builder.ins().icmp(IntCC::SignedGreaterThan, lhs, rhs)),
+                        BinaryOp::NotEq => {
+                            let cmp = builder.ins().icmp(IntCC::NotEqual, lhs, rhs);
+                            Ok(builder.ins().uextend(types::I64, cmp))
+                        }
+                        BinaryOp::Lt => {
+                            let cmp = builder.ins().icmp(IntCC::SignedLessThan, lhs, rhs);
+                            Ok(builder.ins().uextend(types::I64, cmp))
+                        }
+                        BinaryOp::LtEq => {
+                            let cmp = builder.ins().icmp(IntCC::SignedLessThanOrEqual, lhs, rhs);
+                            Ok(builder.ins().uextend(types::I64, cmp))
+                        }
+                        BinaryOp::Gt => {
+                            let cmp = builder.ins().icmp(IntCC::SignedGreaterThan, lhs, rhs);
+                            Ok(builder.ins().uextend(types::I64, cmp))
+                        }
                         BinaryOp::GtEq => {
-                            Ok(builder
-                                .ins()
-                                .icmp(IntCC::SignedGreaterThanOrEqual, lhs, rhs))
+                            let cmp = builder.ins().icmp(IntCC::SignedGreaterThanOrEqual, lhs, rhs);
+                            Ok(builder.ins().uextend(types::I64, cmp))
                         }
                         BinaryOp::And => Ok(builder.ins().band(lhs, rhs)),
                         BinaryOp::Or => Ok(builder.ins().bor(lhs, rhs)),

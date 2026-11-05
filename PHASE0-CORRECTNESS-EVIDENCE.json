@@ -1,0 +1,93 @@
+{
+  "schema": "sajimora-phase0-correctness-v1",
+  "builds": {
+    "parser": {
+      "exit": 0,
+      "exe": "E:\\sajimora\\target\\regressions\\parser.exe"
+    },
+    "checker": {
+      "exit": 0,
+      "exe": "E:\\sajimora\\target\\regressions\\checker.exe"
+    }
+  },
+  "results": [
+    {
+      "file": "assoc_chain.sjm",
+      "expected": 8,
+      "actual": 8,
+      "ok": true,
+      "note": "10 - 1 - 1 is (10 - 1) - 1"
+    },
+    {
+      "file": "assoc_mixed.sjm",
+      "expected": 10,
+      "actual": 10,
+      "ok": true,
+      "note": "10 - 1 + 1 is (10 - 1) + 1"
+    },
+    {
+      "file": "precedence.sjm",
+      "expected": 7,
+      "actual": 7,
+      "ok": true,
+      "note": "multiplication binds tighter than addition"
+    },
+    {
+      "file": "paren.sjm",
+      "expected": 10,
+      "actual": 10,
+      "ok": true,
+      "note": "parentheses still override associativity"
+    },
+    {
+      "file": "not_zero.sjm",
+      "expected": 1,
+      "actual": 1,
+      "ok": true,
+      "note": "not 0 is true"
+    },
+    {
+      "file": "not_one.sjm",
+      "expected": 0,
+      "actual": 0,
+      "ok": true,
+      "note": "not 1 is false"
+    },
+    {
+      "file": "not_cmp_true.sjm",
+      "expected": 0,
+      "actual": 0,
+      "ok": true,
+      "note": "not (1 < 2) is false"
+    },
+    {
+      "file": "not_cmp_false.sjm",
+      "expected": 1,
+      "actual": 1,
+      "ok": true,
+      "note": "not (1 > 2) is true"
+    },
+    {
+      "file": "break_good.sjm",
+      "expected": 12,
+      "actual": 12,
+      "ok": true,
+      "note": "break/continue inside a loop still work"
+    },
+    {
+      "file": "break_bad.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "ok": true,
+      "note": "break/continue outside a loop rejected by the checker"
+    },
+    {
+      "file": "continue_bad.sjm",
+      "parser_exit": 0,
+      "checker_exit": 3,
+      "ok": true,
+      "note": "break/continue outside a loop rejected by the checker"
+    }
+  ],
+  "all_pass": true
+}

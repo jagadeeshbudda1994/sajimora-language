@@ -1453,24 +1453,73 @@ pub fn parse_expr_str(s: &str) -> ExprDef {
         }
     }
 
-    // Binary operations (precedence: or, and, comparisons, add/sub, mul/div)
-    for op_candidate in &[
-        (" or ", BinaryOp::Or),
-        (" and ", BinaryOp::And),
-        (" == ", BinaryOp::Eq),
-        (" != ", BinaryOp::NotEq),
-        (" <= ", BinaryOp::LtEq),
-        (" >= ", BinaryOp::GtEq),
-        (" < ", BinaryOp::Lt),
-        (" > ", BinaryOp::Gt),
-        (" + ", BinaryOp::Add),
-        (" - ", BinaryOp::Sub),
-        (" * ", BinaryOp::Mul),
-        (" / ", BinaryOp::Div),
-    ] {
-        if let Some((left, right)) = split_outside_parens(s, op_candidate.0) {
+    // Unary operators. `not x` is lowered to `x == false`, which is the
+    // Boolean negation for this language's 0/1 Boolean representation.
+    if let Some(rest) = s.strip_prefix("not ") {
+        let trimmed = rest.trim();
+        if trimmed == "true" {
+            return ExprDef::LiteralBool(false);
+        }
+        if trimmed == "false" {
+            return ExprDef::LiteralBool(true);
+        }
+        if !trimmed.is_empty() {
             return ExprDef::Binary {
-                op: op_candidate.1,
+                op: BinaryOp::Eq,
+                left: Box::new(parse_expr_str(trimmed)),
+                right: Box::new(ExprDef::LiteralInt(0)),
+            };
+        }
+    }
+    if let Some(rest) = s.strip_prefix("not(") {
+        if s.ends_with(')') {
+            let inner = &rest[..rest.len() - 1];
+            let trimmed = inner.trim();
+            if trimmed == "true" {
+                return ExprDef::LiteralBool(false);
+            }
+            if trimmed == "false" {
+                return ExprDef::LiteralBool(true);
+            }
+            return ExprDef::Binary {
+                op: BinaryOp::Eq,
+                left: Box::new(parse_expr_str(trimmed)),
+                right: Box::new(ExprDef::LiteralInt(0)),
+            };
+        }
+    }
+    if let Some(rest) = s.strip_prefix("- ") {
+        let trimmed = rest.trim();
+        if !trimmed.is_empty() {
+            return ExprDef::Binary {
+                op: BinaryOp::Sub,
+                left: Box::new(ExprDef::LiteralInt(0)),
+                right: Box::new(parse_expr_str(trimmed)),
+            };
+        }
+    }
+
+    // Binary operations, lowest precedence first. Within a precedence group
+    // the rightmost top-level operator is the split point, which makes
+    // chains left-associative: `10 - 1 - 1` is `(10 - 1) - 1`.
+    let groups: &[&[(&str, BinaryOp)]] = &[
+        &[(" or ", BinaryOp::Or)],
+        &[(" and ", BinaryOp::And)],
+        &[
+            (" == ", BinaryOp::Eq),
+            (" != ", BinaryOp::NotEq),
+            (" <= ", BinaryOp::LtEq),
+            (" >= ", BinaryOp::GtEq),
+            (" < ", BinaryOp::Lt),
+            (" > ", BinaryOp::Gt),
+        ],
+        &[(" + ", BinaryOp::Add), (" - ", BinaryOp::Sub)],
+        &[(" * ", BinaryOp::Mul), (" / ", BinaryOp::Div)],
+    ];
+    for group in groups {
+        if let Some((left, op, right)) = split_last_top_level(s, group) {
+            return ExprDef::Binary {
+                op,
                 left: Box::new(parse_expr_str(left.trim())),
                 right: Box::new(parse_expr_str(right.trim())),
             };
@@ -1567,16 +1616,18 @@ pub fn parse_expr_str(s: &str) -> ExprDef {
     ExprDef::Var(s.to_string())
 }
 
-fn split_outside_parens<'a>(s: &'a str, pattern: &str) -> Option<(&'a str, &'a str)> {
-    let mut paren_depth = 0;
+fn split_last_top_level<'a>(
+    s: &'a str,
+    ops: &[(&str, BinaryOp)],
+) -> Option<(&'a str, BinaryOp, &'a str)> {
+    let mut paren_depth: i32 = 0;
     let mut in_string = false;
     let mut escaped = false;
     let s_bytes = s.as_bytes();
-    let pat_bytes = pattern.as_bytes();
-    let pat_len = pat_bytes.len();
+    let mut best: Option<(usize, usize, BinaryOp)> = None;
 
     let mut i = 0;
-    while i + pat_len <= s.len() {
+    while i < s.len() {
         let ch = s_bytes[i] as char;
         if escaped {
             escaped = false;
@@ -1594,16 +1645,20 @@ fn split_outside_parens<'a>(s: &'a str, pattern: &str) -> Option<(&'a str, &'a s
             if ch == '(' {
                 paren_depth += 1;
             } else if ch == ')' {
-                paren_depth -= 1;
-            } else if paren_depth == 0 && &s_bytes[i..i + pat_len] == pat_bytes {
-                let left = &s[..i];
-                let right = &s[i + pat_len..];
-                return Some((left, right));
+                paren_depth = paren_depth.saturating_sub(1);
+            } else if paren_depth == 0 {
+                for (pattern, op) in ops {
+                    let pat = pattern.as_bytes();
+                    if i + pat.len() <= s.len() && &s_bytes[i..i + pat.len()] == pat {
+                        best = Some((i, pat.len(), *op));
+                    }
+                }
             }
         }
         i += 1;
     }
-    None
+
+    best.map(|(idx, len, op)| (&s[..idx], op, &s[idx + len..]))
 }
 
 fn split_comma_outside_parens(s: &str) -> Vec<&str> {
@@ -1639,4 +1694,71 @@ fn split_comma_outside_parens(s: &str) -> Vec<&str> {
         parts.push(&s[start..]);
     }
     parts
+}
+
+#[cfg(test)]
+mod parse_expr_tests {
+    use super::*;
+
+    fn int(v: i64) -> ExprDef {
+        ExprDef::LiteralInt(v)
+    }
+
+    fn bin(op: BinaryOp, left: ExprDef, right: ExprDef) -> ExprDef {
+        ExprDef::Binary {
+            op,
+            left: Box::new(left),
+            right: Box::new(right),
+        }
+    }
+
+    #[test]
+    fn subtraction_is_left_associative() {
+        assert_eq!(
+            parse_expr_str("10 - 1 - 1"),
+            bin(BinaryOp::Sub, bin(BinaryOp::Sub, int(10), int(1)), int(1))
+        );
+    }
+
+    #[test]
+    fn mixed_additive_is_left_associative() {
+        assert_eq!(
+            parse_expr_str("10 - 1 + 1"),
+            bin(BinaryOp::Add, bin(BinaryOp::Sub, int(10), int(1)), int(1))
+        );
+        assert_eq!(
+            parse_expr_str("10 + 1 - 1"),
+            bin(BinaryOp::Sub, bin(BinaryOp::Add, int(10), int(1)), int(1))
+        );
+    }
+
+    #[test]
+    fn multiplication_binds_tighter_than_addition() {
+        assert_eq!(
+            parse_expr_str("1 + 2 * 3"),
+            bin(BinaryOp::Add, int(1), bin(BinaryOp::Mul, int(2), int(3)))
+        );
+    }
+
+    #[test]
+    fn unary_not_folds_boolean_literals() {
+        assert_eq!(parse_expr_str("not true"), ExprDef::LiteralBool(false));
+        assert_eq!(parse_expr_str("not false"), ExprDef::LiteralBool(true));
+    }
+
+    #[test]
+    fn unary_not_lowers_to_equality_with_zero() {
+        assert_eq!(
+            parse_expr_str("not 0"),
+            bin(BinaryOp::Eq, int(0), int(0))
+        );
+        assert_eq!(
+            parse_expr_str("not (1 < 2)"),
+            bin(
+                BinaryOp::Eq,
+                bin(BinaryOp::Lt, int(1), int(2)),
+                int(0)
+            )
+        );
+    }
 }

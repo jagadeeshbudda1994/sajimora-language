@@ -1,0 +1,2 @@
+to start application -> returns Int:
+    return 10 - 1 - 1
