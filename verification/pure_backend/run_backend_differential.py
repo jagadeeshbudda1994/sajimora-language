@@ -234,7 +234,11 @@ def main():
         frozen.append({"file": rel, "unchanged": p.returncode == 0, "sha256": sha(ROOT / rel)})
 
     gates = {
-        "native_builds": True,
+        "native_builds": all(
+            b.get("status") != "SKIPPED" and b.get("exit") == 0
+            and b.get("cranelift_native_object") and not b.get("rustc_fallback")
+            for b in builds
+        ),
         "executor_composed": composed_clean,
         "corpus_ge_200": valid_count >= 200,
         "pipeline_all": pipe_ok == valid_count,
@@ -243,8 +247,8 @@ def main():
         "c7_matches_stage0": c7_ref_ok == valid_count,
         "emitter_invoked": emitter_ok == valid_count,
         "malformed_rejected": all(m["rejected"] for m in malformed),
-        "mutation_tests": mutations["status"] != "FAIL",
-        "capacity_probe": capacity["status"] != "FAIL",
+        "mutation_tests": mutations["status"] == "PASS",
+        "capacity_probe": capacity["status"] == "PASS",
         "sources_committed": all(f["unchanged"] for f in frozen),
     }
     ok = all(gates.values())

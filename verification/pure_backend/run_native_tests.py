@@ -331,9 +331,17 @@ def main() -> int:
             deterministic = a.get("ok", False) and b.get("ok", False) and a["sha256"] == b["sha256"]
     print("deterministic:", deterministic)
 
-    regressions_ok = all(v["pass"] for v in regressions.values())
+    required_regressions = ("phase0", "backend_differential", "foundation", "frontend")
+    regressions_ok = all(regressions.get(k, {}).get("pass", False) for k in required_regressions)
+    skipped_acceptance = any((args.skip_build, args.skip_backend, args.skip_phase0,
+                              args.skip_foundation, args.skip_frontend))
     gates = {
-        "native_builds": all((b.get("status") == "SKIPPED") or (b.get("exit") == 0 and b.get("cranelift_native_object") and not b.get("rustc_fallback")) for b in builds),
+        "native_builds": all(
+            b.get("status") != "SKIPPED" and b.get("exit") == 0
+            and b.get("cranelift_native_object") and not b.get("rustc_fallback")
+            for b in builds
+        ),
+        "acceptance_run_not_skipped": not skipped_acceptance,
         "native_composition_clean": composed_clean,
         "corpus_ge_100": valid_count >= 100,
         "native_generated": generated == valid_count,
@@ -343,12 +351,13 @@ def main() -> int:
         "pe_valid": pe_ok == valid_count,
         "imports_minimal": imports_ok == valid_count,
         "no_forbidden_strings": strings_ok == valid_count,
-        "dumpbin_validation": all(r.get("dumpbin", {}).get("ok") in (True, None) for r in results),
+        "dumpbin_validation": DUMPBIN.exists() and all(r.get("dumpbin", {}).get("ok") is True for r in results),
         "malformed_rejected": all(m["rejected"] for m in malformed),
         "supported_native": all(s["ok"] for s in supported),
         "ir_fail_closed": all(f["ok"] for f in fail_closed),
         "deterministic": deterministic,
         "existing_regressions": regressions_ok,
+        "required_regressions_recorded": all(k in regressions for k in ("phase0", "backend_differential", "foundation", "frontend")),
     }
     ok = all(gates.values())
     evidence = {

@@ -154,8 +154,8 @@ def main():
         ref = run([SJM, "run", src], timeout=120)
         rex = program_exit((ref.stdout or "") + (ref.stderr or ""))
         ref_ok += int(rex is not None)
-        c7_ref = c7v is not None and rex is not None and (c7v % 256) == (rex % 256)
-        c7_exp = c7v is not None and (c7v % 256) == (entry["expected"] % 256)
+        c7_ref = c7v is not None and rex is not None and c7v == rex
+        c7_exp = c7v is not None and c7v == entry["expected"]
         c7_ref_ok += int(c7_ref)
         c7_expected_ok += int(c7_exp)
         results.append(
