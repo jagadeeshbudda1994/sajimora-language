@@ -68,6 +68,27 @@
       "note": "not (1 > 2) is true"
     },
     {
+      "file": "not_boolvar_true.sjm",
+      "expected": 0,
+      "actual": 0,
+      "ok": true,
+      "note": "not true-variable is false"
+    },
+    {
+      "file": "not_boolvar_false.sjm",
+      "expected": 1,
+      "actual": 1,
+      "ok": true,
+      "note": "not false-variable is true"
+    },
+    {
+      "file": "bool_local.sjm",
+      "expected": 1,
+      "actual": 1,
+      "ok": true,
+      "note": "Boolean local used directly in a condition"
+    },
+    {
       "file": "break_good.sjm",
       "expected": 12,
       "actual": 12,

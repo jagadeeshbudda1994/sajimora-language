@@ -1,0 +1,6 @@
+to start application -> returns Int:
+    let b be false
+    if not b:
+        return 1
+    otherwise:
+        return 0

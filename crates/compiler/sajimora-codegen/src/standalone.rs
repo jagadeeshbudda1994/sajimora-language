@@ -395,7 +395,7 @@ impl StandaloneCompiler {
             HirType::Primitive(p) => match p {
                 PrimitiveType::Int => Some(types::I64),
                 PrimitiveType::Float => Some(types::F64),
-                PrimitiveType::Boolean => Some(types::I8),
+                PrimitiveType::Boolean => Some(types::I64),
                 PrimitiveType::Void => None,
                 PrimitiveType::Text
                 | PrimitiveType::Email
@@ -638,7 +638,7 @@ impl StandaloneCompiler {
                 let cl_ty = if let Some(t) = ty {
                     Self::to_cranelift_type(ptr_ty, t).unwrap_or(types::I64)
                 } else {
-                    types::I64
+                    builder.func.dfg.value_type(init_val)
                 };
 
                 let var = builder.declare_var(cl_ty);
@@ -878,7 +878,7 @@ impl StandaloneCompiler {
     ) -> Result<Value, String> {
         match expr {
             ExprDef::LiteralInt(n) => Ok(builder.ins().iconst(types::I64, *n)),
-            ExprDef::LiteralBool(b) => Ok(builder.ins().iconst(types::I8, if *b { 1 } else { 0 })),
+            ExprDef::LiteralBool(b) => Ok(builder.ins().iconst(types::I64, if *b { 1 } else { 0 })),
             ExprDef::LiteralFloat(f) => {
                 let val: f64 = f.parse().unwrap_or(0.0);
                 Ok(builder.ins().f64const(val))
