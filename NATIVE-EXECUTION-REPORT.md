@@ -78,7 +78,14 @@ expected and actual values is in `NATIVE-ARTIFACT-EVIDENCE.json`.
 The acceptance run also executes:
 
 - Phase 0 correctness regressions (chained subtraction, unary `not`,
-  break/continue rejection) — PASS.
+  Boolean locals, break/continue rejection) — PASS.
+- Phase 0 semantics through the native pipeline
+  (`run_phase0_native.py`) — 12/12: chained subtraction, precedence, Bool and
+  comparison `not`, Boolean locals, break/continue, and checker rejection.
+  Evidence: `PHASE0-NATIVE-EVIDENCE.json`.
+- `not <Int>` is rejected explicitly by the typed C7 checker (logical `not` is
+  Bool-only); Stage 0's textual HIR leniently lowers it as `== 0`. This
+  intentional boundary is recorded in the Phase 0 native evidence.
 - Backend differential (205/205, 20 malformed, capacity, 8 mutations) — PASS.
 - Foundation suite — 14/14 PASS.
 - Frontend differential — PASS.

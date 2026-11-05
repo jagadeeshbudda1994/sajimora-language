@@ -86,7 +86,22 @@ Every artifact:
 - 3/3 invalid IR cases (opcode 99, truncated file, out-of-range call target)
   make the native compiler exit 9, write `STATUS 1`, and produce no `.exe`.
 
-## 6. Encoder byte verification
+## 6. Phase 0 semantics through the native pipeline
+
+`verification/regressions/run_phase0_native.py` runs the fixed semantics
+end-to-end and executes the artifacts:
+
+- left-associative chained subtraction (`10 - 1 - 1` = 8), mixed add/sub,
+  precedence and parentheses;
+- `not` on comparisons and Boolean locals;
+- Boolean locals directly and under `not`;
+- break/continue in a loop, plus checker rejection outside a loop.
+
+Result: 12/12 (`PHASE0-NATIVE-EVIDENCE.json`). `not <Int>` is deliberately
+rejected by the typed checker; Stage 0's textual HIR is more lenient
+(`== 0`). This is an explicit typing boundary, not an implicit acceptance.
+
+## 7. Encoder byte verification
 
 `probe_encoder_bytes.py` compares 44 instruction cases from the real `.sjm`
 encoder with an independently written Python encoder. All 44 match, covering:
@@ -101,7 +116,7 @@ encoder with an independently written Python encoder. All 44 match, covering:
 This test found the negative-immediate bug in `split_u64_byte`; the fix is
 included and re-verified.
 
-## 7. Acceptance
+## 8. Acceptance
 
 | Criterion | Result |
 |---|---|
@@ -121,7 +136,7 @@ included and re-verified.
 Stage 1 self-hosting: **BLOCKED** and not claimed. The compiler stage is
 executed by the Stage 0 bootstrap host; the generated artifact is independent.
 
-## 8. Reproducibility
+## 9. Reproducibility
 
 The corpus, hashes, toolchain paths, per-program results, PE metadata and
 regression outcomes are in `NATIVE-ARTIFACT-EVIDENCE.json`. The evidence

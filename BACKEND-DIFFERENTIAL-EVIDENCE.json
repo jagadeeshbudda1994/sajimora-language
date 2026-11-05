@@ -1,14 +1,14 @@
 {
   "schema": "sajimora-backend-differential-v1",
-  "generated_at_utc": "2026-11-05T00:48:25Z",
-  "git_commit": "9541996d3cbfb1a5d1987553cc1346636e3053eb",
+  "generated_at_utc": "2026-11-05T00:57:46Z",
+  "git_commit": "b11d5b192d20954af0f3c0d8f2ffdc126fff72ca",
   "builds": [
     {
       "stage": "parser",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "26f3870ad7022528816f46437efc87e3bc38e45c0a9791b1e1bb7e3b78251409",
+      "binary_sha256": "9f3b6da7d9d3c992c6a7cba4728be15ddf69d0a53d402571f62ba77cd7e19f00",
       "binary_bytes": 72704
     },
     {
@@ -16,7 +16,7 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "5dd6681320f37c0b890a098d03e66c2f1f8c32dd335d906dad5420f51b29a26d",
+      "binary_sha256": "2b0dcb3795febe984745c521d0008396b1390e643d8f5ebb2cc6fea1fe105582",
       "binary_bytes": 67584
     },
     {
@@ -24,7 +24,7 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "007623f428429b055ad06ac064fe776638f6f7fb9270016391b93614e25de202",
+      "binary_sha256": "7b2e454e84defc5df707d69e3c7ce6b1ee82a58ea4ca8ba7e234ff8f235074df",
       "binary_bytes": 63488
     },
     {
@@ -32,7 +32,7 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "5f315c65aa2fc0b37e2b85569e9cb921fe69675f89babec300e005bce2b4ae0a",
+      "binary_sha256": "5360278bce38bf5cc4a75fbe29aecadbc82d5a871d3b53d38635f43e0fc60097",
       "binary_bytes": 51712
     }
   ],
@@ -40,7 +40,7 @@
     "seed": 20261106,
     "valid": 205,
     "malformed": 20,
-    "seconds": 47.7,
+    "seconds": 36.6,
     "by_category": {
       "arithmetic": {
         "passed": 30,

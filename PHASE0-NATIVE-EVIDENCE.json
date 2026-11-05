@@ -1,0 +1,151 @@
+{
+  "schema": "sajimora-phase0-native-v1",
+  "results": [
+    {
+      "file": "assoc_chain.sjm",
+      "expected": 8,
+      "native": 8,
+      "stage0": 8,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "assoc_mixed.sjm",
+      "expected": 10,
+      "native": 10,
+      "stage0": 10,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "precedence.sjm",
+      "expected": 7,
+      "native": 7,
+      "stage0": 7,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "paren.sjm",
+      "expected": 10,
+      "native": 10,
+      "stage0": 10,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "not_cmp_true.sjm",
+      "expected": 0,
+      "native": 0,
+      "stage0": 0,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "not_cmp_false.sjm",
+      "expected": 1,
+      "native": 1,
+      "stage0": 1,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "not_boolvar_true.sjm",
+      "expected": 0,
+      "native": 0,
+      "stage0": 0,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "not_boolvar_false.sjm",
+      "expected": 1,
+      "native": 1,
+      "stage0": 1,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "bool_local.sjm",
+      "expected": 1,
+      "native": 1,
+      "stage0": 1,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "break_good.sjm",
+      "expected": 12,
+      "native": 12,
+      "stage0": 12,
+      "stages": {
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "break_bad.sjm",
+      "parser": 0,
+      "checker": 3,
+      "rejected": true,
+      "ok": true
+    },
+    {
+      "file": "continue_bad.sjm",
+      "parser": 0,
+      "checker": 3,
+      "rejected": true,
+      "ok": true
+    }
+  ],
+  "all_pass": true,
+  "note": "not <Int> is rejected explicitly by the typed C7 checker (logical not is Bool-only); Stage 0's textual HIR accepts it as == 0. Bool/comparison not is tested end-to-end."
+}
