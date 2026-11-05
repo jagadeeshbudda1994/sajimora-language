@@ -1,0 +1,15 @@
+define record Inner:
+    x as Int
+    y as Int
+
+define record Middle:
+    inner as Inner
+    tag as Int
+
+define record Outer:
+    mid as Middle
+    tail as Int
+
+to start application -> returns Int:
+    let o be Outer { mid: Middle { inner: Inner { x: 1, y: 2 }, tag: 3 }, tail: 4 }
+    return o.mid.inner.y

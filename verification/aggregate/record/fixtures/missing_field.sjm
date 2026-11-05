@@ -1,0 +1,7 @@
+define record Pair:
+    left as Int
+    right as Int
+
+to start application -> returns Int:
+    let p be Pair { left: 1 }
+    return p.left

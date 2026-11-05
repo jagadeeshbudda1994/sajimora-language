@@ -1,0 +1,7 @@
+define record One:
+    a as Int
+
+to start application -> returns Int:
+    let mutable r be One { a: 1 }
+    set r.a to 5
+    return r.a

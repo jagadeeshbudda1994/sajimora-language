@@ -1,0 +1,6 @@
+define record One:
+    a as Int
+
+to start application -> returns Int:
+    let r be One { a: 1 }
+    return r.b

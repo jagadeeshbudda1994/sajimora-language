@@ -1,0 +1,13 @@
+define record Pair:
+    left as Int
+    right as Int
+
+to make_pair with a as Int, b as Int -> returns Pair:
+    return Pair { left: a, right: b }
+
+to sum_pair with p as Pair -> returns Int:
+    return p.left + p.right
+
+to start application -> returns Int:
+    let q be make_pair(10, 20)
+    return sum_pair(q)

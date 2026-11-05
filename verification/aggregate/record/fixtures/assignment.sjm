@@ -1,0 +1,8 @@
+define record Box:
+    value as Int
+
+to start application -> returns Int:
+    let mutable a be Box { value: 5 }
+    let b be Box { value: 9 }
+    set a to b
+    return a.value

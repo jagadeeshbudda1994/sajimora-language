@@ -1,0 +1,6 @@
+define record Bag:
+    items as List of Int
+    count as Int
+
+to start application -> returns Int:
+    return 0

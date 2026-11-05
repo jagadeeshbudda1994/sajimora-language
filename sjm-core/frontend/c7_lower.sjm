@@ -1208,6 +1208,7 @@ define record CS:
     c_breaks as List of Int
     c_conts as List of Int
     c_has_ret as Int
+    c_vtype as List of Int
     c_ok as Int
 
 define record CV:
@@ -1221,6 +1222,12 @@ define record CB:
 define record ENV:
     e_names as List of Int
     e_count as Int
+    e_rtok as List of Int
+    e_rbase as List of Int
+    e_rcnt as List of Int
+    e_rfld as List of Int
+    e_rtyp as List of Int
+    e_rtype as List of Int
 
 define record CA:
     ca_cs as CS
@@ -1238,19 +1245,19 @@ to path_c7diag -> returns List of Int:
     return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 95, 100, 105, 97, 103, 46, 116, 120, 116, 0]
 
 to cs_new with ast as Ast, src as List of Int, t as Toks -> returns CS:
-    return CS { c_ast: ast, c_src: src, c_tok: t, c_pbody: host_buf_new(), c_body: host_buf_new(), c_blocks: host_buf_new(), c_bcount: 0, c_bstart: 0, c_bid: 0, c_open: 0, c_term: 0, c_vregs: 0, c_insts: 0, c_params: 0, c_names: host_buf_new(), c_regs: host_buf_new(), c_ncount: 0, c_loop_depth: 0, c_breaks: host_buf_new(), c_conts: host_buf_new(), c_has_ret: 0, c_ok: 1 }
+    return CS { c_ast: ast, c_src: src, c_tok: t, c_pbody: host_buf_new(), c_body: host_buf_new(), c_blocks: host_buf_new(), c_bcount: 0, c_bstart: 0, c_bid: 0, c_open: 0, c_term: 0, c_vregs: 0, c_insts: 0, c_params: 0, c_names: host_buf_new(), c_regs: host_buf_new(), c_ncount: 0, c_loop_depth: 0, c_breaks: host_buf_new(), c_conts: host_buf_new(), c_has_ret: 0, c_vtype: host_buf_new(), c_ok: 1 }
 
 to cs_copy with cs as CS -> returns CS:
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_fail with cs as CS -> returns CS:
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: 0 }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: 0 }
 
 to cs_set_term with cs as CS, v as Int -> returns CS:
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: v, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: v, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_set_ret with cs as CS -> returns CS:
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: 1, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: 1, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to same_name with src as List of Int, t as Toks, i as Int, j as Int -> returns Int:
     if i < 0 or j < 0:
@@ -1306,9 +1313,77 @@ to cs_find_fun with cs as CS, fenv as ENV, name_tok as Int -> returns Int:
             set i to i + 1
     return found
 
+# -------------------------------------------------------------------------
+# Record/type tables.
+#   vreg type codes: 0 unknown, 1 Int, 2 Bool, 6 List, 1000+record index.
+#   AST type node (kind 50) tags: 1 Int, 2 Bool, 6 List (b=element), 7 Named
+#   record (b=name token). Field type nodes are stored flat, in declaration
+#   order, across all records; e_rbase/e_rcnt delimit each record's slice.
+# -------------------------------------------------------------------------
+
+to rt_find_name with src as List of Int, t as Toks, rtok as List of Int, name_tok as Int -> returns Int:
+    let mutable found be -1
+    let cnt be host_buf_len(rtok)
+    for i from 0 to cnt:
+        if found < 0:
+            if same_name(src, t, host_buf_get(rtok, i), name_tok) == 1:
+                set found to i
+    return found
+
+to type_vtype with ast as Ast, src as List of Int, t as Toks, rtok as List of Int, node as Int -> returns Int:
+    if node < 0:
+        return 0
+    if ast_kind(ast, node) != 50:
+        return 0
+    let tag be ast_a(ast, node)
+    if tag == 1:
+        return 1
+    if tag == 2:
+        return 2
+    if tag == 6:
+        return 6
+    if tag == 7:
+        let nm be ast_b(ast, node)
+        let idx be rt_find_name(src, t, rtok, nm)
+        if idx < 0:
+            return -1
+        return 1000 + idx
+    return 0
+
+to cs_set_vtype with cs as CS, reg as Int, code as Int -> returns CS:
+    if reg < 0:
+        return cs
+    if reg >= host_buf_len(cs.c_vtype):
+        return cs_fail(cs)
+    let st be host_buf_set(cs.c_vtype, reg, code)
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
+
+to cs_get_vtype with cs as CS, reg as Int -> returns Int:
+    if reg < 0:
+        return 0
+    if reg >= host_buf_len(cs.c_vtype):
+        return 0
+    return host_buf_get(cs.c_vtype, reg)
+
+to cs_rec_field_index with cs as CS, fenv as ENV, ri as Int, key_tok as Int -> returns Int:
+    let base be host_buf_get(fenv.e_rbase, ri)
+    let cnt be host_buf_get(fenv.e_rcnt, ri)
+    let mutable found be -1
+    for f from 0 to cnt:
+        if found < 0:
+            if same_name(cs.c_src, cs.c_tok, host_buf_get(fenv.e_rfld, base + f), key_tok) == 1:
+                set found to f
+    return found
+
+to cs_rec_field_vtype with cs as CS, fenv as ENV, ri as Int, f as Int -> returns Int:
+    let base be host_buf_get(fenv.e_rbase, ri)
+    let tnode be host_buf_get(fenv.e_rtyp, base + f)
+    return type_vtype(cs.c_ast, cs.c_src, cs.c_tok, fenv.e_rtok, tnode)
+
 to cs_fresh with cs as CS -> returns CV:
     let n be cs.c_vregs
-    let out be CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: (n + 1), c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    let vt be host_buf_push(cs.c_vtype, 0)
+    let out be CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: (n + 1), c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: vt, c_ok: cs.c_ok }
     return CV { cv_cs: out, cv_reg: n }
 
 to cs_bind with cs as CS, name_tok as Int, reg as Int -> returns CS:
@@ -1324,13 +1399,13 @@ to cs_bind with cs as CS, name_tok as Int, reg as Int -> returns CS:
     otherwise:
         set names to host_buf_push(names, name_tok)
         set regs to host_buf_push(regs, reg)
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: names, c_regs: regs, c_ncount: (idx + 1), c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: names, c_regs: regs, c_ncount: (idx + 1), c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: ok }
 
 to cs_scope_enter with cs as CS -> returns Int:
     return cs.c_ncount
 
 to cs_scope_exit with cs as CS, n as Int -> returns CS:
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: n, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: n, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_emit with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int -> returns CS:
     if cs.c_ok == 0:
@@ -1361,13 +1436,13 @@ to cs_emit with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int,
     set b to append_int(b, callee)
     set b to host_buf_push(b, 10)
     let ni be cs.c_insts + 1
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: b, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: ni, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: b, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: ni, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_param with cs as CS, reg as Int -> returns CS:
     let mutable b be cs.c_pbody
     set b to append_int(b, reg)
     set b to host_buf_push(b, 10)
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: b, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: (cs.c_params + 1), c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: b, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: (cs.c_params + 1), c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 # -------------------------------------------------------------------------
 # Basic-block construction. Blocks are reserved (index assigned) before
@@ -1381,7 +1456,7 @@ to cs_reserve with cs as CS -> returns CB:
     set bl to host_buf_push(bl, 0)
     set bl to host_buf_push(bl, 0 - 1)
     set bl to host_buf_push(bl, 0 - 1)
-    let out be CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: bl, c_bcount: (b + 1), c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    let out be CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: bl, c_bcount: (b + 1), c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
     return CB { cb_cs: out, cb_id: b }
 
 to cs_open_block with cs as CS, b as Int -> returns CS:
@@ -1390,7 +1465,7 @@ to cs_open_block with cs as CS, b as Int -> returns CS:
     let s2 be host_buf_set(bl, b * 4 + 1, 0)
     let s3 be host_buf_set(bl, b * 4 + 2, 0 - 1)
     let s4 be host_buf_set(bl, b * 4 + 3, 0 - 1)
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_insts, c_bid: b, c_open: 1, c_term: 0, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_insts, c_bid: b, c_open: 1, c_term: 0, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_close_block with cs as CS, succ1 as Int, succ2 as Int -> returns CS:
     if cs.c_open == 0:
@@ -1400,15 +1475,15 @@ to cs_close_block with cs as CS, succ1 as Int, succ2 as Int -> returns CS:
     let s1 be host_buf_set(bl, cs.c_bid * 4 + 1, len)
     let s2 be host_buf_set(bl, cs.c_bid * 4 + 2, succ1)
     let s3 be host_buf_set(bl, cs.c_bid * 4 + 3, succ2)
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: 0, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: 0, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_loop_push with cs as CS, brk as Int, cont as Int -> returns CS:
     let nb be host_buf_push(cs.c_breaks, brk)
     let nc be host_buf_push(cs.c_conts, cont)
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: (cs.c_loop_depth + 1), c_breaks: nb, c_conts: nc, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: (cs.c_loop_depth + 1), c_breaks: nb, c_conts: nc, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_loop_pop with cs as CS -> returns CS:
-    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: (cs.c_loop_depth - 1), c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_ok: cs.c_ok }
+    return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: (cs.c_loop_depth - 1), c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
 to cs_type_int with ast as Ast, node as Int -> returns Int:
     if node < 0:
@@ -1465,6 +1540,9 @@ to lower_call with cs as CS, fenv as ENV, node as Int -> returns CV:
     let a4 be host_buf_get(regs, 4)
     let a5 be host_buf_get(regs, 5)
     let cs4 be cs_emit(cs3, 14, d.cv_reg, a0, a1, args.ca_cnt, a2, a3, a4, a5, idx)
+    if idx >= 0 and idx < host_buf_len(fenv.e_rtype):
+        let rtc be host_buf_get(fenv.e_rtype, idx)
+        return CV { cv_cs: cs_set_vtype(cs4, d.cv_reg, rtc), cv_reg: d.cv_reg }
     return CV { cv_cs: cs4, cv_reg: d.cv_reg }
 
 to lower_binary with cs as CS, fenv as ENV, node as Int -> returns CV:
@@ -1484,7 +1562,10 @@ to lower_binary with cs as CS, fenv as ENV, node as Int -> returns CV:
         let d be cs_fresh(csr)
         let cop be op + 1
         let cs2 be cs_emit(d.cv_cs, cop, d.cv_reg, l.cv_reg, r.cv_reg, 0, 0, 0, 0, 0, 0)
-        return CV { cv_cs: cs2, cv_reg: d.cv_reg }
+        let mutable rt be 2
+        if op <= 4:
+            set rt to 1
+        return CV { cv_cs: cs_set_vtype(cs2, d.cv_reg, rt), cv_reg: d.cv_reg }
     # and/or: operands are Bool (checked upstream); normalise to 0/1.
     let z1 be cs_const(csr, 0)
     let lz be cs_fresh(z1.cv_cs)
@@ -1495,14 +1576,88 @@ to lower_binary with cs as CS, fenv as ENV, node as Int -> returns CV:
     if op == 12:
         let d be cs_fresh(cs2)
         let cs3 be cs_emit(d.cv_cs, 4, d.cv_reg, lz.cv_reg, rz.cv_reg, 0, 0, 0, 0, 0, 0)
-        return CV { cv_cs: cs3, cv_reg: d.cv_reg }
+        return CV { cv_cs: cs_set_vtype(cs3, d.cv_reg, 2), cv_reg: d.cv_reg }
     let s be cs_fresh(cs2)
     let cs3 be cs_emit(s.cv_cs, 2, s.cv_reg, lz.cv_reg, rz.cv_reg, 0, 0, 0, 0, 0, 0)
     let m be cs_fresh(cs3)
     let cs4 be cs_emit(m.cv_cs, 4, m.cv_reg, lz.cv_reg, rz.cv_reg, 0, 0, 0, 0, 0, 0)
     let d be cs_fresh(cs4)
     let cs5 be cs_emit(d.cv_cs, 3, d.cv_reg, s.cv_reg, m.cv_reg, 0, 0, 0, 0, 0, 0)
-    return CV { cv_cs: cs5, cv_reg: d.cv_reg }
+    return CV { cv_cs: cs_set_vtype(cs5, d.cv_reg, 2), cv_reg: d.cv_reg }
+
+# Record literal lowering. Op16 allocates a zeroed handle; each named
+# initializer becomes op17 with imm = 8 * declaration index. Every field must
+# be initialised exactly once; unknown, duplicate and missing keys fail closed.
+to lower_record_lit with cs as CS, fenv as ENV, node as Int -> returns CV:
+    let ast be cs.c_ast
+    let nm be ast_a(ast, node)
+    let ri be rt_find_name(cs.c_src, cs.c_tok, fenv.e_rtok, nm)
+    if ri < 0:
+        return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
+    let cnt be host_buf_get(fenv.e_rcnt, ri)
+    let d be cs_fresh(cs)
+    let cs1 be cs_set_vtype(d.cv_cs, d.cv_reg, (1000 + ri))
+    let cs2 be cs_emit(cs1, 16, d.cv_reg, 0, 0, cnt, 0, 0, 0, 0, 0)
+    let mutable cs3 be cs2
+    let mutable marks be host_buf_new()
+    for m from 0 to cnt:
+        set marks to host_buf_push(marks, 0)
+    let mutable cur be ast_b(ast, node)
+    let steps be count_chain(ast, ast_b(ast, node))
+    for step from 0 to steps:
+        if cur >= 0:
+            if cs3.c_ok == 1:
+                if ast_kind(ast, cur) == 11:
+                    let key be ast_a(ast, cur)
+                    let f be cs_rec_field_index(cs3, fenv, ri, key)
+                    if f < 0:
+                        set cs3 to cs_fail(cs3)
+                    otherwise:
+                        if host_buf_get(marks, f) == 1:
+                            set cs3 to cs_fail(cs3)
+                        otherwise:
+                            let st be host_buf_set(marks, f, 1)
+                            let v be lower_expr(cs3, fenv, ast_b(ast, cur))
+                            set cs3 to v.cv_cs
+                            if cs3.c_ok == 1 and v.cv_reg >= 0:
+                                set cs3 to cs_emit(cs3, 17, 0, d.cv_reg, v.cv_reg, (f * 8), 0, 0, 0, 0, 0)
+                otherwise:
+                    set cs3 to cs_fail(cs3)
+            set cur to ast_next(ast, cur)
+    if cs3.c_ok == 1:
+        let mutable missing be 0
+        for f from 0 to cnt:
+            if host_buf_get(marks, f) != 1:
+                set missing to 1
+        if missing == 1:
+            set cs3 to cs_fail(cs3)
+    return CV { cv_cs: cs3, cv_reg: d.cv_reg }
+
+# Member access lowering. The base vreg type must resolve to a record index;
+# the field token selects a declaration-order index. Op18 loads at 8*index.
+to lower_member with cs as CS, fenv as ENV, node as Int -> returns CV:
+    let ast be cs.c_ast
+    let b be lower_expr(cs, fenv, ast_a(ast, node))
+    let cs1 be b.cv_cs
+    if cs1.c_ok == 0 or b.cv_reg < 0:
+        return CV { cv_cs: cs_fail(cs1), cv_reg: -1 }
+    let bt be cs_get_vtype(cs1, b.cv_reg)
+    if bt < 1000:
+        return CV { cv_cs: cs_fail(cs1), cv_reg: -1 }
+    let ri be bt - 1000
+    if ri < 0 or ri >= host_buf_len(fenv.e_rcnt):
+        return CV { cv_cs: cs_fail(cs1), cv_reg: -1 }
+    let key be ast_b(ast, node)
+    let f be cs_rec_field_index(cs1, fenv, ri, key)
+    if f < 0:
+        return CV { cv_cs: cs_fail(cs1), cv_reg: -1 }
+    let fv be cs_rec_field_vtype(cs1, fenv, ri, f)
+    if fv < 0:
+        return CV { cv_cs: cs_fail(cs1), cv_reg: -1 }
+    let d be cs_fresh(cs1)
+    let cs2 be cs_set_vtype(d.cv_cs, d.cv_reg, fv)
+    let cs3 be cs_emit(cs2, 18, d.cv_reg, b.cv_reg, 0, (f * 8), 0, 0, 0, 0, 0)
+    return CV { cv_cs: cs3, cv_reg: d.cv_reg }
 
 to lower_expr with cs as CS, fenv as ENV, node as Int -> returns CV:
     if cs.c_ok == 0:
@@ -1514,14 +1669,18 @@ to lower_expr with cs as CS, fenv as ENV, node as Int -> returns CV:
     let ast be cs.c_ast
     let k be ast_kind(ast, node)
     if k == 2:
-        return cs_const(cs, ast_a(ast, node))
+        let c be cs_const(cs, ast_a(ast, node))
+        return CV { cv_cs: cs_set_vtype(c.cv_cs, c.cv_reg, 1), cv_reg: c.cv_reg }
     if k == 3:
-        return cs_const(cs, ast_a(ast, node))
+        let c be cs_const(cs, ast_a(ast, node))
+        return CV { cv_cs: cs_set_vtype(c.cv_cs, c.cv_reg, 2), cv_reg: c.cv_reg }
     if k == 7:
         let r be cs_find(cs, ast_a(ast, node))
         if r < 0:
             return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
         return CV { cv_cs: cs, cv_reg: r }
+    if k == 9:
+        return lower_record_lit(cs, fenv, node)
     if k == 12:
         return lower_expr(cs, fenv, ast_a(ast, node))
     if k == 13:
@@ -1549,6 +1708,8 @@ to lower_expr with cs as CS, fenv as ENV, node as Int -> returns CV:
         return lower_binary(cs, fenv, node)
     if k == 15:
         return lower_call(cs, fenv, node)
+    if k == 16:
+        return lower_member(cs, fenv, node)
     return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
 
 # -------------------------------------------------------------------------
@@ -1619,7 +1780,7 @@ to lower_for with cs as CS, fenv as ENV, node as Int -> returns CS:
     if cs2.c_ok == 0:
         return cs2
     let iv be cs_fresh(cs2)
-    let cs3 be iv.cv_cs
+    let cs3 be cs_set_vtype(iv.cv_cs, iv.cv_reg, 1)
     let cs4 be cs_bind(cs3, ast_a(ast, node), iv.cv_reg)
     let cs5 be cs_emit(cs4, 1, iv.cv_reg, s.cv_reg, 0, 0, 0, 0, 0, 0, 0)
     let bh be cs_reserve(cs5)
@@ -1670,7 +1831,14 @@ to lower_stmt with cs as CS, fenv as ENV, node as Int -> returns CS:
             return cs2
         let v be cs_fresh(cs2)
         let cs3 be cs_bind(v.cv_cs, ast_a(ast, node), v.cv_reg)
-        return cs_emit(cs3, 1, v.cv_reg, e.cv_reg, 0, 0, 0, 0, 0, 0, 0)
+        let tnode be ast_c(ast, node)
+        let mutable vt be cs_get_vtype(cs3, e.cv_reg)
+        if tnode >= 0:
+            set vt to type_vtype(ast, cs3.c_src, cs3.c_tok, fenv.e_rtok, tnode)
+        if vt < 0:
+            return cs_fail(cs3)
+        let cs4 be cs_emit(cs3, 1, v.cv_reg, e.cv_reg, 0, 0, 0, 0, 0, 0, 0)
+        return cs_set_vtype(cs4, v.cv_reg, vt)
     if k == 21:
         if ast_c(ast, node) != 0:
             return cs_fail(cs)
@@ -1732,7 +1900,7 @@ to lower_body with cs as CS, fenv as ENV, head as Int -> returns CS:
     let ast be cs1.c_ast
     return lower_body(cs1, fenv, ast_next(ast, head))
 
-to lower_params with cs as CS, ast as Ast, cur as Int -> returns CS:
+to lower_params with cs as CS, ast as Ast, cur as Int, fenv as ENV -> returns CS:
     if cur < 0:
         return cs
     if cs.c_params >= 6:
@@ -1740,12 +1908,24 @@ to lower_params with cs as CS, ast as Ast, cur as Int -> returns CS:
     let tp be ast_b(ast, cur)
     if tp < 0:
         return cs_fail(cs)
-    if ast_kind(ast, tp) != 50 or ast_a(ast, tp) != 1:
+    if ast_kind(ast, tp) != 50:
+        return cs_fail(cs)
+    let tag be ast_a(ast, tp)
+    let mutable vt be 0
+    if tag == 1:
+        set vt to 1
+    otherwise:
+        if tag == 7:
+            set vt to type_vtype(ast, cs.c_src, cs.c_tok, fenv.e_rtok, tp)
+        otherwise:
+            return cs_fail(cs)
+    if vt < 0:
         return cs_fail(cs)
     let f be cs_fresh(cs)
-    let cs1 be cs_param(f.cv_cs, f.cv_reg)
-    let cs2 be cs_bind(cs1, ast_a(ast, cur), f.cv_reg)
-    return lower_params(cs2, ast, ast_next(ast, cur))
+    let cs1 be cs_set_vtype(f.cv_cs, f.cv_reg, vt)
+    let cs2 be cs_param(cs1, f.cv_reg)
+    let cs3 be cs_bind(cs2, ast_a(ast, cur), f.cv_reg)
+    return lower_params(cs3, ast, ast_next(ast, cur), fenv)
 
 to lbuf_num with out as List of Int, n as Int -> returns List of Int:
     let b be append_int(out, n)
@@ -1767,7 +1947,7 @@ to lower_func with ast as Ast, src as List of Int, t as Toks, node as Int, kind 
     let mutable body_head be ast_a(ast, node)
     if kind == 0:
         set body_head to ast_c(ast, node)
-        set cs1 to lower_params(cs0, ast, ast_b(ast, node))
+        set cs1 to lower_params(cs0, ast, ast_b(ast, node), fenv)
     let cb be cs_reserve(cs1)
     let cs2 be cs_open_block(cb.cb_cs, cb.cb_id)
     let cs3 be lower_body(cs2, fenv, body_head)
@@ -1821,6 +2001,11 @@ to start application with permission to read files, write files -> returns Int:
     let mutable hcount be 0
     let mutable bad be 0
     let mutable names be host_buf_new()
+    let mutable rtok be host_buf_new()
+    let mutable rbase be host_buf_new()
+    let mutable rcnt be host_buf_new()
+    let mutable rfld be host_buf_new()
+    let mutable rtyp be host_buf_new()
     let mutable cur be head
     for step from 0 to host_buf_len(ast.kinds) + 1:
         if cur >= 0:
@@ -1829,21 +2014,69 @@ to start application with permission to read files, write files -> returns Int:
                 set names to host_buf_push(names, ast_a(ast, cur))
                 set hcount to hcount + 1
             otherwise:
-                if k == 35:
-                    set start_node to cur
-                    set scount to scount + 1
+                if k == 32:
+                    let rnm be ast_a(ast, cur)
+                    if rt_find_name(src, toks, rtok, rnm) >= 0:
+                        set bad to 1
+                    otherwise:
+                        let fhead be ast_b(ast, cur)
+                        let fcnt be ast_c(ast, cur)
+                        if fcnt != count_chain(ast, fhead):
+                            set bad to 1
+                        set rtok to host_buf_push(rtok, rnm)
+                        set rbase to host_buf_push(rbase, host_buf_len(rfld))
+                        set rcnt to host_buf_push(rcnt, fcnt)
+                        let mutable fc be fhead
+                        for fs from 0 to fcnt:
+                            if fc >= 0:
+                                if ast_kind(ast, fc) == 33:
+                                    set rfld to host_buf_push(rfld, ast_a(ast, fc))
+                                    set rtyp to host_buf_push(rtyp, ast_b(ast, fc))
+                                otherwise:
+                                    set bad to 1
+                                set fc to ast_next(ast, fc)
                 otherwise:
-                    set bad to 1
+                    if k == 35:
+                        set start_node to cur
+                        set scount to scount + 1
+                    otherwise:
+                        set bad to 1
             set cur to ast_next(ast, cur)
     if bad == 1 or scount != 1:
         let dg be write_c7_diag(0)
         return 9
+    # Function return types are resolved only after every record declaration is
+    # known, so forward record references are fine. e_rtype stays parallel to
+    # e_names (declaration order).
+    let mutable rtypes be host_buf_new()
+    let mutable cur3 be head
+    for step from 0 to host_buf_len(ast.kinds) + 1:
+        if cur3 >= 0:
+            if ast_kind(ast, cur3) == 30:
+                let hret0 be ast_d(ast, cur3)
+                let mutable rv be 0
+                if hret0 >= 0:
+                    set rv to type_vtype(ast, src, toks, rtok, hret0)
+                if rv < 0:
+                    set bad to 1
+                set rtypes to host_buf_push(rtypes, rv)
+            set cur3 to ast_next(ast, cur3)
+    if bad == 1:
+        let dg be write_c7_diag(0)
+        return 9
     let sret be ast_b(ast, start_node)
     if sret >= 0:
-        if ast_kind(ast, sret) != 50 or ast_a(ast, sret) != 1:
+        if ast_kind(ast, sret) != 50:
             let dg be write_c7_diag(0)
             return 9
-    let fenv be ENV { e_names: names, e_count: hcount }
+        let sttag be ast_a(ast, sret)
+        if sttag != 1 and sttag != 7:
+            let dg be write_c7_diag(0)
+            return 9
+        if sttag == 7 and type_vtype(ast, src, toks, rtok, sret) < 0:
+            let dg be write_c7_diag(0)
+            return 9
+    let fenv be ENV { e_names: names, e_count: hcount, e_rtok: rtok, e_rbase: rbase, e_rcnt: rcnt, e_rfld: rfld, e_rtyp: rtyp, e_rtype: rtypes }
     let mutable module be host_buf_new()
     set module to append_int(module, hcount + 1)
     set module to host_buf_push(module, 10)
@@ -1855,7 +2088,14 @@ to start application with permission to read files, write files -> returns Int:
                 if hret < 0:
                     let dg be write_c7_diag(0)
                     return 9
-                if ast_kind(ast, hret) != 50 or ast_a(ast, hret) != 1:
+                if ast_kind(ast, hret) != 50:
+                    let dg be write_c7_diag(0)
+                    return 9
+                let htag be ast_a(ast, hret)
+                if htag != 1 and htag != 7:
+                    let dg be write_c7_diag(0)
+                    return 9
+                if htag == 7 and type_vtype(ast, src, toks, rtok, hret) < 0:
                     let dg be write_c7_diag(0)
                     return 9
                 let hf be lower_func(ast, src, toks, cur2, 0, fenv)
