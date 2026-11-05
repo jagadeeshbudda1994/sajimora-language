@@ -3130,8 +3130,9 @@ to emit_code with c as Code, first as Vec -> returns CodeBuffer:
             if aux < 0 or aux >= n:
                 return code_bad_buffer()
         if op == 17:
-            if aux < 0 or aux >= vec_len(first):
-                return code_bad_buffer()
+            if aux >= 0:
+                if aux >= vec_len(first):
+                    return code_bad_buffer()
         set total to total + ei.len
     let mutable buf be make_code_buffer(64)
     for i from 0 to n:
@@ -3142,8 +3143,11 @@ to emit_code with c as Code, first as Vec -> returns CodeBuffer:
         if op == 14 or op == 15 or op == 16:
             set lbl to vec_get(offs, aux) - (baseoff + 5)
         if op == 17:
-            let fbase be vec_get(first, aux)
-            set lbl to vec_get(offs, fbase) - (baseoff + 5)
+            if aux >= 0:
+                let fbase be vec_get(first, aux)
+                set lbl to vec_get(offs, fbase) - (baseoff + 5)
+            otherwise:
+                set lbl to 0
         let mi be make_machine_inst(i, op, code_dest(c, i), code_src(c, i), aux, aux, lbl, 0, 0)
         let ei be encode_machine_inst(mi)
         set buf to append_inst(buf, ei)
