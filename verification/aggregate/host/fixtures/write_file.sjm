@@ -1,0 +1,6 @@
+to path_out -> returns List of Int:
+    return List of Int [111, 117, 116, 46, 116, 120, 116, 0]
+
+to start application with permission to write files -> returns Int:
+    let data be List of Int [1, 2, 3]
+    return host_write_file(path_out(), data)

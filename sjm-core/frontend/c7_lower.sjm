@@ -1277,6 +1277,45 @@ to same_name with src as List of Int, t as Toks, i as Int, j as Int -> returns I
             set k to k + 1
     return ok
 
+# Host builtin names are recognised exactly like the checker: a rolling
+# h = h*131 + byte mod 2^31 hash over the token text. Keeping the same
+# arithmetic (and the same literal hashes) means the two stages can never
+# disagree about which identifier is a builtin.
+to text_hash with src as List of Int, st as Int, n as Int -> returns Int:
+    let mutable h be 0
+    for i from 0 to n:
+        let b be item_at(src, st + i + 1)
+        let h2 be h * 131 + b
+        let q be h2 / 2147483648
+        set h to h2 - q * 2147483648
+    return h
+
+to builtin_code with src as List of Int, t as Toks, idx as Int -> returns Int:
+    if idx < 0:
+        return 0
+    let ln be toks_len(t, idx)
+    let st be toks_start(t, idx)
+    let h be text_hash(src, st, ln)
+    if ln == 12:
+        if h == 382633521:
+            return 1
+        if h == 382599190:
+            return 3
+        if h == 382513391:
+            return 4
+        if h == 382719323:
+            return 5
+    if ln == 13:
+        if h == 737637685:
+            return 2
+    if ln == 14:
+        if h == 1342406178:
+            return 6
+    if ln == 15:
+        if h == 1258623987:
+            return 7
+    return 0
+
 to cs_find with cs as CS, name_tok as Int -> returns Int:
     let mutable found be -1
     let names be cs.c_names
@@ -1350,6 +1389,30 @@ to type_vtype with ast as Ast, src as List of Int, t as Toks, rtok as List of In
         return 1000 + idx
     return 0
 
+# Scalar-ABI return/param types accepted by this stage: Int, Bool, List and
+# named records (handles). Everything else (Text, Float, Map, void, unknown)
+# keeps failing closed.
+to ret_tag_ok with tag as Int -> returns Int:
+    if tag == 1:
+        return 1
+    if tag == 2:
+        return 1
+    if tag == 6:
+        return 1
+    if tag == 7:
+        return 1
+    return 0
+
+# List vreg types: 6 is an annotated/opaque `List` value, 100+elem is a
+# concrete element type (101 = List of Int, the only ABI this stage supports).
+to is_list_vtype with c as Int -> returns Int:
+    if c == 6:
+        return 1
+    if c >= 100:
+        if c < 200:
+            return 1
+    return 0
+
 to cs_set_vtype with cs as CS, reg as Int, code as Int -> returns CS:
     if reg < 0:
         return cs
@@ -1407,7 +1470,12 @@ to cs_scope_enter with cs as CS -> returns Int:
 to cs_scope_exit with cs as CS, n as Int -> returns CS:
     return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: cs.c_body, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: cs.c_insts, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: n, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
 
-to cs_emit with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int -> returns CS:
+# IR text: exactly 15 integers per instruction, unconditionally:
+#   op d s1 s2 imm a3 a4 a5 a6 callee a7 a8 a9 a10 a11
+# Call arguments 1..6 live in s1,s2,a3,a4,a5,a6 and arguments 7..11 in
+# a7..a11; every other opcode pads a7..a11 with zeros. Blocks stay four
+# integers each.
+to cs_emit15 with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int, a7 as Int, a8 as Int, a9 as Int, a10 as Int, a11 as Int -> returns CS:
     if cs.c_ok == 0:
         return cs
     if cs.c_open == 0:
@@ -1434,9 +1502,45 @@ to cs_emit with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int,
     set b to append_int(b, a6)
     set b to host_buf_push(b, 32)
     set b to append_int(b, callee)
+    set b to host_buf_push(b, 32)
+    set b to append_int(b, a7)
+    set b to host_buf_push(b, 32)
+    set b to append_int(b, a8)
+    set b to host_buf_push(b, 32)
+    set b to append_int(b, a9)
+    set b to host_buf_push(b, 32)
+    set b to append_int(b, a10)
+    set b to host_buf_push(b, 32)
+    set b to append_int(b, a11)
     set b to host_buf_push(b, 10)
     let ni be cs.c_insts + 1
     return CS { c_ast: cs.c_ast, c_src: cs.c_src, c_tok: cs.c_tok, c_pbody: cs.c_pbody, c_body: b, c_blocks: cs.c_blocks, c_bcount: cs.c_bcount, c_bstart: cs.c_bstart, c_bid: cs.c_bid, c_open: cs.c_open, c_term: cs.c_term, c_vregs: cs.c_vregs, c_insts: ni, c_params: cs.c_params, c_names: cs.c_names, c_regs: cs.c_regs, c_ncount: cs.c_ncount, c_loop_depth: cs.c_loop_depth, c_breaks: cs.c_breaks, c_conts: cs.c_conts, c_has_ret: cs.c_has_ret, c_vtype: cs.c_vtype, c_ok: cs.c_ok }
+
+to cs_emit with cs as CS, op as Int, d as Int, s1 as Int, s2 as Int, imm as Int, a3 as Int, a4 as Int, a5 as Int, a6 as Int, callee as Int -> returns CS:
+    return cs_emit15(cs, op, d, s1, s2, imm, a3, a4, a5, a6, callee, 0, 0, 0, 0, 0)
+
+# Call emission picks the wide form only when arguments 7..11 exist; the
+# argument vector holds every lowered argument in source order.
+to cs_arg_at with regs as List of Int, i as Int, cnt as Int -> returns Int:
+    if i >= cnt:
+        return 0
+    return host_buf_get(regs, i)
+
+to cs_emit_call with cs as CS, d as Int, regs as List of Int, cnt as Int, callee as Int -> returns CS:
+    let a0 be cs_arg_at(regs, 0, cnt)
+    let a1 be cs_arg_at(regs, 1, cnt)
+    let a2 be cs_arg_at(regs, 2, cnt)
+    let a3 be cs_arg_at(regs, 3, cnt)
+    let a4 be cs_arg_at(regs, 4, cnt)
+    let a5 be cs_arg_at(regs, 5, cnt)
+    if cnt > 6:
+        let a6 be cs_arg_at(regs, 6, cnt)
+        let a7 be cs_arg_at(regs, 7, cnt)
+        let a8 be cs_arg_at(regs, 8, cnt)
+        let a9 be cs_arg_at(regs, 9, cnt)
+        let a10 be cs_arg_at(regs, 10, cnt)
+        return cs_emit15(cs, 14, d, a0, a1, cnt, a2, a3, a4, a5, callee, a6, a7, a8, a9, a10)
+    return cs_emit(cs, 14, d, a0, a1, cnt, a2, a3, a4, a5, callee)
 
 to cs_param with cs as CS, reg as Int -> returns CS:
     let mutable b be cs.c_pbody
@@ -1521,6 +1625,10 @@ to lower_call with cs as CS, fenv as ENV, node as Int -> returns CV:
     if ast_kind(ast, callee) != 7:
         return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
     let nm be ast_a(ast, callee)
+    # Host builtins resolve before user functions, exactly like the checker.
+    let bc be builtin_code(cs.c_src, cs.c_tok, nm)
+    if bc > 0:
+        return lower_builtin(cs, fenv, node, bc)
     let idx be cs_find_fun(cs, fenv, nm)
     if idx < 0:
         return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
@@ -1528,22 +1636,200 @@ to lower_call with cs as CS, fenv as ENV, node as Int -> returns CV:
     let cs2 be args.ca_cs
     if cs2.c_ok == 0:
         return CV { cv_cs: cs2, cv_reg: -1 }
-    if args.ca_cnt > 6:
+    if args.ca_cnt > 11:
         return CV { cv_cs: cs_fail(cs2), cv_reg: -1 }
     let d be cs_fresh(cs2)
     let cs3 be d.cv_cs
-    let regs be args.ca_regs
-    let a0 be host_buf_get(regs, 0)
-    let a1 be host_buf_get(regs, 1)
-    let a2 be host_buf_get(regs, 2)
-    let a3 be host_buf_get(regs, 3)
-    let a4 be host_buf_get(regs, 4)
-    let a5 be host_buf_get(regs, 5)
-    let cs4 be cs_emit(cs3, 14, d.cv_reg, a0, a1, args.ca_cnt, a2, a3, a4, a5, idx)
+    let cs4 be cs_emit_call(cs3, d.cv_reg, args.ca_regs, args.ca_cnt, idx)
     if idx >= 0 and idx < host_buf_len(fenv.e_rtype):
         let rtc be host_buf_get(fenv.e_rtype, idx)
         return CV { cv_cs: cs_set_vtype(cs4, d.cv_reg, rtc), cv_reg: d.cv_reg }
     return CV { cv_cs: cs4, cv_reg: d.cv_reg }
+
+# -------------------------------------------------------------------------
+# Host builtin calls. The checker already validated arity and operand types;
+# the lowerer re-checks them so a stale or hand-built AST still fails closed.
+#   code 1 host_buf_new()            -> -1002, List of Int
+#   code 2 host_buf_push(list, Int)  -> -1003, List of Int
+#   code 3 host_buf_len(list)        -> -1004, Int
+#   code 4 host_buf_get(list, Int)   -> -1005, Int
+#   code 5 host_buf_set(list, i, v)  -> -1006, Int (0 written / 1 rejected)
+#   code 6 host_read_file(list)      -> -1007, List of Int (native runtime pending)
+#   code 7 host_write_file(list,lst) -> -1008, Int       (native runtime pending)
+# -------------------------------------------------------------------------
+
+to builtin_argc with bc as Int -> returns Int:
+    if bc == 1:
+        return 0
+    if bc == 2:
+        return 2
+    if bc == 3:
+        return 1
+    if bc == 4:
+        return 2
+    if bc == 5:
+        return 3
+    if bc == 6:
+        return 1
+    if bc == 7:
+        return 2
+    return -1
+
+to builtin_callee with bc as Int -> returns Int:
+    if bc == 1:
+        return 0 - 1002
+    if bc == 2:
+        return 0 - 1003
+    if bc == 3:
+        return 0 - 1004
+    if bc == 4:
+        return 0 - 1005
+    if bc == 5:
+        return 0 - 1006
+    if bc == 6:
+        return 0 - 1007
+    if bc == 7:
+        return 0 - 1008
+    return 0
+
+to builtin_rtype with bc as Int -> returns Int:
+    if bc == 1 or bc == 2 or bc == 6:
+        return 101
+    return 1
+
+to lower_builtin with cs as CS, fenv as ENV, node as Int, bc as Int -> returns CV:
+    let ast be cs.c_ast
+    let want be builtin_argc(bc)
+    if want < 0:
+        return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
+    if count_chain(ast, ast_b(ast, node)) != want:
+        return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
+    let args be lower_args(cs, fenv, ast_b(ast, node), host_buf_new(), 0)
+    let cs2 be args.ca_cs
+    if cs2.c_ok == 0:
+        return CV { cv_cs: cs2, cv_reg: -1 }
+    if args.ca_cnt != want:
+        return CV { cv_cs: cs_fail(cs2), cv_reg: -1 }
+    let regs be args.ca_regs
+    let mutable ok be 1
+    if bc != 1:
+        if is_list_vtype(cs_get_vtype(cs2, cs_arg_at(regs, 0, want))) == 0:
+            set ok to 0
+    if bc == 2 or bc == 4:
+        if cs_get_vtype(cs2, cs_arg_at(regs, 1, want)) != 1:
+            set ok to 0
+    if bc == 5:
+        if cs_get_vtype(cs2, cs_arg_at(regs, 1, want)) != 1:
+            set ok to 0
+        if cs_get_vtype(cs2, cs_arg_at(regs, 2, want)) != 1:
+            set ok to 0
+    if bc == 7:
+        if is_list_vtype(cs_get_vtype(cs2, cs_arg_at(regs, 1, want))) == 0:
+            set ok to 0
+    if ok == 0:
+        return CV { cv_cs: cs_fail(cs2), cv_reg: -1 }
+    let callee be builtin_callee(bc)
+    if callee >= 0:
+        return CV { cv_cs: cs_fail(cs2), cv_reg: -1 }
+    let d be cs_fresh(cs2)
+    let cs3 be cs_set_vtype(d.cv_cs, d.cv_reg, builtin_rtype(bc))
+    let cs4 be cs_emit_call(cs3, d.cv_reg, regs, want, callee)
+    return CV { cv_cs: cs4, cv_reg: d.cv_reg }
+
+# -------------------------------------------------------------------------
+# List lowering (handle ABI: {data,len,cap}, never an exposed address).
+# A literal is host_buf_new() followed by one host_buf_push per element; the
+# same handle threads through the pushes, every result is a fresh vreg. List
+# vregs are 101 (List of Int) or 6 (opaque annotated list). Indexing is a
+# checked host_buf_get. Only Int elements are supported: a List of record
+# would need an element-typed arena ABI that does not exist yet, so it fails
+# closed instead of lowering.
+# -------------------------------------------------------------------------
+
+to lower_list_lit with cs as CS, fenv as ENV, node as Int -> returns CV:
+    let ast be cs.c_ast
+    let tnode be ast_b(ast, node)
+    if tnode >= 0:
+        if type_vtype(ast, cs.c_src, cs.c_tok, fenv.e_rtok, tnode) != 1:
+            return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
+    let d be cs_fresh(cs)
+    let cs1 be cs_set_vtype(d.cv_cs, d.cv_reg, 101)
+    let cs2 be cs_emit(cs1, 14, d.cv_reg, 0, 0, 0, 0, 0, 0, 0, 0 - 1002)
+    let mutable cs3 be cs2
+    let mutable h be d.cv_reg
+    let mutable cur be ast_a(ast, node)
+    let steps be count_chain(ast, ast_a(ast, node))
+    for step from 0 to steps:
+        if cur >= 0:
+            if cs3.c_ok == 1:
+                let e be lower_expr(cs3, fenv, cur)
+                set cs3 to e.cv_cs
+                if cs3.c_ok == 0 or e.cv_reg < 0:
+                    set cs3 to cs_fail(cs3)
+                otherwise:
+                    if cs_get_vtype(cs3, e.cv_reg) != 1:
+                        set cs3 to cs_fail(cs3)
+                    otherwise:
+                        let r be cs_fresh(cs3)
+                        set cs3 to cs_set_vtype(r.cv_cs, r.cv_reg, 101)
+                        set cs3 to cs_emit(cs3, 14, r.cv_reg, h, e.cv_reg, 2, 0, 0, 0, 0, 0 - 1003)
+                        set h to r.cv_reg
+            set cur to ast_next(ast, cur)
+    return CV { cv_cs: cs3, cv_reg: h }
+
+to lower_index with cs as CS, fenv as ENV, node as Int -> returns CV:
+    let ast be cs.c_ast
+    let b be lower_expr(cs, fenv, ast_a(ast, node))
+    let cs1 be b.cv_cs
+    if cs1.c_ok == 0 or b.cv_reg < 0:
+        return CV { cv_cs: cs_fail(cs1), cv_reg: -1 }
+    if is_list_vtype(cs_get_vtype(cs1, b.cv_reg)) == 0:
+        return CV { cv_cs: cs_fail(cs1), cv_reg: -1 }
+    let ix be lower_expr(cs1, fenv, ast_b(ast, node))
+    let cs2 be ix.cv_cs
+    if cs2.c_ok == 0 or ix.cv_reg < 0:
+        return CV { cv_cs: cs_fail(cs2), cv_reg: -1 }
+    if cs_get_vtype(cs2, ix.cv_reg) != 1:
+        return CV { cv_cs: cs_fail(cs2), cv_reg: -1 }
+    let regs be host_buf_new()
+    let r1 be host_buf_push(regs, b.cv_reg)
+    let r2 be host_buf_push(r1, ix.cv_reg)
+    let d be cs_fresh(cs2)
+    let cs3 be cs_set_vtype(d.cv_cs, d.cv_reg, 1)
+    let cs4 be cs_emit_call(cs3, d.cv_reg, r2, 2, 0 - 1005)
+    return CV { cv_cs: cs4, cv_reg: d.cv_reg }
+
+# Index store: `set xs[i] to v` -> host_buf_set(xs, i, v). The parser does not
+# currently produce this node shape (the grammar has no indexed assign
+# target), so this path is reached only by a parser extension or a hand-built
+# AST that marks the target with c == 2 and points a at the kind 17 node.
+# The status result (0 written / 1 rejected) is discarded into a fresh vreg.
+to lower_index_set with cs as CS, fenv as ENV, target as Int, val_node as Int -> returns CS:
+    let ast be cs.c_ast
+    let b be lower_expr(cs, fenv, ast_a(ast, target))
+    let cs1 be b.cv_cs
+    if cs1.c_ok == 0 or b.cv_reg < 0:
+        return cs_fail(cs1)
+    if is_list_vtype(cs_get_vtype(cs1, b.cv_reg)) == 0:
+        return cs_fail(cs1)
+    let ix be lower_expr(cs1, fenv, ast_b(ast, target))
+    let cs2 be ix.cv_cs
+    if cs2.c_ok == 0 or ix.cv_reg < 0:
+        return cs_fail(cs2)
+    if cs_get_vtype(cs2, ix.cv_reg) != 1:
+        return cs_fail(cs2)
+    let v be lower_expr(cs2, fenv, val_node)
+    let cs3 be v.cv_cs
+    if cs3.c_ok == 0 or v.cv_reg < 0:
+        return cs_fail(cs3)
+    if cs_get_vtype(cs3, v.cv_reg) != 1:
+        return cs_fail(cs3)
+    let regs be host_buf_new()
+    let r1 be host_buf_push(regs, b.cv_reg)
+    let r2 be host_buf_push(r1, ix.cv_reg)
+    let r3 be host_buf_push(r2, v.cv_reg)
+    let d be cs_fresh(cs3)
+    return cs_emit_call(d.cv_cs, d.cv_reg, r3, 3, 0 - 1006)
 
 to lower_binary with cs as CS, fenv as ENV, node as Int -> returns CV:
     let ast be cs.c_ast
@@ -1679,6 +1965,8 @@ to lower_expr with cs as CS, fenv as ENV, node as Int -> returns CV:
         if r < 0:
             return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
         return CV { cv_cs: cs, cv_reg: r }
+    if k == 8:
+        return lower_list_lit(cs, fenv, node)
     if k == 9:
         return lower_record_lit(cs, fenv, node)
     if k == 12:
@@ -1710,6 +1998,8 @@ to lower_expr with cs as CS, fenv as ENV, node as Int -> returns CV:
         return lower_call(cs, fenv, node)
     if k == 16:
         return lower_member(cs, fenv, node)
+    if k == 17:
+        return lower_index(cs, fenv, node)
     return CV { cv_cs: cs_fail(cs), cv_reg: -1 }
 
 # -------------------------------------------------------------------------
@@ -1840,8 +2130,22 @@ to lower_stmt with cs as CS, fenv as ENV, node as Int -> returns CS:
         let cs4 be cs_emit(cs3, 1, v.cv_reg, e.cv_reg, 0, 0, 0, 0, 0, 0, 0)
         return cs_set_vtype(cs4, v.cv_reg, vt)
     if k == 21:
-        if ast_c(ast, node) != 0:
-            return cs_fail(cs)
+        # c == 0: identifier target (a = name token, whole-value copy).
+        # c == 1: member (dot) target -> rejected; record field writes are not
+        #         supported by the frozen ABI.
+        # c == 2: indexed target (a = AST node id of a kind 17 node) -> the
+        #         host_buf_set helper. The current grammar cannot produce this
+        #         shape; see LIST-IMPLEMENTATION-DESIGN.md.
+        let cflag be ast_c(ast, node)
+        if cflag != 0:
+            if cflag != 2:
+                return cs_fail(cs)
+            let target be ast_a(ast, node)
+            if target < 0:
+                return cs_fail(cs)
+            if ast_kind(ast, target) != 17:
+                return cs_fail(cs)
+            return lower_index_set(cs, fenv, target, ast_b(ast, node))
         let r be cs_find(cs, ast_a(ast, node))
         if r < 0:
             return cs_fail(cs)
@@ -1903,7 +2207,7 @@ to lower_body with cs as CS, fenv as ENV, head as Int -> returns CS:
 to lower_params with cs as CS, ast as Ast, cur as Int, fenv as ENV -> returns CS:
     if cur < 0:
         return cs
-    if cs.c_params >= 6:
+    if cs.c_params >= 11:
         return cs_fail(cs)
     let tp be ast_b(ast, cur)
     if tp < 0:
@@ -1915,10 +2219,16 @@ to lower_params with cs as CS, ast as Ast, cur as Int, fenv as ENV -> returns CS
     if tag == 1:
         set vt to 1
     otherwise:
-        if tag == 7:
-            set vt to type_vtype(ast, cs.c_src, cs.c_tok, fenv.e_rtok, tp)
+        if tag == 2:
+            set vt to 2
         otherwise:
-            return cs_fail(cs)
+            if tag == 6:
+                set vt to 6
+            otherwise:
+                if tag == 7:
+                    set vt to type_vtype(ast, cs.c_src, cs.c_tok, fenv.e_rtok, tp)
+                otherwise:
+                    return cs_fail(cs)
     if vt < 0:
         return cs_fail(cs)
     let f be cs_fresh(cs)
@@ -2056,6 +2366,11 @@ to start application with permission to read files, write files -> returns Int:
                 let hret0 be ast_d(ast, cur3)
                 let mutable rv be 0
                 if hret0 >= 0:
+                    if ast_kind(ast, hret0) != 50:
+                        set bad to 1
+                    otherwise:
+                        if ret_tag_ok(ast_a(ast, hret0)) == 0:
+                            set bad to 1
                     set rv to type_vtype(ast, src, toks, rtok, hret0)
                 if rv < 0:
                     set bad to 1
@@ -2070,7 +2385,7 @@ to start application with permission to read files, write files -> returns Int:
             let dg be write_c7_diag(0)
             return 9
         let sttag be ast_a(ast, sret)
-        if sttag != 1 and sttag != 7:
+        if ret_tag_ok(sttag) == 0:
             let dg be write_c7_diag(0)
             return 9
         if sttag == 7 and type_vtype(ast, src, toks, rtok, sret) < 0:
@@ -2092,7 +2407,7 @@ to start application with permission to read files, write files -> returns Int:
                     let dg be write_c7_diag(0)
                     return 9
                 let htag be ast_a(ast, hret)
-                if htag != 1 and htag != 7:
+                if ret_tag_ok(htag) == 0:
                     let dg be write_c7_diag(0)
                     return 9
                 if htag == 7 and type_vtype(ast, src, toks, rtok, hret) < 0:

@@ -1,0 +1,9 @@
+to build with n as Int -> returns List of Int:
+    let mutable xs be List of Int []
+    for i from 0 to n:
+        set xs to host_buf_push(xs, i)
+    return xs
+
+to start application with permission to read files, write files -> returns Int:
+    let xs be build(3)
+    return host_buf_len(xs) + xs[2]

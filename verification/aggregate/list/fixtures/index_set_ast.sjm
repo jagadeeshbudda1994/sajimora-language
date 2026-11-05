@@ -1,0 +1,4 @@
+to start application -> returns Int:
+    let xs be List of Int [1, 2, 3]
+    let z be xs[1]
+    return z

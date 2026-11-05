@@ -1,0 +1,8 @@
+to path_io -> returns List of Int:
+    return List of Int [105, 111, 46, 116, 120, 116, 0]
+
+to start application with permission to read files, write files -> returns Int:
+    let data be host_read_file(path_io())
+    let n be host_buf_len(data)
+    let w be host_write_file(path_io(), data)
+    return n + w

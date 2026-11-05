@@ -1,0 +1,6 @@
+to path_in -> returns List of Int:
+    return List of Int [105, 110, 46, 116, 120, 116, 0]
+
+to start application with permission to read files -> returns Int:
+    let data be host_read_file(path_in())
+    return host_buf_len(data)

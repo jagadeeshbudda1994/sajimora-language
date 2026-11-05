@@ -1,0 +1,4 @@
+to start application -> returns Int:
+    let mutable xs be List of Int [1, 2, 3]
+    set xs[0] to 9
+    return xs[0]

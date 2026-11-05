@@ -1,0 +1,19 @@
+to build with n as Int -> returns List of Int:
+    let mutable xs be List of Int []
+    for i from 0 to n:
+        set xs to host_buf_push(xs, i)
+    return xs
+
+to total with xs as List of Int -> returns Int:
+    let mutable s be 0
+    for i from 0 to host_buf_len(xs):
+        set s to s + xs[i]
+    return s
+
+to start application -> returns Int:
+    let mutable xs be build(64)
+    let ln be host_buf_len(xs)
+    let first be xs[0]
+    let last be xs[63]
+    let s be total(xs)
+    return (ln - 64) * 1000000 + first * 10000 + (last - 63) * 100 + (s - 2016) + 4242

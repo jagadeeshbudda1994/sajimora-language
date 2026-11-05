@@ -111,8 +111,9 @@ def read_ir():
     """Parse c7ir.txt into per-function records.
 
     Module layout: function_count, then per function
-    header(params,vregs,insts,blocks), params vreg ids, insts*10 ints,
-    blocks*4 ints.
+    header(params,vregs,insts,blocks), params vreg ids,
+    insts * 15 ints (op d s1 s2 imm a3 a4 a5 a6 callee a7..a11),
+    blocks * 4 ints.
     """
     path = C7_WORK / "c7ir.txt"
     if not path.exists():
@@ -128,8 +129,8 @@ def read_ir():
         pbody = [int(toks[pos + k]) for k in range(params)]; pos += params
         body = []
         for _ in range(insts):
-            body.append([int(toks[pos + k]) for k in range(10)])
-            pos += 10
+            body.append([int(toks[pos + k]) for k in range(15)])
+            pos += 15
         pos += blocks * 4
         funcs.append({"params": params, "vregs": vregs, "body": body, "pbody": pbody})
     return funcs

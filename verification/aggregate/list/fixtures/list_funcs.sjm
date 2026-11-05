@@ -1,0 +1,21 @@
+to build with n as Int -> returns List of Int:
+    let mutable xs be List of Int []
+    for i from 0 to n:
+        set xs to host_buf_push(xs, i)
+    return xs
+
+to make3 -> returns List of Int:
+    return List of Int [4, 5, 6]
+
+to total with xs as List of Int -> returns Int:
+    let mutable s be 0
+    for i from 0 to host_buf_len(xs):
+        set s to s + xs[i]
+    return s
+
+to start application -> returns Int:
+    let e be total(List of Int [])
+    let z be total(build(0))
+    let m be total(make3())
+    let four be total(build(4))
+    return e + z + (m - 15) + (four - 6) + 4242

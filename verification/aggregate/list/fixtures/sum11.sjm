@@ -1,0 +1,19 @@
+to sum11 with a as Int, b as Int, c as Int, d as Int, e as Int, f as Int, g as Int, h as Int, i as Int, j as Int, k as Int -> returns Int:
+    return a + b + c + d + e + f + g + h + i + j + k
+
+to mix11 with a as Int, b as Int, c as Int, d as Int, e as Int, f as Int, g as Int, h as Int, i as Int, j as Int, k as Int -> returns Int:
+    let p be (a * 2) + (b * 3) + ((c + d) * 4) + ((e - f) * 5) + ((g + h + i) * 6) + (j * k)
+    let q be sum11(a, b, c, d, e, f, g, h, i, j, k)
+    let r be sum11(k, j, i, h, g, f, e, d, c, b, a)
+    return p + q + r
+
+to rec11 with a as Int, b as Int, c as Int, d as Int, e as Int, f as Int, g as Int, h as Int, i as Int, j as Int, k as Int -> returns Int:
+    if a <= 0:
+        return b + c + d + e + f + g + h + i + j + k
+    return rec11(a - 1, b, c, d, e, f, g, h, i, j, k)
+
+to start application -> returns Int:
+    let s be sum11(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+    let m be mix11(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+    let r be rec11(4, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+    return (s - 66) + (m - 417) + (r - 55) + 4242

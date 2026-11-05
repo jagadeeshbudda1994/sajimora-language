@@ -1,0 +1,7 @@
+to start application -> returns Int:
+    let mutable a be List of Int [1, 2]
+    let b be a
+    host_buf_set(b, 0, 9)
+    let a0 be a[0]
+    let b0 be b[0]
+    return a0 * 10 + b0

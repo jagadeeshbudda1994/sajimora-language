@@ -91,26 +91,34 @@ STUB_REFERENCE = bytes.fromhex(
 
 
 class IrBuilder:
-    """Minimal Component 7 IR writer: 10 integers per instruction."""
+    """Minimal Component 7 IR writer: 15 integers per instruction.
+
+    `op d s1 s2 imm a3 a4 a5 a6 callee a7 a8 a9 a10 a11`: the trailing five
+    slots carry call arguments 7..11 and are zero for everything else.
+    """
 
     def __init__(self) -> None:
         self.insts: list[tuple[int, ...]] = []
 
+    @staticmethod
+    def _pad(row: tuple[int, ...]) -> tuple[int, ...]:
+        return tuple(row) + (0,) * (15 - len(row))
+
     def const(self, d: int, value: int) -> int:
-        self.insts.append((0, d, 0, 0, value, 0, 0, 0, 0, 0))
+        self.insts.append(self._pad((0, d, 0, 0, value, 0, 0, 0, 0, 0)))
         return d
 
     def call_rt(self, d: int, callee: int, *args: int) -> int:
         slots = list(args) + [-1] * (6 - len(args))
-        self.insts.append((14, d, slots[0], slots[1], len(args), *slots[2:], callee))
+        self.insts.append(self._pad((14, d, slots[0], slots[1], len(args), *slots[2:], callee)))
         return d
 
     def binop(self, op: int, d: int, s1: int, s2: int) -> int:
-        self.insts.append((op, d, s1, s2, 0, 0, 0, 0, 0, 0))
+        self.insts.append(self._pad((op, d, s1, s2, 0, 0, 0, 0, 0, 0)))
         return d
 
     def ret(self, v: int) -> None:
-        self.insts.append((15, 0, v, 0, 0, 0, 0, 0, 0, 0))
+        self.insts.append(self._pad((15, 0, v, 0, 0, 0, 0, 0, 0, 0)))
 
     def function(self, vregs: int, params: list[int] | None = None) -> str:
         params = params or []
@@ -224,7 +232,7 @@ def probe_user_mix() -> str:
     seven = caller.const(0, 7)
     h = caller.call_rt(1, RT_BUF_NEW)
     h2 = caller.call_rt(2, RT_BUF_PUSH, h, seven)
-    caller.insts.append((14, 3, h2, -1, 1, -1, -1, -1, -1, 0))
+    caller.insts.append(caller._pad((14, 3, h2, -1, 1, -1, -1, -1, -1, 0)))
     caller.ret(3)
     return f"2\n{callee.function(2, [0])}{caller.function(4)}"
 
@@ -240,15 +248,15 @@ def probe_exhaust() -> str:
 
 LEGACY_IF_IR = """1
 0 5 9 4
-0 0 0 0 1 0 0 0 0 0
-0 1 0 0 1 0 0 0 0 0
-6 2 0 1 0 0 0 0 0 0
-13 0 2 0 1 2 0 0 0 0
-0 3 0 0 7 0 0 0 0 0
-15 0 3 0 0 0 0 0 0 0
-12 0 0 0 3 0 0 0 0 0
-0 4 0 0 0 0 0 0 0 0
-15 0 4 0 0 0 0 0 0 0
+0 0 0 0 1 0 0 0 0 0 0 0 0 0 0
+0 1 0 0 1 0 0 0 0 0 0 0 0 0 0
+6 2 0 1 0 0 0 0 0 0 0 0 0 0 0
+13 0 2 0 1 2 0 0 0 0 0 0 0 0 0
+0 3 0 0 7 0 0 0 0 0 0 0 0 0 0
+15 0 3 0 0 0 0 0 0 0 0 0 0 0 0
+12 0 0 0 3 0 0 0 0 0 0 0 0 0 0
+0 4 0 0 0 0 0 0 0 0 0 0 0 0 0
+15 0 4 0 0 0 0 0 0 0 0 0 0 0 0
 0 4 1 2
 4 2 -1 -1
 6 1 3 -1

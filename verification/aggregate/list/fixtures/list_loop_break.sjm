@@ -1,0 +1,24 @@
+to firstbig with xs as List of Int -> returns Int:
+    let mutable found be 0 - 1
+    for i from 0 to host_buf_len(xs):
+        let v be xs[i]
+        if v < 0:
+            continue
+        if v > 10:
+            set found to v
+            break
+    return found
+
+to countnonneg with xs as List of Int -> returns Int:
+    let mutable n be 0
+    for i from 0 to host_buf_len(xs):
+        let v be xs[i]
+        if v < 0:
+            continue
+        set n to n + 1
+    return n
+
+to start application -> returns Int:
+    let a be List of Int [3, 0 - 1, 12, 5]
+    let b be List of Int [1, 2, 3]
+    return (firstbig(a) - 12) + (firstbig(b) + 1) + (countnonneg(a) - 3) + (countnonneg(b) - 3) + 4242

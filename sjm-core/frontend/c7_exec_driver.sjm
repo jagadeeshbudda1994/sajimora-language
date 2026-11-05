@@ -8,8 +8,11 @@
 #   per function: <param_count> <vreg_count> <inst_count> <block_count>
 #                 <param vreg>...
 #                 <op> <dest> <src1> <src2> <imm> <a3> <a4> <a5> <a6> <callee>
+#                 <a7> <a8> <a9> <a10> <a11>
 #                 <first> <len> <succ1> <succ2>
-# The start function is emitted last and is the entry point.
+# Every instruction carries exactly 15 integers; call arguments 7..11 sit in
+# the trailing five slots and are zero for every other opcode. The start
+# function is emitted last and is the entry point.
 # =========================================================================
 
 define record IR:
@@ -121,6 +124,17 @@ to any_reg_ok with v as Int, vc as Int -> returns Int:
         return 1
     return vreg_ok(v, vc)
 
+# Callees are user function indices or reserved runtime-helper IDs. Helpers use
+# the negative namespace -1001..-1008; any other negative value fails closed.
+to callee_ok with v as Int, nf as Int -> returns Int:
+    if v >= 0:
+        if v < nf:
+            return 1
+        return 0
+    if v <= 0 - 1001 and v >= 0 - 1008:
+        return 1
+    return 0
+
 to read_c7ir -> returns RPROG:
     let src be host_read_file(path_c7ir())
     if item_at(src, 0) != 0:
@@ -145,7 +159,7 @@ to read_c7ir -> returns RPROG:
         set p to ric.p
         let rbc as IR be ir_int(src, p, n)
         set p to rbc.p
-        if rpc.v < 0 or rpc.v > 6:
+        if rpc.v < 0 or rpc.v > 11:
             set ok to 0
         if rvc.v < 0:
             set ok to 0
@@ -182,13 +196,23 @@ to read_c7ir -> returns RPROG:
             set p to r9.p
             let r10 as IR be ir_int(src, p, n)
             set p to r10.p
+            let r11 as IR be ir_int(src, p, n)
+            set p to r11.p
+            let r12 as IR be ir_int(src, p, n)
+            set p to r12.p
+            let r13 as IR be ir_int(src, p, n)
+            set p to r13.p
+            let r14 as IR be ir_int(src, p, n)
+            set p to r14.p
+            let r15 as IR be ir_int(src, p, n)
+            set p to r15.p
             if r1.v < 0 or r1.v > 18:
                 set ok to 0
             if r1.v == 14:
                 if r2.v != 99:
                     if vreg_ok(r2.v, rvc.v) == 0:
                         set ok to 0
-                if r5.v < 0 or r5.v > 6:
+                if r5.v < 0 or r5.v > 11:
                     set ok to 0
                 if r5.v >= 1:
                     if vreg_ok(r3.v, rvc.v) == 0:
@@ -208,7 +232,22 @@ to read_c7ir -> returns RPROG:
                 if r5.v >= 6:
                     if vreg_ok(r9.v, rvc.v) == 0:
                         set ok to 0
-                if r10.v < 0 or r10.v >= nf:
+                if r5.v >= 7:
+                    if vreg_ok(r11.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 8:
+                    if vreg_ok(r12.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 9:
+                    if vreg_ok(r13.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 10:
+                    if vreg_ok(r14.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 11:
+                    if vreg_ok(r15.v, rvc.v) == 0:
+                        set ok to 0
+                if callee_ok(r10.v, nf) == 0:
                     set ok to 0
             otherwise:
                 if any_reg_ok(r2.v, rvc.v) == 0:
@@ -226,6 +265,18 @@ to read_c7ir -> returns RPROG:
                 if r6.v < 0 or r6.v >= rbc.v:
                     set ok to 0
             set f to func_inst(f, r1.v, r2.v, r3.v, r4.v, r5.v, r6.v, r7.v, r8.v, r9.v, r10.v)
+            # Arguments 7..11 use the flat Func.aexts vector; func_xarg targets
+            # the instruction just appended.
+            if r5.v >= 7:
+                set f to func_xarg(f, 6, r11.v)
+            if r5.v >= 8:
+                set f to func_xarg(f, 7, r12.v)
+            if r5.v >= 9:
+                set f to func_xarg(f, 8, r13.v)
+            if r5.v >= 10:
+                set f to func_xarg(f, 9, r14.v)
+            if r5.v >= 11:
+                set f to func_xarg(f, 10, r15.v)
         for b from 0 to rbc.v:
             let b1 as IR be ir_int(src, p, n)
             set p to b1.p

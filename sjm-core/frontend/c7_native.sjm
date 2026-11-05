@@ -3068,6 +3068,9 @@ to any_reg_ok with v as Int, vc as Int -> returns Int:
 #   -1004 rt_buf_len(h)             -> len (null -> 0)
 #   -1005 rt_buf_get(h, i)          -> value or 0
 #   -1006 rt_buf_set(h, i, v)       -> 0 ok / 1 out of range
+# -1007 (host_read_file) and -1008 (host_write_file) are reserved by the
+# lowering stage but have no runtime stub yet, so rt_callee_ok still rejects
+# them: such a module fails closed at native compile time with no artifact.
 to rt_callee_ok with v as Int, nf as Int -> returns Int:
     if v >= 0:
         if v < nf:
@@ -3553,7 +3556,7 @@ to start application with permission to read files, write files -> returns Int:
         set p to rbc.p
         if rbc.ok == 0:
             set ok to 0
-        if rpc.v < 0 or rpc.v > 6:
+        if rpc.v < 0 or rpc.v > 11:
             set ok to 0
         if rvc.v < 0:
             set ok to 0
@@ -3592,7 +3595,17 @@ to start application with permission to read files, write files -> returns Int:
             set p to r9.p
             let r10 as IR be ir_int(src, p, n)
             set p to r10.p
-            if r10.ok == 0:
+            let r11 as IR be ir_int(src, p, n)
+            set p to r11.p
+            let r12 as IR be ir_int(src, p, n)
+            set p to r12.p
+            let r13 as IR be ir_int(src, p, n)
+            set p to r13.p
+            let r14 as IR be ir_int(src, p, n)
+            set p to r14.p
+            let r15 as IR be ir_int(src, p, n)
+            set p to r15.p
+            if r15.ok == 0:
                 set ok to 0
             if r1.v < 0 or r1.v > 18:
                 set ok to 0
@@ -3600,7 +3613,7 @@ to start application with permission to read files, write files -> returns Int:
                 if r2.v != 99:
                     if vreg_ok(r2.v, rvc.v) == 0:
                         set ok to 0
-                if r5.v < 0 or r5.v > 6:
+                if r5.v < 0 or r5.v > 11:
                     set ok to 0
                 if r5.v >= 1:
                     if vreg_ok(r3.v, rvc.v) == 0:
@@ -3620,6 +3633,21 @@ to start application with permission to read files, write files -> returns Int:
                 if r5.v >= 6:
                     if vreg_ok(r9.v, rvc.v) == 0:
                         set ok to 0
+                if r5.v >= 7:
+                    if vreg_ok(r11.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 8:
+                    if vreg_ok(r12.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 9:
+                    if vreg_ok(r13.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 10:
+                    if vreg_ok(r14.v, rvc.v) == 0:
+                        set ok to 0
+                if r5.v >= 11:
+                    if vreg_ok(r15.v, rvc.v) == 0:
+                        set ok to 0
                 if rt_callee_ok(r10.v, nf) == 0:
                     set ok to 0
             otherwise:
@@ -3638,6 +3666,18 @@ to start application with permission to read files, write files -> returns Int:
                 if r6.v < 0 or r6.v >= rbc.v:
                     set ok to 0
             set f to func_inst(f, r1.v, r2.v, r3.v, r4.v, r5.v, r6.v, r7.v, r8.v, r9.v, r10.v)
+            # Arguments 7..11 land in the flat Func.aexts vector of the
+            # instruction that was just appended.
+            if r5.v >= 7:
+                set f to func_xarg(f, 6, r11.v)
+            if r5.v >= 8:
+                set f to func_xarg(f, 7, r12.v)
+            if r5.v >= 9:
+                set f to func_xarg(f, 8, r13.v)
+            if r5.v >= 10:
+                set f to func_xarg(f, 9, r14.v)
+            if r5.v >= 11:
+                set f to func_xarg(f, 10, r15.v)
         for b from 0 to rbc.v:
             let b1 as IR be ir_int(src, p, n)
             set p to b1.p

@@ -1,0 +1,15 @@
+to build with n as Int -> returns List of Int:
+    let mutable xs be List of Int []
+    for i from 0 to n:
+        set xs to host_buf_push(xs, i)
+    return xs
+
+to start application -> returns Int:
+    let xs be build(1000)
+    let ln be host_buf_len(xs)
+    let first be xs[0]
+    let last be xs[999]
+    let mutable s be 0
+    for i from 0 to ln:
+        set s to s + xs[i]
+    return (ln - 1000) * 1000000 + first * 10000 + (last - 999) * 100 + (s - 499500) + 4242

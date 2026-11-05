@@ -1,0 +1,7 @@
+to start application -> returns Int:
+    let mutable xs be List of Int [5, 6, 7]
+    let before be xs[2]
+    host_buf_set(xs, 2, 42)
+    let after be xs[2]
+    let oob be host_buf_set(xs, 3, 1)
+    return before * 1000 + after + oob * 100000
