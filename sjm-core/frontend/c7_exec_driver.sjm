@@ -212,6 +212,9 @@ to read_c7ir -> returns RPROG:
                 if r2.v >= 0:
                     if vreg_ok(r2.v, rvc.v) == 0:
                         set ok to 0
+                otherwise:
+                    if r2.v != 0 - 1:
+                        set ok to 0
                 if r5.v < 0 or r5.v > 11:
                     set ok to 0
                 if r5.v >= 1:

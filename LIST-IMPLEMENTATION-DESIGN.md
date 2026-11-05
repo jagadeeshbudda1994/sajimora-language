@@ -44,7 +44,7 @@ fresh vreg and the handle is threaded through the chain. Example (singleton):
 
 `host_buf_set` returns a status Int (0 written, 1 null/negative/out-of-range).
 As a statement it is lowered into a fresh vreg that is never read; there is no
-"discard" sentinel (dest -1, any negative value; dest 99 is a real vreg) because the helper still has to define a value.
+"discard" sentinel (dest exactly -1; any other negative value is malformed and the readers fail closed; dest 99 is a real vreg) because the helper still has to define a value.
 
 Builtin names are recognised with the checker's exact rolling hash
 (`h = h*131 + byte mod 2^31`) over the identifier token, so `c7_lower` and

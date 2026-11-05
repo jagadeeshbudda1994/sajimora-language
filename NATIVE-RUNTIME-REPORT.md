@@ -1,9 +1,10 @@
 # Native Runtime Report
 
 **Date:** 2026-11-05
-**Status:** arena and list/record helpers integrated and executed; file I/O
-stubs authored and independently disassembled, not yet linked into the PE
-driver (integration pending).
+**Status:** arena, list/record and file I/O helpers integrated and executed
+natively. Modules that call `host_read_file`/`host_write_file` get the six
+kernel32 imports and the file blob; scalar modules keep the ExitProcess-only
+import table.
 **Baseline:** `a697a53` plus `78a5497` (interpreter helpers).
 
 ## 1. PE32+ layout
@@ -68,7 +69,7 @@ push for helpers in the interpreter, and the native driver relocates each
 `python verification/aggregate/probe_list_interpreter.py` independently
 verifies the interpreter's list helpers against a Python oracle (10,099,901).
 
-## 4. File I/O stubs (authored, pending linkage)
+## 4. File I/O runtime (integrated)
 
 `verification/aggregate/native/file_stubs.asm` implements:
 
@@ -92,13 +93,28 @@ with 18 REL32 relocation sites (verified by `dumpbin -disasm`):
 | `WriteFile` | 0x25f |
 | `CloseHandle` | 0x13c, 0x154, 0x26e, 0x283 |
 
-Planned reserved IDs: `-1007 rt_read_file`, `-1008 rt_write_file`.
-Integration requires extending the driver's import table from one to six
-`kernel32` functions, moving the IAT base accordingly, appending the second
-blob after the 412-byte blob, and patching the 18 sites. Until that lands,
-`c7_native` rejects `-1007/-1008` and produces `STATUS 1` with no artifact
-(fail-closed). The C7 interpreter does not implement file I/O; file tests are
-compared between Stage 0 and native execution.
+Reserved IDs: `-1007 rt_read_file` (file blob offset 0), `-1008
+rt_write_file` (offset 388). When the IR references either ID, the driver
+appends the 692-byte blob after the 412-byte blob, patches its 18 REL32 sites
+(arena/list helpers inside `.text`; Win32 calls through the IAT), and emits a
+248-byte six-import `.idata` whose IAT base moves to `idata_rva+96`. Scalar
+modules keep the original one-import layout and are byte-identical to the
+pre-file-I/O baseline.
+
+Measured contract (independent Python expectations, Stage 0 comparison):
+
+* `run_file_io_tests.py` -> 7/7 PASS: 780-byte, empty and 100,000-byte reads;
+  missing path status 1; 300-byte write + read-back byte-exact; scalar import
+  minimality; deterministic rebuild.
+* `host/run_host_call_tests.py` -> 5/5 PASS: -1007/-1008 lowering, native exit
+  equals Stage 0 for read/write/roundtrip, artifact imports all six functions,
+  c7_exec still fails closed.
+* Artifacts using the file API import exactly
+  `kernel32!{ExitProcess, CreateFileA, GetFileSizeEx, ReadFile, WriteFile,
+  CloseHandle}`; all others import `ExitProcess` only.
+
+The C7 interpreter intentionally has no host file access: file tests compare
+Stage 0 against native execution only.
 
 ## 5. Limits and non-claims
 
