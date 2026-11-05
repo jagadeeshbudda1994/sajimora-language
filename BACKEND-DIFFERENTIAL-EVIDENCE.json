@@ -1,30 +1,30 @@
 {
   "schema": "sajimora-backend-differential-v1",
-  "generated_at_utc": "2026-11-04T18:03:10Z",
-  "git_commit": "97fa16e3553e2396a257c0349f016d672f0d5a34",
+  "generated_at_utc": "2026-11-05T00:48:25Z",
+  "git_commit": "9541996d3cbfb1a5d1987553cc1346636e3053eb",
   "builds": [
     {
       "stage": "parser",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "c3120303ef50507cfa9155cacfdc2902439072373bee2018b08753660bc1ed58",
-      "binary_bytes": 73216
+      "binary_sha256": "26f3870ad7022528816f46437efc87e3bc38e45c0a9791b1e1bb7e3b78251409",
+      "binary_bytes": 72704
     },
     {
       "stage": "checker",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "057dd9c165453835f602da6615a79722fd2d2a8c7ab6e68e0c19e9e73ef1361c",
-      "binary_bytes": 67072
+      "binary_sha256": "5dd6681320f37c0b890a098d03e66c2f1f8c32dd335d906dad5420f51b29a26d",
+      "binary_bytes": 67584
     },
     {
       "stage": "c7_lower",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "385aac8492060d07a1019bcbf9eb0b16d6daca89f5e7846c626d509254bc49b9",
+      "binary_sha256": "007623f428429b055ad06ac064fe776638f6f7fb9270016391b93614e25de202",
       "binary_bytes": 63488
     },
     {
@@ -32,15 +32,15 @@
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "3c4df485a0a93f65e99f45e922aeb885f72ece6515dcf6577ca04ffe442642dd",
-      "binary_bytes": 51200
+      "binary_sha256": "5f315c65aa2fc0b37e2b85569e9cb921fe69675f89babec300e005bce2b4ae0a",
+      "binary_bytes": 51712
     }
   ],
   "corpus": {
     "seed": 20261106,
     "valid": 205,
     "malformed": 20,
-    "seconds": 69.4,
+    "seconds": 47.7,
     "by_category": {
       "arithmetic": {
         "passed": 30,
@@ -156,15 +156,15 @@
     {
       "file": "bad_break.sjm",
       "parser_exit": 0,
-      "checker_exit": 0,
-      "c7_lower_exit": 9,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
       "rejected": true
     },
     {
       "file": "bad_continue.sjm",
       "parser_exit": 0,
-      "checker_exit": 0,
-      "c7_lower_exit": 9,
+      "checker_exit": 3,
+      "c7_lower_exit": null,
       "rejected": true
     },
     {
@@ -250,7 +250,7 @@
     {
       "file": "sjm-core/frontend/checker.sjm",
       "unchanged": true,
-      "sha256": "5299fab908a8595a32cc1dd18f39d24dbaacc62dc49df08e82a27e78abe9add5"
+      "sha256": "9af247c026ad9835680b854c936cc73ee84afcb2cc338994aa1af95afe7598da"
     },
     {
       "file": "sjm-core/frontend/lowerer.sjm",
@@ -265,17 +265,17 @@
     {
       "file": "sjm-core/codegen/pure_x86_emitter.sjm",
       "unchanged": true,
-      "sha256": "ca7221bcfa5a8d795535fa03351b2617704fc9806cc998c7740911fca550acfb"
+      "sha256": "8d57572cf0c0848d210e3138445d899105f33df601a174661413d942c9919259"
     },
     {
       "file": "sjm-core/frontend/c7_exec_driver.sjm",
       "unchanged": true,
-      "sha256": "56be7f3b070b75de5158a7a99449ae3e95e21d0f012aefdf44f771cdb70c60d7"
+      "sha256": "445fa076a6f55c49c2c2d7dc4c18d2b6e5083547ea72b3ff7bf13edb758bf102"
     },
     {
       "file": "sjm-core/frontend/c7_exec.sjm",
       "unchanged": true,
-      "sha256": "f15d3a7ccbc1bfbb8f72b3d86b394032d01243d078410e8f0f526cc013a73208"
+      "sha256": "31064b11b431ee0bc35e69b9c33dc84dba693a2271ec98571d6641bbcef1a3be"
     }
   ],
   "gates": {
@@ -913,7 +913,7 @@
       "expected": 210,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -932,7 +932,7 @@
       "expected": 198,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -951,7 +951,7 @@
       "expected": 18,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -970,7 +970,7 @@
       "expected": 62,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -989,7 +989,7 @@
       "expected": 163,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1008,7 +1008,7 @@
       "expected": 60,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1027,7 +1027,7 @@
       "expected": 95,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1046,7 +1046,7 @@
       "expected": 146,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1065,7 +1065,7 @@
       "expected": 207,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1084,7 +1084,7 @@
       "expected": 141,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1103,7 +1103,7 @@
       "expected": 136,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1122,7 +1122,7 @@
       "expected": 146,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1141,7 +1141,7 @@
       "expected": 183,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1160,7 +1160,7 @@
       "expected": 101,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1179,7 +1179,7 @@
       "expected": 249,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1198,7 +1198,7 @@
       "expected": 177,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1217,7 +1217,7 @@
       "expected": 14,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1236,7 +1236,7 @@
       "expected": 131,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1255,7 +1255,7 @@
       "expected": 258,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1274,7 +1274,7 @@
       "expected": 90,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1293,7 +1293,7 @@
       "expected": 250,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1312,7 +1312,7 @@
       "expected": 52,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1331,7 +1331,7 @@
       "expected": 26,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1350,7 +1350,7 @@
       "expected": 49,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1369,7 +1369,7 @@
       "expected": 285,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1388,7 +1388,7 @@
       "expected": 118,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1407,7 +1407,7 @@
       "expected": 271,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1426,7 +1426,7 @@
       "expected": 124,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1445,7 +1445,7 @@
       "expected": 237,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 231,
+      "emit_bytes": 238,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1464,7 +1464,7 @@
       "expected": 191,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 139,
+      "emit_bytes": 143,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1483,7 +1483,7 @@
       "expected": 92,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1502,7 +1502,7 @@
       "expected": 100,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1521,7 +1521,7 @@
       "expected": 206,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1540,7 +1540,7 @@
       "expected": 78,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1559,7 +1559,7 @@
       "expected": 3,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1578,7 +1578,7 @@
       "expected": 94,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1597,7 +1597,7 @@
       "expected": 219,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1616,7 +1616,7 @@
       "expected": 19,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1635,7 +1635,7 @@
       "expected": 24,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1654,7 +1654,7 @@
       "expected": 119,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1673,7 +1673,7 @@
       "expected": 525,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1692,7 +1692,7 @@
       "expected": 25,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1711,7 +1711,7 @@
       "expected": 92,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1730,7 +1730,7 @@
       "expected": 557,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1749,7 +1749,7 @@
       "expected": 93,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1768,7 +1768,7 @@
       "expected": 37,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1787,7 +1787,7 @@
       "expected": 94,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1806,7 +1806,7 @@
       "expected": 72,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1825,7 +1825,7 @@
       "expected": 410,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1844,7 +1844,7 @@
       "expected": 33,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 212,
+      "emit_bytes": 215,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1863,7 +1863,7 @@
       "expected": 0,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1882,7 +1882,7 @@
       "expected": 0,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1901,7 +1901,7 @@
       "expected": 110,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1920,7 +1920,7 @@
       "expected": 0,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1939,7 +1939,7 @@
       "expected": 400,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1958,7 +1958,7 @@
       "expected": 10,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1977,7 +1977,7 @@
       "expected": 0,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -1996,7 +1996,7 @@
       "expected": 0,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2015,7 +2015,7 @@
       "expected": 0,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2034,7 +2034,7 @@
       "expected": 0,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 318,
+      "emit_bytes": 325,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2053,7 +2053,7 @@
       "expected": 67,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2072,7 +2072,7 @@
       "expected": 16,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2091,7 +2091,7 @@
       "expected": 18,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2110,7 +2110,7 @@
       "expected": 10,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2129,7 +2129,7 @@
       "expected": 41,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2148,7 +2148,7 @@
       "expected": 37,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2167,7 +2167,7 @@
       "expected": 6,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2186,7 +2186,7 @@
       "expected": 6,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2205,7 +2205,7 @@
       "expected": 100,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2224,7 +2224,7 @@
       "expected": 10,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 275,
+      "emit_bytes": 284,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2813,7 +2813,7 @@
       "expected": 55,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 252,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2832,7 +2832,7 @@
       "expected": 40320,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 222,
+      "emit_bytes": 226,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2851,7 +2851,7 @@
       "expected": 171,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 221,
+      "emit_bytes": 225,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2870,7 +2870,7 @@
       "expected": 3,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 244,
+      "emit_bytes": 247,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2889,7 +2889,7 @@
       "expected": 81,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 253,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2908,7 +2908,7 @@
       "expected": 0,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 252,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2927,7 +2927,7 @@
       "expected": 6,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 222,
+      "emit_bytes": 226,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2946,7 +2946,7 @@
       "expected": 190,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 221,
+      "emit_bytes": 225,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2965,7 +2965,7 @@
       "expected": 5,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 244,
+      "emit_bytes": 247,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -2984,7 +2984,7 @@
       "expected": 1,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 253,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3003,7 +3003,7 @@
       "expected": 144,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 252,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3022,7 +3022,7 @@
       "expected": 40320,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 222,
+      "emit_bytes": 226,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3041,7 +3041,7 @@
       "expected": 1,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 221,
+      "emit_bytes": 225,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3060,7 +3060,7 @@
       "expected": 1,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 244,
+      "emit_bytes": 247,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3079,7 +3079,7 @@
       "expected": 8,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 253,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3098,7 +3098,7 @@
       "expected": 144,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 252,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3117,7 +3117,7 @@
       "expected": 6,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 222,
+      "emit_bytes": 226,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3136,7 +3136,7 @@
       "expected": 153,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 221,
+      "emit_bytes": 225,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3155,7 +3155,7 @@
       "expected": 2,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 244,
+      "emit_bytes": 247,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3174,7 +3174,7 @@
       "expected": 256,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 253,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3193,7 +3193,7 @@
       "expected": 2,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 252,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3212,7 +3212,7 @@
       "expected": 720,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 222,
+      "emit_bytes": 226,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3231,7 +3231,7 @@
       "expected": 36,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 221,
+      "emit_bytes": 225,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3250,7 +3250,7 @@
       "expected": 6,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 244,
+      "emit_bytes": 247,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3269,7 +3269,7 @@
       "expected": 1,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 253,
+      "emit_bytes": 256,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3915,7 +3915,7 @@
       "expected": 5,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 183,
+      "emit_bytes": 186,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3934,7 +3934,7 @@
       "expected": 256,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 184,
+      "emit_bytes": 187,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -3953,7 +3953,7 @@
       "expected": 10,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 265,
+      "emit_bytes": 271,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -4029,7 +4029,7 @@
       "expected": 5,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 183,
+      "emit_bytes": 186,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -4048,7 +4048,7 @@
       "expected": 64,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 184,
+      "emit_bytes": 187,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -4067,7 +4067,7 @@
       "expected": 10,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 265,
+      "emit_bytes": 271,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -4143,7 +4143,7 @@
       "expected": 5,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 183,
+      "emit_bytes": 186,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -4162,7 +4162,7 @@
       "expected": 32,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 184,
+      "emit_bytes": 187,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
@@ -4181,7 +4181,7 @@
       "expected": 10,
       "c7_diag": 0,
       "run_diag": 0,
-      "emit_bytes": 265,
+      "emit_bytes": 271,
       "c7_matches_stage0": true,
       "c7_matches_expected": true,
       "stage0_matches_expected": true
