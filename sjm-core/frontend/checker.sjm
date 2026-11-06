@@ -831,21 +831,21 @@ to append_int with out as List of Int, n as Int -> returns List of Int:
     if x < 0:
         set b to host_buf_push(b, 45)
         set x to 0 - x
-    let mutable digs be host_buf_new()
-    for step from 0 to 24:
-        if x > 0:
-            let q be x / 10
-            let p10 be q * 10
-            let r be x - p10
-            let ch be 48 + r
-            set digs to host_buf_push(digs, ch)
-            set x to q
-    let dl be host_buf_len(digs)
-    for i from 0 to dl:
-        let a be dl - 1
-        let idx be a - i
-        let v be host_buf_get(digs, idx)
-        set b to host_buf_push(b, v)
+    let mutable d be 1
+    let mutable more be 1
+    for step from 0 to 20:
+        if more == 1:
+            let t be x / d
+            if t >= 10:
+                set d to d * 10
+            otherwise:
+                set more to 0
+    for i from 0 to 20:
+        if d > 0:
+            let q be x / d
+            set b to host_buf_push(b, 48 + q)
+            set x to x - q * d
+            set d to d / 10
     return b
 
 to append_hex_byte with out as List of Int, byte as Int -> returns List of Int:
@@ -1303,6 +1303,19 @@ to name_code with src as List of Int, t as Toks, idx as Int -> returns Int:
     let ln be toks_len(t, idx)
     let st be toks_start(t, idx)
     let h be text_hash(src, st, ln)
+    if ln == 8:
+        if h == 1480623767:
+            return 9
+    if ln == 9:
+        if h == 688185256:
+            return 8
+        if h == 737351800:
+            return 11
+    if ln == 10:
+        if h == 959390184:
+            return 10
+        if h == 80522718:
+            return 14
     if ln == 12:
         if h == 382633521:
             return 1
@@ -1321,6 +1334,17 @@ to name_code with src as List of Int, t as Toks, idx as Int -> returns Int:
     if ln == 15:
         if h == 1258623987:
             return 7
+        if h == 478750893:
+            return 16
+    if ln == 16:
+        if h == 1282585669:
+            return 15
+    if ln == 18:
+        if h == 68200217:
+            return 13
+    if ln == 22:
+        if h == 1151769167:
+            return 12
     return 0
 
 to find_record with tc as TC, name_tok as Int -> returns Int:
@@ -1641,6 +1665,75 @@ to check_builtin with tc as TC, code as Int, codes as List of Int, cnt as Int, t
             let tc2 be tc_err(tc, 2012, tp)
             return TR { tr_tc: tc2, tr_code: 1 }
         if is_list(arg_at(codes, 0)) == 0 or is_list(arg_at(codes, 1)) == 0:
+            let tc2 be tc_err(tc, 2004, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        return TR { tr_tc: tc, tr_code: 1 }
+    if code == 8:
+        if cnt != 0:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        return TR { tr_tc: tc, tr_code: 1 }
+    if code == 9:
+        if cnt != 1:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 101 }
+        if arg_at(codes, 0) != 1:
+            let tc2 be tc_err(tc, 2004, tp)
+            return TR { tr_tc: tc2, tr_code: 101 }
+        return TR { tr_tc: tc, tr_code: 101 }
+    if code == 10:
+        if cnt != 2:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        if is_list(arg_at(codes, 0)) == 0 or is_list(arg_at(codes, 1)) == 0:
+            let tc2 be tc_err(tc, 2004, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        return TR { tr_tc: tc, tr_code: 1 }
+    if code == 11:
+        if cnt != 1:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        if arg_at(codes, 0) != 1:
+            let tc2 be tc_err(tc, 2004, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        return TR { tr_tc: tc, tr_code: 1 }
+    if code == 12:
+        if cnt != 1:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        if arg_at(codes, 0) != 1:
+            let tc2 be tc_err(tc, 2004, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        return TR { tr_tc: tc, tr_code: 1 }
+    if code == 13:
+        if cnt != 1:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        if arg_at(codes, 0) != 1:
+            let tc2 be tc_err(tc, 2004, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        return TR { tr_tc: tc, tr_code: 1 }
+    if code == 14:
+        if cnt != 1:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        if is_list(arg_at(codes, 0)) == 0:
+            let tc2 be tc_err(tc, 2004, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        return TR { tr_tc: tc, tr_code: 1 }
+    if code == 15:
+        if cnt != 1:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        if is_list(arg_at(codes, 0)) == 0:
+            let tc2 be tc_err(tc, 2004, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        return TR { tr_tc: tc, tr_code: 1 }
+    if code == 16:
+        if cnt != 1:
+            let tc2 be tc_err(tc, 2003, tp)
+            return TR { tr_tc: tc2, tr_code: 1 }
+        if is_list(arg_at(codes, 0)) == 0:
             let tc2 be tc_err(tc, 2004, tp)
             return TR { tr_tc: tc2, tr_code: 1 }
         return TR { tr_tc: tc, tr_code: 1 }

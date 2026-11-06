@@ -831,21 +831,21 @@ to append_int with out as List of Int, n as Int -> returns List of Int:
     if x < 0:
         set b to host_buf_push(b, 45)
         set x to 0 - x
-    let mutable digs be host_buf_new()
-    for step from 0 to 24:
-        if x > 0:
-            let q be x / 10
-            let p10 be q * 10
-            let r be x - p10
-            let ch be 48 + r
-            set digs to host_buf_push(digs, ch)
-            set x to q
-    let dl be host_buf_len(digs)
-    for i from 0 to dl:
-        let a be dl - 1
-        let idx be a - i
-        let v be host_buf_get(digs, idx)
-        set b to host_buf_push(b, v)
+    let mutable d be 1
+    let mutable more be 1
+    for step from 0 to 20:
+        if more == 1:
+            let t be x / d
+            if t >= 10:
+                set d to d * 10
+            otherwise:
+                set more to 0
+    for i from 0 to 20:
+        if d > 0:
+            let q be x / d
+            set b to host_buf_push(b, 48 + q)
+            set x to x - q * d
+            set d to d / 10
     return b
 
 to append_hex_byte with out as List of Int, byte as Int -> returns List of Int:
@@ -1313,6 +1313,19 @@ to builtin_code with src as List of Int, t as Toks, idx as Int -> returns Int:
     let ln be toks_len(t, idx)
     let st be toks_start(t, idx)
     let h be text_hash(src, st, ln)
+    if ln == 8:
+        if h == 1480623767:
+            return 9
+    if ln == 9:
+        if h == 688185256:
+            return 8
+        if h == 737351800:
+            return 11
+    if ln == 10:
+        if h == 959390184:
+            return 10
+        if h == 80522718:
+            return 14
     if ln == 12:
         if h == 382633521:
             return 1
@@ -1331,6 +1344,17 @@ to builtin_code with src as List of Int, t as Toks, idx as Int -> returns Int:
     if ln == 15:
         if h == 1258623987:
             return 7
+        if h == 478750893:
+            return 16
+    if ln == 16:
+        if h == 1282585669:
+            return 15
+    if ln == 18:
+        if h == 68200217:
+            return 13
+    if ln == 22:
+        if h == 1151769167:
+            return 12
     return 0
 
 to cs_find with cs as CS, name_tok as Int -> returns Int:
@@ -1657,6 +1681,23 @@ to lower_call with cs as CS, fenv as ENV, node as Int -> returns CV:
         return CV { cv_cs: cs2, cv_reg: -1 }
     if args.ca_cnt > 11:
         return CV { cv_cs: cs_fail(cs2), cv_reg: -1 }
+    let nmlen be toks_len(cs.c_tok, nm)
+    let nmhash be text_hash(cs.c_src, toks_start(cs.c_tok, nm), nmlen)
+    if args.ca_cnt == 2:
+        if nmlen == 10:
+            if nmhash == 51117750:
+                let d be cs_fresh(cs2)
+                let a0 be cs_arg_at(args.ca_regs, 0, 2)
+                let a1 be cs_arg_at(args.ca_regs, 1, 2)
+                let cs3 be cs_emit(d.cv_cs, 19, d.cv_reg, a0, a1, 0, 0, 0, 0, 0, 0)
+                return CV { cv_cs: cs_set_vtype(cs3, d.cv_reg, 1), cv_reg: d.cv_reg }
+        if nmlen == 9:
+            if nmhash == 880094734:
+                let d be cs_fresh(cs2)
+                let a0 be cs_arg_at(args.ca_regs, 0, 2)
+                let a1 be cs_arg_at(args.ca_regs, 1, 2)
+                let cs3 be cs_emit(d.cv_cs, 20, d.cv_reg, a0, a1, 0, 0, 0, 0, 0, 0)
+                return CV { cv_cs: cs_set_vtype(cs3, d.cv_reg, 1), cv_reg: d.cv_reg }
     let d be cs_fresh(cs2)
     let cs3 be d.cv_cs
     let cs4 be cs_emit_call(cs3, d.cv_reg, args.ca_regs, args.ca_cnt, idx)
@@ -1692,6 +1733,24 @@ to builtin_argc with bc as Int -> returns Int:
         return 1
     if bc == 7:
         return 2
+    if bc == 8:
+        return 0
+    if bc == 9:
+        return 1
+    if bc == 10:
+        return 2
+    if bc == 11:
+        return 1
+    if bc == 12:
+        return 1
+    if bc == 13:
+        return 1
+    if bc == 14:
+        return 1
+    if bc == 15:
+        return 1
+    if bc == 16:
+        return 1
     return -1
 
 to builtin_callee with bc as Int -> returns Int:
@@ -1709,10 +1768,28 @@ to builtin_callee with bc as Int -> returns Int:
         return 0 - 1007
     if bc == 7:
         return 0 - 1008
+    if bc == 8:
+        return 0 - 1009
+    if bc == 9:
+        return 0 - 1010
+    if bc == 10:
+        return 0 - 1011
+    if bc == 11:
+        return 0 - 1012
+    if bc == 12:
+        return 0 - 1013
+    if bc == 13:
+        return 0 - 1014
+    if bc == 14:
+        return 0 - 1015
+    if bc == 15:
+        return 0 - 1016
+    if bc == 16:
+        return 0 - 1017
     return 0
 
 to builtin_rtype with bc as Int -> returns Int:
-    if bc == 1 or bc == 2 or bc == 6:
+    if bc == 1 or bc == 2 or bc == 6 or bc == 9:
         return 101
     return 1
 
@@ -1731,8 +1808,11 @@ to lower_builtin with cs as CS, fenv as ENV, node as Int, bc as Int -> returns C
         return CV { cv_cs: cs_fail(cs2), cv_reg: -1 }
     let regs be args.ca_regs
     let mutable ok be 1
-    if bc != 1:
+    if bc == 2 or bc == 3 or bc == 4 or bc == 5 or bc == 6 or bc == 7 or bc == 10 or bc == 14 or bc == 15 or bc == 16:
         if is_list_vtype(cs_get_vtype(cs2, cs_arg_at(regs, 0, want))) == 0:
+            set ok to 0
+    if bc == 9 or bc == 11 or bc == 12 or bc == 13:
+        if cs_get_vtype(cs2, cs_arg_at(regs, 0, want)) != 1:
             set ok to 0
     if bc == 2 or bc == 4:
         if cs_get_vtype(cs2, cs_arg_at(regs, 1, want)) != 1:
@@ -1742,7 +1822,7 @@ to lower_builtin with cs as CS, fenv as ENV, node as Int, bc as Int -> returns C
             set ok to 0
         if cs_get_vtype(cs2, cs_arg_at(regs, 2, want)) != 1:
             set ok to 0
-    if bc == 7:
+    if bc == 7 or bc == 10:
         if is_list_vtype(cs_get_vtype(cs2, cs_arg_at(regs, 1, want))) == 0:
             set ok to 0
     if ok == 0:

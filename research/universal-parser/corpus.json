@@ -1,0 +1,8149 @@
+{
+  "schema": 1,
+  "languages": [
+    "typescript",
+    "java",
+    "python",
+    "rust",
+    "cpp"
+  ],
+  "fixtures": [
+    {
+      "id": "typescript_01_variable_declarations",
+      "language": "typescript",
+      "path": "fixtures/typescript/01_variable_declarations.ts",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "type_annotations",
+        "variable_declarations"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 263,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 263,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_02_function_parameters",
+      "language": "typescript",
+      "path": "fixtures/typescript/02_function_parameters.ts",
+      "valid": true,
+      "features": [
+        "default_parameters",
+        "edit_target",
+        "functions",
+        "imports",
+        "parameters",
+        "recovery_anchors",
+        "rest_parameters"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 316,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 316,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_03_generic_class",
+      "language": "typescript",
+      "path": "fixtures/typescript/03_generic_class.ts",
+      "valid": true,
+      "features": [
+        "classes",
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "parameter_properties",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 293,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 293,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_04_import_export",
+      "language": "typescript",
+      "path": "fixtures/typescript/04_import_export.ts",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "exports",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "type_only_import"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 299,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 299,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_05_nested_expressions",
+      "language": "typescript",
+      "path": "fixtures/typescript/05_nested_expressions.ts",
+      "valid": true,
+      "features": [
+        "calls",
+        "conditional_expression",
+        "edit_target",
+        "functions",
+        "imports",
+        "nested_expressions",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 262,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 262,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_06_conditionals_loops",
+      "language": "typescript",
+      "path": "fixtures/typescript/06_conditionals_loops.ts",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "for_of",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "while"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 418,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 418,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_07_interface_union",
+      "language": "typescript",
+      "path": "fixtures/typescript/07_interface_union.ts",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "interfaces",
+        "optional_members",
+        "recovery_anchors",
+        "union_types"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 289,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 289,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_08_generic_function",
+      "language": "typescript",
+      "path": "fixtures/typescript/08_generic_function.ts",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generic_constraints",
+        "generics",
+        "imports",
+        "indexed_expression",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 297,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 297,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_09_generic_arrow",
+      "language": "typescript",
+      "path": "fixtures/typescript/09_generic_arrow.ts",
+      "valid": true,
+      "features": [
+        "angle_bracket_disambiguation",
+        "arrow_function",
+        "comparison_operators",
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 283,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 283,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_10_destructuring",
+      "language": "typescript",
+      "path": "fixtures/typescript/10_destructuring.ts",
+      "valid": true,
+      "features": [
+        "destructuring",
+        "edit_target",
+        "functions",
+        "imports",
+        "object_literal",
+        "recovery_anchors",
+        "rest_pattern"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 319,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 319,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_11_async_await",
+      "language": "typescript",
+      "path": "fixtures/typescript/11_async_await.ts",
+      "valid": true,
+      "features": [
+        "async_await",
+        "edit_target",
+        "function_types",
+        "functions",
+        "generics",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 332,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 332,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_12_try_catch_finally",
+      "language": "typescript",
+      "path": "fixtures/typescript/12_try_catch_finally.ts",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "exceptions",
+        "finally",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 331,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 331,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_13_mapped_conditional_types",
+      "language": "typescript",
+      "path": "fixtures/typescript/13_mapped_conditional_types.ts",
+      "valid": true,
+      "features": [
+        "conditional_types",
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "infer",
+        "mapped_types",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 309,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 309,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_14_optional_chaining",
+      "language": "typescript",
+      "path": "fixtures/typescript/14_optional_chaining.ts",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "nested_expressions",
+        "nullish_coalescing",
+        "optional_chaining",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 286,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 286,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_15_switch_statement",
+      "language": "typescript",
+      "path": "fixtures/typescript/15_switch_statement.ts",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "switch"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 340,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 340,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_16_template_literal",
+      "language": "typescript",
+      "path": "fixtures/typescript/16_template_literal.ts",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "interpolation",
+        "nested_expressions",
+        "recovery_anchors",
+        "template_literal"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 286,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 286,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_17_unicode_crlf_comments",
+      "language": "typescript",
+      "path": "fixtures/typescript/17_unicode_crlf_comments.ts",
+      "valid": true,
+      "features": [
+        "comments",
+        "crlf",
+        "documentation",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "unicode"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 132,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 132,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 416,
+          "old_text": "",
+          "new_text": "\r\nfunction tempAdded(): number { return 5; }\r\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 416,
+          "old_text": "\r\nfunction tempAdded(): number { return 5; }\r\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 63,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 141,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 141,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_18_optional_semicolons",
+      "language": "typescript",
+      "path": "fixtures/typescript/18_optional_semicolons.ts",
+      "valid": true,
+      "features": [
+        "automatic_semicolon_insertion",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "semicolon_optional"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 287,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 287,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_19_unclosed_bracket",
+      "language": "typescript",
+      "path": "fixtures/typescript/19_unclosed_bracket.ts",
+      "valid": false,
+      "features": [
+        "array_literal",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": "unclosed_bracket",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 259,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 259,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_20_missing_parameter",
+      "language": "typescript",
+      "path": "fixtures/typescript/20_missing_parameter.ts",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "parameters",
+        "recovery_anchors"
+      ],
+      "error_kind": "missing_parameter",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 265,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 265,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_21_invalid_expression",
+      "language": "typescript",
+      "path": "fixtures/typescript/21_invalid_expression.ts",
+      "valid": false,
+      "features": [
+        "binary_expression",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": "invalid_expression",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 235,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 235,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_22_incomplete_class",
+      "language": "typescript",
+      "path": "fixtures/typescript/22_incomplete_class.ts",
+      "valid": false,
+      "features": [
+        "classes",
+        "edit_target",
+        "functions",
+        "imports",
+        "missing_base_type",
+        "recovery_anchors"
+      ],
+      "error_kind": "incomplete_class",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 228,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 228,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_23_incomplete_generic",
+      "language": "typescript",
+      "path": "fixtures/typescript/23_incomplete_generic.ts",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "missing_generic_closer",
+        "recovery_anchors"
+      ],
+      "error_kind": "incomplete_generic",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 232,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 232,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_24_unexpected_token",
+      "language": "typescript",
+      "path": "fixtures/typescript/24_unexpected_token.ts",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "invalid_operand_token",
+        "recovery_anchors"
+      ],
+      "error_kind": "unexpected_token",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 250,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 250,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "typescript_25_malformed_control_flow",
+      "language": "typescript",
+      "path": "fixtures/typescript/25_malformed_control_flow.ts",
+      "valid": false,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "functions",
+        "imports",
+        "missing_condition_parentheses",
+        "recovery_anchors"
+      ],
+      "error_kind": "malformed_control_flow",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 90,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 90,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 281,
+          "old_text": "",
+          "new_text": "\nfunction tempAdded(): number { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 281,
+          "old_text": "\nfunction tempAdded(): number { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 24,
+          "old_text": "fixture_support",
+          "new_text": "fixture_tools"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 99,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 99,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_01_variable_declarations",
+      "language": "java",
+      "path": "fixtures/java/01_variable_declarations.java",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "fields",
+        "functions",
+        "imports",
+        "modifiers",
+        "recovery_anchors",
+        "variable_declarations"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 274,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 274,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_02_function_parameters",
+      "language": "java",
+      "path": "fixtures/java/02_function_parameters.java",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "enhanced_for",
+        "functions",
+        "imports",
+        "parameters",
+        "recovery_anchors",
+        "varargs"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 354,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 354,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_03_class_inheritance",
+      "language": "java",
+      "path": "fixtures/java/03_class_inheritance.java",
+      "valid": true,
+      "features": [
+        "annotations",
+        "classes",
+        "edit_target",
+        "functions",
+        "imports",
+        "inheritance",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 355,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 355,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_04_imported_nested_generics",
+      "language": "java",
+      "path": "fixtures/java/04_imported_nested_generics.java",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "nested_type_arguments",
+        "qualified_types",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 279,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 279,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_05_nested_expressions",
+      "language": "java",
+      "path": "fixtures/java/05_nested_expressions.java",
+      "valid": true,
+      "features": [
+        "casts",
+        "conditional_expression",
+        "edit_target",
+        "functions",
+        "imports",
+        "nested_expressions",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 344,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 344,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_06_conditionals_loops",
+      "language": "java",
+      "path": "fixtures/java/06_conditionals_loops.java",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "do_while",
+        "edit_target",
+        "for",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "while"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 475,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 475,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_07_generic_method",
+      "language": "java",
+      "path": "fixtures/java/07_generic_method.java",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generic_bounds",
+        "generics",
+        "imports",
+        "methods",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 335,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 335,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_08_interface_default_method",
+      "language": "java",
+      "path": "fixtures/java/08_interface_default_method.java",
+      "valid": true,
+      "features": [
+        "default_methods",
+        "edit_target",
+        "functions",
+        "imports",
+        "interfaces",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 305,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 305,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_09_enum_constructor",
+      "language": "java",
+      "path": "fixtures/java/09_enum_constructor.java",
+      "valid": true,
+      "features": [
+        "constructors",
+        "edit_target",
+        "enums",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 325,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 325,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_10_lambda_expression",
+      "language": "java",
+      "path": "fixtures/java/10_lambda_expression.java",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "lambda",
+        "parameters",
+        "parenthesized_disambiguation",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 279,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 279,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_11_method_reference",
+      "language": "java",
+      "path": "fixtures/java/11_method_reference.java",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "method_reference",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 280,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 280,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_12_anonymous_class",
+      "language": "java",
+      "path": "fixtures/java/12_anonymous_class.java",
+      "valid": true,
+      "features": [
+        "annotations",
+        "anonymous_class",
+        "classes",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 304,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 304,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_13_try_with_resources",
+      "language": "java",
+      "path": "fixtures/java/13_try_with_resources.java",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "exceptions",
+        "finally",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "try_with_resources"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 455,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 455,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_14_wildcard_generics",
+      "language": "java",
+      "path": "fixtures/java/14_wildcard_generics.java",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "parameters",
+        "recovery_anchors",
+        "wildcard_bounds"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 326,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 326,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_15_switch_statement",
+      "language": "java",
+      "path": "fixtures/java/15_switch_statement.java",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "switch"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 385,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 385,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_16_arrays_initializers",
+      "language": "java",
+      "path": "fixtures/java/16_arrays_initializers.java",
+      "valid": true,
+      "features": [
+        "arrays",
+        "edit_target",
+        "functions",
+        "imports",
+        "instance_initializer",
+        "nested_expressions",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 320,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 320,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_17_unicode_crlf_comments",
+      "language": "java",
+      "path": "fixtures/java/17_unicode_crlf_comments.java",
+      "valid": true,
+      "features": [
+        "comments",
+        "crlf",
+        "documentation",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "unicode"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 130,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 130,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 433,
+          "old_text": "",
+          "new_text": "\r\n    static int tempAdded() { return 5; }\r\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 433,
+          "old_text": "\r\n    static int tempAdded() { return 5; }\r\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 56,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 140,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 140,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_18_synchronized_labeled_loop",
+      "language": "java",
+      "path": "fixtures/java/18_synchronized_labeled_loop.java",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "functions",
+        "imports",
+        "labels",
+        "recovery_anchors",
+        "synchronized"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 465,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 465,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_19_missing_semicolon",
+      "language": "java",
+      "path": "fixtures/java/19_missing_semicolon.java",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "fields",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "required_semicolon"
+      ],
+      "error_kind": "missing_semicolon",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 224,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 224,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_20_unclosed_bracket",
+      "language": "java",
+      "path": "fixtures/java/20_unclosed_bracket.java",
+      "valid": false,
+      "features": [
+        "array_access",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": "unclosed_bracket",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 300,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 300,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_21_missing_parameter",
+      "language": "java",
+      "path": "fixtures/java/21_missing_parameter.java",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "missing_parameter_name",
+        "parameters",
+        "recovery_anchors"
+      ],
+      "error_kind": "missing_parameter",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 245,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 245,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_22_invalid_expression",
+      "language": "java",
+      "path": "fixtures/java/22_invalid_expression.java",
+      "valid": false,
+      "features": [
+        "binary_expression",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": "invalid_expression",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 238,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 238,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_23_incomplete_class",
+      "language": "java",
+      "path": "fixtures/java/23_incomplete_class.java",
+      "valid": false,
+      "features": [
+        "classes",
+        "edit_target",
+        "functions",
+        "imports",
+        "missing_base_type",
+        "recovery_anchors"
+      ],
+      "error_kind": "incomplete_class",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 240,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 240,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_24_incomplete_generic",
+      "language": "java",
+      "path": "fixtures/java/24_incomplete_generic.java",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "missing_generic_closer",
+        "recovery_anchors"
+      ],
+      "error_kind": "incomplete_generic",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 236,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 236,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "java_25_unexpected_token",
+      "language": "java",
+      "path": "fixtures/java/25_unexpected_token.java",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "invalid_operand_token",
+        "recovery_anchors"
+      ],
+      "error_kind": "unexpected_token",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 87,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 87,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 256,
+          "old_text": "",
+          "new_text": "\n    static int tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 256,
+          "old_text": "\n    static int tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 17,
+          "old_text": "List",
+          "new_text": "Set"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 97,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 97,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_01_variable_declarations",
+      "language": "python",
+      "path": "fixtures/python/01_variable_declarations.py",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "tuple_unpacking",
+        "type_annotations",
+        "variable_declarations"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 173,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 173,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_02_function_parameters",
+      "language": "python",
+      "path": "fixtures/python/02_function_parameters.py",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "keyword_only",
+        "parameters",
+        "positional_only",
+        "recovery_anchors",
+        "variadic_parameters"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 276,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 276,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_03_class_methods",
+      "language": "python",
+      "path": "fixtures/python/03_class_methods.py",
+      "valid": true,
+      "features": [
+        "classes",
+        "decorators",
+        "edit_target",
+        "functions",
+        "imports",
+        "methods",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 281,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 281,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_04_imports_exports",
+      "language": "python",
+      "path": "fixtures/python/04_imports_exports.py",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "export_list",
+        "functions",
+        "import_alias",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 244,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 244,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_05_nested_expressions",
+      "language": "python",
+      "path": "fixtures/python/05_nested_expressions.py",
+      "valid": true,
+      "features": [
+        "calls",
+        "conditional_expression",
+        "edit_target",
+        "functions",
+        "imports",
+        "nested_expressions",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 175,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 175,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_06_conditionals_loops",
+      "language": "python",
+      "path": "fixtures/python/06_conditionals_loops.py",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "for_else",
+        "functions",
+        "imports",
+        "indentation_sensitive",
+        "recovery_anchors",
+        "while"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 337,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 337,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_07_typing_generics",
+      "language": "python",
+      "path": "fixtures/python/07_typing_generics.py",
+      "valid": true,
+      "features": [
+        "classes",
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "recovery_anchors",
+        "type_annotations",
+        "typing_generic"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 313,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 313,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_08_typing_callable",
+      "language": "python",
+      "path": "fixtures/python/08_typing_callable.py",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "nested_type_arguments",
+        "recovery_anchors",
+        "typing_callable"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 299,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 299,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_09_comprehensions",
+      "language": "python",
+      "path": "fixtures/python/09_comprehensions.py",
+      "valid": true,
+      "features": [
+        "comprehensions",
+        "dict_comprehension",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "set_comprehension"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 272,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 272,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_10_lambda_expression",
+      "language": "python",
+      "path": "fixtures/python/10_lambda_expression.py",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "keyword_arguments",
+        "lambda",
+        "recovery_anchors",
+        "tuple_expression"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 206,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 206,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_11_generator_yield",
+      "language": "python",
+      "path": "fixtures/python/11_generator_yield.py",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "functions",
+        "generators",
+        "imports",
+        "recovery_anchors",
+        "yield_from"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 207,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 207,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_12_async_await",
+      "language": "python",
+      "path": "fixtures/python/12_async_await.py",
+      "valid": true,
+      "features": [
+        "async_await",
+        "edit_target",
+        "functions",
+        "imports",
+        "parameters",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 195,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 195,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_13_decorated_function",
+      "language": "python",
+      "path": "fixtures/python/13_decorated_function.py",
+      "valid": true,
+      "features": [
+        "decorators",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "type_annotations"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 240,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 240,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_14_try_with_finally",
+      "language": "python",
+      "path": "fixtures/python/14_try_with_finally.py",
+      "valid": true,
+      "features": [
+        "context_manager",
+        "control_flow",
+        "edit_target",
+        "exceptions",
+        "finally",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 332,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 332,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_15_unpacking_slices",
+      "language": "python",
+      "path": "fixtures/python/15_unpacking_slices.py",
+      "valid": true,
+      "features": [
+        "dict_unpacking",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "slices",
+        "starred_unpacking"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 235,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 235,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_16_generator_expression",
+      "language": "python",
+      "path": "fixtures/python/16_generator_expression.py",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generator_expression",
+        "generators",
+        "imports",
+        "parenthesized_disambiguation",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 232,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 232,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_17_unicode_crlf_comments",
+      "language": "python",
+      "path": "fixtures/python/17_unicode_crlf_comments.py",
+      "valid": true,
+      "features": [
+        "comments",
+        "crlf",
+        "documentation",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "unicode"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 81,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 81,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 322,
+          "old_text": "",
+          "new_text": "\r\ndef tempAdded():\r\n    return 5\r\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 322,
+          "old_text": "\r\ndef tempAdded():\r\n    return 5\r\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 45,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 93,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 93,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_18_semicolons_not_required",
+      "language": "python",
+      "path": "fixtures/python/18_semicolons_not_required.py",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "newline_terminated_statements",
+        "recovery_anchors",
+        "semicolon_not_required"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 231,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 231,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_19_unclosed_bracket",
+      "language": "python",
+      "path": "fixtures/python/19_unclosed_bracket.py",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "list_literal",
+        "recovery_anchors"
+      ],
+      "error_kind": "unclosed_bracket",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 183,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 183,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_20_missing_parameter",
+      "language": "python",
+      "path": "fixtures/python/20_missing_parameter.py",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "parameters",
+        "recovery_anchors"
+      ],
+      "error_kind": "missing_parameter",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 172,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 172,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_21_invalid_expression",
+      "language": "python",
+      "path": "fixtures/python/21_invalid_expression.py",
+      "valid": false,
+      "features": [
+        "binary_expression",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": "invalid_expression",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 182,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 182,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_22_incomplete_class",
+      "language": "python",
+      "path": "fixtures/python/22_incomplete_class.py",
+      "valid": false,
+      "features": [
+        "classes",
+        "edit_target",
+        "functions",
+        "imports",
+        "missing_suite",
+        "recovery_anchors"
+      ],
+      "error_kind": "incomplete_class",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 188,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 188,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_23_incomplete_generic",
+      "language": "python",
+      "path": "fixtures/python/23_incomplete_generic.py",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "missing_generic_closer",
+        "recovery_anchors",
+        "typing_generic"
+      ],
+      "error_kind": "incomplete_generic",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 212,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 212,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_24_unexpected_token",
+      "language": "python",
+      "path": "fixtures/python/24_unexpected_token.py",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "invalid_operand_token",
+        "recovery_anchors"
+      ],
+      "error_kind": "unexpected_token",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 177,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 177,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "python_25_malformed_control_flow",
+      "language": "python",
+      "path": "fixtures/python/25_malformed_control_flow.py",
+      "valid": false,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "functions",
+        "imports",
+        "missing_colon",
+        "recovery_anchors"
+      ],
+      "error_kind": "malformed_control_flow",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 40,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 40,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 189,
+          "old_text": "",
+          "new_text": "\ndef tempAdded():\n    return 5\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 189,
+          "old_text": "\ndef tempAdded():\n    return 5\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 7,
+          "old_text": "math",
+          "new_text": "cmath"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 52,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 52,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_01_variable_declarations",
+      "language": "rust",
+      "path": "fixtures/rust/01_variable_declarations.rs",
+      "valid": true,
+      "features": [
+        "const_static",
+        "edit_target",
+        "functions",
+        "imports",
+        "mutable_binding",
+        "recovery_anchors",
+        "variable_declarations"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 250,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 250,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_02_function_parameters",
+      "language": "rust",
+      "path": "fixtures/rust/02_function_parameters.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "parameters",
+        "recovery_anchors",
+        "tail_expression"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 195,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 195,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_03_struct_impl",
+      "language": "rust",
+      "path": "fixtures/rust/03_struct_impl.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "impl",
+        "imports",
+        "methods",
+        "recovery_anchors",
+        "structs"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 229,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 229,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_04_imports_exports",
+      "language": "rust",
+      "path": "fixtures/rust/04_imports_exports.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "exports",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "reexport",
+        "visibility"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 202,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 202,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_05_nested_expressions",
+      "language": "rust",
+      "path": "fixtures/rust/05_nested_expressions.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "if_expression",
+        "imports",
+        "nested_expressions",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 215,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 215,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_06_conditionals_loops",
+      "language": "rust",
+      "path": "fixtures/rust/06_conditionals_loops.rs",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "for",
+        "functions",
+        "imports",
+        "loop",
+        "recovery_anchors",
+        "while"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 358,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 358,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_07_generic_where_clause",
+      "language": "rust",
+      "path": "fixtures/rust/07_generic_where_clause.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "recovery_anchors",
+        "trait_bounds",
+        "where_clause"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 204,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 204,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_08_enum_match",
+      "language": "rust",
+      "path": "fixtures/rust/08_enum_match.rs",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "enums",
+        "functions",
+        "imports",
+        "match",
+        "match_guards",
+        "patterns",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 428,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 428,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_09_trait_associated_type",
+      "language": "rust",
+      "path": "fixtures/rust/09_trait_associated_type.rs",
+      "valid": true,
+      "features": [
+        "associated_types",
+        "edit_target",
+        "functions",
+        "impl",
+        "imports",
+        "recovery_anchors",
+        "structs",
+        "traits"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 330,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 330,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_10_lifetimes",
+      "language": "rust",
+      "path": "fixtures/rust/10_lifetimes.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "lifetimes",
+        "recovery_anchors",
+        "references"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 287,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 287,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_11_move_closure",
+      "language": "rust",
+      "path": "fixtures/rust/11_move_closure.rs",
+      "valid": true,
+      "features": [
+        "closures",
+        "edit_target",
+        "functions",
+        "imports",
+        "move",
+        "parameters",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 249,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 249,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_12_result_question_turbofish",
+      "language": "rust",
+      "path": "fixtures/rust/12_result_question_turbofish.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "question_operator",
+        "recovery_anchors",
+        "turbofish"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 264,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 264,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_13_destructuring_if_let",
+      "language": "rust",
+      "path": "fixtures/rust/13_destructuring_if_let.rs",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "destructuring",
+        "edit_target",
+        "functions",
+        "if_let",
+        "imports",
+        "patterns",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 282,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 282,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_14_macro_rules",
+      "language": "rust",
+      "path": "fixtures/rust/14_macro_rules.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "macro_invocation",
+        "macros",
+        "recovery_anchors",
+        "token_tree"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 237,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 237,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_15_attributes",
+      "language": "rust",
+      "path": "fixtures/rust/15_attributes.rs",
+      "valid": true,
+      "features": [
+        "attributes",
+        "derive",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors",
+        "struct_expression",
+        "structs"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 256,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 256,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_16_arrays_slices",
+      "language": "rust",
+      "path": "fixtures/rust/16_arrays_slices.rs",
+      "valid": true,
+      "features": [
+        "arrays",
+        "edit_target",
+        "functions",
+        "imports",
+        "nested_expressions",
+        "recovery_anchors",
+        "references",
+        "slices"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 297,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 297,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_17_unicode_crlf_comments",
+      "language": "rust",
+      "path": "fixtures/rust/17_unicode_crlf_comments.rs",
+      "valid": true,
+      "features": [
+        "comments",
+        "crlf",
+        "documentation",
+        "edit_target",
+        "functions",
+        "imports",
+        "nested_comments",
+        "recovery_anchors",
+        "unicode"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 95,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 95,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 341,
+          "old_text": "",
+          "new_text": "\r\nfn tempAdded() -> i32 { 5 }\r\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 341,
+          "old_text": "\r\nfn tempAdded() -> i32 { 5 }\r\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 48,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 106,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 106,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_18_module_visibility",
+      "language": "rust",
+      "path": "fixtures/rust/18_module_visibility.rs",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "modules",
+        "qualified_paths",
+        "recovery_anchors",
+        "visibility"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 229,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 229,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_19_missing_semicolon",
+      "language": "rust",
+      "path": "fixtures/rust/19_missing_semicolon.rs",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "let_statement",
+        "recovery_anchors",
+        "required_semicolon"
+      ],
+      "error_kind": "missing_semicolon",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 181,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 181,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_20_unclosed_bracket",
+      "language": "rust",
+      "path": "fixtures/rust/20_unclosed_bracket.rs",
+      "valid": false,
+      "features": [
+        "array_expression",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": "unclosed_bracket",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 185,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 185,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_21_missing_parameter",
+      "language": "rust",
+      "path": "fixtures/rust/21_missing_parameter.rs",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "parameters",
+        "recovery_anchors"
+      ],
+      "error_kind": "missing_parameter",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 187,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 187,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_22_invalid_expression",
+      "language": "rust",
+      "path": "fixtures/rust/22_invalid_expression.rs",
+      "valid": false,
+      "features": [
+        "binary_expression",
+        "edit_target",
+        "functions",
+        "imports",
+        "recovery_anchors"
+      ],
+      "error_kind": "invalid_expression",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 175,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 175,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_23_incomplete_class",
+      "language": "rust",
+      "path": "fixtures/rust/23_incomplete_class.rs",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "incomplete_struct",
+        "missing_field_type",
+        "recovery_anchors",
+        "structs"
+      ],
+      "error_kind": "incomplete_class",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 162,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 162,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_24_incomplete_generic",
+      "language": "rust",
+      "path": "fixtures/rust/24_incomplete_generic.rs",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "imports",
+        "missing_generic_closer",
+        "recovery_anchors"
+      ],
+      "error_kind": "incomplete_generic",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 160,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 160,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "rust_25_unexpected_token",
+      "language": "rust",
+      "path": "fixtures/rust/25_unexpected_token.rs",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "imports",
+        "invalid_operand_token",
+        "recovery_anchors"
+      ],
+      "error_kind": "unexpected_token",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 53,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 53,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 176,
+          "old_text": "",
+          "new_text": "\nfn tempAdded() -> i32 { 5 }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 176,
+          "old_text": "\nfn tempAdded() -> i32 { 5 }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 9,
+          "old_text": "fmt",
+          "new_text": "cmp"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 64,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 64,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_01_variable_declarations",
+      "language": "cpp",
+      "path": "fixtures/cpp/01_variable_declarations.cpp",
+      "valid": true,
+      "features": [
+        "const",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "pointers",
+        "preprocessor_include",
+        "recovery_anchors",
+        "variable_declarations"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 202,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 202,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_02_function_parameters",
+      "language": "cpp",
+      "path": "fixtures/cpp/02_function_parameters.cpp",
+      "valid": true,
+      "features": [
+        "default_parameters",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "parameters",
+        "preprocessor_include",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 206,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 206,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_03_class_inheritance",
+      "language": "cpp",
+      "path": "fixtures/cpp/03_class_inheritance.cpp",
+      "valid": true,
+      "features": [
+        "access_specifiers",
+        "classes",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "inheritance",
+        "preprocessor_include",
+        "recovery_anchors",
+        "structs"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 294,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 294,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_04_namespace_using",
+      "language": "cpp",
+      "path": "fixtures/cpp/04_namespace_using.cpp",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "namespaces",
+        "preprocessor_include",
+        "recovery_anchors",
+        "type_alias",
+        "using_declaration"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 275,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 275,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_05_nested_expressions",
+      "language": "cpp",
+      "path": "fixtures/cpp/05_nested_expressions.cpp",
+      "valid": true,
+      "features": [
+        "casts",
+        "conditional_expression",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "nested_expressions",
+        "preprocessor_include",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 263,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 263,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_06_conditionals_loops",
+      "language": "cpp",
+      "path": "fixtures/cpp/06_conditionals_loops.cpp",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "do_while",
+        "edit_target",
+        "for",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors",
+        "while"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 383,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 383,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_07_function_template",
+      "language": "cpp",
+      "path": "fixtures/cpp/07_function_template.cpp",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "function_template",
+        "functions",
+        "generics",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors",
+        "templates"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 233,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 233,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_08_class_template",
+      "language": "cpp",
+      "path": "fixtures/cpp/08_class_template.cpp",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "import_equivalent",
+        "imports",
+        "non_type_template_parameter",
+        "preprocessor_include",
+        "recovery_anchors",
+        "structs",
+        "templates"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 252,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 252,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_09_dependent_names",
+      "language": "cpp",
+      "path": "fixtures/cpp/09_dependent_names.cpp",
+      "valid": true,
+      "features": [
+        "dependent_names",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors",
+        "templates",
+        "typename_disambiguation"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 243,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 243,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_10_lambda_expression",
+      "language": "cpp",
+      "path": "fixtures/cpp/10_lambda_expression.cpp",
+      "valid": true,
+      "features": [
+        "capture_list",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "lambda",
+        "preprocessor_include",
+        "recovery_anchors",
+        "trailing_return_type"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 269,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 269,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_11_operator_overload",
+      "language": "cpp",
+      "path": "fixtures/cpp/11_operator_overload.cpp",
+      "valid": true,
+      "features": [
+        "braced_initialization",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "operator_overload",
+        "preprocessor_include",
+        "recovery_anchors",
+        "structs"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 274,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 274,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_12_try_catch",
+      "language": "cpp",
+      "path": "fixtures/cpp/12_try_catch.cpp",
+      "valid": true,
+      "features": [
+        "catch_all",
+        "control_flow",
+        "edit_target",
+        "exceptions",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 249,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 249,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_13_enum_switch",
+      "language": "cpp",
+      "path": "fixtures/cpp/13_enum_switch.cpp",
+      "valid": true,
+      "features": [
+        "control_flow",
+        "edit_target",
+        "enums",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors",
+        "switch"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 314,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 314,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_14_template_specialization",
+      "language": "cpp",
+      "path": "fixtures/cpp/14_template_specialization.cpp",
+      "valid": true,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "import_equivalent",
+        "imports",
+        "nested_type_arguments",
+        "preprocessor_include",
+        "recovery_anchors",
+        "template_specialization",
+        "templates"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 273,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 273,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_15_function_pointer",
+      "language": "cpp",
+      "path": "fixtures/cpp/15_function_pointer.cpp",
+      "valid": true,
+      "features": [
+        "declarators",
+        "edit_target",
+        "function_pointer",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "parameters",
+        "preprocessor_include",
+        "recovery_anchors",
+        "type_alias"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 255,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 255,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_16_constructor_initializer",
+      "language": "cpp",
+      "path": "fixtures/cpp/16_constructor_initializer.cpp",
+      "valid": true,
+      "features": [
+        "classes",
+        "constructors",
+        "defaulted_destructor",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "member_initializer_list",
+        "preprocessor_include",
+        "recovery_anchors"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 307,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 307,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_17_unicode_crlf_comments",
+      "language": "cpp",
+      "path": "fixtures/cpp/17_unicode_crlf_comments.cpp",
+      "valid": true,
+      "features": [
+        "comments",
+        "crlf",
+        "documentation",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors",
+        "unicode"
+      ],
+      "error_kind": null,
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 94,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 94,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 327,
+          "old_text": "",
+          "new_text": "\r\nint tempAdded() { return 5; }\r\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 327,
+          "old_text": "\r\nint tempAdded() { return 5; }\r\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 49,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 105,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 105,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_18_most_vexing_parse",
+      "language": "cpp",
+      "path": "fixtures/cpp/18_most_vexing_parse.cpp",
+      "valid": true,
+      "features": [
+        "declarators",
+        "edit_target",
+        "function_declaration",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "most_vexing_parse",
+        "preprocessor_include",
+        "recovery_anchors",
+        "structs"
+      ],
+      "error_kind": null,
+      "ambiguity": true,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 230,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 230,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_19_missing_semicolon",
+      "language": "cpp",
+      "path": "fixtures/cpp/19_missing_semicolon.cpp",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors",
+        "required_semicolon",
+        "variable_declarations"
+      ],
+      "error_kind": "missing_semicolon",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 155,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 155,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_20_unclosed_bracket",
+      "language": "cpp",
+      "path": "fixtures/cpp/20_unclosed_bracket.cpp",
+      "valid": false,
+      "features": [
+        "array_access",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors"
+      ],
+      "error_kind": "unclosed_bracket",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 212,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 212,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_21_missing_parameter",
+      "language": "cpp",
+      "path": "fixtures/cpp/21_missing_parameter.cpp",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "parameters",
+        "preprocessor_include",
+        "recovery_anchors"
+      ],
+      "error_kind": "missing_parameter",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 189,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 189,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_22_invalid_expression",
+      "language": "cpp",
+      "path": "fixtures/cpp/22_invalid_expression.cpp",
+      "valid": false,
+      "features": [
+        "binary_expression",
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "preprocessor_include",
+        "recovery_anchors"
+      ],
+      "error_kind": "invalid_expression",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 169,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 169,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_23_incomplete_class",
+      "language": "cpp",
+      "path": "fixtures/cpp/23_incomplete_class.cpp",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "missing_base_type",
+        "preprocessor_include",
+        "recovery_anchors",
+        "structs"
+      ],
+      "error_kind": "incomplete_class",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 173,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 173,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_24_incomplete_generic",
+      "language": "cpp",
+      "path": "fixtures/cpp/24_incomplete_generic.cpp",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "generics",
+        "import_equivalent",
+        "imports",
+        "missing_generic_closer",
+        "preprocessor_include",
+        "recovery_anchors",
+        "templates"
+      ],
+      "error_kind": "incomplete_generic",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 179,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 179,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    },
+    {
+      "id": "cpp_25_unexpected_token",
+      "language": "cpp",
+      "path": "fixtures/cpp/25_unexpected_token.cpp",
+      "valid": false,
+      "features": [
+        "edit_target",
+        "functions",
+        "import_equivalent",
+        "imports",
+        "invalid_operand_token",
+        "preprocessor_include",
+        "recovery_anchors"
+      ],
+      "error_kind": "unexpected_token",
+      "ambiguity": false,
+      "anchors": [
+        "before",
+        "after"
+      ],
+      "edits": [
+        {
+          "kind": "token",
+          "start": 52,
+          "old_text": "17",
+          "new_text": "19"
+        },
+        {
+          "kind": "expression",
+          "start": 52,
+          "old_text": "19 + 23",
+          "new_text": "(19 * 2) + 23"
+        },
+        {
+          "kind": "insert_function",
+          "start": 174,
+          "old_text": "",
+          "new_text": "\nint tempAdded() { return 5; }\n"
+        },
+        {
+          "kind": "delete_function",
+          "start": 174,
+          "old_text": "\nint tempAdded() { return 5; }\n",
+          "new_text": ""
+        },
+        {
+          "kind": "import",
+          "start": 10,
+          "old_text": "cstddef",
+          "new_text": "cstdint"
+        },
+        {
+          "kind": "introduce_error",
+          "start": 63,
+          "old_text": "",
+          "new_text": "@ "
+        },
+        {
+          "kind": "repair_error",
+          "start": 63,
+          "old_text": "@ ",
+          "new_text": ""
+        }
+      ]
+    }
+  ]
+}

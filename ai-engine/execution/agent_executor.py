@@ -12,18 +12,22 @@ from typing import Dict, Any, List, Optional, Tuple
 from dataclasses import dataclass, field
 from importlib.machinery import SourceFileLoader
 
-feedback_mod = SourceFileLoader("parser_feedback", "ai-engine/language/parser_feedback.py").load_module()
+_curr_dir = os.path.dirname(os.path.abspath(__file__))
+_ai_engine_dir = os.path.abspath(os.path.join(_curr_dir, ".."))
+_workspace_root = os.path.abspath(os.path.join(_ai_engine_dir, ".."))
+
+feedback_mod = SourceFileLoader("parser_feedback", os.path.join(_ai_engine_dir, "language", "parser_feedback.py")).load_module()
 ParserFeedbackEngine = feedback_mod.ParserFeedbackEngine
 
-rowan_mod = SourceFileLoader("rowan_adapter", "ai-engine/adapters/rowan_adapter.py").load_module()
+rowan_mod = SourceFileLoader("rowan_adapter", os.path.join(_ai_engine_dir, "adapters", "rowan_adapter.py")).load_module()
 RowanAdapter = rowan_mod.RowanAdapter
 
-_resolver_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "binary_resolver.py"))
+_resolver_path = os.path.abspath(os.path.join(_ai_engine_dir, "binary_resolver.py"))
 if os.path.exists(_resolver_path):
     _resolver_mod = SourceFileLoader("binary_resolver", _resolver_path).load_module()
     SJM_EXE = _resolver_mod.resolve_sajimora_binary()
 else:
-    SJM_EXE = os.environ.get("SAJIMORA_BIN", r"E:\sajimora-lang\target\release\sjm.exe")
+    SJM_EXE = shutil.which("sjm") or shutil.which("sajimora") or os.path.join(_workspace_root, "target", "debug", "sajimora.exe")
 
 ALLOWED_COMMAND_PREFIXES = [
     [SJM_EXE, "check"],
@@ -37,7 +41,9 @@ ALLOWED_COMMAND_PREFIXES = [
 ]
 
 PROHIBITED_DIRECTORIES = [
-    os.path.abspath(r"E:\sajimora")
+    os.path.join(_workspace_root, "crates"),
+    os.path.join(_workspace_root, ".git"),
+    os.path.join(_workspace_root, "target")
 ]
 
 @dataclass

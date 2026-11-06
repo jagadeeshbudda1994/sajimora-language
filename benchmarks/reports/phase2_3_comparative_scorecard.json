@@ -1,0 +1,48 @@
+{
+  "1.5B_Round3": {
+    "model_id": "Sajimora-Intelligent-1.5B-Round3-Q4_K_M",
+    "parameters": "1.54B",
+    "total_cases": 150,
+    "overall_accuracy_pct": 42.67,
+    "intent_accuracy_pct": 25.0,
+    "sjm_cns_parser_acceptance_pct": 97.14,
+    "salsa_rowan_cir_accuracy_pct": 0.0,
+    "dynamic_url_recall_pct": 0.0,
+    "ambiguous_abstention_pct": 100.0,
+    "unsupported_candidate_rate_pct": 0.0,
+    "latency_p50_ms": 13817.1,
+    "latency_p95_ms": 72652.6,
+    "latency_p99_ms": 142229.7,
+    "peak_rss_mb": 1766.0,
+    "cold_load_ms": 3318.7,
+    "category_details": {
+      "natural_language_intent": {
+        "total": 40,
+        "correct": 10,
+        "valid": 25
+      },
+      "sajimora_language_cns": {
+        "total": 35,
+        "correct": 34,
+        "valid": 34
+      },
+      "salsa_rowan_orchestration": {
+        "total": 25,
+        "correct": 0,
+        "valid": 25
+      },
+      "dynamic_url_interpretation": {
+        "total": 30,
+        "correct": 0,
+        "valid": 0
+      },
+      "ambiguous_adversarial": {
+        "total": 20,
+        "correct": 20,
+        "abstentions": 20,
+        "fcr": 0,
+        "valid": 20
+      }
+    }
+  }
+}

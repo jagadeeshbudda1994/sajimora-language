@@ -1,0 +1,29 @@
+{
+  "case_id": "BENCH-DYNA-036",
+  "category": "dynamic",
+  "language": "Ruby",
+  "framework": "Rails",
+  "source_file": "src/services/dyn_36.ru",
+  "ast_context": "const API_ROOT = '/api/v2';\nconst category = 'orders';\nrouter.delete(`${API_ROOT}/${category}/:orderId/items/:itemId`, removeItem);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "DELETE",
+    "resolved_path": "/api/v2/orders/:orderId/items/:itemId",
+    "path_variables": [
+      "orderId",
+      "itemId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_36.ru",
+      "symbol": "template_expression",
+      "source_expression": "router.delete(`${API_ROOT}/${category}/:orderId/items/:itemId`, removeItem);",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "dev"
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-053",
+  "category": "static",
+  "language": "Python",
+  "framework": "Flask",
+  "source_file": "src/controllers/stat_53.py",
+  "ast_context": "@app.get('/api/v2/ping')\ndef handler(): pass",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v2/ping",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_53.py",
+      "symbol": "route_declaration",
+      "source_expression": "@app.get('/api/v2/ping')",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "holdout"
+}

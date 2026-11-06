@@ -1,0 +1,5 @@
+'use strict';
+const fs=require('fs'),p=require('path'),assert=require('assert/strict');
+const root=p.resolve(__dirname,'../..'),dir=p.join(root,'scratch/whole-repo-envelope-2026-10-06/with'),out=p.join(root,'rust/audit/whole-repo-envelope-2026-10-06');
+const {createScopedClient}=require('../../scripts/sajimora/mcpClient.cjs');
+(async()=>{const client=await createScopedClient({allowedRoots:[dir],trustedLocal:true});try{let error=null;try{await client.check({base:p.join(dir,'backend.json'),candidate:p.join(dir,'backend.json'),targets:[p.join(dir,'frontend.json')],assessUnchanged:true});}catch(e){error=String(e);}assert.ok(error&&/20 MiB/.test(error));const result={frontendBytes:fs.statSync(p.join(dir,'frontend.json')).size,currentMcpAcceptsWholeFrontendArtifact:false,error,notice:'Evaluator ingestion probe; excluded from both preparation-agent costs and timings. No size-bound bypass.'};fs.writeFileSync(p.join(out,'mcp-ingestion.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));}finally{await client.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

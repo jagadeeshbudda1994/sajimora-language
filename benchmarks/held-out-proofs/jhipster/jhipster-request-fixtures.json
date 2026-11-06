@@ -1,0 +1,249 @@
+{
+  "transactional": true,
+  "authentication": {
+    "username": "admin"
+  },
+  "setupSql": [
+    "INSERT INTO label (id, label) VALUES (1, 'Sajimora Label')",
+    "INSERT INTO bank_account (id, name, balance, user_id) VALUES (1, 'Sajimora Account', 100.00, (SELECT id FROM jhi_user WHERE login = 'admin'))",
+    "INSERT INTO operation (id, date, description, amount, bank_account_id) VALUES (1, CURRENT_TIMESTAMP, 'Sajimora Operation', 10.00, 1)",
+    "UPDATE jhi_user SET email = 'admin@example.com', reset_key = 'sajimoraresetkey', reset_date = CURRENT_TIMESTAMP WHERE login = 'admin'",
+    "INSERT INTO jhi_user (id, login, password_hash, first_name, last_name, email, activated, lang_key, created_by, created_date, activation_key) VALUES (999001, 'sajimorapending', 'x', 'Sajimora', 'Pending', 'pending@example.com', FALSE, 'en', 'system', CURRENT_TIMESTAMP, 'sajimoraactkey')"
+  ],
+  "endpoints": {
+    "POST /api/register": {
+      "body": {
+        "login": "sajimora-register",
+        "firstName": "Sajimora",
+        "lastName": "Register",
+        "email": "sajimora-register@example.com",
+        "activated": false,
+        "langKey": "en",
+        "authorities": [
+          "ROLE_USER"
+        ],
+        "password": "sajimora-pass"
+      },
+      "expectedStatus": 201
+    },
+    "POST /api/authenticate": {
+      "body": {
+        "username": "admin",
+        "password": "admin"
+      }
+    },
+    "GET /api/authenticate": {
+      "expectedStatus": 204
+    },
+    "GET /api/authorities/{id}": {
+      "pathParameters": {
+        "id": "ROLE_USER"
+      }
+    },
+    "DELETE /api/authorities/{id}": {
+      "expectedStatus": 204
+    },
+    "POST /api/authorities": {
+      "expectedStatus": 201
+    },
+    "GET /api/admin/users": {},
+    "GET /api/admin/users/{login}": {
+      "pathParameters": {
+        "login": "admin"
+      }
+    },
+    "POST /api/account": {
+      "body": {
+        "id": 1,
+        "login": "admin",
+        "firstName": "Admin",
+        "lastName": "Administrator",
+        "email": "admin@example.com",
+        "activated": true,
+        "langKey": "en",
+        "authorities": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    "PUT /api/admin/users": {
+      "body": {
+        "id": 1,
+        "login": "admin",
+        "firstName": "Admin",
+        "lastName": "Administrator",
+        "email": "admin@example.com",
+        "activated": true,
+        "langKey": "en",
+        "authorities": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    "PUT /api/admin/users/{login}": {
+      "pathParameters": {
+        "login": "admin"
+      },
+      "body": {
+        "id": 1,
+        "login": "admin",
+        "firstName": "Admin",
+        "lastName": "Administrator",
+        "email": "admin@example.com",
+        "activated": true,
+        "langKey": "en",
+        "authorities": [
+          "ROLE_USER"
+        ]
+      }
+    },
+    "POST /api/account/change-password": {
+      "body": {
+        "currentPassword": "admin",
+        "newPassword": "sajimora-pass-1"
+      }
+    },
+    "POST /api/account/reset-password/init": {
+      "body": "admin@example.com"
+    },
+    "DELETE /api/admin/users/{login}": {
+      "pathParameters": {
+        "login": "sajimorapending"
+      },
+      "expectedStatus": 204
+    },
+    "GET /api/labels": {},
+    "GET /api/labels/{id}": {
+      "pathParameters": {
+        "id": "1"
+      }
+    },
+    "POST /api/labels": {
+      "body": {
+        "label": "Created Label"
+      },
+      "expectedStatus": 201
+    },
+    "PUT /api/labels/{id}": {
+      "pathParameters": {
+        "id": "1"
+      },
+      "body": {
+        "id": 1,
+        "label": "Updated Label"
+      }
+    },
+    "PATCH /api/labels/{id}": {
+      "pathParameters": {
+        "id": "1"
+      },
+      "body": {
+        "id": 1,
+        "label": "Updated Label"
+      }
+    },
+    "DELETE /api/labels/{id}": {
+      "expectedStatus": 204
+    },
+    "GET /api/bank-accounts": {},
+    "GET /api/bank-accounts/{id}": {
+      "pathParameters": {
+        "id": "1"
+      }
+    },
+    "POST /api/bank-accounts": {
+      "body": {
+        "name": "Created Account",
+        "balance": 50.00
+      },
+      "expectedStatus": 201
+    },
+    "PUT /api/bank-accounts/{id}": {
+      "pathParameters": {
+        "id": "1"
+      },
+      "body": {
+        "id": 1,
+        "name": "Sajimora Account",
+        "balance": 100.00
+      }
+    },
+    "PATCH /api/bank-accounts/{id}": {
+      "pathParameters": {
+        "id": "1"
+      },
+      "body": {
+        "id": 1,
+        "name": "Sajimora Account",
+        "balance": 100.00
+      }
+    },
+    "DELETE /api/bank-accounts/{id}": {
+      "expectedStatus": 204
+    },
+    "GET /api/operations": {},
+    "GET /api/operations/{id}": {
+      "pathParameters": {
+        "id": "1"
+      }
+    },
+    "POST /api/operations": {
+      "body": {
+        "date": "2026-10-28T12:00:00Z",
+        "description": "Created Operation",
+        "amount": 25.00
+      },
+      "expectedStatus": 201
+    },
+    "PUT /api/operations/{id}": {
+      "pathParameters": {
+        "id": "1"
+      },
+      "body": {
+        "id": 1,
+        "date": "2026-10-29T12:00:00Z",
+        "description": "Updated Operation",
+        "amount": 30.00
+      }
+    },
+    "PATCH /api/operations/{id}": {
+      "pathParameters": {
+        "id": "1"
+      },
+      "body": {
+        "id": 1,
+        "date": "2026-10-29T12:00:00Z",
+        "description": "Updated Operation",
+        "amount": 30.00
+      }
+    },
+    "DELETE /api/operations/{id}": {
+      "expectedStatus": 204
+    },
+    "GET /api/activate": {
+      "queryParameters": {
+        "key": "sajimoraactkey"
+      }
+    },
+    "POST /api/account/reset-password/finish": {
+      "body": {
+        "key": "sajimoraresetkey",
+        "newPassword": "sajimora-pass-2"
+      }
+    },
+    "POST /api/admin/users": {
+      "body": {
+        "login": "sajimora-user",
+        "firstName": "Sajimora",
+        "lastName": "User",
+        "email": "sajimora-user@example.com",
+        "activated": true,
+        "langKey": "en",
+        "authorities": [
+          "ROLE_USER"
+        ]
+      },
+      "expectedStatus": 201
+    }
+  }
+}

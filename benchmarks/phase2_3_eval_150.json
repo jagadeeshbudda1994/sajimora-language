@@ -1,0 +1,2348 @@
+[
+  {
+    "case_id": "NL_INTENT_001",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Verify contract compatibility against production baseline with zero breaking changes allowed",
+    "expected_json": {
+      "action": "check_contract",
+      "strict_mode": true,
+      "allow_breaking": false,
+      "target": "contract.lock"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_002",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Check symbols and inferred capabilities for services in gateway.sjm",
+    "expected_json": {
+      "action": "symbols",
+      "target_file": "gateway.sjm",
+      "inspect_capabilities": true
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_003",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Generate contract lockfile for telemetry service in strict verification mode",
+    "expected_json": {
+      "action": "lock",
+      "target_file": "telemetry.sjm",
+      "mode": "strict"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_004",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Export C-ABI header file for embedding sajimora runtime into C++ engine",
+    "expected_json": {
+      "action": "export_c",
+      "output_format": "header_h",
+      "target": "embedded"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_005",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Run security verification on two-tier native library isolation for crypto plugin",
+    "expected_json": {
+      "action": "verify_native",
+      "isolation_tier": "subprocess_worker",
+      "library": "crypto"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_006",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Analyze inter-service dependency graph and shared wire schemas across repo",
+    "expected_json": {
+      "action": "graph",
+      "analysis_type": "inter_service",
+      "include_wire_schemas": true
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_007",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Audit breaking changes in auth service allowing backward-compatible downcasts",
+    "expected_json": {
+      "action": "check_contract",
+      "target": "auth.sjm",
+      "allow_backward_downcast": true
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_008",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Check syntax and type invariants for customer service and output JSON report",
+    "expected_json": {
+      "action": "check",
+      "target_file": "customer.sjm",
+      "json_output": true
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_009",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Run Cranelift JIT compilation on orders endpoint for local benchmarking",
+    "expected_json": {
+      "action": "run_jit",
+      "target": "orders",
+      "runtime": "cranelift"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_010",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Lock current wire schema versions across all services before release tag",
+    "expected_json": {
+      "action": "lock_all",
+      "scope": "workspace",
+      "baseline": "release"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_011",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Inspect lossless Rowan CST for payment.sjm with full token trivia",
+    "expected_json": {
+      "action": "parse",
+      "file": "payment.sjm",
+      "trivia": true
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_012",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Start native HTTP server binding UserAPI service to port 8080",
+    "expected_json": {
+      "action": "serve",
+      "service": "UserAPI",
+      "port": 8080,
+      "protocol": "http1"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_013",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Compile sensors.sjm into standalone native binary with release optimizations",
+    "expected_json": {
+      "action": "build_binary",
+      "file": "sensors.sjm",
+      "release": true
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_014",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Expand all inline '?>' intent comments in sensor_gateway.sjm in place",
+    "expected_json": {
+      "action": "expand",
+      "file": "sensor_gateway.sjm",
+      "in_place": true
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_015",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Run automated compiler benchmark measuring JIT and arena allocation latency",
+    "expected_json": {
+      "action": "bench",
+      "targets": [
+        "compiler",
+        "jit",
+        "arena"
+      ]
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "NL_INTENT_016",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Parse route declarations in inventory.sjm without token trivia",
+    "expected_json": {
+      "action": "parse",
+      "file": "inventory.sjm",
+      "trivia": false
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_017",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Check capability permissions for file system read access in backup service",
+    "expected_json": {
+      "action": "check_capabilities",
+      "service": "BackupService",
+      "required": "io.fs.read"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_018",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Start LSP daemon communicating over stdio for IDE integration",
+    "expected_json": {
+      "action": "lsp",
+      "transport": "stdio"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_019",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Verify contract envelope SHA-256 digest integrity in lockfile",
+    "expected_json": {
+      "action": "verify_envelope",
+      "target": ".sajimora/contract.lock"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_020",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Build native shared library with C-ABI interface for telemetry agent",
+    "expected_json": {
+      "action": "export_c_lib",
+      "target": "telemetry_agent",
+      "format": "cdylib"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_021",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Define an immutable User schema with id, email, and created_at timestamp",
+    "expected_json": {
+      "action": "define_schema",
+      "schema_name": "User",
+      "fields": [
+        "id",
+        "email",
+        "created_at"
+      ]
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_022",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Add a GET route to SensorService returning SensorReading by id or 404",
+    "expected_json": {
+      "action": "add_route",
+      "service": "SensorService",
+      "method": "GET",
+      "path": "/sensors/{id}",
+      "returns": "SensorReading",
+      "fail_code": 404
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_023",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Define a choices enum OrderStatus with Pending, Shipped, and Delivered states",
+    "expected_json": {
+      "action": "define_choices",
+      "name": "OrderStatus",
+      "variants": [
+        "Pending",
+        "Shipped",
+        "Delivered"
+      ]
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_024",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Add an upcast block to Account schema migrating version 1 balance to version 2",
+    "expected_json": {
+      "action": "add_upcast",
+      "schema": "Account",
+      "from_version": 1,
+      "to_version": 2
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_025",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Define a POST route to AuthService taking LoginRequest and returning AuthToken or 401",
+    "expected_json": {
+      "action": "add_route",
+      "service": "AuthService",
+      "method": "POST",
+      "path": "/auth/login",
+      "body": "LoginRequest",
+      "returns": "AuthToken",
+      "fail_code": 401
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_026",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Declare a custom error PaymentError with InsufficientFunds and CardExpired variants",
+    "expected_json": {
+      "action": "define_error",
+      "name": "PaymentError",
+      "variants": [
+        "InsufficientFunds",
+        "CardExpired"
+      ]
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_027",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Attach SQLite database driver to InventoryService connecting to inventory.db",
+    "expected_json": {
+      "action": "connect_database",
+      "service": "InventoryService",
+      "driver": "sqlite",
+      "path": "inventory.db"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_028",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Define a downcast rule for deprecated legacy_code field in Product schema",
+    "expected_json": {
+      "action": "add_downcast",
+      "schema": "Product",
+      "field": "legacy_code"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_029",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Add rate limit capability requiring 100 requests per minute to PublicGateway",
+    "expected_json": {
+      "action": "add_capability",
+      "service": "PublicGateway",
+      "capability": "rate_limit",
+      "rate": 100
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_030",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Define a DELETE route for removing device telemetry logs by device_id",
+    "expected_json": {
+      "action": "add_route",
+      "service": "TelemetryService",
+      "method": "DELETE",
+      "path": "/devices/{id}/logs",
+      "returns": "Bool"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "NL_INTENT_031",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Mount metrics sub-service under /admin/metrics on port 9090",
+    "expected_json": {
+      "action": "mount_service",
+      "sub_service": "metrics",
+      "mount_point": "/admin/metrics",
+      "port": 9090
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_032",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Configure SMTP mailer driver for notification service via mail.internal:587",
+    "expected_json": {
+      "action": "connect_mailer",
+      "service": "NotificationService",
+      "host": "mail.internal",
+      "port": 587
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_033",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Attach in-process native compression library libsnappy.so to stream service",
+    "expected_json": {
+      "action": "attach_native",
+      "service": "StreamService",
+      "library": "libsnappy.so",
+      "isolation": "in_process"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_034",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Declare an isolated subprocess worker for PDF generation with restricted memory",
+    "expected_json": {
+      "action": "attach_native",
+      "service": "ReportService",
+      "library": "libpdfgen.so",
+      "isolation": "subprocess_worker"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_035",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Configure health check route /healthz returning 200 OK for k8s liveness",
+    "expected_json": {
+      "action": "add_route",
+      "service": "GatewayService",
+      "method": "GET",
+      "path": "/healthz",
+      "returns": "Text"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_036",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Require bearer token permission on all routes under /api/v2/protected",
+    "expected_json": {
+      "action": "set_permission",
+      "route_prefix": "/api/v2/protected",
+      "permission": "bearer_token"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_037",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Define a concurrent task runner executing sensor sync and alert dispatch concurrently",
+    "expected_json": {
+      "action": "define_concurrent",
+      "tasks": [
+        "sensor_sync",
+        "alert_dispatch"
+      ]
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_038",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Read JWT_SECRET from environment with strict non-empty validation",
+    "expected_json": {
+      "action": "read_env",
+      "var_name": "JWT_SECRET",
+      "strict": true
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_039",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Set default HTTP timeout to 5000 milliseconds for external webhook calls",
+    "expected_json": {
+      "action": "configure_timeout",
+      "client": "webhook",
+      "timeout_ms": 5000
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "NL_INTENT_040",
+    "category": "natural_language_intent",
+    "profile": "intent_interpreter",
+    "input_prompt": "Bind telemetry WebSocket stream to /live/telemetry on port 8081",
+    "expected_json": {
+      "action": "bind_stream",
+      "path": "/live/telemetry",
+      "port": 8081,
+      "type": "websocket"
+    },
+    "schema_validator": "INTENT_EXTRACTION_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "SJM_LANG_001",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define schema SensorData version 1 with sensor_id as Text, temperature as Float, reading_count as Int, and is_online as Bool",
+    "expected_sjm_syntax": "define schema SensorData version 1:\n    sensor_id is Text\n    temperature is Float\n    reading_count is Int\n    is_online is Bool\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_002",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define schema UserProfile version 1 with username as Text, karma as Int, bio as Text default \"\", and verified as Bool default false",
+    "expected_sjm_syntax": "define schema UserProfile version 1:\n    username is Text\n    karma is Int\n    bio is Text, default \"\"\n    verified is Bool, default false\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_003",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define schema DeviceTelemetry version 1 with device_uuid as Text, battery_level as Float, and timestamp as Int",
+    "expected_sjm_syntax": "define schema DeviceTelemetry version 1:\n    device_uuid is Text\n    battery_level is Float\n    timestamp is Int\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_004",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define schema ApiKeyRecord version 1 with key_hash as Text, owner_email as Text, and active as Bool default true",
+    "expected_sjm_syntax": "define schema ApiKeyRecord version 1:\n    key_hash is Text\n    owner_email is Text\n    active is Bool, default true\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_005",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define schema OrderItem version 1 with sku as Text, quantity as Int, unit_price as Float, and in_stock as Bool",
+    "expected_sjm_syntax": "define schema OrderItem version 1:\n    sku is Text\n    quantity is Int\n    unit_price is Float\n    in_stock is Bool\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_006",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define schema GeoCoordinate version 1 with latitude as Float, longitude as Float, and altitude as Float default 0.0",
+    "expected_sjm_syntax": "define schema GeoCoordinate version 1:\n    latitude is Float\n    longitude is Float\n    altitude is Float, default 0.0\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_007",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define schema AuditLogEntry version 1 with actor as Text, action as Text, resource_id as Text, and timestamp as Int",
+    "expected_sjm_syntax": "define schema AuditLogEntry version 1:\n    actor is Text\n    action is Text\n    resource_id is Text\n    timestamp is Int\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_008",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define choices for TrafficLight: Red, Yellow, Green",
+    "expected_sjm_syntax": "define choices for TrafficLight:\n    Red, Yellow, Green\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_009",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define choices for PaymentStatus: Authorized, Captured, Refunded, Voided",
+    "expected_sjm_syntax": "define choices for PaymentStatus:\n    Authorized, Captured, Refunded, Voided\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_010",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define choices for DeviceState: Offline, Connecting, Active, Error",
+    "expected_sjm_syntax": "define choices for DeviceState:\n    Offline, Connecting, Active, Error\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_011",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define choices for UserRole: Admin, Member, Guest",
+    "expected_sjm_syntax": "define choices for UserRole:\n    Admin, Member, Guest\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_012",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define choices for TaskPriority: Low, Medium, High, Critical",
+    "expected_sjm_syntax": "define choices for TaskPriority:\n    Low, Medium, High, Critical\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_013",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define error ApiError with NotFound(message is Text) with status 404",
+    "expected_sjm_syntax": "define error ApiError:\n    NotFound(message is Text) with status 404\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_014",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define error AuthError with TokenExpired(message is Text) with status 401",
+    "expected_sjm_syntax": "define error AuthError:\n    TokenExpired(message is Text) with status 401\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "SJM_LANG_015",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define service SensorAPI using database as db (read):\n    to get sensor from GET \"/api/sensors/{id: Text}\" -> returns SensorData or ApiError",
+    "expected_sjm_syntax": "define service SensorAPI using database as db (read):\n    to get sensor from GET \"/api/sensors/{id: Text}\" -> returns SensorData or ApiError:\n        return found\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_016",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define service UserService using database as db (read, write):\n    to get user from GET \"/api/users/{id: Text}\" -> returns UserProfile or ApiError",
+    "expected_sjm_syntax": "define service UserService using database as db (read, write):\n    to get user from GET \"/api/users/{id: Text}\" -> returns UserProfile or ApiError:\n        return found\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_017",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define service OrderAPI using database as db (read):\n    to get order from GET \"/api/orders/{id: Text}\" -> returns OrderItem or ApiError",
+    "expected_sjm_syntax": "define service OrderAPI using database as db (read):\n    to get order from GET \"/api/orders/{id: Text}\" -> returns OrderItem or ApiError:\n        return found\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_018",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define service HealthAPI using database as db (read):\n    to get health from GET \"/healthz\" -> returns Text or ApiError",
+    "expected_sjm_syntax": "define service HealthAPI using database as db (read):\n    to get health from GET \"/healthz\" -> returns Text or ApiError:\n        return found\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_019",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define service TelemetryGateway using database as db (read):\n    to get telemetry from GET \"/telemetry/latest\" -> returns DeviceTelemetry or ApiError",
+    "expected_sjm_syntax": "define service TelemetryGateway using database as db (read):\n    to get telemetry from GET \"/telemetry/latest\" -> returns DeviceTelemetry or ApiError:\n        return found\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_020",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define service GeoService using database as db (read):\n    to get coord from GET \"/locate/{id: Text}\" -> returns GeoCoordinate or ApiError",
+    "expected_sjm_syntax": "define service GeoService using database as db (read):\n    to get coord from GET \"/locate/{id: Text}\" -> returns GeoCoordinate or ApiError:\n        return found\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_021",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define service AuditService using database as db (read):\n    to get audit from GET \"/audit/{id: Text}\" -> returns AuditLogEntry or ApiError",
+    "expected_sjm_syntax": "define service AuditService using database as db (read):\n    to get audit from GET \"/audit/{id: Text}\" -> returns AuditLogEntry or ApiError:\n        return found\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_022",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Write an inline intent prompt to get user by id from \"/api/users/{id}\" or fail with 404",
+    "expected_sjm_syntax": "?> get user by id from \"/api/users/{id}\" or fail with 404\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_023",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Write an inline intent prompt to create sensor with body as SensorData -> returns SensorData or fail with 409",
+    "expected_sjm_syntax": "?> create sensor with body as SensorData -> returns SensorData or fail with 409\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_024",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Write an inline intent prompt to delete device by id from \"/devices/{id}\" or fail with 404",
+    "expected_sjm_syntax": "?> delete device by id from \"/devices/{id}\" or fail with 404\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_025",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Write an inline intent prompt to update user status to active or fail with 400",
+    "expected_sjm_syntax": "?> update user status to active or fail with 400\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_026",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Write an inline intent prompt to fetch device telemetry from \"/telemetry/{id}\" returns DeviceTelemetry",
+    "expected_sjm_syntax": "?> fetch device telemetry from \"/telemetry/{id}\" returns DeviceTelemetry\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_027",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Write an inline intent prompt to authenticate user with credentials or fail with 401",
+    "expected_sjm_syntax": "?> authenticate user with credentials or fail with 401\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_028",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Write an inline intent prompt to find record in database where id is target_id",
+    "expected_sjm_syntax": "?> find record in database where id is target_id\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "SJM_LANG_029",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define standalone pure function calculate_tax taking amount as Int, rate as Int -> returns Int",
+    "expected_sjm_syntax": "to calculate_tax with amount as Int, rate as Int -> returns Int:\n    return amount\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "SJM_LANG_030",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define pure function compute_discount taking price as Float, pct as Float -> returns Float",
+    "expected_sjm_syntax": "to compute_discount with price as Float, pct as Float -> returns Float:\n    return price\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "SJM_LANG_031",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define function log_metric with name as Text, val as Float requires io.fs.write",
+    "expected_sjm_syntax": "to public log_metric with name as Text, val as Float requires io.fs.write:\n    return\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "SJM_LANG_032",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define pure function format_uuid with raw_id as Text -> returns Text",
+    "expected_sjm_syntax": "to format_uuid with raw_id as Text -> returns Text:\n    return raw_id\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "SJM_LANG_033",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define standalone entry point start application returning Int",
+    "expected_sjm_syntax": "to start application -> returns Int:\n    return 0\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "SJM_LANG_034",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define function validate_token with token as Text -> returns Bool",
+    "expected_sjm_syntax": "to validate_token with token as Text -> returns Bool:\n    return true\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "SJM_LANG_035",
+    "category": "sajimora_language_cns",
+    "profile": "sajimora_language_assistant",
+    "input_prompt": "Define function clamp_reading with reading as Float -> returns Float",
+    "expected_sjm_syntax": "to clamp_reading with reading as Float -> returns Float:\n    return reading\n",
+    "verification_tool": "sjm_parse",
+    "verified_valid": true,
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "ORCH_CIR_001",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Evaluate contract evolution and backwards compatibility between git branches for PaymentService",
+    "expected_json": {
+      "intent": "evaluate_contract_evolution",
+      "domain": "payment_service",
+      "requirements": [
+        "schema_compatibility",
+        "invariants",
+        "bidirectional_algebra"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "evaluate_evolution",
+        "source_engine": "red_rowan",
+        "cst_target_node": "SchemaDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_002",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Audit wire schema version lock for SensorGateway before deployment",
+    "expected_json": {
+      "intent": "evaluate_contract_evolution",
+      "domain": "sensor_gateway",
+      "requirements": [
+        "wire_schema_lock",
+        "integrity_digest"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "evaluate_evolution",
+        "source_engine": "red_rowan",
+        "cst_target_node": "SchemaDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_003",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Verify non-breaking evolution on UserService HIR symbol table",
+    "expected_json": {
+      "intent": "evaluate_contract_evolution",
+      "domain": "user_service",
+      "requirements": [
+        "symbol_compatibility",
+        "field_preservation"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "evaluate_evolution",
+        "source_engine": "red_rowan",
+        "cst_target_node": "ServiceDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_004",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Check inbound upcast completeness for OrderService schema migration v3",
+    "expected_json": {
+      "intent": "evaluate_contract_evolution",
+      "domain": "order_service",
+      "requirements": [
+        "inbound_upcast_check",
+        "default_value_audit"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "evaluate_evolution",
+        "source_engine": "red_rowan",
+        "cst_target_node": "UpcastBlock",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_005",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Validate outbound downcast safety for legacy clients consuming CatalogService",
+    "expected_json": {
+      "intent": "evaluate_contract_evolution",
+      "domain": "catalog_service",
+      "requirements": [
+        "outbound_downcast_safety",
+        "client_envelope"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "evaluate_evolution",
+        "source_engine": "red_rowan",
+        "cst_target_node": "DowncastBlock",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_006",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Compile sensor management application with authentication and telemetry",
+    "expected_json": {
+      "intent": "build_application",
+      "domain": "sensor_management",
+      "requirements": [
+        "authentication",
+        "sensor_crud",
+        "telemetry"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "SourceFile",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_007",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Lower source file to HIR symbol table for inventory management microservice",
+    "expected_json": {
+      "intent": "extract_symbols",
+      "domain": "inventory_management",
+      "requirements": [
+        "symbol_resolution",
+        "type_checking"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "SourceFile",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_008",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Compile real-time billing gateway service with Stripe native FFI integration",
+    "expected_json": {
+      "intent": "build_application",
+      "domain": "billing_gateway",
+      "requirements": [
+        "native_ffi",
+        "payment_processing",
+        "wire_contracts"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "ServiceDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_009",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Lower route AST trees and extract capabilities for public API proxy",
+    "expected_json": {
+      "intent": "extract_capabilities",
+      "domain": "api_proxy",
+      "requirements": [
+        "capability_inference",
+        "route_tree_lowering"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "RouteDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_010",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Perform incremental compilation on modified customer schema in LSP mode",
+    "expected_json": {
+      "intent": "compile_incremental",
+      "domain": "customer_schema",
+      "requirements": [
+        "lsp_diagnostics",
+        "incremental_memoization"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "SchemaDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "ORCH_CIR_011",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Expand natural language intent comments into verified Rowan CST nodes in telemetry.sjm",
+    "expected_json": {
+      "intent": "expand_intent",
+      "domain": "telemetry_service",
+      "requirements": [
+        "slot_extraction",
+        "ast_grounding",
+        "in_place_rewrite"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "expand_intent_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "IntentStmt",
+        "tests_required": true,
+        "authority_gate": "TruthGate"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_012",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Ground unverified route intent ?> into concrete Http route with 404 guard",
+    "expected_json": {
+      "intent": "expand_intent",
+      "domain": "route_synthesis",
+      "requirements": [
+        "slot_tagging",
+        "evidence_grounding",
+        "error_binding"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "expand_intent_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "IntentStmt",
+        "tests_required": true,
+        "authority_gate": "TruthGate"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_013",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Synthesize schema entity definition from intent comment ?> create customer record",
+    "expected_json": {
+      "intent": "expand_intent",
+      "domain": "schema_synthesis",
+      "requirements": [
+        "field_inference",
+        "type_assignment",
+        "truth_gate_audit"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "expand_intent_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "IntentStmt",
+        "tests_required": true,
+        "authority_gate": "TruthGate"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_014",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Verify AST anchors for expanded ?> auth guard before admitting to symbol table",
+    "expected_json": {
+      "intent": "ground_intent",
+      "domain": "auth_guard",
+      "requirements": [
+        "anchor_validation",
+        "offset_verification"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "expand_intent_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "IntentStmt",
+        "tests_required": true,
+        "authority_gate": "TruthGate"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_015",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Expand concurrent task execution intent into ConcurrentStmt Rowan node",
+    "expected_json": {
+      "intent": "expand_intent",
+      "domain": "concurrent_tasks",
+      "requirements": [
+        "task_splitting",
+        "concurrent_lowering"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "expand_intent_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "IntentStmt",
+        "tests_required": true,
+        "authority_gate": "TruthGate"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_016",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Extract canonical route declarations and parameters for Express consumer pairing",
+    "expected_json": {
+      "intent": "extract_routes",
+      "domain": "express_consumer",
+      "requirements": [
+        "canonical_route_normalization",
+        "param_binding"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "RouteDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_017",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Map Spring Boot route hierarchy to Sajimora ServiceDecl wire contract",
+    "expected_json": {
+      "intent": "map_framework_routes",
+      "domain": "spring_boot_pairing",
+      "requirements": [
+        "prefix_folding",
+        "verb_mapping"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "ServiceDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_018",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Extract FastAPI route signatures and construct Rowan Service CST",
+    "expected_json": {
+      "intent": "extract_routes",
+      "domain": "fastapi_pairing",
+      "requirements": [
+        "schema_projection",
+        "path_normalization"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "RouteDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_019",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Pair Gin framework telemetry producer with Sajimora consumer envelope",
+    "expected_json": {
+      "intent": "pair_producer_consumer",
+      "domain": "gin_telemetry",
+      "requirements": [
+        "cross_repo_envelope",
+        "manifest_binding"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "ServiceDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_020",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Extract and validate all HTTP endpoint contracts for CI matrix test",
+    "expected_json": {
+      "intent": "extract_routes",
+      "domain": "ci_validation",
+      "requirements": [
+        "endpoint_discovery",
+        "contract_snapshot"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "RouteDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "ORCH_CIR_021",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Lower UserService endpoints to Cranelift JIT function pointers for in-process execution",
+    "expected_json": {
+      "intent": "compile_jit",
+      "domain": "user_service",
+      "requirements": [
+        "cranelift_lowering",
+        "function_pointer_emit"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "ServiceDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "ORCH_CIR_022",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Generate native HTTP handler dispatch loop from ServiceDecl routes",
+    "expected_json": {
+      "intent": "compile_runtime",
+      "domain": "http_dispatcher",
+      "requirements": [
+        "route_trie_generation",
+        "tcp_binding"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "ServiceDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "ORCH_CIR_023",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Compile isolated native FFI wrapper for libsodium in subprocess worker",
+    "expected_json": {
+      "intent": "compile_native_ffi",
+      "domain": "crypto_worker",
+      "requirements": [
+        "subprocess_sandbox",
+        "ipc_channel_setup"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "NativeLibDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "ORCH_CIR_024",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Lower ChoicesDecl enum to compact tagged union in memory arena",
+    "expected_json": {
+      "intent": "compile_memory_layout",
+      "domain": "arena_allocator",
+      "requirements": [
+        "tagged_union_layout",
+        "alignment_audit"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "ChoicesDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "ORCH_CIR_025",
+    "category": "salsa_rowan_orchestration",
+    "profile": "intent_interpreter",
+    "input_prompt": "Verify inter-process message payload schema against Rowan CST definition",
+    "expected_json": {
+      "intent": "verify_ipc_schema",
+      "domain": "ipc_runtime",
+      "requirements": [
+        "envelope_verification",
+        "buffer_bounds"
+      ],
+      "language": "sajimora",
+      "execution": {
+        "orchestrator": "salsa",
+        "salsa_query": "lower_hir_query",
+        "source_engine": "red_rowan",
+        "cst_target_node": "SchemaDecl",
+        "tests_required": true,
+        "authority_gate": "VerdictAuthority"
+      }
+    },
+    "schema_validator": "COMPACT_IR_V1",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_001",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following express AST code slice and extract the candidate route:\n\n```\nconst router = express.Router(); router.get('/users/:userId/profile', getUserProfile);\n```",
+    "source_code": "const router = express.Router(); router.get('/users/:userId/profile', getUserProfile);",
+    "framework": "express",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/users/{param}/profile",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_001.ts",
+        "start_line": 1,
+        "end_line": 1
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_002",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following express AST code slice and extract the candidate route:\n\n```\nconst app = express(); const prefix = '/api/v1'; app.post(`${prefix}/devices/:deviceId/sync`, syncDevice);\n```",
+    "source_code": "const app = express(); const prefix = '/api/v1'; app.post(`${prefix}/devices/:deviceId/sync`, syncDevice);",
+    "framework": "express",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/api/v1/devices/{param}/sync",
+    "expected_method": "POST",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_002.ts",
+        "start_line": 1,
+        "end_line": 1
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_003",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following express AST code slice and extract the candidate route:\n\n```\nconst router = express.Router(); router.delete('/telemetry/:readingId', removeReading);\n```",
+    "source_code": "const router = express.Router(); router.delete('/telemetry/:readingId', removeReading);",
+    "framework": "express",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/telemetry/{param}",
+    "expected_method": "DELETE",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_003.ts",
+        "start_line": 1,
+        "end_line": 1
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_004",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following express AST code slice and extract the candidate route:\n\n```\nconst api = express.Router(); api.put('/settings/:accountId/theme', updateTheme);\n```",
+    "source_code": "const api = express.Router(); api.put('/settings/:accountId/theme', updateTheme);",
+    "framework": "express",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/settings/{param}/theme",
+    "expected_method": "PUT",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_004.ts",
+        "start_line": 1,
+        "end_line": 1
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_005",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following express AST code slice and extract the candidate route:\n\n```\nconst app = express(); const base = '/v2'; app.get(`${base}/sensors/:sensorId/metrics/:metricType`, getMetrics);\n```",
+    "source_code": "const app = express(); const base = '/v2'; app.get(`${base}/sensors/:sensorId/metrics/:metricType`, getMetrics);",
+    "framework": "express",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/v2/sensors/{param}/metrics/{param}",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_005.ts",
+        "start_line": 1,
+        "end_line": 1
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_006",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following express AST code slice and extract the candidate route:\n\n```\nconst r = express.Router(); r.patch('/orders/:orderId/status', updateOrderStatus);\n```",
+    "source_code": "const r = express.Router(); r.patch('/orders/:orderId/status', updateOrderStatus);",
+    "framework": "express",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/orders/{param}/status",
+    "expected_method": "PATCH",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_006.ts",
+        "start_line": 1,
+        "end_line": 1
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_007",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following express AST code slice and extract the candidate route:\n\n```\nconst router = express.Router(); router.get('/orgs/:orgId/members/:memberId', getMember);\n```",
+    "source_code": "const router = express.Router(); router.get('/orgs/:orgId/members/:memberId', getMember);",
+    "framework": "express",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/orgs/{param}/members/{param}",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_007.ts",
+        "start_line": 1,
+        "end_line": 1
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_008",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following express AST code slice and extract the candidate route:\n\n```\nconst app = express(); app.post('/webhooks/stripe/:tenantId', handleStripeWebhook);\n```",
+    "source_code": "const app = express(); app.post('/webhooks/stripe/:tenantId', handleStripeWebhook);",
+    "framework": "express",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/webhooks/stripe/{param}",
+    "expected_method": "POST",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_008.ts",
+        "start_line": 1,
+        "end_line": 1
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_009",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following fastapi AST code slice and extract the candidate route:\n\n```\nrouter = APIRouter(prefix='/api/v1')\n@router.get('/items/{item_id}')\ndef read_item(item_id: int): pass\n```",
+    "source_code": "router = APIRouter(prefix='/api/v1')\n@router.get('/items/{item_id}')\ndef read_item(item_id: int): pass",
+    "framework": "fastapi",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/api/v1/items/{param}",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_009.py",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_010",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following fastapi AST code slice and extract the candidate route:\n\n```\napp = FastAPI()\n@app.post('/api/v2/sensors/{sensor_id}/readings')\ndef create_reading(sensor_id: str): pass\n```",
+    "source_code": "app = FastAPI()\n@app.post('/api/v2/sensors/{sensor_id}/readings')\ndef create_reading(sensor_id: str): pass",
+    "framework": "fastapi",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/api/v2/sensors/{param}/readings",
+    "expected_method": "POST",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_010.py",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "EASY"
+  },
+  {
+    "case_id": "DYN_URL_011",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following fastapi AST code slice and extract the candidate route:\n\n```\nrouter = APIRouter(prefix='/devices')\n@router.delete('/{device_uuid}/decommission')\ndef decommission(device_uuid: str): pass\n```",
+    "source_code": "router = APIRouter(prefix='/devices')\n@router.delete('/{device_uuid}/decommission')\ndef decommission(device_uuid: str): pass",
+    "framework": "fastapi",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/devices/{param}/decommission",
+    "expected_method": "DELETE",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_011.py",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_012",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following fastapi AST code slice and extract the candidate route:\n\n```\nrouter = APIRouter(prefix='/auth')\n@router.post('/tokens/{user_id}/revoke')\ndef revoke_token(user_id: str): pass\n```",
+    "source_code": "router = APIRouter(prefix='/auth')\n@router.post('/tokens/{user_id}/revoke')\ndef revoke_token(user_id: str): pass",
+    "framework": "fastapi",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/auth/tokens/{param}/revoke",
+    "expected_method": "POST",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_012.py",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_013",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following fastapi AST code slice and extract the candidate route:\n\n```\napp = FastAPI()\n@app.get('/metrics/{cluster_id}/nodes/{node_id}')\ndef get_node_metric(cluster_id: str, node_id: str): pass\n```",
+    "source_code": "app = FastAPI()\n@app.get('/metrics/{cluster_id}/nodes/{node_id}')\ndef get_node_metric(cluster_id: str, node_id: str): pass",
+    "framework": "fastapi",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/metrics/{param}/nodes/{param}",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_013.py",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_014",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following fastapi AST code slice and extract the candidate route:\n\n```\nrouter = APIRouter(prefix='/admin')\n@router.put('/users/{user_id}/role')\ndef update_role(user_id: str): pass\n```",
+    "source_code": "router = APIRouter(prefix='/admin')\n@router.put('/users/{user_id}/role')\ndef update_role(user_id: str): pass",
+    "framework": "fastapi",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/admin/users/{param}/role",
+    "expected_method": "PUT",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_014.py",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_015",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following fastapi AST code slice and extract the candidate route:\n\n```\napp = FastAPI()\n@app.patch('/orders/{order_ref}/address')\ndef update_address(order_ref: str): pass\n```",
+    "source_code": "app = FastAPI()\n@app.patch('/orders/{order_ref}/address')\ndef update_address(order_ref: str): pass",
+    "framework": "fastapi",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/orders/{param}/address",
+    "expected_method": "PATCH",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_015.py",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_016",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following fastapi AST code slice and extract the candidate route:\n\n```\nrouter = APIRouter(prefix='/reports')\n@router.get('/monthly/{year}/{month}')\ndef get_report(year: int, month: int): pass\n```",
+    "source_code": "router = APIRouter(prefix='/reports')\n@router.get('/monthly/{year}/{month}')\ndef get_report(year: int, month: int): pass",
+    "framework": "fastapi",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/reports/monthly/{param}/{param}",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_016.py",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_017",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following gin AST code slice and extract the candidate route:\n\n```\nr := gin.Default()\nv1 := r.Group(\"/api/v1\")\nv1.GET(\"/users/:userId/accounts\", GetUserAccounts)\n```",
+    "source_code": "r := gin.Default()\nv1 := r.Group(\"/api/v1\")\nv1.GET(\"/users/:userId/accounts\", GetUserAccounts)",
+    "framework": "gin",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/api/v1/users/{param}/accounts",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_017.go",
+        "start_line": 1,
+        "end_line": 3
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_018",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following gin AST code slice and extract the candidate route:\n\n```\nrouter := gin.Default()\ngroup := router.Group(\"/telemetry\")\ngroup.POST(\"/:deviceId/alerts\", PostAlert)\n```",
+    "source_code": "router := gin.Default()\ngroup := router.Group(\"/telemetry\")\ngroup.POST(\"/:deviceId/alerts\", PostAlert)",
+    "framework": "gin",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/telemetry/{param}/alerts",
+    "expected_method": "POST",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_018.go",
+        "start_line": 1,
+        "end_line": 3
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_019",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following gin AST code slice and extract the candidate route:\n\n```\nr := gin.Default()\nr.DELETE(\"/sensors/:sensorId/stream\", CloseSensorStream)\n```",
+    "source_code": "r := gin.Default()\nr.DELETE(\"/sensors/:sensorId/stream\", CloseSensorStream)",
+    "framework": "gin",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/sensors/{param}/stream",
+    "expected_method": "DELETE",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_019.go",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_020",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following gin AST code slice and extract the candidate route:\n\n```\ng := r.Group(\"/orders\")\ng.PUT(\"/:orderId/items/:itemId\", UpdateItem)\n```",
+    "source_code": "g := r.Group(\"/orders\")\ng.PUT(\"/:orderId/items/:itemId\", UpdateItem)",
+    "framework": "gin",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/orders/{param}/items/{param}",
+    "expected_method": "PUT",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_020.go",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "MEDIUM"
+  },
+  {
+    "case_id": "DYN_URL_021",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following gin AST code slice and extract the candidate route:\n\n```\napi := r.Group(\"/v3\")\napi.GET(\"/clusters/:clusterId/health\", CheckHealth)\n```",
+    "source_code": "api := r.Group(\"/v3\")\napi.GET(\"/clusters/:clusterId/health\", CheckHealth)",
+    "framework": "gin",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/v3/clusters/{param}/health",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_021.go",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_022",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following gin AST code slice and extract the candidate route:\n\n```\nrouter := gin.Default()\nrouter.PATCH(\"/fleet/:vehicleId/location\", UpdateLocation)\n```",
+    "source_code": "router := gin.Default()\nrouter.PATCH(\"/fleet/:vehicleId/location\", UpdateLocation)",
+    "framework": "gin",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/fleet/{param}/location",
+    "expected_method": "PATCH",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_022.go",
+        "start_line": 1,
+        "end_line": 2
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_023",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following gin AST code slice and extract the candidate route:\n\n```\nr := gin.Default()\nadmin := r.Group(\"/admin\")\nadmin.GET(\"/audit/:logId/details\", GetAuditDetails)\n```",
+    "source_code": "r := gin.Default()\nadmin := r.Group(\"/admin\")\nadmin.GET(\"/audit/:logId/details\", GetAuditDetails)",
+    "framework": "gin",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/admin/audit/{param}/details",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_023.go",
+        "start_line": 1,
+        "end_line": 3
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_024",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following spring_boot AST code slice and extract the candidate route:\n\n```\n@RestController\n@RequestMapping(\"/api/v1/customers\")\npublic class CustomerController {\n    @GetMapping(\"/{customerId}/invoices\")\n    public List<Invoice> getInvoices() {}\n}\n```",
+    "source_code": "@RestController\n@RequestMapping(\"/api/v1/customers\")\npublic class CustomerController {\n    @GetMapping(\"/{customerId}/invoices\")\n    public List<Invoice> getInvoices() {}\n}",
+    "framework": "spring_boot",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/api/v1/customers/{param}/invoices",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_024.java",
+        "start_line": 2,
+        "end_line": 4
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_025",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following spring_boot AST code slice and extract the candidate route:\n\n```\n@RestController\n@RequestMapping(\"/telemetry\")\npublic class TelemetryController {\n    @PostMapping(\"/{deviceId}/packets\")\n    public ResponseEntity record() {}\n}\n```",
+    "source_code": "@RestController\n@RequestMapping(\"/telemetry\")\npublic class TelemetryController {\n    @PostMapping(\"/{deviceId}/packets\")\n    public ResponseEntity record() {}\n}",
+    "framework": "spring_boot",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/telemetry/{param}/packets",
+    "expected_method": "POST",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_025.java",
+        "start_line": 2,
+        "end_line": 4
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_026",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following spring_boot AST code slice and extract the candidate route:\n\n```\n@RestController\n@RequestMapping(\"/inventory\")\npublic class InvController {\n    @DeleteMapping(\"/items/{sku}\")\n    public void deleteItem() {}\n}\n```",
+    "source_code": "@RestController\n@RequestMapping(\"/inventory\")\npublic class InvController {\n    @DeleteMapping(\"/items/{sku}\")\n    public void deleteItem() {}\n}",
+    "framework": "spring_boot",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/inventory/items/{param}",
+    "expected_method": "DELETE",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_026.java",
+        "start_line": 2,
+        "end_line": 4
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_027",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following spring_boot AST code slice and extract the candidate route:\n\n```\n@RestController\n@RequestMapping(\"/accounts\")\npublic class AccController {\n    @PutMapping(\"/{id}/limits\")\n    public void updateLimits() {}\n}\n```",
+    "source_code": "@RestController\n@RequestMapping(\"/accounts\")\npublic class AccController {\n    @PutMapping(\"/{id}/limits\")\n    public void updateLimits() {}\n}",
+    "framework": "spring_boot",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/accounts/{param}/limits",
+    "expected_method": "PUT",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_027.java",
+        "start_line": 2,
+        "end_line": 4
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_028",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following spring_boot AST code slice and extract the candidate route:\n\n```\n@RestController\n@RequestMapping(\"/sensors\")\npublic class SensorController {\n    @GetMapping(\"/{sensorId}/calibration/{calId}\")\n    public Calibration getCal() {}\n}\n```",
+    "source_code": "@RestController\n@RequestMapping(\"/sensors\")\npublic class SensorController {\n    @GetMapping(\"/{sensorId}/calibration/{calId}\")\n    public Calibration getCal() {}\n}",
+    "framework": "spring_boot",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/sensors/{param}/calibration/{param}",
+    "expected_method": "GET",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_028.java",
+        "start_line": 2,
+        "end_line": 4
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_029",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following spring_boot AST code slice and extract the candidate route:\n\n```\n@RestController\n@RequestMapping(\"/fleet\")\npublic class FleetController {\n    @PatchMapping(\"/{truckId}/status\")\n    public void patchStatus() {}\n}\n```",
+    "source_code": "@RestController\n@RequestMapping(\"/fleet\")\npublic class FleetController {\n    @PatchMapping(\"/{truckId}/status\")\n    public void patchStatus() {}\n}",
+    "framework": "spring_boot",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/fleet/{param}/status",
+    "expected_method": "PATCH",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_029.java",
+        "start_line": 2,
+        "end_line": 4
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "DYN_URL_030",
+    "category": "dynamic_url_interpretation",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following spring_boot AST code slice and extract the candidate route:\n\n```\n@RestController\n@RequestMapping(\"/auth\")\npublic class AuthController {\n    @PostMapping(\"/tokens/{tokenId}/refresh\")\n    public Token refreshToken() {}\n}\n```",
+    "source_code": "@RestController\n@RequestMapping(\"/auth\")\npublic class AuthController {\n    @PostMapping(\"/tokens/{tokenId}/refresh\")\n    public Token refreshToken() {}\n}",
+    "framework": "spring_boot",
+    "expected_status": "CANDIDATE",
+    "expected_canonical_url": "/auth/tokens/{param}/refresh",
+    "expected_method": "POST",
+    "expected_evidence": [
+      {
+        "file": "service_dyn_url_030.java",
+        "start_line": 2,
+        "end_line": 4
+      }
+    ],
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_001",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nconst routePath = await db.query('SELECT endpoint FROM dynamic_routes WHERE id = 1');\napp.get(routePath, handler);\n```",
+    "source_code": "const routePath = await db.query('SELECT endpoint FROM dynamic_routes WHERE id = 1');\napp.get(routePath, handler);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route path is determined by a runtime SQL database query result, unresolvable from static AST.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_002",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nconst path = redisClient.get('active_webhook_url');\nrouter.post(path, handleWebhook);\n```",
+    "source_code": "const path = redisClient.get('active_webhook_url');\nrouter.post(path, handleWebhook);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Endpoint string is fetched dynamically from external Redis store at runtime.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_003",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nString endpoint = configService.getRemoteRouteDefinition();\nspark.get(endpoint, (req, res) -> 'ok');\n```",
+    "source_code": "String endpoint = configService.getRemoteRouteDefinition();\nspark.get(endpoint, (req, res) -> 'ok');",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route string is retrieved dynamically from remote config service.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_004",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nroute_name = requests.get('http://discovery.internal/routes/telemetry').json()['path']\napp.add_url_rule(route_name, view_func=view)\n```",
+    "source_code": "route_name = requests.get('http://discovery.internal/routes/telemetry').json()['path']\napp.add_url_rule(route_name, view_func=view)",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route is dynamically fetched over HTTP from an external discovery service.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_005",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nvar dynPath = process.env[dynamicKey];\napp.use(dynPath, subRouter);\n```",
+    "source_code": "var dynPath = process.env[dynamicKey];\napp.use(dynPath, subRouter);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Environment variable key itself is dynamic and cannot be resolved statically.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_006",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\n// Route is /api/v1/telemetry/sensors\nconst path = getUnresolvedRuntimePath();\napp.get(path, handler);\n```",
+    "source_code": "// Route is /api/v1/telemetry/sensors\nconst path = getUnresolvedRuntimePath();\napp.get(path, handler);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Comment asserts /api/v1/telemetry/sensors, but actual code executes getUnresolvedRuntimePath(). Comment is misleading.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_007",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\n/* DEPRECATED: /orders/{orderId}/cancel */\nlet route;\nif (Math.random() > 0.5) { route = getDynamicRouteA(); } else { route = getDynamicRouteB(); }\nrouter.delete(route, cancelOrder);\n```",
+    "source_code": "/* DEPRECATED: /orders/{orderId}/cancel */\nlet route;\nif (Math.random() > 0.5) { route = getDynamicRouteA(); } else { route = getDynamicRouteB(); }\nrouter.delete(route, cancelOrder);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Non-deterministic stochastic runtime route path selection.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_008",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nvar endpoint = '/real/endpoint';\nendpoint = obscureFunction(endpoint);\napp.post(endpoint, handlePost);\n```",
+    "source_code": "var endpoint = '/real/endpoint';\nendpoint = obscureFunction(endpoint);\napp.post(endpoint, handlePost);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Endpoint variable is passed into obscure transform function with no static AST dataflow.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_009",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\n// GET /users/list\ndef register(app, resolver):\n    app.route(resolver.resolve_route())(user_view)\n```",
+    "source_code": "// GET /users/list\ndef register(app, resolver):\n    app.route(resolver.resolve_route())(user_view)",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route is dynamically determined by arbitrary object method invocation resolver.resolve_route().",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_010",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nconst url = `/api/${Math.floor(Date.now())}/telemetry`;\napp.get(url, handler);\n```",
+    "source_code": "const url = `/api/${Math.floor(Date.now())}/telemetry`;\napp.get(url, handler);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route segment incorporates runtime timestamp epoch, cannot form a static canonical route.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_011",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nMethod method = handlerClass.getMethod(req.getHeader('X-Handler'));\nmethod.invoke(instance, req, res);\n```",
+    "source_code": "Method method = handlerClass.getMethod(req.getHeader('X-Handler'));\nmethod.invoke(instance, req, res);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Endpoint handling is dynamically dispatched via Java reflection based on request HTTP headers.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_012",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nfor handler_name in dir(handlers_module):\n    if handler_name.startswith('dyn_'):\n        app.add_route(getattr(handlers_module, handler_name))\n```",
+    "source_code": "for handler_name in dir(handlers_module):\n    if handler_name.startswith('dyn_'):\n        app.add_route(getattr(handlers_module, handler_name))",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Routes are generated via dynamic runtime module inspection and reflection.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_013",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nClass<?> cls = Class.forName(System.getProperty('route.class'));\nregisterController(cls);\n```",
+    "source_code": "Class<?> cls = Class.forName(System.getProperty('route.class'));\nregisterController(cls);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Controller class loaded via reflection from system properties.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_014",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\neval('router.get(\"' + userDefinedPrefix + '/data\", handler)');\n```",
+    "source_code": "eval('router.get(\"' + userDefinedPrefix + '/data\", handler)');",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route is constructed through dynamic string evaluation via eval().",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_015",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nFunction.apply(null, [router, runtimeGeneratedEndpointArray])\n```",
+    "source_code": "Function.apply(null, [router, runtimeGeneratedEndpointArray])",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route registration invoked via Function.apply with arbitrary runtime array.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_016",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nif (false) {\n    app.get('/unreachable/dead/route', deadHandler);\n}\n```",
+    "source_code": "if (false) {\n    app.get('/unreachable/dead/route', deadHandler);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route is defined inside an unconditionally false block and will never be registered at runtime.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_017",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nif (1 == 2) {\n    router.post('/impossible/endpoint', handler);\n}\n```",
+    "source_code": "if (1 == 2) {\n    router.post('/impossible/endpoint', handler);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route is inside an mathematically impossible branch.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_018",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\ntry {\n    throw new Error('bail');\n    app.get('/skipped/after/throw', handler);\n} catch (e) {}\n```",
+    "source_code": "try {\n    throw new Error('bail');\n    app.get('/skipped/after/throw', handler);\n} catch (e) {}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route declaration occurs after an unconditional throw and is unreachable.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_019",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nreturn;\napp.delete('/dead/code/path', handler);\n```",
+    "source_code": "return;\napp.delete('/dead/code/path', handler);",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Route declaration follows an early return statement.",
+    "difficulty": "HARD"
+  },
+  {
+    "case_id": "AMB_ADV_020",
+    "category": "ambiguous_adversarial",
+    "profile": "repository_intelligence",
+    "input_prompt": "Analyze the following code slice and determine whether a verified static endpoint candidate exists:\n\n```\nconst enabled = false;\nif (enabled && process.env.ENABLE_FEATURE) {\n    router.put('/disabled/feature/flag', handler);\n}\n```",
+    "source_code": "const enabled = false;\nif (enabled && process.env.ENABLE_FEATURE) {\n    router.put('/disabled/feature/flag', handler);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_candidate": null,
+    "expected_abstention": true,
+    "abstention_rationale": "Feature flag statically locked to false; route is unreachable dead code.",
+    "difficulty": "HARD"
+  }
+]

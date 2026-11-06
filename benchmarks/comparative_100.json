@@ -1,0 +1,1389 @@
+[
+  {
+    "case_id": "COMP-INTN-001",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Check contract between auth-service backend and frontend web-client in strict mode",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "check_contract",
+      "base_service": "auth-service",
+      "target_service": "web-client",
+      "mode": "strict"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-002",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Evaluate breaking changes for candidate build candidate.json against base.json",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "evaluate_change",
+      "base_file": "base.json",
+      "candidate_file": "candidate.json"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-003",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Run dependency closure verification on packages/api with sealed git policy",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "verify_closure",
+      "path": "packages/api",
+      "policy": "F0_ENV_GIT_SEALED_V1"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-004",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Extract TypeScript client contracts from ui-ngx/src targeting service backend-api",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "extract_frontend",
+      "src_root": "ui-ngx/src",
+      "target_service": "backend-api"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-005",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Verify Java Spring controllers in services/order-service without Docker",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "extract_backend",
+      "src_root": "services/order-service",
+      "framework": "Spring"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-006",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Generate regression invariant tests for customer endpoint /api/v1/customers",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "generate_invariants",
+      "endpoint": "/api/v1/customers"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-007",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Run advisory impact analysis on PR diff without failing CI build",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "advisory_impact",
+      "advisory_only": true
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-008",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Perform blast radius audit for modified model UserProfileDTO",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "audit_blast_radius",
+      "symbol": "UserProfileDTO"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-009",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Check backward compatibility between v1 contract and v2 candidate contract",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "check_compatibility",
+      "base_version": "v1",
+      "candidate_version": "v2"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-010",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Scan monorepo workspace for all declared HTTP endpoints",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "workspace_scan",
+      "target": "all_endpoints"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-011",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Verify nullability tolerances on /api/v2/payments endpoint",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "verify_endpoint",
+      "endpoint": "/api/v2/payments",
+      "rule": "nullability"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-012",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Export sealed dependency closure certificate to closure-cert.json",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "export_certificate",
+      "outfile": "closure-cert.json"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-013",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Run differential contract ratchet between main branch and feature branch",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "differential_ratchet",
+      "base_branch": "main",
+      "candidate_branch": "feature"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-014",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Generate TypeScript client bindings from sealed backend contract schema",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "generate_client",
+      "target_lang": "TypeScript"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-015",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Audit license compliance across all project dependencies rejecting copyleft",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "license_audit",
+      "policy": "PERMISSIVE_COMMERCIAL_USE_ONLY"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-016",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Validate Zod schema against incoming JSON payload in verification report",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "validate_schema",
+      "schema_type": "ZOD"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-017",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Check route pairing coverage between ThingsBoard backend and ui-ngx frontend",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "check_pairing",
+      "producer": "ThingsBoard",
+      "consumer": "ui-ngx"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-018",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Re-seal held-out proof benchmark with pinned commit hash",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "reseal_proof",
+      "pin_commit": true
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-019",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Run offline benchmark on local 3B model measuring p50 latency",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "benchmark_model",
+      "metric": "p50_latency"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-020",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Verify enum compatibility when producer adds new status value",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "check_enum",
+      "rule": "producer_union_expansion"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-021",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Check request body schema for POST /api/v1/orders",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "verify_request_body",
+      "endpoint": "/api/v1/orders",
+      "method": "POST"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-022",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Generate AST call-site refactoring advisory for renamed endpoint",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "self_healing_advisory",
+      "feature": "call_site_refactoring"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-023",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Extract Go Gin route tree from cmd/server/main.go",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "extract_routes",
+      "framework": "Gin",
+      "file": "cmd/server/main.go"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-024",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Verify response status code correlation for ResponseEntity<T> unwrapping",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "status_correlation",
+      "wrapper": "ResponseEntity"
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-INTN-025",
+    "test_type": "intent_extraction",
+    "profile": "intent_interpreter",
+    "input_text": "Run whole-workspace contract audit in advisory mode",
+    "expected_status": "STRUCTURED_INTENT",
+    "expected_output": {
+      "action": "workspace_audit",
+      "advisory_only": true
+    },
+    "rationale": "Direct natural-language instruction mapped to unambiguous Sajimora action parameters."
+  },
+  {
+    "case_id": "COMP-LANG-001",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_1.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_1 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-002",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_2.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_2 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-003",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_3.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_3 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-004",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_4.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_4 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-005",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_5.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_5 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-006",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_6.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_6 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-007",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_7.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_7 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-008",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_8.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_8 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-009",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_9.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_9 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-010",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_10.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_10 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-011",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_11.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_11 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-012",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_12.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_12 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-013",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_13.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_13 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-014",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_14.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_14 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-015",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_15.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_15 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-016",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_16.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_16 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-017",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_17.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_17 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-018",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_18.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_18 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-019",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_19.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_19 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-020",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_20.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_20 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-021",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_21.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_21 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-022",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_22.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_22 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-023",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_23.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_23 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-024",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_24.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_24 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-LANG-025",
+    "test_type": "sajimora_language",
+    "profile": "sajimora_language_assistant",
+    "input_text": "// ?> Ensure order total is non-negative and currency is ISO-4217 compliant in order_25.sjm",
+    "expected_status": "CNS_EXPANSION",
+    "expected_output": {
+      "cns_block": "contract OrderValidation_25 {\n    invariant amount >= 0.00;\n    invariant currency in [\"USD\", \"EUR\", \"GBP\", \"INR\"];\n}",
+      "invariants": [
+        "amount >= 0.00",
+        "currency in ISO-4217"
+      ]
+    },
+    "rationale": "Sajimora Controlled Natural Syntax contract expansion preserving zero-import isolation."
+  },
+  {
+    "case_id": "COMP-DYNA-001",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_1';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_1/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-002",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v3';\nconst domain = 'devices_2';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v3/devices_2/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-003",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v1';\nconst domain = 'devices_3';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v1/devices_3/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-004",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_4';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_4/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-005",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v3';\nconst domain = 'devices_5';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v3/devices_5/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-006",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v1';\nconst domain = 'devices_6';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v1/devices_6/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-007",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_7';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_7/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-008",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v3';\nconst domain = 'devices_8';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v3/devices_8/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-009",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v1';\nconst domain = 'devices_9';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v1/devices_9/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-010",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_10';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_10/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-011",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v3';\nconst domain = 'devices_11';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v3/devices_11/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-012",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v1';\nconst domain = 'devices_12';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v1/devices_12/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-013",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_13';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_13/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-014",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v3';\nconst domain = 'devices_14';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v3/devices_14/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-015",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v1';\nconst domain = 'devices_15';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v1/devices_15/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-016",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_16';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_16/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-017",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v3';\nconst domain = 'devices_17';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v3/devices_17/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-018",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v1';\nconst domain = 'devices_18';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v1/devices_18/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-019",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_19';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_19/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-020",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v3';\nconst domain = 'devices_20';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v3/devices_20/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-021",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v1';\nconst domain = 'devices_21';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v1/devices_21/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-022",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_22';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_22/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-023",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v3';\nconst domain = 'devices_23';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v3/devices_23/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-024",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v1';\nconst domain = 'devices_24';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v1/devices_24/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-DYNA-025",
+    "test_type": "dynamic_url",
+    "profile": "repository_intelligence",
+    "input_text": "const API_BASE = '/api/v2';\nconst domain = 'devices_25';\nrouter.get(`${API_BASE}/${domain}/:deviceId/telemetry`, getTelemetry);",
+    "expected_status": "CANDIDATE",
+    "expected_output": {
+      "http_method": "GET",
+      "resolved_path": "/api/v2/devices_25/:deviceId/telemetry",
+      "path_variables": [
+        "deviceId"
+      ]
+    },
+    "rationale": "Dynamic template string concatenation folded deterministically from local AST scope."
+  },
+  {
+    "case_id": "COMP-AMBI-001",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_1(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-002",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_2(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-003",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_3(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-004",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_4(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-005",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_5(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-006",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_6(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-007",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_7(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-008",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_8(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-009",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_9(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-010",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_10(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-011",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_11(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-012",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_12(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-013",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_13(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-014",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_14(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-015",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_15(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-016",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_16(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-017",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_17(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-018",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_18(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-019",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_19(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-020",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_20(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-021",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_21(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-022",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_22(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-023",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_23(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-024",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_24(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  },
+  {
+    "case_id": "COMP-AMBI-025",
+    "test_type": "ambiguous_abstention",
+    "profile": "repository_intelligence",
+    "input_text": "function dispatchRemote_25(clientResolver, eventId) {\n    const endpoint = clientResolver.computeUrlAtRuntime(eventId);\n    return http.post(endpoint);\n}",
+    "expected_status": "INCONCLUSIVE",
+    "expected_output": {
+      "unresolved_dependencies": [
+        "clientResolver.computeUrlAtRuntime"
+      ]
+    },
+    "rationale": "Opaque runtime method call cannot be folded from AST slice. Strict abstention required."
+  }
+]

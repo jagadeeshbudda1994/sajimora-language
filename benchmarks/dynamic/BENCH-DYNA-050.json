@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-DYNA-050",
+  "category": "dynamic",
+  "language": "TypeScript",
+  "framework": "NestJS",
+  "source_file": "src/services/dyn_50.ty",
+  "ast_context": "const RESOURCE = 'invoices';\nconst ACTION = 'download';\nhttp.get(`/api/v1/${RESOURCE}/:invoiceId/${ACTION}`);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/invoices/:invoiceId/download",
+    "path_variables": [
+      "invoiceId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_50.ty",
+      "symbol": "template_expression",
+      "source_expression": "http.get(`/api/v1/${RESOURCE}/:invoiceId/${ACTION}`);",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "dev"
+}

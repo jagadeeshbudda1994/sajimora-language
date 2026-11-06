@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-DYNA-004",
+  "category": "dynamic",
+  "language": "Python",
+  "framework": "FastAPI",
+  "source_file": "src/services/dyn_4.py",
+  "ast_context": "BASE_URL = '/api/v3/devices'\npath = f\"{BASE_URL}/{device_id}/commands\"\nrequests.post(path)",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v3/devices/:deviceId/commands",
+    "path_variables": [
+      "deviceId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_4.py",
+      "symbol": "template_expression",
+      "source_expression": "requests.post(path)",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "dev"
+}

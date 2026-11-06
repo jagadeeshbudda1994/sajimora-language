@@ -1,0 +1,8 @@
+{
+  "sft_training_samples": 300,
+  "eval_150_test_samples": 150,
+  "exact_leakage_count_150": 0,
+  "leakage_percentage_150": 0.0,
+  "manifest_550_overlap_count": 0,
+  "status": "ZERO_LEAKAGE_CERTIFIED"
+}

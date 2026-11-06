@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceKind": "GRADLE_SPRING_BOOT_2_HELD_OUT_PROOF",
+  "publicationAuthorized": false,
+  "publicationBlockedBy": [
+    "The sealed backend contract is incomplete: 10 extraction blockers remain (8 GraphQL files, 1 profile-specific configuration file, 1 UNWRAP_ROOT_VALUE setting).",
+    "Three response endpoints have unresolved shapes: GET /articles, GET /articles/feed, GET /articles/{slug}/comments.",
+    "Two endpoints are status-only checks: DELETE /articles/{slug}, DELETE /articles/{slug}/comments/{id}.",
+    "The synthesized suite is partial: 8 executable shape checks, 3 abstentions, 2 status-only checks, 78 assertions."
+  ],
+  "targetProject": {
+    "repository": "realworld-spring",
+    "buildTool": "gradle",
+    "gradleVersion": "7.4",
+    "springBootVersion": "2.6.3",
+    "springBootMajor": 2,
+    "endpointCount": 37,
+    "distinctRoutes": 19,
+    "responseEndpoints": 19
+  },
+  "provenanceValidation": {
+    "recordedAtUtc": "2026-10-29T15:42:41Z",
+    "workspaceRevision": "2f355d5aebebc2035ebe383c2944a46dca3757cc",
+    "cliSha256": "50cdb03bca5adb9314ffff934efa45939d0cc8b414eb258f2de677a4747a2ab3",
+    "backendContractSha256": "e7e4cc80a145744710504ccd395cc9e9a8d92757f3569635421b4023e5edd025",
+    "generatedJavaSha256": "e18d03637a2ef2d4eb5638d27324cc9595bd24b7068ab0e15812ea195ac577a2",
+    "generationOutcome": "partial",
+    "contractCompleteness": {
+      "complete": false,
+      "blockers": 10,
+      "unresolvedEndpoints": 0
+    },
+    "testSynthesisSummary": {
+      "framework": "junit5",
+      "executable_contract_checks": 8,
+      "abstentions": 3,
+      "partial_checks": 8,
+      "status_only_checks": 2,
+      "assertions_generated": 78,
+      "diagnostics": 6,
+      "failures": 0
+    },
+    "generalityGapsResolved": [
+      "Raw ResponseEntity and wildcard ResponseEntity<?> return type AST inference",
+      "Spring Boot 2.x MockMvc imports package parity with Boot 3",
+      "Gradle build.gradle org.springframework.boot plugin version auto-detection",
+      "Resealed after commits 4e5c937 and fada5c8; unresolved shapes and extraction blockers are reported instead of being presented as a clean proof"
+    ]
+  }
+}

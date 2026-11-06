@@ -1,0 +1,13 @@
+{
+  "sjm-core/frontend/frontend.sjm": "a53b1b4ca296a860661f15da389be151a7f4a886da3e62ab427ee5a9f4f75815",
+  "sjm-core/frontend/c7_native_driver.sjm": "7e67ee32db1904d43e08265b8811ea4190ee56feda714a823a2f81219faaa7c4",
+  "sjm-core/frontend/c7_lower.sjm": "3a28621f20fa008603cae78cc2f2b997212b9499160fbd1c067569d1dddbb2a8",
+  "sjm-core/codegen/pure_regalloc.sjm": "2d7fa3a6acfddd5f880d3cd36cc6d6f5f46454dd57abb0eec5eceb6adfb21960",
+  "sjm-core/runtime/request_arena.sjm": "3211cc47f895c6c4224bb0307807c02f28281395468e96d4574f198672e1df50",
+  "sjm-core/hir/query_engine.sjm": "9bb490646bff547978958501b84d858880feb9e165a1690e5f854c46c60194ec",
+  "verification/aggregate/native/file_stubs.asm": "ae6118058ea48417e7c55837630c7e0095eccccda9f33fc59e56662e77d8c6e9",
+  "Cargo.toml": "0debacc1c38ea231b4a9bf65161d253babb83b59fff8ecd9165d8b9c2ad4635b",
+  "Cargo.lock": "9573d4de3bf4c8b6fc4700734cfd52e0182f1d43d114bf8703dd6300c0a249b2",
+  "pyproject.toml": "744460a6f69f910afc11635b0df1425a021765763cde50be30c41434e3a0dda5",
+  "requirements.lock": "60aef214b4b92c31717170bb6bf629ee0b26821ac72df8f1d32fc7f0e71b6aa6"
+}

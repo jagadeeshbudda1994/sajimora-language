@@ -76,8 +76,8 @@ MUTATIONS = [
     ),
     (
         "liveness drops live-out",
-        "if live_in(lv, s1, v) == 1:\n                            set ovv to 1",
-        "if live_in(lv, s1, v) == 2:\n                            set ovv to 1",
+        "set ovv to word_union(ovv, vec_get(lv.in_bits, s1 * wp + w))",
+        "set ovv to ovv",
     ),
     (
         "prologue pushes rsp instead of rbp",

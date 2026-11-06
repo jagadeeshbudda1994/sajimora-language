@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-047",
+  "category": "static",
+  "language": "PHP",
+  "framework": "Laravel",
+  "source_file": "src/controllers/stat_47.ph",
+  "ast_context": "route('GET', '/api/v1/cart/items', handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/cart/items",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_47.ph",
+      "symbol": "route_declaration",
+      "source_expression": "route('GET', '/api/v1/cart/items', handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

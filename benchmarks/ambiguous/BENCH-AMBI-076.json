@@ -1,0 +1,14 @@
+{
+  "case_id": "BENCH-AMBI-076",
+  "category": "ambiguous",
+  "language": "Python",
+  "framework": "Generic",
+  "source_file": "src/opaque/ambiguous_76.ts",
+  "ast_context": "def call_dynamic_service_76(db_conn, service_key):\n    endpoint = db_conn.query(\"SELECT url FROM endpoints WHERE key = %s\", service_key)\n    return requests.get(endpoint)",
+  "expected_status": "INCONCLUSIVE",
+  "expected_candidate": null,
+  "expected_evidence": [],
+  "rationale": "Endpoint is dynamically loaded from an external database table at runtime.",
+  "difficulty": "HARD",
+  "split": "holdout"
+}

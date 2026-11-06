@@ -1,0 +1,76 @@
+   Compiling windows-sys v0.61.2
+   Compiling hashbrown v0.17.1
+   Compiling syn v3.0.9
+   Compiling smallvec v1.16.4
+   Compiling parking_lot_core v0.9.12
+   Compiling indexmap v2.14.2
+   Compiling parking_lot v0.12.5
+   Compiling hashlink v0.12.2
+   Compiling uuid v1.29.0
+   Compiling serde_json v1.0.154
+   Compiling rusqlite v0.40.2
+   Compiling anstyle-wincon v3.0.11
+   Compiling socket2 v0.6.5
+   Compiling anstyle-query v1.1.5
+   Compiling mio v1.2.4
+   Compiling anstream v1.0.0
+   Compiling clap_builder v4.6.7
+   Compiling darling_core v0.24.1
+   Compiling serde_derive_internals v0.30.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling futures-macro v0.3.34
+   Compiling ref-cast-impl v1.0.27
+   Compiling tokio-macros v2.7.2
+   Compiling schemars_derive v1.2.3
+   Compiling clap_derive v4.6.7
+   Compiling ref-cast v1.0.27
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling thiserror v2.0.21
+   Compiling clap v4.6.7
+   Compiling darling_macro v0.24.1
+   Compiling darling v0.24.1
+   Compiling rmcp-macros v3.8.0
+   Compiling serde v1.0.229
+   Compiling futures-executor v0.3.34
+   Compiling chrono v0.4.45
+   Compiling contract-core v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\contract-core)
+   Compiling futures v0.3.34
+   Compiling schemars v1.2.3
+   Compiling tokio-util v0.7.20
+   Compiling rmcp v3.8.0
+   Compiling verifier v0.1.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\verifier)
+   Compiling source-index v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\source-index)
+   Compiling sajimora-mcp v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\sajimora-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 35s
+     Running tests\measure_exact_tokens.rs (target\debug\deps\measure_exact_tokens-659cab7433eb6a60.exe)
+
+running 1 test
+==========================================================================
+EXACT INDIVIDUAL TOKEN AND CHARACTER COUNTS FOR EACH OF THE 20 APIS
+==========================================================================
+ 1. DTO: RuleChain          | Chars:  1786 | Exact Tokens:  464 | Call Sites:  8 (Preview: 8)
+ 2. DTO: TbResourceInfo     | Chars:  1359 | Exact Tokens:  353 | Call Sites:  5 (Preview: 5)
+ 3. DTO: AgentApplication   | Chars:  1432 | Exact Tokens:  372 | Call Sites:  5 (Preview: 5)
+ 4. DTO: JwtPair            | Chars:   739 | Exact Tokens:  192 | Call Sites:  0 (Preview: 0)
+ 5. DTO: Alarm              | Chars:   998 | Exact Tokens:  259 | Call Sites:  2 (Preview: 2)
+ 6. DTO: Device             | Chars:  1121 | Exact Tokens:  291 | Call Sites:  3 (Preview: 3)
+ 7. DTO: OtaPackageInfo     | Chars:   966 | Exact Tokens:  251 | Call Sites:  1 (Preview: 1)
+ 8. DTO: AgentAppProfile    | Chars:  1301 | Exact Tokens:  338 | Call Sites:  4 (Preview: 4)
+ 9. DTO: Edge               | Chars:  1409 | Exact Tokens:  366 | Call Sites:  5 (Preview: 5)
+10. DTO: Integration        | Chars:  1200 | Exact Tokens:  312 | Call Sites:  3 (Preview: 3)
+11. DTO: Job                | Chars:  1241 | Exact Tokens:  322 | Call Sites:  3 (Preview: 3)
+12. DTO: Queue              | Chars:   719 | Exact Tokens:  187 | Call Sites:  0 (Preview: 0)
+13. DTO: WhiteLabelingParams | Chars:  1526 | Exact Tokens:  396 | Call Sites:  5 (Preview: 5)
+14. DTO: DeviceProfile      | Chars:  1164 | Exact Tokens:  302 | Call Sites:  3 (Preview: 3)
+15. DTO: EntityInfo         | Chars:   728 | Exact Tokens:  189 | Call Sites:  0 (Preview: 0)
+16. DTO: EntityView         | Chars:  1025 | Exact Tokens:  266 | Call Sites:  2 (Preview: 2)
+17. DTO: HomeDashboardInfo  | Chars:  1082 | Exact Tokens:  281 | Call Sites:  2 (Preview: 2)
+18. DTO: TenantProfile      | Chars:  1162 | Exact Tokens:  302 | Call Sites:  3 (Preview: 3)
+19. DTO: AiModel            | Chars:  1001 | Exact Tokens:  260 | Call Sites:  2 (Preview: 2)
+20. DTO: Asset              | Chars:   998 | Exact Tokens:  259 | Call Sites:  2 (Preview: 2)
+test measure_exact_tokens_per_api ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+

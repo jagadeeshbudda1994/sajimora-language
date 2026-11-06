@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "controls": [
+    "UTF-16 non-BMP and CRLF bounds",
+    "Length-changing incremental/full agreement",
+    "Wrong-tree negative control",
+    "Unmodified old tree",
+    "Error and anchor detection",
+    "Positive storage identity reuse above default size threshold"
+  ],
+  "untimed_reuse_control": {
+    "code_units": 5780,
+    "shared_stored_entries": 1570,
+    "scope": "Harness counter control only; outside 125-fixture timings"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-021",
+  "category": "static",
+  "language": "Rust",
+  "framework": "Actix-Web",
+  "source_file": "src/controllers/stat_21.ru",
+  "ast_context": "#[actix_web::get(\"/api/v1/roles\")]\nasync fn handler() -> impl Responder {}",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/roles",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_21.ru",
+      "symbol": "route_declaration",
+      "source_expression": "#[actix_web::get(\"/api/v1/roles\")]",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

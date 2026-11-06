@@ -1,0 +1,31 @@
+{
+  "retrieved_date": "2026-11-06",
+  "scope": "Documentation only; not measured Sajimora capabilities or benchmark evidence",
+  "references": [
+    {
+      "url": "https://tree-sitter.github.io/tree-sitter/",
+      "facts_used": ["Incremental concrete syntax trees", "Useful syntax trees in the presence of syntax errors"],
+      "not_claimed": ["Full semantic AST correctness", "Native Sajimora integration"]
+    },
+    {
+      "url": "https://lezer.codemirror.net/docs/guide/",
+      "facts_used": ["LR parser with explicitly permitted GLR splitting", "Incremental fragment reuse", "Compact position-bearing syntax trees", "Error recovery"],
+      "not_claimed": ["Lossless token AST", "Pure deterministic LR algorithm"]
+    },
+    {
+      "url": "https://www.gnu.org/software/bison/manual/bison.html",
+      "facts_used": ["LALR is the default; IELR and canonical LR are distinct table construction choices", "GLR splits at unresolved conflicts", "Generalized parsing can have much worse behavior than deterministic parsing"],
+      "not_claimed": ["Bison or IELR were executed", "Automatic incremental tree construction"]
+    },
+    {
+      "url": "https://bford.info/packrat/",
+      "facts_used": ["Memoization supplies the standard packrat linear-time guarantee under its assumptions", "Ordered choice is not an ambiguity-preserving parse forest"],
+      "not_claimed": ["All packrat variants have constant memory", "Full language support in the arithmetic probe"]
+    },
+    {
+      "url": "https://salsa-rs.github.io/salsa/",
+      "facts_used": ["Input-dependent memoized queries and revision-based reuse"],
+      "not_claimed": ["The Salsa library was benchmarked", "General recursive query cycles were tested"]
+    }
+  ]
+}

@@ -1,0 +1,854 @@
+{
+  "gate": "G9",
+  "spec": "Sajimora Verification Harness Spec, Draft v1, 2026-11-03",
+  "status": "FAIL",
+  "verified_commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+  "head": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+  "registry": "verification\\g9\\claims.json",
+  "registry_sha256": "da2ba32ba79467bed3a6aff004f2fec34f110c62b7c7a48b845016904b1a627c",
+  "preregistration_sha256": "949dc350ac1b84fb26a5c50b9b26ac5d11676e8456a449ebb65f267768fe89e6",
+  "sources": [
+    {
+      "id": "site-index",
+      "path": "site/index.html",
+      "kind": "html",
+      "sha256": "22f1aa038c43654b00fe94a4cf64a92da8ef7d9d2b19cd2d5dc6ac430ccacbab"
+    },
+    {
+      "id": "site-benchmark",
+      "path": "site/benchmark.html",
+      "kind": "html",
+      "sha256": "6357fe49252c6e9c6d36dc62b474db75534cf430303f7b8ae17d0b5de76e0155"
+    },
+    {
+      "id": "site-whitepaper",
+      "path": "site/whitepaper.html",
+      "kind": "html",
+      "sha256": "0be178120da710c527ccd5a42b818aa61bc3a5397196abfbf66ea63a5067a92d"
+    },
+    {
+      "id": "whitepaper-md",
+      "path": "docs/SAJIMORA_TECHNICAL_WHITEPAPER.md",
+      "kind": "text",
+      "sha256": "59c4ea999886984957f1e40e5ac74d91bef35d48b84716a1a5a0df3e46a2e690"
+    },
+    {
+      "id": "patent-md",
+      "path": "patent_deliverables/Sajimora_Comprehensive_Provisional_Specification_Revision.md",
+      "kind": "text",
+      "sha256": "93e750eab52250fa565e043c72f81e39fbc7e04ed1e925b9f9bba7f55c1d488c"
+    }
+  ],
+  "counts": {
+    "claim_entries": 21,
+    "exemption_entries": 11,
+    "backed": 4,
+    "partial": 3,
+    "unbacked": 12,
+    "exempt_claim_groups": 0,
+    "broken": 0,
+    "contradicted": 2,
+    "scan_occurrences": 627,
+    "distinct_occurrences": 483,
+    "unclassified_distinct": 0,
+    "unclassified_occurrences": 0,
+    "stale_registry_entries": 0,
+    "duplicate_coverage_errors": 0,
+    "file_digests": 1,
+    "file_digests_backed": 0,
+    "supporting_checks_failed": 8
+  },
+  "pattern_coverage": {},
+  "claims": [
+    {
+      "id": "tb-endpoints-841",
+      "statement": "ThingsBoard exposes 841 distinct Spring endpoints.",
+      "declared_status": "backed",
+      "status": "backed",
+      "value_count": 3,
+      "reasons": [],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "sajimora extract-backend --repo <thingsboard> --java-root application/src/main/java --out backend.json",
+        "artifact": "fixtures/measurement/tb-backend-application.json",
+        "artifact_sha256": "81a37f72761b50a9d48c94e39d48cb88e7a29cf02df9b185f9efb7050860da4a",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "json_distinct_count",
+            "path": [
+              "payload",
+              "endpoints"
+            ],
+            "keys": [
+              [
+                "identity",
+                "httpMethod"
+              ],
+              [
+                "identity",
+                "normalizedRoute",
+                "rawPath"
+              ]
+            ],
+            "expected": 841
+          }
+        ],
+        "notes": "The artifact is committed; the ThingsBoard checkout that produced it is not. Distinct count is computed from the sealed artifact."
+      },
+      "checks": [
+        {
+          "kind": "json_distinct_count",
+          "expected": 841,
+          "ok": true,
+          "actual": 841
+        }
+      ]
+    },
+    {
+      "id": "tb-clients-687",
+      "statement": "ThingsBoard ui-ngx yields 687 TypeScript client contracts.",
+      "declared_status": "backed",
+      "status": "backed",
+      "value_count": 1,
+      "reasons": [],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "sajimora extract-frontend --repo <thingsboard> --ts-root ui-ngx/src --service-id frontend-service --target-service-id thingsboard --out frontend.json",
+        "artifact": "fixtures/measurement/shape-lane-tb-fe-final.json",
+        "artifact_sha256": "afd8c95d546acc581eb0cf091da824386f410284c7bfe8ea6eff599cee95f80b",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "json_length",
+            "path": [
+              "payload",
+              "clientContracts"
+            ],
+            "expected": 687
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_length",
+          "expected": 687,
+          "ok": true,
+          "actual": 687
+        }
+      ]
+    },
+    {
+      "id": "tb-clients-690",
+      "statement": "The same ThingsBoard lane also yields 690 client contracts on the application-scoped artifact.",
+      "declared_status": "backed",
+      "status": "backed",
+      "value_count": 2,
+      "reasons": [],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "sajimora extract-frontend --repo <thingsboard> --ts-root ui-ngx/src --service-id frontend-service --target-service-id thingsboard --out frontend.json",
+        "artifact": "fixtures/measurement/tb-fe-application-p0fix.json",
+        "artifact_sha256": "ecc75d3c2447b032f6dd2eaccd08f85ea8ddbd4580e434d319b6efae21778033",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "json_length",
+            "path": [
+              "payload",
+              "clientContracts"
+            ],
+            "expected": 690
+          }
+        ],
+        "notes": "The site uses both 687 and 690 in different places; both are recomputable, but the page does not say which artifact each number comes from."
+      },
+      "checks": [
+        {
+          "kind": "json_length",
+          "expected": 690,
+          "ok": true,
+          "actual": 690
+        }
+      ]
+    },
+    {
+      "id": "tb-records-1669",
+      "statement": "ThingsBoard contains 1,669 contract records (887 responses + 782 requests).",
+      "declared_status": "contradicted",
+      "status": "contradicted",
+      "value_count": 4,
+      "reasons": [
+        "recompute did not match the registered value",
+        "The committed artifact has 1,665 records (887 responses + 778 requests), not 1,669 (887 + 782)."
+      ],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "sajimora extract-backend --repo <thingsboard> --java-root application/src/main/java --out backend.json",
+        "artifact": "fixtures/measurement/tb-backend-application.json",
+        "artifact_sha256": "81a37f72761b50a9d48c94e39d48cb88e7a29cf02df9b185f9efb7050860da4a",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "json_length",
+            "path": [
+              "payload",
+              "endpoints"
+            ],
+            "expected": 1669
+          },
+          {
+            "kind": "json_count_where",
+            "path": [
+              "payload",
+              "endpoints"
+            ],
+            "field": [
+              "identity",
+              "direction"
+            ],
+            "equals": "RESPONSE",
+            "expected": 887
+          },
+          {
+            "kind": "json_count_where",
+            "path": [
+              "payload",
+              "endpoints"
+            ],
+            "field": [
+              "identity",
+              "direction"
+            ],
+            "equals": "REQUEST",
+            "expected": 782
+          }
+        ],
+        "reason": "The committed artifact has 1,665 records (887 responses + 778 requests), not 1,669 (887 + 782)."
+      },
+      "checks": [
+        {
+          "kind": "json_length",
+          "expected": 1669,
+          "ok": false,
+          "actual": 1665
+        },
+        {
+          "kind": "json_count_where",
+          "expected": 887,
+          "ok": true,
+          "actual": 887
+        },
+        {
+          "kind": "json_count_where",
+          "expected": 782,
+          "ok": false,
+          "actual": 778
+        }
+      ]
+    },
+    {
+      "id": "site-shape-coverage",
+      "statement": "ThingsBoard shape coverage is 81.4% of 9,318 leaf positions, with 128 of 690 roots fully shaped.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 3,
+      "reasons": [
+        "No committed artifact yields 9,318 positions, 81.4%, or 128 of 690. final-pair.json reports 14,039 positions, 92.3%, and 290 of 687 on a different artifact."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "grocery-abstention",
+      "statement": "Groceries frontend abstains on 32 of 35 contracts; 3 are traversal-complete.",
+      "declared_status": "backed",
+      "status": "backed",
+      "value_count": 3,
+      "reasons": [],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "sajimora extract-frontend --repo <groceries> --ts-root <ts-root> --service-id frontend-service --target-service-id groceries --out frontend.json",
+        "artifact": "fixtures/measurement/grocery-fe-latest.json",
+        "artifact_sha256": "1bf151e37f40807544a9c230a8a073bb5e6baf54edb8cc4222d281301448ec39",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "json_length",
+            "path": [
+              "payload",
+              "clientContracts"
+            ],
+            "expected": 35
+          },
+          {
+            "kind": "json_count_where",
+            "path": [
+              "payload",
+              "clientContracts"
+            ],
+            "field": [
+              "consumerTraversalComplete"
+            ],
+            "equals": true,
+            "expected": 3
+          },
+          {
+            "kind": "json_count_where",
+            "path": [
+              "payload",
+              "clientContracts"
+            ],
+            "field": [
+              "unresolvedEvidence"
+            ],
+            "expected": 32
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_length",
+          "expected": 35,
+          "ok": true,
+          "actual": 35
+        },
+        {
+          "kind": "json_count_where",
+          "expected": 3,
+          "ok": true,
+          "actual": 3
+        },
+        {
+          "kind": "json_count_where",
+          "expected": 32,
+          "ok": true,
+          "actual": 32
+        }
+      ]
+    },
+    {
+      "id": "site-tb-performance",
+      "statement": "ThingsBoard extraction timing and memory claims (1,354/5,479/2,280 files; 12 MB; 112/182-184/346 MB).",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 13,
+      "reasons": [
+        "scripts/measurement/runs/ does not exist; no committed run log or machine-readable timing artifact backs these values."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "site-autohealer",
+      "statement": "Auto-healer and regression-suite claims (28 call sites, 7 suites, 73 suites, 15 minutes, 3 automated contract checks).",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 5,
+      "reasons": [
+        "No artifact or command is cited for the auto-healer counts or the 73-suite claim."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "determinism-100",
+      "statement": "The whitepaper claims a 100% deterministic gate and 100% exact semantic precision.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 2,
+      "reasons": [
+        "100% is presented as a measured rate; no deterministic-run artifact or precision oracle is cited."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "whitepaper-architecture",
+      "statement": "Whitepaper architecture claim of 50 MB peak memory.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 1,
+      "reasons": [
+        "No command or artifact is cited in the whitepaper for the 50 MB figure."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "benchmark-1000-repos",
+      "statement": "The benchmark page presents a 1,000-repository evaluation index with 48,290 endpoints and 142,810 DTOs.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 6,
+      "reasons": [
+        "The page itself calls this a target evaluation index, not a measured result; no run artifact exists."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "benchmark-roi-calculator",
+      "statement": "AI token and dollar savings calculator values (99.7%/99.8%, 75,000/65 tokens, $0.35-$0.90/$0.0004, $33,750/mo, $405,000/yr, 10x, 3.8 ms).",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 25,
+      "reasons": [
+        "Calculator inputs and simulated telemetry, not measured agent runs. No end-to-end token/cost artifact is cited."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "benchmark-20-api-table",
+      "statement": "The benchmark page 20-API token table, its 54-call-site total, and the 98.66% reduction.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 129,
+      "reasons": [
+        "The table has no committed grep-side measurement. Its call-site total is 54 while the whitepaper table rows sum to 58; the page also shows cumulative cache columns that do not reproduce the totals."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "whitepaper-token-table",
+      "statement": "The whitepaper 20-API table (445,785 grep tokens, 5,963 Sajimora tokens, 98.66%, 58 call sites).",
+      "declared_status": "contradicted",
+      "status": "contradicted",
+      "value_count": 141,
+      "reasons": [
+        "recompute did not match the registered value",
+        "The archived 20-row log sums to 5,962 Sajimora tokens, not 5,963. The whitepaper rows sum to 401,740 grep tokens and 5,962 Sajimora tokens, not 445,785/5,963, so the row-derived reduction is -98.52%, not -98.66%. The test also approximates tokens as characters/3.85 and reads untracked inputs."
+      ],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "cargo test -p sajimora-mcp --test measure_exact_tokens -- --nocapture",
+        "artifact": "verification/artifacts/g9/2026-11-03/measure_exact_tokens.log",
+        "artifact_sha256": "0347b7f01fec6616721ebaff669cd98ab16775fd3664c602f3c953325b0722d1",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "regex_sum",
+            "pattern": "Exact Tokens:\\s*(\\d+)",
+            "expected": 5963
+          }
+        ],
+        "reason": "The archived 20-row log sums to 5,962 Sajimora tokens, not 5,963. The whitepaper rows sum to 401,740 grep tokens and 5,962 Sajimora tokens, not 445,785/5,963, so the row-derived reduction is -98.52%, not -98.66%. The test also approximates tokens as characters/3.85 and reads untracked inputs."
+      },
+      "checks": [
+        {
+          "kind": "regex_sum",
+          "expected": 5963,
+          "ok": false,
+          "actual": 5962,
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "grocery-shape",
+      "statement": "Groceries has one fully-shaped response.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 1,
+      "reasons": [
+        "No committed artifact records a fully-shaped grocery response count; grocery-fe-latest.json has 35 client contracts but exposes no fully-shaped aggregate."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "patent-zod-benchmark",
+      "statement": "Patent Benchmark A: Zod cold ingest and warm query measurements.",
+      "declared_status": "partial",
+      "status": "partial",
+      "value_count": 37,
+      "reasons": [
+        "The JSON artifact matches the quoted values, but the producing command and the Zod checkouts are not in this repository."
+      ],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "<not recorded in repository>",
+        "artifact": "patent_deliverables/evidence/phase5-patent-evidence.json",
+        "artifact_sha256": "9fe3253c00abc490c1f2dc840e66474ad605341944a351ca08bdd2a2aa2acc62",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "json_value",
+            "path": [
+              "phases",
+              "ingestion",
+              "durationMs"
+            ],
+            "expected": 140953.5483
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "phases",
+              "warm",
+              "runs",
+              0,
+              "durationMs"
+            ],
+            "expected": 15.3851
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "phases",
+              "warm",
+              "after",
+              "rss"
+            ],
+            "expected": 128098304
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "phases",
+              "ingestion",
+              "after",
+              "rss"
+            ],
+            "expected": 3171995648
+          }
+        ],
+        "reason": "The JSON artifact matches the quoted values, but the producing command and the Zod checkouts are not in this repository."
+      },
+      "checks": [
+        {
+          "kind": "json_value",
+          "expected": 140953.5483,
+          "ok": true,
+          "actual": 140953.5483
+        },
+        {
+          "kind": "json_value",
+          "expected": 15.3851,
+          "ok": true,
+          "actual": 15.385099999999966
+        },
+        {
+          "kind": "json_value",
+          "expected": 128098304,
+          "ok": true,
+          "actual": 128098304
+        },
+        {
+          "kind": "json_value",
+          "expected": 3171995648,
+          "ok": true,
+          "actual": 3171995648
+        }
+      ]
+    },
+    {
+      "id": "patent-911-benchmark",
+      "statement": "Patent Benchmark B: 911-query conservation suite.",
+      "declared_status": "partial",
+      "status": "partial",
+      "value_count": 18,
+      "reasons": [
+        "The JSON artifact matches the quoted totals, but the producing command and the 911-query suite are not in this repository."
+      ],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "<not recorded in repository>",
+        "artifact": "patent_deliverables/evidence/phase6-production-evidence.json",
+        "artifact_sha256": "3e13a056cab619c8b506efbbe7195db4b52a412a7f333024ed3c4dd196da93eb",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "json_value",
+            "path": [
+              "workload",
+              "totalQueries"
+            ],
+            "expected": 911
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "conservation",
+              "generatedObligations"
+            ],
+            "expected": 2673
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "resultsSummary",
+              "passRate"
+            ],
+            "expected": "61.5%"
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "workload",
+              "speedupFactor"
+            ],
+            "expected": 3.15
+          }
+        ],
+        "reason": "The JSON artifact matches the quoted totals, but the producing command and the 911-query suite are not in this repository."
+      },
+      "checks": [
+        {
+          "kind": "json_value",
+          "expected": 911,
+          "ok": true,
+          "actual": 911
+        },
+        {
+          "kind": "json_value",
+          "expected": 2673,
+          "ok": true,
+          "actual": 2673
+        },
+        {
+          "kind": "json_value",
+          "expected": "61.5%",
+          "ok": true,
+          "actual": "61.5%"
+        },
+        {
+          "kind": "json_value",
+          "expected": 3.15,
+          "ok": true,
+          "actual": 3.15
+        }
+      ]
+    },
+    {
+      "id": "patent-thingsboard-benchmark",
+      "statement": "Patent Benchmark D: native ThingsBoard cold extraction (13,866 files, 3.79 s, 44.53 MB, 1,461 endpoints).",
+      "declared_status": "partial",
+      "status": "partial",
+      "value_count": 15,
+      "reasons": [
+        "The JSON artifact matches 13,866 files, 1,461 endpoints, 3.79 s and 44.53 MB, but the producing command and the pinned ThingsBoard checkout are not in this repository."
+      ],
+      "warnings": [
+        "claim inputs are not committed to this repository"
+      ],
+      "evidence": {
+        "command": "<not recorded in repository>",
+        "artifact": "patent_deliverables/evidence/phase7-native-thingsboard-evidence.json",
+        "artifact_sha256": "46a9f05795651cbe011193bd721edd08fc7c95a20e876634fed5862676a9360a",
+        "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+        "inputs_committed": false,
+        "recompute": [
+          {
+            "kind": "json_value",
+            "path": [
+              "workload_characteristics",
+              "total_files_scanned"
+            ],
+            "expected": 13866
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "workload_characteristics",
+              "total_backend_endpoints_extracted"
+            ],
+            "expected": 1461
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "performance_metrics",
+              "total_cold_extraction_wall_clock_ms"
+            ],
+            "expected": 3792
+          },
+          {
+            "kind": "json_value",
+            "path": [
+              "performance_metrics",
+              "peak_resident_set_size_mb"
+            ],
+            "expected": 44.53
+          }
+        ],
+        "reason": "The JSON artifact matches 13,866 files, 1,461 endpoints, 3.79 s and 44.53 MB, but the producing command and the pinned ThingsBoard checkout are not in this repository."
+      },
+      "checks": [
+        {
+          "kind": "json_value",
+          "expected": 13866,
+          "ok": true,
+          "actual": 13866
+        },
+        {
+          "kind": "json_value",
+          "expected": 1461,
+          "ok": true,
+          "actual": 1461
+        },
+        {
+          "kind": "json_value",
+          "expected": 3792,
+          "ok": true,
+          "actual": 3792
+        },
+        {
+          "kind": "json_value",
+          "expected": 44.53,
+          "ok": true,
+          "actual": 44.53
+        }
+      ]
+    },
+    {
+      "id": "patent-fullstack-benchmark",
+      "statement": "Patent Benchmark C: 138-file fullstack app, 86 response schemas, 54 property suites, 54/54 passing, 100%.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 6,
+      "reasons": [
+        "No committed artifact or command backs Benchmark C."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "patent-80-percent",
+      "statement": "Patent claim that over 80% of files do not declare or consume network interfaces.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 1,
+      "reasons": [
+        "No artifact measures the 80% share."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    },
+    {
+      "id": "patent-4gb",
+      "statement": "Patent comparison uses a 4 GB conventional memory figure.",
+      "declared_status": "unbacked",
+      "status": "unbacked",
+      "value_count": 1,
+      "reasons": [
+        "No artifact records a 4 GB conventional baseline."
+      ],
+      "warnings": [],
+      "evidence": {},
+      "checks": []
+    }
+  ],
+  "file_digests": [
+    {
+      "id": "whitepaper-md-digest",
+      "statement": "The SHA-256 printed inside the whitepaper matches the whitepaper markdown.",
+      "source": "whitepaper-md",
+      "value": "86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6",
+      "target": "docs/SAJIMORA_TECHNICAL_WHITEPAPER.md",
+      "status": "contradicted",
+      "reasons": [
+        "declared digest does not match the target file"
+      ],
+      "actual_sha256": "59c4ea999886984957f1e40e5ac74d91bef35d48b84716a1a5a0df3e46a2e690"
+    }
+  ],
+  "supporting_checks": [
+    {
+      "id": "release-baseline-json",
+      "description": "docs/RELEASE_EVIDENCE.md names docs/release-baseline.json as the durable machine-readable record",
+      "status": "fail",
+      "detail": "missing"
+    },
+    {
+      "id": "measurement-runs",
+      "description": "site/index.html says every figure is recorded in scripts/measurement/runs/",
+      "status": "fail",
+      "detail": "missing"
+    },
+    {
+      "id": "documented-scripts",
+      "description": "docs/AGENT_VERIFICATION_GAPS.md names runnable qualification scripts",
+      "status": "fail",
+      "detail": "missing: scripts/sajimora/verificationEvidence.cjs, scripts/sajimora/checkVerification.cjs, benchmarks/envelope-preparation/verification-pilot.cjs"
+    },
+    {
+      "id": "m0-baseline-commits",
+      "description": "docs/m0-baseline.json commit list is reachable from HEAD",
+      "status": "fail",
+      "detail": "unreachable: 4a6b2edf6597ae41ef5306399ff054e39110b8d6, 25517b046518381eb72982c16d2211a413a5d5fb, a03d9defc4b8464e00f128c0cdceda411e138ccf, a0587b161b7773a6bf71e2447bacc71cddd6948b, e8cbcfeb31494e8782e85937e3228d1354710f7b, 1dde129cd94f0275b01d41aeb86ed62282039405"
+    },
+    {
+      "id": "whitepaper-pdf-digest",
+      "description": "published PDF matches docs/publication-manifest.json",
+      "status": "pass",
+      "detail": "expected 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656, got 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656"
+    },
+    {
+      "id": "whitepaper-md-digest",
+      "description": "SHA-256 printed inside the whitepaper matches the whitepaper markdown",
+      "status": "fail",
+      "detail": "declared 86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6, got 59c4ea999886984957f1e40e5ac74d91bef35d48b84716a1a5a0df3e46a2e690"
+    },
+    {
+      "id": "whitepaper-token-table-sums",
+      "description": "whitepaper 20-API table rows sum to the stated TOTAL row",
+      "status": "fail",
+      "detail": "rows sum to grep=401,740, sajimora=5,962, calls=58; TOTAL states grep=445785, sajimora=5963, calls=58; row-derived reduction=-98.52%"
+    },
+    {
+      "id": "token-log-total",
+      "description": "archived measure_exact_tokens log sums to the published 5,963 Sajimora tokens",
+      "status": "fail",
+      "detail": "log has 20 rows summing to 5,962; published total is 5,963 (delta -1)"
+    },
+    {
+      "id": "call-site-total-parity",
+      "description": "site benchmark and whitepaper agree on the 20-API call-site total",
+      "status": "fail",
+      "detail": "site says 54 Call Sites; whitepaper says 58 call sites; whitepaper rows sum to 58"
+    }
+  ],
+  "unclassified": [],
+  "errors": {
+    "stale": [],
+    "duplicate_coverage": []
+  }
+}

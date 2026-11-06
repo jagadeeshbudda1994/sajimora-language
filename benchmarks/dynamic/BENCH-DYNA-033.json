@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-DYNA-033",
+  "category": "dynamic",
+  "language": "Rust",
+  "framework": "Actix-Web",
+  "source_file": "src/services/dyn_33.ru",
+  "ast_context": "const domain = '/fleet';\nconst sub = 'vehicles';\napp.get(domain + '/' + sub + '/:vin/telemetry', getTelemetry);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/fleet/vehicles/:vin/telemetry",
+    "path_variables": [
+      "vin"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_33.ru",
+      "symbol": "template_expression",
+      "source_expression": "app.get(domain + '/' + sub + '/:vin/telemetry', getTelemetry);",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "dev"
+}

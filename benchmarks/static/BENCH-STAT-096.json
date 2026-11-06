@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-096",
+  "category": "static",
+  "language": "Ruby",
+  "framework": "Rails",
+  "source_file": "src/controllers/stat_96.ru",
+  "ast_context": "route('POST', '/api/v2/orders/checkout', handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v2/orders/checkout",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_96.ru",
+      "symbol": "route_declaration",
+      "source_expression": "route('POST', '/api/v2/orders/checkout', handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit POST HTTP verb.",
+  "difficulty": "EASY",
+  "split": "holdout"
+}

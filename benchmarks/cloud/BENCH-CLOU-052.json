@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-CLOU-052",
+  "category": "cloud",
+  "language": "TypeScript",
+  "framework": "Express",
+  "source_file": "src/cloud/deployment_52.ty",
+  "ast_context": "const API_BASE = process.env.SERVICE_BASE_PATH || '/api/gateway';\nconst endpoint = `${API_BASE}/cluster_52/health`;\nclient.get(endpoint);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/gateway/cluster_52/health",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/cloud/deployment_52.ty",
+      "symbol": "env_context_binding",
+      "source_expression": "const API_BASE = process.env.SERVICE_BASE_PATH || '/api/gateway';",
+      "evidence_type": "CONFIG_BINDING"
+    }
+  ],
+  "rationale": "Deployment context with deterministic fallback prefix resolution.",
+  "difficulty": "HARD",
+  "split": "holdout"
+}

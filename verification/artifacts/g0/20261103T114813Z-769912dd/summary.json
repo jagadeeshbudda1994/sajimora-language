@@ -1,0 +1,2117 @@
+{
+  "gate": "G0",
+  "spec": "Sajimora Verification Harness Spec, Draft v1, 2026-11-03",
+  "status": "FAIL",
+  "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+  "repo": "E:\\sajimora",
+  "workdir": "E:\\.sajimora-verify\\g0\\20261103T114813Z-769912dd",
+  "started_at": "2026-11-03T11:48:13.118905+00:00",
+  "command": [
+    "cargo",
+    "test",
+    "--workspace",
+    "--locked",
+    "--no-fail-fast"
+  ],
+  "timeout_seconds": 3600,
+  "cargo_exit_code": 101,
+  "timed_out": false,
+  "counts": {
+    "suites": 122,
+    "passed": 969,
+    "failed": 161,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 0
+  },
+  "failed_suites": [
+    {
+      "suite": "tests\\candidate_integrity_bypass.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\freshness_gate.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 15,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\signing_test.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "result": "FAILED",
+      "passed": 2,
+      "failed": 41,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\v2_digest_parity.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 4,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\golden_v05_regression.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 4,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\e2e_parity_cli_mcp.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 15,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 8,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\main.rs",
+      "result": "FAILED",
+      "passed": 27,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 20,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\doctor_preflight_test.rs",
+      "result": "FAILED",
+      "passed": 8,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\e2e_dashboard_doctor.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 4,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\e2e_security_dos.rs",
+      "result": "FAILED",
+      "passed": 3,
+      "failed": 4,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\extract_backend_cli.rs",
+      "result": "FAILED",
+      "passed": 11,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 13,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 11,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\remote_contract_test.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 3,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\run_pipeline_test.rs",
+      "result": "FAILED",
+      "passed": 12,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\sign_cli_test.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 10,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 42,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\call_sites_test.rs",
+      "result": "FAILED",
+      "passed": 4,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\java_routes_test.rs",
+      "result": "FAILED",
+      "passed": 65,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    }
+  ],
+  "failed_tests": [
+    {
+      "suite": "tests\\candidate_integrity_bypass.rs",
+      "test": "test_identical_unmodified_contract_still_succeeds"
+    },
+    {
+      "suite": "tests\\candidate_integrity_bypass.rs",
+      "test": "test_candidate_tampered_payload_with_copied_integrity_fails_admission"
+    },
+    {
+      "suite": "tests\\freshness_gate.rs",
+      "test": "freshness_gate_matrix"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "artifact_incompleteness_is_evidence_not_an_unresolved_link"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "consumer_200_expectation_matches_success_endpoint_not_error_envelope"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "evidence_conflict_yields_inconclusive_verdict"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "bodyless_unknown_expectation_is_inconclusive_in_both_directions"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "parameter_obligations_are_unresolved_and_counted"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "reason_codes_keep_each_occurrence_while_the_census_deduplicates_messages"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "missing_kind_specific_profiles_are_rejected"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "scalar_changes_use_wire_names_for_stable_finding_ids"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "extraction_warnings_preserve_verdict_and_codes"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "bodyless_backend_target_is_not_preserved"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "error_4xx_5xx_status_family_does_not_satisfy_client_200_expectation"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "unknown_wire_shapes_name_the_extractor_reason"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "unmatched_target_service_id_blocks_instead_of_reporting_nothing"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "unresolved_parameters_carry_specific_codes_and_endpoint_context"
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "test": "warnings_do_not_hide_violations_and_tool_failures_stay_fatal"
+    },
+    {
+      "suite": "tests\\signing_test.rs",
+      "test": "test_ed25519_envelope_signing_and_verification"
+    },
+    {
+      "suite": "tests\\signing_test.rs",
+      "test": "test_admission_policy_enforces_required_signature"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "explicit_request_fixture_api_rejects_other_frameworks_without_changing_legacy_wrappers"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_auth_sql_session_and_result_lifecycle_are_opt_in_and_exception_safe"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "fast_check_fixtures_supply_path_values_headers_and_bearer_auth"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_explicit_object_and_scalar_bodies_are_json_and_java_escaped"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "deeply_nested_unsupported_response_cannot_become_a_status_only_pass"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_never_infers_a_request_body_from_response_or_http_method"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "fast_check_nested_array_and_deep_entity_projections"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_helpers_preserve_java8_syntax_and_classify_thrown_auth_causes"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "fast_check_deep_nested_nullable_and_array_validation"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "fast_check_fixtures_supply_non_get_request_method_body_and_status"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_import_matches_the_target_spring_boot_major"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_nullable_container_properties_get_nested_assertions"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_required_query_and_path_values_use_request_schema_and_explicit_overrides"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_root_level_string_body_is_sent_as_raw_text"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_status_is_exact_204_requires_explicit_void_and_response_matchers_are_unchanged"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_unknown_required_request_body_emits_a_failing_test_and_zero_attempt_record"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "junit5_wrappers_automatically_sample_only_the_exact_request_pair"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "nullable_union_response_still_fails_closed"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "recursive_shape_abstains_instead_of_emitting_true"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_enum_asserts_membership_not_just_scalar_type"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_fast_check_never_gets_nonget_endpoints"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_java_json_paths_are_literal_escaped"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_legacy_java_routes_escape_literals_and_comment_newlines"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_numeric_enums_use_compilable_java_literals"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_partial_and_status_only_are_not_full_contract_passes"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_recursive_and_unresolved_refs_abstain_without_advertised_coverage"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_request_diagnostics_do_not_advertise_contract_checks"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_required_nullable_checks_nonnull_type_or_abstains"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_runtime_response_evidence_is_redacted_before_emission"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "remediation_union_cannot_advertise_full_contract_coverage"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "test_fast_check_generated_test_is_not_circular"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "test_fast_check_synthesis_spring_sample"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "test_jqwik_synthesis_spring_sample"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "test_junit4_synthesis_spring_sample"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "test_junit5_generated_test_asserts_contract_fields"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "test_junit5_synthesis_spring_sample"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "test_strict_abstention_on_unknown_wire_type"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "test_supertest_synthesis_generates_valid_nestjs_spec"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "unresolved_ref_shape_abstains_instead_of_skipping_the_property"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "unsupported_request_emits_structured_reason_and_fixture_preserves_response_assertions"
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "test": "unsupported_response_is_an_executable_diagnostic_not_a_silent_skip"
+    },
+    {
+      "suite": "tests\\v2_digest_parity.rs",
+      "test": "test_spring_sample_v2_digest_parity"
+    },
+    {
+      "suite": "src\\lib.rs",
+      "test": "tests::test_envelope_sealing_integrity_and_signing"
+    },
+    {
+      "suite": "src\\lib.rs",
+      "test": "tests::test_valid_bidirectional_evolution_passes"
+    },
+    {
+      "suite": "tests\\golden_v05_regression.rs",
+      "test": "test_golden_v05_order_service_regression"
+    },
+    {
+      "suite": "tests\\golden_v05_regression.rs",
+      "test": "test_golden_v05_user_service_regression"
+    },
+    {
+      "suite": "src\\lib.rs",
+      "test": "tests::test_salsa_incremental_recomputation_sub_50ms"
+    },
+    {
+      "suite": "src\\lib.rs",
+      "test": "tests::test_salsa_lower_user_service"
+    },
+    {
+      "suite": "tests\\e2e_parity_cli_mcp.rs",
+      "test": "test_cli_and_mcp_exact_parity_on_breaking_and_preserved_changes"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_gen_unit_tool"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_cancellation_and_eof_shutdown"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_parallel_call_isolation"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_breaking_change_likely_violated"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_gen_invariants_tool"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_heal_tool"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_call_tool_valid_and_cli_equivalence"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_init_and_list_tools"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_invalid_arguments_rejected"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_tampered_artifact_admission_error"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_run_pipeline_tool"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_unauthorized_path_rejected"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_verify_behavior_tool"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_verify_abstains_without_consumer_evidence"
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "test": "test_mcp_change_evaluate_tool"
+    },
+    {
+      "suite": "src\\lib.rs",
+      "test": "tests::test_parse_standalone_demo_file"
+    },
+    {
+      "suite": "src\\lib.rs",
+      "test": "tests::test_parse_user_service"
+    },
+    {
+      "suite": "src\\main.rs",
+      "test": "generate_tests::remediation_tests::remediation_explicit_backend_root_controls_paths_and_boot_version"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "binary_executable_without_node"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "help_exits_zero"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "nonexistent_file_exits_nonzero"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "output_is_deterministic"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "tampered_artifact_admission_error"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "breaking_change_likely_violated"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "finding_has_required_fields"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "malformed_json_exits_nonzero"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "version_exits_zero"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "wrong_kind_target_analysis_error"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "no_trust_flag_exits_nonzero"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "out_flag_writes_file_stdout_is_empty"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "report_has_required_top_level_fields"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "same_backend_preserved_or_inconclusive"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "invalid_policy_mode_is_usage_error_exit_2"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "test_invalid_trust_policy_path_fails_with_exit_code_4"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "trust_policy_and_trusted_local_mutually_exclusive"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "unicode_path_with_spaces_works"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "incomplete_artifact_inconclusive_exits_zero"
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "test": "missing_required_flags_exits_nonzero"
+    },
+    {
+      "suite": "tests\\doctor_preflight_test.rs",
+      "test": "test_doctor_initialized_valid_config"
+    },
+    {
+      "suite": "tests\\e2e_dashboard_doctor.rs",
+      "test": "doctor_catches_corrupted_contract_artifact"
+    },
+    {
+      "suite": "tests\\e2e_dashboard_doctor.rs",
+      "test": "doctor_succeeds_on_healthy_repository"
+    },
+    {
+      "suite": "tests\\e2e_dashboard_doctor.rs",
+      "test": "dashboard_generates_valid_html5_file"
+    },
+    {
+      "suite": "tests\\e2e_dashboard_doctor.rs",
+      "test": "dashboard_terminal_renders_topology_and_contracts"
+    },
+    {
+      "suite": "tests\\e2e_security_dos.rs",
+      "test": "test_security_tampered_payload_triggers_admission_error"
+    },
+    {
+      "suite": "tests\\e2e_security_dos.rs",
+      "test": "test_security_error_on_non_existent_target_path"
+    },
+    {
+      "suite": "tests\\e2e_security_dos.rs",
+      "test": "test_security_expired_trust_policy_rejects_admission"
+    },
+    {
+      "suite": "tests\\e2e_security_dos.rs",
+      "test": "test_security_signature_forgery_fails_closed"
+    },
+    {
+      "suite": "tests\\extract_backend_cli.rs",
+      "test": "extract_backend_produces_valid_contract_with_integrity"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "generate_tests_request_fixture_config_errors_preserve_existing_output"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "remediation_collision_refuses_nonutf8_and_manual_quoted_headers"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "generate_tests_request_fixtures_use_custom_package_without_modifying_contract_seal"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "remediation_verify_build_does_not_claim_compile_for_standalone_destination"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "remediation_invalid_java_names_and_boot_major_preserve_owned_output"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "remediation_failed_compilation_restores_owned_output_exactly"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "remediation_wholly_diagnostic_generation_reports_failure_counts"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "generate_tests_synthesizes_jqwik_and_fast_check"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "generate_tests_abstains_on_missing_jqwik_dependency"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "generate_tests_synthesizes_junit5_with_package"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "generate_tests_abstains_on_unsupported_structure"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "generate_tests_abstains_on_unsupported_webflux"
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "test": "remediation_wholly_unknown_output_reports_non_success_and_actual_summary"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_9_doctor_health_check"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_4_external_hooks_path_hard_refusal"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_1_greenfield_lifecycle"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_5_crlf_and_4space_indent_exact_preservation"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_10_dry_run_flag"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_11_recursion_guard_and_lefthook"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_8_interrupted_crash_recovery"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_6_tracked_artifact_preservation"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_7_idempotency"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_2_husky_v9_compatibility"
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "test": "test_scenario_3_bare_custom_hook_atomic_swap"
+    },
+    {
+      "suite": "tests\\remote_contract_test.rs",
+      "test": "test_remote_frontend_verify_command"
+    },
+    {
+      "suite": "tests\\remote_contract_test.rs",
+      "test": "test_remote_contract_fetch_and_verify_over_http"
+    },
+    {
+      "suite": "tests\\remote_contract_test.rs",
+      "test": "test_remote_contract_fetch_404_fails_closed"
+    },
+    {
+      "suite": "tests\\run_pipeline_test.rs",
+      "test": "test_collision_refusal_on_user_authored_test"
+    },
+    {
+      "suite": "tests\\sign_cli_test.rs",
+      "test": "test_cli_sign_and_verify_envelope_lifecycle"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "breaking_change_is_advisory_by_default"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "trusted_local_conflicts_with_a_caller_trust_policy"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "frontend_override_path_is_used"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "strict_opts_into_blocking"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "fail_on_violation_flag_opts_into_blocking"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "caller_supplied_trust_policy_governs_admission"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "trusted_local_flag_is_explicit_and_advisory"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "repo_local_trust_policy_is_not_a_trust_anchor"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "a_dto_module_the_build_file_does_not_declare_stays_unindexed"
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "test": "a_break_in_a_sibling_module_dto_is_detected"
+    },
+    {
+      "suite": "src\\lib.rs",
+      "test": "lexer::tests::test_tokenize_user_service"
+    },
+    {
+      "suite": "src\\lib.rs",
+      "test": "tests::test_type_check_user_service_passes"
+    },
+    {
+      "suite": "tests\\call_sites_test.rs",
+      "test": "test_extract_real_spring_sample_fixture"
+    },
+    {
+      "suite": "tests\\java_routes_test.rs",
+      "test": "blob_fed_extraction_produces_the_identical_sealed_envelope"
+    },
+    {
+      "suite": "tests\\java_routes_test.rs",
+      "test": "test_spring_sample_route_extraction_parity"
+    }
+  ],
+  "checks": {
+    "pinned_commit": true,
+    "clean_clone": true,
+    "tests_all_pass": false,
+    "zero_ignored": true
+  },
+  "log": {
+    "path": "verification\\artifacts\\g0\\20261103T114813Z-769912dd\\cargo-test.log",
+    "sha256": "b709efa6ee74595577a01230d2b9a780512a70eb5bdece181ff6a25eb2ea2639",
+    "bytes": 519218
+  },
+  "clone_head": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+  "clone_dirty": [],
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 12,
+    "python": "3.12.10",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
+    "git": "git version 2.51.0.windows.1",
+    "toolchain_file": "[toolchain]\nchannel = \"1.99.0\"\ncomponents = [\"rustfmt\", \"clippy\"]\nprofile = \"minimal\"",
+    "cargo_lock_sha256": "885c71ded42a1f22aaed128ae80c08862fb1a50e2bd88dacddd3b62fd1c94f17"
+  },
+  "suites": [
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 112,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\candidate_integrity_bypass.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\false_resolution_harness.rs",
+      "result": "ok",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\freshness_gate.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\manifest_admission.rs",
+      "result": "ok",
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\observed_delta.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\policy_waiver_tests.rs",
+      "result": "ok",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\readiness.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 15,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\request_synthesis_test.rs",
+      "result": "ok",
+      "passed": 54,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\signing_test.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\synthesis_test.rs",
+      "result": "FAILED",
+      "passed": 2,
+      "failed": 41,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\v2_digest_parity.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\wildcard_specificity_test.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\week6_verification.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 12,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 4,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\golden_v05_regression.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 4,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\main.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\main.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\benchmark_20.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\e2e_parity_cli_mcp.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\mcp_integration.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 15,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\measure_exact_tokens.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\query_integration.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\stat_cache_benchmark.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\test_telemetry.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verify_revision.rs",
+      "result": "ok",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\what_if_semantics_test.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 8,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\main.rs",
+      "result": "FAILED",
+      "passed": 27,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\source_pilot.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\build_telemetry_cli.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\change_evaluate.rs",
+      "result": "ok",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\cli_integration.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 20,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\doctor_preflight_test.rs",
+      "result": "FAILED",
+      "passed": 8,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\e2e_dashboard_doctor.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 4,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\e2e_lifecycle_pipeline.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\e2e_metamorphic.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\e2e_security_dos.rs",
+      "result": "FAILED",
+      "passed": 3,
+      "failed": 4,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\endpoint_impact_parity.rs",
+      "result": "ok",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\extract_backend_cli.rs",
+      "result": "FAILED",
+      "passed": 11,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\extract_frontend_cli.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\gen_unit_e2e_test.rs",
+      "result": "ok",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\generate_tests_cli.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 13,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\heal_e2e_test.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\incremental.rs",
+      "result": "ok",
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\index_source_cli.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\init_clean_test.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 11,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\init_hook_cli.rs",
+      "result": "ok",
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\invariants_e2e_test.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\java_worker.rs",
+      "result": "ok",
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\keygen_cli.rs",
+      "result": "ok",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\query_what_if_cli.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\remote_contract_test.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 3,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\run_pipeline_test.rs",
+      "result": "FAILED",
+      "passed": 12,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\shorthand_cli_test.rs",
+      "result": "ok",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\sign_cli_test.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verify_advisory.rs",
+      "result": "FAILED",
+      "passed": 0,
+      "failed": 10,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verify_behavior_e2e_test.rs",
+      "result": "ok",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\http_e2e_test.rs",
+      "result": "ok",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 1,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "FAILED",
+      "passed": 42,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\budget_watchdog.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\call_sites_test.rs",
+      "result": "FAILED",
+      "passed": 4,
+      "failed": 1,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\capture.rs",
+      "result": "ok",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\endpoint_impact_test.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\express_routes_test.rs",
+      "result": "ok",
+      "passed": 23,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\file_system_routes_test.rs",
+      "result": "ok",
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\generic_argument_scope_test.rs",
+      "result": "ok",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\jackson_shape_test.rs",
+      "result": "ok",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\java_access_validation_test.rs",
+      "result": "ok",
+      "passed": 56,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\java_client_scope_test.rs",
+      "result": "ok",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\java_facts.rs",
+      "result": "ok",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\java_mapping_semantics_test.rs",
+      "result": "ok",
+      "passed": 32,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\java_routes_test.rs",
+      "result": "FAILED",
+      "passed": 65,
+      "failed": 2,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\jdk_type_table_test.rs",
+      "result": "ok",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\js_observed_test.rs",
+      "result": "ok",
+      "passed": 25,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\nestjs_routes_test.rs",
+      "result": "ok",
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\nextjs_routes_test.rs",
+      "result": "ok",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\real_repo_consumers_test.rs",
+      "result": "ok",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\revision_provider_test.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\signature_diff_test.rs",
+      "result": "ok",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\silent_provider_families_test.rs",
+      "result": "ok",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\test_contracts_db.rs",
+      "result": "ok",
+      "passed": 12,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_client_forms_test.rs",
+      "result": "ok",
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_enum_values_test.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_generics_test.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_http_resource_test.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_imported_constants_test.rs",
+      "result": "ok",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_interceptor_test.rs",
+      "result": "ok",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_provider_wave1_test.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_routes_test.rs",
+      "result": "ok",
+      "passed": 71,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\ts_wave1_test.rs",
+      "result": "ok",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\type_mutation_test.rs",
+      "result": "ok",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\telemetry_test.rs",
+      "result": "ok",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "src\\lib.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\bisim_tests.rs",
+      "result": "ok",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\symbolic_tests.rs",
+      "result": "ok",
+      "passed": 18,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "suite": "tests\\verifier_tests.rs",
+      "result": "ok",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    }
+  ],
+  "panic_taxonomy": [
+    {
+      "message": "called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+      "count": 83
+    },
+    {
+      "message": "failed to run \"E:\\\\.sajimora-verify\\\\g0\\\\20261103T114813Z-769912dd\\\\crates\\\\target\\\\debug\\\\sajimora.exe\": The system cannot find the path specified. (os error 3)",
+      "count": 18
+    },
+    {
+      "message": "mcp binary not found at \"E:\\\\.sajimora-verify\\\\g0\\\\20261103T114813Z-769912dd\\\\crates\\\\target\\\\debug\\\\sajimora-mcp.exe\"",
+      "count": 13
+    },
+    {
+      "message": "failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+      "count": 11
+    },
+    {
+      "message": "Fixture must be readable: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+      "count": 7
+    },
+    {
+      "message": "Failed to read user_service.sjm: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+      "count": 7
+    },
+    {
+      "message": "frontend_complete envelope must exist: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+      "count": 2
+    },
+    {
+      "message": "failed to read E:\\.sajimora-verify\\g0\\20261103T114813Z-769912dd\\crates\\platform\\contract-core\\../../fixtures/spring-sample.contract.json: The system cannot find the path specified.",
+      "count": 1
+    },
+    {
+      "message": "Failed to read golden v0.5 fixture: examples/order_service.sjm: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+      "count": 1
+    },
+    {
+      "message": "Failed to read golden v0.5 fixture: examples/user_service.sjm: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+      "count": 1
+    },
+    {
+      "message": "assertion failed: base_file.exists()",
+      "count": 1
+    },
+    {
+      "message": "Failed to read standalone_demo.sjm: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+      "count": 1
+    },
+    {
+      "message": "sajimora binary must exist at E:\\.sajimora-verify\\g0\\20261103T114813Z-769912dd\\crates\\target\\debug\\sajimora.exe",
+      "count": 1
+    },
+    {
+      "message": "Must report specific file read failure in stderr: {\"error\": \"Reading base artifact \\\"E:\\\\\\\\.sajimora-verify\\\\\\\\g0\\\\\\\\20261103T114813Z-769912dd\\\\\\\\crates\\\\\\\\fixtures\\\\\\\\envelopes/ba",
+      "count": 1
+    },
+    {
+      "message": "assertion failed: sign_status.success()",
+      "count": 1
+    }
+  ],
+  "finished_at": "2026-11-03T11:57:28.045893+00:00",
+  "duration_seconds": 554.891,
+  "preregistration_sha256": "949dc350ac1b84fb26a5c50b9b26ac5d11676e8456a449ebb65f267768fe89e6"
+}

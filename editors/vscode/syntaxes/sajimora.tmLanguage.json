@@ -1,125 +1,127 @@
-{
-  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "Sajimora",
-  "scopeName": "source.sjm",
-  "patterns": [
-    {
-      "include": "#comments"
-    },
-    {
-      "include": "#intent_prompts"
-    },
-    {
-      "include": "#http_methods"
-    },
-    {
-      "include": "#keywords"
-    },
-    {
-      "include": "#types"
-    },
-    {
-      "include": "#strings"
-    },
-    {
-      "include": "#numbers"
-    },
-    {
-      "include": "#capabilities"
-    }
-  ],
-  "repository": {
-    "comments": {
-      "patterns": [
-        {
-          "name": "comment.line.number-sign.sajimora",
-          "match": "#.*$"
-        }
-      ]
-    },
-    "intent_prompts": {
-      "patterns": [
-        {
-          "name": "keyword.control.intent.sajimora",
-          "match": "\\?>.*$"
-        }
-      ]
-    },
-    "http_methods": {
-      "patterns": [
-        {
-          "name": "keyword.other.http.sajimora",
-          "match": "\\b(GET|POST|PUT|PATCH|DELETE)\\b"
-        }
-      ]
-    },
-    "keywords": {
-      "patterns": [
-        {
-          "name": "keyword.control.declaration.sajimora",
-          "match": "\\b(define|choices|schema|version|error|native|library|service|using)\\b"
-        },
-        {
-          "name": "keyword.control.flow.sajimora",
-          "match": "\\b(if|otherwise|fail|return|to|from|returns|or|with|as|is|set|for)\\b"
-        },
-        {
-          "name": "keyword.control.evolution.sajimora",
-          "match": "\\b(upcast|downcast|previously|default)\\b"
-        },
-        {
-          "name": "keyword.control.concurrency.sajimora",
-          "match": "\\b(run\\s+concurrently|find|record|where|into|save|send|via)\\b"
-        },
-        {
-          "name": "keyword.control.runtime.sajimora",
-          "match": "\\b(start\\s+application|start\\s+server|read\\s+secret|read\\s+env|connect\\s+database|connect\\s+mailer|mount|port|status|source|isolation|requires|capabilities)\\b"
-        }
-      ]
-    },
-    "types": {
-      "patterns": [
-        {
-          "name": "entity.name.type.primitive.sajimora",
-          "match": "\\b(Text|Int|Float|Boolean|UUID|Timestamp|Email|Void|InProcess|SubprocessWorker)\\b"
-        },
-        {
-          "name": "entity.name.type.custom.sajimora",
-          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
-        }
-      ]
-    },
-    "strings": {
-      "patterns": [
-        {
-          "name": "string.quoted.double.sajimora",
-          "begin": "\"",
-          "end": "\"",
-          "patterns": [
-            {
-              "name": "constant.character.escape.sajimora",
-              "match": "\\\\."
-            }
-          ]
-        }
-      ]
-    },
-    "numbers": {
-      "patterns": [
-        {
-          "name": "constant.numeric.integer.sajimora",
-          "match": "\\b[0-9]+\\b"
-        }
-      ]
-    },
-    "capabilities": {
-      "patterns": [
-        {
-          "name": "support.variable.capability.sajimora",
-          "match": "\\b(read|write|send|admin)\\b"
-        }
-      ]
-    }
-  }
+﻿{
+    "$schema":  "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name":  "Sajimora",
+    "scopeName":  "source.sjm",
+    "patterns":  [
+                     {
+                         "include":  "#comments"
+                     },
+                     {
+                         "include":  "#intent_prompts"
+                     },
+                     {
+                         "include":  "#http_methods"
+                     },
+                     {
+                         "include":  "#keywords"
+                     },
+                     {
+                         "include":  "#types"
+                     },
+                     {
+                         "include":  "#strings"
+                     },
+                     {
+                         "include":  "#numbers"
+                     },
+                     {
+                         "include":  "#capabilities"
+                     }
+                 ],
+    "repository":  {
+                       "comments":  {
+                                        "patterns":  [
+                                                         {
+                                                             "name":  "comment.line.number-sign.sajimora",
+                                                             "match":  "#.*$"
+                                                         }
+                                                     ]
+                                    },
+                       "intent_prompts":  {
+                                              "patterns":  [
+                                                               {
+                                                                   "name":  "keyword.control.intent.sajimora",
+                                                                   "match":  "\\?\u003e.*$"
+                                                               }
+                                                           ]
+                                          },
+                       "http_methods":  {
+                                            "patterns":  [
+                                                             {
+                                                                 "name":  "keyword.other.http.sajimora",
+                                                                 "match":  "\\b(GET|POST|PUT|PATCH|DELETE)\\b"
+                                                             }
+                                                         ]
+                                        },
+                       "keywords":  {
+                                        "patterns":  [
+                                                         {
+                                                             "name":  "keyword.control.declaration.sajimora",
+                                                             "match":  "\\b(define|choices|schema|version|error|native|library|service|using)\\b"
+                                                         },
+                                                         {
+                                                             "name":  "keyword.control.flow.sajimora",
+                                                             "match":  "\\b(if|otherwise|fail|return|to|from|returns|or|with|as|is|set|for)\\b"
+                                                         },
+                                                         {
+                                                             "name":  "keyword.control.evolution.sajimora",
+                                                             "match":  "\\b(upcast|downcast|previously|default)\\b"
+                                                         },
+                                                         {
+                                                             "name":  "keyword.control.concurrency.sajimora",
+                                                             "match":  "\\b(run\\s+concurrently|find|record|where|into|save|send|via)\\b"
+                                                         },
+                                                         {
+                                                             "name":  "keyword.control.runtime.sajimora",
+                                                             "match":  "\\b(start\\s+application|start\\s+server|read\\s+secret|read\\s+env|connect\\s+database|connect\\s+mailer|mount|port|status|source|isolation|requires|capabilities)\\b"
+                                                         }
+                                                     ]
+                                    },
+                       "types":  {
+                                     "patterns":  [
+                                                      {
+                                                          "name":  "entity.name.type.primitive.sajimora",
+                                                          "match":  "\\b(Text|Int|Float|Boolean|UUID|Timestamp|Email|Void|InProcess|SubprocessWorker)\\b"
+                                                      },
+                                                      {
+                                                          "name":  "entity.name.type.custom.sajimora",
+                                                          "match":  "\\b[A-Z][a-zA-Z0-9_]*\\b"
+                                                      }
+                                                  ]
+                                 },
+                       "strings":  {
+                                       "patterns":  [
+                                                        {
+                                                            "name":  "string.quoted.double.sajimora",
+                                                            "begin":  "\"",
+                                                            "end":  "\"",
+                                                            "patterns":  [
+                                                                             {
+                                                                                 "name":  "constant.character.escape.sajimora",
+                                                                                 "match":  "\\\\."
+                                                                             }
+                                                                         ]
+                                                        }
+                                                    ]
+                                   },
+                       "numbers":  {
+                                       "patterns":  [
+                                                        {
+                                                            "name":  "constant.numeric.integer.sajimora",
+                                                            "match":  "\\b[0-9]+\\b"
+                                                        }
+                                                    ]
+                                   },
+                       "capabilities":  {
+                                            "patterns":  [
+                                                             {
+                                                                 "name":  "support.variable.capability.sajimora",
+                                                                 "match":  "\\b(read|write|send|admin)\\b"
+                                                             }
+                                                         ]
+                                        }
+                   },
+    "fileTypes":  [
+                      "sjm"
+                  ]
 }
-

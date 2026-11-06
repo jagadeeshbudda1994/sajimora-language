@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-CLOU-002",
+  "category": "cloud",
+  "language": "TypeScript",
+  "framework": "NestJS",
+  "source_file": "src/cloud/deployment_2.ty",
+  "ast_context": "const TENANT_PREFIX = '/tenants/:tenantId';\nrouter.get(`${TENANT_PREFIX}/features_2/flags`, getFlags);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/tenants/:tenantId/features_2/flags",
+    "path_variables": [
+      "tenantId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/cloud/deployment_2.ty",
+      "symbol": "env_context_binding",
+      "source_expression": "const TENANT_PREFIX = '/tenants/:tenantId';",
+      "evidence_type": "CONFIG_BINDING"
+    }
+  ],
+  "rationale": "Deployment context with deterministic fallback prefix resolution.",
+  "difficulty": "HARD",
+  "split": "dev"
+}

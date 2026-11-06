@@ -1,9 +1,12 @@
 # Stage 1 Bootstrap Master Report
 
-**Final status: BLOCKED at Stage 2 execution. No self-hosting is claimed.**
-Baseline: `bcb7337`; aggregate update at `f423a6d`. Evidence:
+**Final status: aggregate foundation PASS; Stage 2 executes except the emitter, which is blocked on
+arena capacity; Stage 3 BLOCKED. No self-hosting is claimed.**
+Baseline: `bcb7337`; aggregate update at `f423a6d`; second-pass root cause at `4c6cefe` +
+uncommitted working tree (see `STAGE3-BOOTSTRAP-EXECUTION-REPORT.md`). Evidence:
 `STAGE1-BOOTSTRAP-EVIDENCE.json`, `STAGE1-BASELINE-EVIDENCE.json`,
-`STAGE1-FEATURE-COVERAGE.json`, `AGGREGATE-DIFFERENTIAL-EVIDENCE.json`.
+`STAGE1-FEATURE-COVERAGE.json`, `AGGREGATE-DIFFERENTIAL-EVIDENCE.json`,
+`STAGE3-BOOTSTRAP-EVIDENCE.json`.
 
 ## 2026-11-05 update — aggregate foundation implemented; bootstrap attempted
 
@@ -23,14 +26,68 @@ All real compiler modules now compile natively through the C7 pipeline:
 the composed `c7_native.sjm` (157,696 B). Stage 2 binaries were then produced
 by the Stage 1 toolchain with STATUS 0.
 
-The chain is blocked at **Stage 2 execution**: the C7-built checker aborts
+The chain was blocked at **Stage 2 execution**: the C7-built checker aborted
 (`ExitProcess 134`) inside `rt_buf_push` growth during a file read even on a
-minimal source; instrumented evidence shows a list handle of
+minimal source; instrumented evidence showed a list handle of
 `image_base + 0x4A`, consistent with an arena-cursor wrap from a corrupted
 list capacity. The host-built Stage 1 checker handles the same input. The
 C7-built frontend also aborts after processing a 73 KB source. Stage 3 and
 the fixed point were not attempted. See `AGGREGATE-IMPLEMENTATION-REPORT.md`
 and `AGGREGATE-DIFFERENTIAL-EVIDENCE.json`.
+
+## 2026-11-05 (second pass) — Stage 2 blockage root-caused and cleared
+
+The diagnosis above was wrong in its mechanism, and the correction matters: the
+handle was never corrupt. `rt_read_file` compared `ReadFile`'s **DWORD**
+`lpNumberOfBytesRead` with a 64-bit instruction against a stack slot whose upper
+32 bits nothing ever initializes, so stale residue turned a 2-byte file into a
+~4.3-billion-iteration push loop that consumed the arena until `rt_buf_push`
+took its documented exhaustion path (exit 134). Captured live at the abort:
+`filesize = 2`, bytes-read slot = `0x100000002`, loop index = `0x1fffff`,
+handle = `0x1418dabcb` with self-consistent `len == cap == 0x200000`, and the
+caller return address inside `rt_read_file`'s push loop. Machine-level detail,
+method and the eliminated alternatives (emitter encodings, register allocation,
+aggregate ABI, arena initialization, `rt_buf_push` arithmetic) are in
+`STAGE2-CODEGEN-FORENSIC-REPORT.md`; the fix and its regression gates are in
+`STAGE2-CORRUPTION-ROOT-CAUSE.md` and `STAGE2-CODEGEN-FIX-REPORT.md`.
+
+Consequences of that one width defect, now resolved:
+
+- the C7-built checker executes real modules with byte-identical diagnostics to
+  Stage 1 (exit 0, peak 7.31 MiB);
+- the C7-built frontend executes `checker.sjm`, `frontend.sjm`, `c7_lower.sjm`
+  and `c7_native.sjm` (it needed 54.82–91.66 MiB, so the 64 MiB envelope was
+  also insufficient — see below);
+- the C7-built `c7_lower` executes; the C7-built emitter `c7_native` still
+  aborts 134, now genuinely for capacity: it consumes 127.94 MiB of 128 MiB and
+  needs ~217 MiB to compile `frontend.sjm`.
+
+A second, non-codegen finding: the compiler sources allocated a fresh list per
+integer formatted (`append_int`'s digit buffer), which with a no-free arena cost
+~46–58 MiB per module. Removing it cut the frontend's demand ~30 % (91.9 → 63.6
+MiB on `frontend.sjm`, 122.6 → 91.7 MiB on `c7_native.sjm`), verified
+byte-identical on an unchanged input.
+
+Because measurement showed the frozen 64 MiB assumption in
+`NATIVE-HEAP-DESIGN.md` ("the compiler's live set is far below the ceiling") did
+not hold, the envelope was raised to 128 MiB with the owner's approval, as one
+constant plus the doc revision. That is still not enough for the emitter
+(measured 216.95 MiB), and the owner chose to stop and report rather than
+approve 256 MiB, so **Stage 3 remains BLOCKED on capacity, not on correctness**.
+With a diagnostic 1 GiB envelope the emitter completes and reproduces Stage 2
+byte-for-byte (`frontend.exe 1aeae2055f051caa`, `c7_native.exe 3f8a028ab5b0569f`)
+— the fixed point is within reach and is evidenced, but only two of four modules
+and only through a non-production binary. No self-hosting is claimed.
+
+| Criterion | Status |
+|---|---|
+| Aggregate foundation | **PASS** (re-run in isolation after the changes) |
+| Stage 1 construction | **PASS** |
+| Stage 2 construction | **PASS** (4/4, `STATUS 0`) |
+| Stage 2 execution | **PARTIAL PASS** — frontend/checker/c7_lower execute; emitter aborts on capacity |
+| Stage 3 execution | **BLOCKED (envelope)** |
+| Bootstrap fixed point | **demonstrated for 2/4 modules via diagnostic capacity only** |
+| Clean bootstrap / self-hosting | **NOT CLAIMED** |
 
 ## 1. Headline
 

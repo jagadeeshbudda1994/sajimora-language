@@ -1,14 +1,14 @@
 {
   "schema": "sajimora-foundation-evidence-v1",
-  "generated_at_utc": "2026-11-04T14:53:07.671600+00:00",
+  "generated_at_utc": "2026-11-06T08:49:29.085666+00:00",
   "git": {
-    "commit": "e35b6118d0da606998bb594d67d6ac50d2c3dd53",
+    "commit": "4c6cefe2d127c42accbd442bd981bc6b0b9ab9f3",
     "branch": "remediation/component7-bootstrap-2026-11-04"
   },
   "environment": {
     "platform": "Windows-11-10.0.26200-SP0",
     "sjm": "E:\\sajimora\\target\\debug\\sjm.exe",
-    "sjm_sha256": "e77d3635143864a53a182df445af3484642fa580e43bebf3a71c1b302610f534",
+    "sjm_sha256": "48f45ab5d640301a60e3bf73aa5568bb076ab72f05f99789f98bfee7d9359989",
     "proof_sha256": "231cf36afe93295749a964c700c4aab59ba2a283fc87ed7c4e9ef2de01c437ee",
     "reload_sha256": "7f0db8b5eabb01dd168e42ab5542443cbce54b3f5eceee7e13abea0174317690",
     "dynamic_sha256": "35c0d710034caa6c98a02f5c91231b139adf844db7f86ed5dc5aaef3c460d6a9"
@@ -125,7 +125,7 @@
       "status": "PASS",
       "detail": {
         "exit": 0,
-        "tail": " move]: pattern count = 1 ... detected (exit status 786431 )\nmutation [liveness drops live-out]: pattern count = 1 ... detected (exit status 1047039 )\nmutation [prologue pushes rsp instead of rbp]: pattern count = 1 ... detected (exit status 1048573 )\nmutation [return move reversed]: pattern count = 1 ... detected (exit status 1046346 )\nStage 0 AOT exit: 1048575 (expected 1048575 )\n\nPASS: Component 7 JIT execution + 8 mutations detected\nPASS: Stage 0 AOT native executable matches the JIT result\n"
+        "tail": " move]: pattern count = 1 ... detected (exit status 786431 )\nmutation [liveness drops live-out]: pattern count = 1 ... detected (exit status 1047551 )\nmutation [prologue pushes rsp instead of rbp]: pattern count = 1 ... detected (exit status 1048573 )\nmutation [return move reversed]: pattern count = 1 ... detected (exit status 1046346 )\nStage 0 AOT exit: 1048575 (expected 1048575 )\n\nPASS: Component 7 JIT execution + 8 mutations detected\nPASS: Stage 0 AOT native executable matches the JIT result\n"
       }
     },
     {

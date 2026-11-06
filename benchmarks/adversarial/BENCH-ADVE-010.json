@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-ADVE-010",
+  "category": "adversarial",
+  "language": "TypeScript",
+  "framework": "Express",
+  "source_file": "src/adversarial/adv_10.ts",
+  "ast_context": "let route = '/shadow/outer_10';\nfunction build() {\n    const route = '/shadow/inner_10';\n    return http.post(route);\n}\nbuild();",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/shadow/inner_10",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/adversarial/adv_10.ts",
+      "symbol": "adversarial_binding",
+      "source_expression": "build();",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Variable shadowing: inner local variable must take precedence over outer scope.",
+  "difficulty": "ADVERSARIAL",
+  "split": "holdout"
+}

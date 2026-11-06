@@ -1,0 +1,4969 @@
+{
+  "version": "SAJIMORA_BENCHMARK_V1",
+  "total_primary_fixtures": 500,
+  "total_adversarial_fixtures": 50,
+  "splits": {
+    "dev": 250,
+    "holdout": 300
+  },
+  "categories": {
+    "static": 100,
+    "dynamic": 100,
+    "framework": 100,
+    "cloud": 100,
+    "ambiguous": 100,
+    "adversarial": 50
+  },
+  "fixtures": [
+    {
+      "case_id": "BENCH-STAT-001",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-002",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-003",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-004",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-005",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-006",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-007",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-008",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-009",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-010",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-011",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-012",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-013",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-014",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-015",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-016",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-017",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-018",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-019",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-020",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-021",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-022",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-023",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-024",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-025",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-026",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-027",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-028",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-029",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-030",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-031",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-032",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-033",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-034",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-035",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-036",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-037",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-038",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-039",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-040",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-041",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-042",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-043",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-044",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-045",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-046",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-047",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-048",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-049",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-050",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-051",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-052",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-053",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-054",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-055",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-056",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-057",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-058",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-059",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-060",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-061",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-062",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-063",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-064",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-065",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-066",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-067",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-068",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-069",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-070",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-071",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-072",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-073",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-074",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-075",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-076",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-077",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-078",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-079",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-080",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-081",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-082",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-083",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-084",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-085",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-086",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-087",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-088",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-089",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-090",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-091",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-092",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-093",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-094",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-095",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-096",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-097",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-098",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-099",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-STAT-100",
+      "category": "static",
+      "difficulty": "EASY",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-001",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-002",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-003",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-004",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-005",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-006",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-007",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-008",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-009",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-010",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-011",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-012",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-013",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-014",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-015",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-016",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-017",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-018",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-019",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-020",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-021",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-022",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-023",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-024",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-025",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-026",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-027",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-028",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-029",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-030",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-031",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-032",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-033",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-034",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-035",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-036",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-037",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-038",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-039",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-040",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-041",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-042",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-043",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-044",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-045",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-046",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-047",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-048",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-049",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-050",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-051",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-052",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-053",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-054",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-055",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-056",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-057",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-058",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-059",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-060",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-061",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-062",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-063",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-064",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-065",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-066",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-067",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-068",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-069",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-070",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-071",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-072",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-073",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-074",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-075",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-076",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-077",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-078",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-079",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-080",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-081",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-082",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-083",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-084",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-085",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-086",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-087",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-088",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-089",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Flask",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-090",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Django",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-091",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-092",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-093",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Rust",
+      "framework": "Actix-Web",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-094",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "C#",
+      "framework": "ASP.NET Core",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-095",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "PHP",
+      "framework": "Laravel",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-096",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Ruby",
+      "framework": "Rails",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-097",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-098",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-099",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-DYNA-100",
+      "category": "dynamic",
+      "difficulty": "MEDIUM",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-001",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-002",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-003",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-004",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-005",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-006",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-007",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-008",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-009",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-010",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-011",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-012",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-013",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-014",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-015",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-016",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-017",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-018",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-019",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-020",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-021",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-022",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-023",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-024",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-025",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-026",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-027",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-028",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-029",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-030",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-031",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-032",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-033",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-034",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-035",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-036",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-037",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-038",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-039",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-040",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-041",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-042",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-043",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-044",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-045",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-046",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-047",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-048",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-049",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-050",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-051",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-052",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-053",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-054",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-055",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-056",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-057",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-058",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-059",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-060",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-061",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-062",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-063",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-064",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-065",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-066",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-067",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-068",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-069",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-070",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-071",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-072",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-073",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-074",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-075",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-076",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-077",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-078",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-079",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-080",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-081",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-082",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-083",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-084",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-085",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-086",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-087",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-088",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-089",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-090",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-091",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-092",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-093",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-094",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-095",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-096",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-097",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "FastAPI",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-098",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Go",
+      "framework": "Gin",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-099",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-FRAM-100",
+      "category": "framework",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-001",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-002",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-003",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-004",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-005",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-006",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-007",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-008",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-009",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-010",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-011",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-012",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-013",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-014",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-015",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-016",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-017",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-018",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-019",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-020",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-021",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-022",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-023",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-024",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-025",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-026",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-027",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-028",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-029",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-030",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-031",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-032",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-033",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-034",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-035",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-036",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-037",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-038",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-039",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-040",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-041",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-042",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-043",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-044",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-045",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-046",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-047",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-048",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-049",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-050",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-051",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-052",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-053",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-054",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-055",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-056",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-057",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-058",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-059",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-060",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-061",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-062",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-063",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-064",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-065",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-066",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-067",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-068",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-069",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-070",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-071",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-072",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-073",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-074",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-075",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-076",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-077",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-078",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-079",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-080",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-081",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-082",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-083",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-084",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-085",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-086",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-087",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-088",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-089",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-090",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-091",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-092",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-093",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-094",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-095",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-096",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-097",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "JavaScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-098",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "NestJS",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-099",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Java",
+      "framework": "Spring Boot",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-CLOU-100",
+      "category": "cloud",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-AMBI-001",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-002",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-003",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-004",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-005",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-006",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-007",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-008",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-009",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-010",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-011",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-012",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-013",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-014",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-015",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-016",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-017",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-018",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-019",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-020",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-021",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-022",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-023",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-024",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-025",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-026",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-027",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-028",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-029",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-030",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-031",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-032",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-033",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-034",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-035",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-036",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-037",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-038",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-039",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-040",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-041",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-042",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-043",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-044",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-045",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-046",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-047",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-048",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-049",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-050",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "dev",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-051",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-052",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-053",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-054",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-055",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-056",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-057",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-058",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-059",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-060",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-061",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-062",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-063",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-064",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-065",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-066",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-067",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-068",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-069",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-070",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-071",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-072",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-073",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-074",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-075",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-076",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-077",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-078",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-079",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-080",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-081",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-082",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-083",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-084",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-085",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-086",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-087",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-088",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-089",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-090",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-091",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-092",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-093",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-094",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-095",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-096",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-097",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-098",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "Python",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-099",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-AMBI-100",
+      "category": "ambiguous",
+      "difficulty": "HARD",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Generic",
+      "expected_status": "INCONCLUSIVE"
+    },
+    {
+      "case_id": "BENCH-ADVE-001",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-002",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-003",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-004",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-005",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-006",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-007",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-008",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-009",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-010",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-011",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-012",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-013",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-014",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-015",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-016",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-017",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-018",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-019",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-020",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-021",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-022",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-023",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-024",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-025",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-026",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-027",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-028",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-029",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-030",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-031",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-032",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-033",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-034",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-035",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-036",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-037",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-038",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-039",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-040",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-041",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-042",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-043",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-044",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-045",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-046",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-047",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-048",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-049",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    },
+    {
+      "case_id": "BENCH-ADVE-050",
+      "category": "adversarial",
+      "difficulty": "ADVERSARIAL",
+      "split": "holdout",
+      "language": "TypeScript",
+      "framework": "Express",
+      "expected_status": "CANDIDATE"
+    }
+  ]
+}

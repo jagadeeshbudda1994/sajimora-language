@@ -1,10 +1,10 @@
 # Native Heap Design
 
-**Status: design frozen; implementation not started.**
+**Status: design frozen (envelope revised 2026-11-05, see "Envelope revision" below).**
 
 ## Selected: bump arena in a zero-raw `.bss` section
 
-- One 64 MiB uninitialized RW section (`VirtualSize = 0x4000000`,
+- One uninitialized RW section (`VirtualSize = 0x8000000` = 128 MiB,
   `RawSize = 0`, characteristics `0xC0000080`).
 - A 16-byte `.data` block holds `cursor` and `limit`; the cursor is initialized
   to the arena RVA and patched by the PE writer after section layout.
@@ -13,13 +13,45 @@
 - No free/GC; process exit reclaims memory. No fragmentation. Addresses are
   image-relative and deterministic; they are never printed or persisted.
 
+## Envelope revision (2026-11-05): 64 MiB -> 128 MiB
+
+The original ceiling was chosen on the assumption, recorded below, that "the
+compiler's live set is far below the ceiling". That assumption was falsified by
+measurement on the C7-built Stage 2 toolchain (peak arena cursor sampled from the
+live process, after the `rt_read_file` count-width fix and the `append_int`
+temporary-list removal):
+
+| Module compiled by the C7-built frontend | Peak arena demand |
+|---|---|
+| `checker.sjm` | 54.82 MiB |
+| `frontend.sjm` | 63.58 MiB + ~1 MiB write copy |
+| `c7_lower.sjm` | 64.44 MiB |
+| `c7_native.sjm` | 91.66 MiB |
+
+Before the `append_int` optimization the same workloads needed 91.9 MiB and
+122.6 MiB. Demand is dominated by unreachable allocations, not by the live set:
+with no free, every `push`-growth leaves its old buffer behind (cumulatively
+~2x the final capacity) and each of the five output dumps keeps its own large
+buffer alive until process exit.
+
+Scope of the change: one constant (`bss_size`) in
+`sjm-core/frontend/c7_native_driver.sjm`, plus `.bss` `VirtualSize`,
+`SizeOfImage` and the `.data` limit, all derived from it. Unchanged: handle
+layout, alignment policy, `cursor + need <= limit` check, abort code 134,
+doubling growth, initial capacity 4, the "no free/GC" model, determinism
+(zero-raw section, image-relative addresses). It is not a workaround for any
+correctness defect; the corruption fix is separate and independently verified
+(`STAGE2-CORRUPTION-ROOT-CAUSE.md`). Approved by the mission owner on
+2026-11-05 after the re-measurement was presented.
+
 ## Rejected alternative: HeapAlloc/VirtualAlloc
 
 Unbounded but requires extra kernel32 imports, generalized ILT/IAT/hint-name
 entries, and non-deterministic addresses (harmless only if never observed).
-Kept as a documented escape hatch if the 64 MiB ceiling binds. List buffers
-alone are ~0.8 MB at 100k elements; the compiler's live set is far below the
-ceiling.
+Kept as a documented escape hatch if the arena ceiling binds again. List buffers
+alone are ~0.8 MB at 100k elements; the earlier claim that "the compiler's live
+set is far below the ceiling" did not hold, because the ceiling has to cover
+*cumulative* allocations, not the live set.
 
 ## Runtime layout
 

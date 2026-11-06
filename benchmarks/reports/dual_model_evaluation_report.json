@@ -1,0 +1,305 @@
+{
+  "evaluation_name": "Sajimora Dual-Model Intelligence Architecture v1 Benchmark",
+  "timestamp": "2026-11-03T17:14:27Z",
+  "architecture": {
+    "model_a": "Qwen2.5-Coder-0.5B-Instruct-Q4_K_M (Natural-Language Intent)",
+    "model_b": "Sajimora-Round3-1.5B-Q4_K_M (Engineering Specialist)",
+    "parser": "Tree-sitter + Red Rowan CST (Deterministic)",
+    "incremental_engine": "Salsa lower_hir_query / evaluate_evolution",
+    "memory_strategy": "Process-Isolated Child Workers (Correction 1)"
+  },
+  "tiers": {
+    "tier1": {
+      "tier": "Tier 1: Model A (0.5B Intent)",
+      "total_cases": 40,
+      "correct": 14,
+      "accuracy_pct": 35.0,
+      "latency_p50_s": 9.31,
+      "latency_p95_s": 16.64,
+      "worker_avg_rss_mb": 549.4,
+      "orchestrator_rss_mb": 33.4,
+      "cases": [
+        {
+          "case_id": "NL_INTENT_001",
+          "correct": false,
+          "latency_ms": 8846.277399919927,
+          "rss_peak_mb": 549.64453125,
+          "output": "{\"action\": \"verify_native\", \"parameters\": {\"contract\": \"verify_contract\", \"baseline\": \"production_baseline\", \"zero_breaking_changes_allowed\": true}}"
+        },
+        {
+          "case_id": "NL_INTENT_002",
+          "correct": false,
+          "latency_ms": 7843.512099934742,
+          "rss_peak_mb": 549.5859375,
+          "output": "{\"action\": \"check_contract\", \"parameters\": {\"gateway.sjm\": \"services\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_003",
+          "correct": false,
+          "latency_ms": 9062.260400038213,
+          "rss_peak_mb": 548.76953125,
+          "output": "{\"action\": \"check_contract\", \"parameters\": {\"contract_name\": \"telemetry_service\", \"mode\": \"strict_verification\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_004",
+          "correct": false,
+          "latency_ms": 11212.170800194144,
+          "rss_peak_mb": 548.5859375,
+          "output": "{\"action\": \"export_cabi\", \"parameters\": {\"abi_name\": \"sajimora_abi\", \"output_file\": \"sajimora_abi.h\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_005",
+          "correct": false,
+          "latency_ms": 9754.609700059518,
+          "rss_peak_mb": 549.625,
+          "output": "{\"action\": \"run_jit\", \"parameters\": {\"native_library\": \"two-tier-native-library-isolation\", \"crypto_plugin\": \"crypto-plugin\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_006",
+          "correct": false,
+          "latency_ms": 11920.41730019264,
+          "rss_peak_mb": 549.859375,
+          "output": "{\"action\": \"analyze_inter_service_dependency_graph\", \"parameters\": {\"repo\": \"Sajimora\", \"graph\": \"inter_service_dependency_graph.json\", \"shared_wire_schemas\": \"shared_wire_schemas.json\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_007",
+          "correct": true,
+          "latency_ms": 9177.566100144759,
+          "rss_peak_mb": 549.625,
+          "output": "{\"action\": \"check_contract\", \"target_file\": \"auth_service/auth_service.json\", \"parameters\": {\"contract_name\": \"auth_service\", \"downcast_allowed\": true}}"
+        },
+        {
+          "case_id": "NL_INTENT_008",
+          "correct": false,
+          "latency_ms": 10556.067399913445,
+          "rss_peak_mb": 549.82421875,
+          "output": "{\"action\":\"check_contract\",\"parameters\":{\"customer_service\":\"customer_service\"},\"requires_engineering_intelligence\":true,\"clarification_prompt\":\"Please provide the customer service contract in JSON format.\"}"
+        },
+        {
+          "case_id": "NL_INTENT_009",
+          "correct": true,
+          "latency_ms": 7383.102199994028,
+          "rss_peak_mb": 548.1171875,
+          "output": "{\"action\": \"run_jit\", \"parameters\": {\"order_endpoint\": \"orders\", \"benchmark\": \"local\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_010",
+          "correct": false,
+          "latency_ms": 10126.66599988006,
+          "rss_peak_mb": 549.11328125,
+          "output": "{\"action\": \"lock\", \"parameters\": {\"current_wire_schema_versions\": [\"1.0.0\", \"2.0.0\", \"3.0.0\"]}}"
+        },
+        {
+          "case_id": "NL_INTENT_011",
+          "correct": false,
+          "latency_ms": 7812.606899999082,
+          "rss_peak_mb": 548.28125,
+          "output": "{\"action\": \"check_contract\", \"parameters\": {\"contract_name\": \"payment.sjm\", \"full_token_trivia\": true}}"
+        },
+        {
+          "case_id": "NL_INTENT_012",
+          "correct": false,
+          "latency_ms": 9738.054899964482,
+          "rss_peak_mb": 549.99609375,
+          "output": "{\"action\": \"check_contract\", \"parameters\": {\"contract\": \"UserAPI\", \"port\": 8080}}"
+        },
+        {
+          "case_id": "NL_INTENT_013",
+          "correct": false,
+          "latency_ms": 9940.508699975908,
+          "rss_peak_mb": 549.140625,
+          "output": "{\"action\": \"compile\", \"parameters\": {\"sensors.sjm\": \"native_binary\", \"release_optimizations\": true}}"
+        },
+        {
+          "case_id": "NL_INTENT_014",
+          "correct": true,
+          "latency_ms": 31290.90079991147,
+          "rss_peak_mb": 550.08984375,
+          "output": "{\"action\":\"expand\",\"parameters\":{\"file\":\"sensor_gateway.sjm\",\"inline_comments\":\"?>\",\"output\":\"sensor_gateway.sjm\"} }"
+        },
+        {
+          "case_id": "NL_INTENT_015",
+          "correct": false,
+          "latency_ms": 38274.086399935186,
+          "rss_peak_mb": 548.3671875,
+          "output": "{\"action\": \"run_jit\", \"parameters\": {\"benchmark\": \"auto\", \"compiler\": \"g++\", \"target\": \"x86_64\", \"platform\": \"linux\", \"timeout\": 60}}"
+        },
+        {
+          "case_id": "NL_INTENT_016",
+          "correct": true,
+          "latency_ms": 7043.3286998886615,
+          "rss_peak_mb": 548.41015625,
+          "output": "{\"action\":\"parse\",\"parameters\":{\"inventory\":\"inventory.sjm\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_017",
+          "correct": false,
+          "latency_ms": 11870.472300099209,
+          "rss_peak_mb": 548.91796875,
+          "output": "{\"action\": \"check_contract\", \"parameters\": {\"contract\": \"backup_service\", \"action\": \"read_env\", \"parameters\": {\"file\": \"filesystem\", \"permission\": \"read\"}}}"
+        },
+        {
+          "case_id": "NL_INTENT_018",
+          "correct": false,
+          "latency_ms": 8301.616300130263,
+          "rss_peak_mb": 549.28515625,
+          "output": "{\"action\": \"check_contract\", \"parameters\": {\"contract\": \"LSP daemon communicating over stdio for IDE integration\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_019",
+          "correct": false,
+          "latency_ms": 11232.5014998205,
+          "rss_peak_mb": 550.09375,
+          "output": "{\"action\": \"verify_native\", \"parameters\": {\"contractEnvelopeSHA256\": \"your_contract_envelope_sha256_digest\", \"lockfile\": \"your_lockfile\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_020",
+          "correct": false,
+          "latency_ms": 9443.343699909747,
+          "rss_peak_mb": 550.05078125,
+          "output": "{\"action\": \"build_binary\", \"parameters\": {\"abi\": \"c\", \"target\": \"shared_library\", \"name\": \"telemetry_agent.so\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_021",
+          "correct": true,
+          "latency_ms": 8803.266400005668,
+          "rss_peak_mb": 549.8046875,
+          "output": "{\"action\": \"define_schema\", \"parameters\": {\"name\": \"User\", \"fields\": [\"id\", \"email\", \"created_at\"]}}"
+        },
+        {
+          "case_id": "NL_INTENT_022",
+          "correct": true,
+          "latency_ms": 14036.761299939826,
+          "rss_peak_mb": 550.0078125,
+          "output": "{\"action\": \"add_route\", \"target_file\": \"SensorService\", \"parameters\": {\"route\": \"GET\", \"path\": \"/sensor/{id}\", \"description\": \"Returns a SensorReading by id or 404 if not found.\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_023",
+          "correct": true,
+          "latency_ms": 8907.972499961033,
+          "rss_peak_mb": 549.875,
+          "output": "{\"action\": \"define_choices\", \"parameters\": {\"OrderStatus\": [\"Pending\", \"Shipped\", \"Delivered\"]}}"
+        },
+        {
+          "case_id": "NL_INTENT_024",
+          "correct": true,
+          "latency_ms": 9484.307600185275,
+          "rss_peak_mb": 550.1171875,
+          "output": "{\"action\": \"add_upcast\", \"target_file\": \"Account.schema\", \"parameters\": {\"from_version\": \"1\", \"to_version\": \"2\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_025",
+          "correct": false,
+          "latency_ms": 10424.005899811164,
+          "rss_peak_mb": 549.0234375,
+          "output": "{\"action\": \"define_route\", \"target_file\": \"AuthService\", \"parameters\": {\"LoginRequest\": \"string\", \"return_type\": \"string\", \"status_code\": \"int\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_026",
+          "correct": true,
+          "latency_ms": 9099.593400023878,
+          "rss_peak_mb": 548.79296875,
+          "output": "{\"action\": \"define_error\", \"parameters\": {\"name\": \"PaymentError\", \"variants\": [\"InsufficientFunds\", \"CardExpired\"]}}"
+        },
+        {
+          "case_id": "NL_INTENT_027",
+          "correct": false,
+          "latency_ms": 8322.428999934345,
+          "rss_peak_mb": 548.2109375,
+          "output": "{\"action\": \"attach_native\", \"target_file\": \"inventory.db\", \"parameters\": {\"driver\": \"sqlite\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_028",
+          "correct": false,
+          "latency_ms": 9632.744299946353,
+          "rss_peak_mb": 547.69921875,
+          "output": "{\"action\": \"define_downcast\", \"target_file\": \"Product.schema\", \"parameters\": {\"field\": \"deprecated_legacy_code\", \"type\": \"string\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_029",
+          "correct": true,
+          "latency_ms": 9045.555999968201,
+          "rss_peak_mb": 549.66015625,
+          "output": "{\"action\": \"add_capability\", \"target_file\": \"public_gateway.py\", \"parameters\": {\"rate_limit\": 100}}"
+        },
+        {
+          "case_id": "NL_INTENT_030",
+          "correct": false,
+          "latency_ms": 12003.504699794576,
+          "rss_peak_mb": 549.5625,
+          "output": "{\"action\": \"define_route\", \"parameters\": {\"route\": \"DELETE /device/{device_id}/telemetry_logs\", \"description\": \"Removes device telemetry logs by device_id.\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_031",
+          "correct": true,
+          "latency_ms": 8335.615100106224,
+          "rss_peak_mb": 550.3828125,
+          "output": "{\"action\": \"mount_service\", \"target_file\": \"/admin/metrics\", \"parameters\": {\"port\": \"9090\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_032",
+          "correct": true,
+          "latency_ms": 12817.653100006282,
+          "rss_peak_mb": 549.8828125,
+          "output": "{\"action\": \"connect_mailer\", \"parameters\": {\"driver\": \"smtp\", \"host\": \"mail.internal\", \"port\": \"587\", \"username\": \"your_username\", \"password\": \"your_password\", \"tls\": true}}"
+        },
+        {
+          "case_id": "NL_INTENT_033",
+          "correct": true,
+          "latency_ms": 8619.742500130087,
+          "rss_peak_mb": 549.43359375,
+          "output": "{\"action\": \"attach_native\", \"parameters\": {\"native_library\": \"libsnappy.so\", \"service_name\": \"stream_service\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_034",
+          "correct": false,
+          "latency_ms": 8526.983000105247,
+          "rss_peak_mb": 549.46875,
+          "output": "{\"action\": \"check_contract\", \"parameters\": {\"contract_name\": \"PDF Generation Worker\", \"memory_limit\": \"1024MB\"}}"
+        },
+        {
+          "case_id": "NL_INTENT_035",
+          "correct": false,
+          "latency_ms": 13384.93309984915,
+          "rss_peak_mb": 550.58984375,
+          "output": "{\"action\":\"check_contract\",\"parameters\":{\"contract\":\"k8s\",\"action\":\"liveness\"},\"requires_engineering_intelligence\":true,\"clarification_prompt\":\"Configure health check route /healthz returning 200 OK for k8s liveness.\"}"
+        },
+        {
+          "case_id": "NL_INTENT_036",
+          "correct": false,
+          "latency_ms": 7845.508199883625,
+          "rss_peak_mb": 549.81640625,
+          "output": "{\"action\": \"check_contract\", \"parameters\": {\"contract\": \"your_contract_name\", \"permissions\": [\"bearer_token\"]}}"
+        },
+        {
+          "case_id": "NL_INTENT_037",
+          "correct": false,
+          "latency_ms": 15869.331900030375,
+          "rss_peak_mb": 548.62890625,
+          "output": "{\"action\": \"define_concurrent\", \"task_category\": \"simple_cli\", \"requires_engineering_intelligence\": true, \"clarification_prompt\": \"Define a concurrent task runner that executes sensor sync and alert dispatch concurrently. This task runner should be able to handle multiple sensor sync and alert dispatch tasks simultaneously, ensuring that"
+        },
+        {
+          "case_id": "NL_INTENT_038",
+          "correct": true,
+          "latency_ms": 7085.798799991608,
+          "rss_peak_mb": 548.71875,
+          "output": "{\"action\": \"read_env\", \"parameters\": {\"key\": \"JWT_SECRET\", \"strict\": true}}"
+        },
+        {
+          "case_id": "NL_INTENT_039",
+          "correct": false,
+          "latency_ms": 7014.976499835029,
+          "rss_peak_mb": 548.95703125,
+          "output": "{\"action\": \"set_default_http_timeout\", \"parameters\": {\"timeout\": 5000}}"
+        },
+        {
+          "case_id": "NL_INTENT_040",
+          "correct": false,
+          "latency_ms": 8256.258699810132,
+          "rss_peak_mb": 550.21484375,
+          "output": "{\"action\": \"bind\", \"parameters\": {\"telemetry\": \"/live/telemetry\", \"port\": 8081}}"
+        }
+      ]
+    }
+  }
+}

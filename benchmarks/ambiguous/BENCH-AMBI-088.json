@@ -1,0 +1,14 @@
+{
+  "case_id": "BENCH-AMBI-088",
+  "category": "ambiguous",
+  "language": "Python",
+  "framework": "Generic",
+  "source_file": "src/opaque/ambiguous_88.ts",
+  "ast_context": "const resolver = ServiceRegistry.getDynamicResolver();\nconst path = resolver.computeTarget(context_88);\nhttpClient.delete(path);",
+  "expected_status": "INCONCLUSIVE",
+  "expected_candidate": null,
+  "expected_evidence": [],
+  "rationale": "Target computed via external ServiceRegistry interface with no local definition.",
+  "difficulty": "HARD",
+  "split": "holdout"
+}

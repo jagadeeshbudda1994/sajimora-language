@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-ADVE-047",
+  "category": "adversarial",
+  "language": "TypeScript",
+  "framework": "Express",
+  "source_file": "src/adversarial/adv_47.ts",
+  "ast_context": "let url = '/fallback_47';\nif (false) {\n    url = '/dead_code_47';\n}\nrouter.get(url, handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/fallback_47",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/adversarial/adv_47.ts",
+      "symbol": "adversarial_binding",
+      "source_expression": "router.get(url, handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Dead code branch guarded by literal false must not overwrite initial assignment.",
+  "difficulty": "ADVERSARIAL",
+  "split": "holdout"
+}

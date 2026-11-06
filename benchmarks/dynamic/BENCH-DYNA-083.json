@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-DYNA-083",
+  "category": "dynamic",
+  "language": "PHP",
+  "framework": "Laravel",
+  "source_file": "src/services/dyn_83.ph",
+  "ast_context": "const domain = '/fleet';\nconst sub = 'vehicles';\napp.get(domain + '/' + sub + '/:vin/telemetry', getTelemetry);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/fleet/vehicles/:vin/telemetry",
+    "path_variables": [
+      "vin"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_83.ph",
+      "symbol": "template_expression",
+      "source_expression": "app.get(domain + '/' + sub + '/:vin/telemetry', getTelemetry);",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "holdout"
+}

@@ -1,0 +1,970 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceKind": "HISTORICAL_SAVED_EVIDENCE_WITH_OFFLINE_REMEDIATION_AUDIT",
+  "publicationAuthorized": false,
+  "remediationValidation": {
+    "recordedAtUtc": "2026-10-28T16:56:26.243024+00:00",
+    "workspaceRevision": "dcaab00146dd8ef4eac18499a7f6dc047900d734",
+    "workingTreeWasDirty": true,
+    "immutableCorpusRevision": "6b000b5d23a36c45e01472471b84a44fa2464044",
+    "sourceDigest": "6d13e3116331bdd50ec00c759fe3fa1b38ffd9a08f6c459d28328da12a8ffc86",
+    "cliSha256": "699888fa3a5edbc338b6636d0a4fd4d800d860f2ab747b25bb7195d21d91a0c2",
+    "requestFixturesSha256": "17de761ec80c4f6b6dc7053487cd99ae4f72c6868b62782e73d042d960dfdddb",
+    "generatedJavaSha256": "391c7161bd37e2ca98e4b38526c2ef3d2de60b2cffdd71ea63570b549193b3cc",
+    "buildCommand": [
+      "cargo",
+      "build",
+      "-p",
+      "sajimora-cli",
+      "--bin",
+      "sajimora",
+      "--offline",
+      "--locked"
+    ],
+    "buildExit": 0,
+    "rustWorkspace": {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--offline",
+        "--locked"
+      ],
+      "workingDirectory": "E:/sajimora-v32/rust",
+      "exit": 0,
+      "passed": 815,
+      "failed": 0,
+      "ignored": 0,
+      "suiteSummaries": 74,
+      "capturedOutput": "C:/Users/jagad/AppData/Local/Temp/qoder-cli/E--sajimora-v32/5588dcf9-1274-4d98-bcb8-e0046c257ada/tasks/b76be97tn.output"
+    },
+    "heldOutReplay": {
+      "receipt": "C:/Users/jagad/AppData/Local/Temp/sajimora-remediation-validation-9815s67a/final-validation-1793204987021650000/receipt.json",
+      "receiptSha256": "1cbc08fb29749a0befe374d7ba2132bf3778fcf3961eed2e0a39c3bdd0e19cc3",
+      "commandSemantics": "Exact expanded generation and offline Maven argv, working directories and exits are in the receipt. Only non-test formatting/frontend installation steps were skipped; test failures were not suppressed.",
+      "generationExits": [
+        0,
+        0
+      ],
+      "generationOutcome": "PARTIAL",
+      "deterministicGeneratedJava": true,
+      "matchesPreviouslyExecutedJava": true,
+      "mavenExit": 1,
+      "tests": 38,
+      "passed": 13,
+      "failed": 25,
+      "errors": 0,
+      "skipped": 0,
+      "diagnosticOnlyFailures": 23,
+      "actualHttpFailures": 2,
+      "instrumentedJsonPathChecksAttempted": 34,
+      "instrumentedJsonPathChecksCompleted": 34,
+      "assertionScope": "Instrumented JSONPath checks exclude status and empty-body assertions.",
+      "proofStatus": "PARTIAL_FAILED",
+      "isPassEvidence": false,
+      "credentialsDetectedInSanitizedOutputs": false,
+      "securityScope": "Sensitive originals remain local; detection scans are heuristic. No claim that raw framework output can never contain credentials."
+    },
+    "remainingLimitations": [
+      "Unsupported compound nullable shapes and request constraints emit diagnostics or abstentions rather than comprehensive proof.",
+      "GET /api/authenticate: the unchanged fixture defaults to HTTP 200, while the authenticated provider returns HTTP 204.",
+      "POST /api/account/reset-password/init: JSON-quoted fixture strings do not establish the raw-string request encoding required by the provider.",
+      "Real Gradle and NestJS framework suites were not executed.",
+      "No beta publication, release, staging or commit is authorized by these results."
+    ],
+    "currentResults": "recursiveMatcherValidation",
+    "currentResultsSemantics": "This block records the original remediation run. followUpValidation records the 15/23 run; diagnosticFixValidation records the 38-pass/4-full run; recursiveMatcherValidation records the current 38-pass/6-full run."
+  },
+  "workspace": {
+    "path": "E:/sajimora-v32",
+    "observedRevision": "71bf1d359fd6a8040ca09fcd154de623487a35dc",
+    "workingTreeWasDirty": true
+  },
+  "corpus": {
+    "path": "E:/sajimora_benchmark_repos/jhipster-sample-app",
+    "immutableRevision": "6b000b5d23a36c45e01472471b84a44fa2464044",
+    "gitTree": "f5a0a573c1ca44a13adece0316ff49be7984ffcc",
+    "revisionSemantics": "Observed local corpus HEAD at offline audit, supplied externally for historical HEAD labels. This is not a signed attestation of the exact source tree used by the historical extraction or execution.",
+    "statusAtInspection": "No tracked changes; one pre-existing untracked src/test/java/io/github/jhipster/sample/web/rest/JHipsterContractTest.java. Corpus was not modified."
+  },
+  "preservation": {
+    "directory": "C:/Users/jagad/AppData/Local/Temp/sajimora-pre-remediation-preserved-3ixcdje_",
+    "manifestSha256": "42134488165af45364f401c207bcc53f8276820d56953fd12924df5a101c6392",
+    "candidateFiles": 39,
+    "containsUnsanitizedCredentials": true,
+    "handling": "Original byte evidence remains local and untouched. Do not publish, copy into the repository, or print tokens from the preserved originals."
+  },
+  "generator": {
+    "evidenceLabel": "PRE_REMEDIATION_PRESERVED_CANDIDATE_SNAPSHOT",
+    "workspaceRevision": "dcaab00146dd8ef4eac18499a7f6dc047900d734",
+    "snapshotManifestSha256": "42134488165af45364f401c207bcc53f8276820d56953fd12924df5a101c6392",
+    "preservedGenerateTestsSourceSha256": "b8af71168a202e8da11b34fb7bf6fb3f84f2b74cbe297ee78b3d6812b9ea479f",
+    "preservedSynthesisSourceSha256": "1fe666e75b8a6177f4b2737b27fc0fa1bbf15ae1cca7f27050183105ba1f9d12",
+    "semantics": "The manifest identifies 39 preserved candidate files, not a complete generator tree or an attested generator executable. Historical generator binary attribution is not independently verified. No future/final generator tree hash is claimed.",
+    "finalBuild": "RECORDED_IN_REMEDIATION_VALIDATION",
+    "finalGeneration": "PARTIAL_BYTE_IDENTICAL_REPLAY",
+    "newHeldOutLiveRun": "FAILED_RECORDED_IN_REMEDIATION_VALIDATION",
+    "followUpBuild": "RECORDED_IN_FOLLOW_UP_VALIDATION",
+    "followUpGeneration": "PARTIAL_BYTE_IDENTICAL_REPLAY",
+    "followUpHeldOutLiveRun": "FAILED_RECORDED_IN_FOLLOW_UP_VALIDATION",
+    "diagnosticFixBuild": "RECORDED_IN_DIAGNOSTIC_FIX_VALIDATION",
+    "diagnosticFixGeneration": "PARTIAL_BYTE_IDENTICAL_REPLAY",
+    "diagnosticFixHeldOutLiveRun": "PASS_RECORDED_IN_DIAGNOSTIC_FIX_VALIDATION",
+    "recursiveMatcherBuild": "RECORDED_IN_RECURSIVE_MATCHER_VALIDATION",
+    "recursiveMatcherGeneration": "PARTIAL_BYTE_IDENTICAL_REPLAY",
+    "recursiveMatcherHeldOutLiveRun": "PASS_RECORDED_IN_RECURSIVE_MATCHER_VALIDATION"
+  },
+  "classification": {
+    "staticExtraction": "Saved contract envelopes are SHA-256-sealed static extraction artifacts, not passing live evidence. Seals verify integrity only; no Ed25519 signature is present in these artifacts.",
+    "advisoryFindings": {
+      "file": "impact-report-reseal.json",
+      "assurance": "ADVISORY_ONLY",
+      "verdict": "LIKELY_VIOLATED",
+      "verdictScope": "Static Compatibility Supported",
+      "findings": 112,
+      "newFindings": 0,
+      "existingFindings": 112,
+      "unresolvedLinks": 130,
+      "isPassEvidence": false,
+      "semantics": "Saved historical report; not rerun by this audit. Its base and candidate refer to the same resealed backend digest, not candidate-contract.json. Zero new findings does not mean no findings or passing tests. Original report bytes and finding IDs remain unchanged."
+    },
+    "savedLiveExecution": {
+      "status": "HISTORICAL_FAIL",
+      "tests": 38,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "resultRecordsPerArtifact": 38,
+      "jsonPathAssertionsAttempted": 150,
+      "jsonPathAssertionsCompleted": 150,
+      "failedTestcases": [
+        "test_get_api_authenticate_13",
+        "test_post_api_account_resetpassword_init_5"
+      ],
+      "buildResult": "BUILD FAILURE",
+      "originalExecutionCommand": null,
+      "commandSemantics": "The saved log does not record the full original invocation. Do not fabricate its command or reuse it as current-build proof. The audit commands below are current offline evidence checks, not held-out suite execution.",
+      "isPassEvidence": false
+    },
+    "followUpLiveExecution": {
+      "status": "PARTIAL_FAILED",
+      "tests": 38,
+      "passed": 15,
+      "failed": 23,
+      "errors": 0,
+      "skipped": 0,
+      "diagnosticOnlyFailures": 23,
+      "actualHttpFailures": 0,
+      "jsonPathAssertionsAttempted": 34,
+      "jsonPathAssertionsCompleted": 34,
+      "classifications": {
+        "INSUFFICIENT_EVIDENCE_TO_SYNTHESIZE_VALID_REQUEST": 3,
+        "INSUFFICIENT_EVIDENCE_TO_ASSERT_RESPONSE_CONTRACT": 20,
+        "PASS_PARTIAL": 2,
+        "PASS_NO_CONTENT": 5,
+        "PASS": 4,
+        "PASS_STATUS_ONLY": 4
+      },
+      "breakFailures": 25,
+      "restoredFailures": 23,
+      "restoredEqualsBase": true,
+      "isPassEvidence": false,
+      "semantics": "Current follow-up run. The 23 failures are diagnostic-only fail-closed methods, not executed response assertions; two earlier HTTP failures are fixed by evidence."
+    },
+    "diagnosticFixLiveExecution": {
+      "status": "PASS",
+      "tests": 38,
+      "passed": 38,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "fullChecks": 4,
+      "partialChecks": 22,
+      "noContentChecks": 6,
+      "statusOnlyChecks": 6,
+      "jsonPathAssertionsAttempted": 242,
+      "jsonPathAssertionsCompleted": 242,
+      "classifications": {
+        "PASS_STATUS_ONLY": 6,
+        "PASS_PARTIAL": 22,
+        "PASS_NO_CONTENT": 6,
+        "PASS": 4
+      },
+      "breakFailures": 4,
+      "restoredFailures": 0,
+      "restoredEqualsBase": true,
+      "executionStatus": "PASS",
+      "coverageStatus": "PARTIAL",
+      "isComprehensiveProof": false,
+      "isPassEvidence": true,
+      "semantics": "All 38 generated methods execute and pass, but 22 are partial checks and 6 are status-only. This is not comprehensive contract proof."
+    },
+    "recursiveMatcherLiveExecution": {
+      "status": "PASS",
+      "tests": 38,
+      "passed": 38,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "fullChecks": 6,
+      "partialChecks": 20,
+      "noContentChecks": 6,
+      "statusOnlyChecks": 6,
+      "jsonPathAssertionsAttempted": 248,
+      "jsonPathAssertionsCompleted": 248,
+      "classifications": {
+        "PASS_STATUS_ONLY": 6,
+        "PASS_PARTIAL": 20,
+        "PASS": 6,
+        "PASS_NO_CONTENT": 6
+      },
+      "breakFailures": 3,
+      "restoredFailures": 0,
+      "restoredEqualsBase": true,
+      "executionStatus": "PASS",
+      "coverageStatus": "PARTIAL",
+      "isComprehensiveProof": false,
+      "isPassEvidence": true,
+      "semantics": "All 38 methods execute and pass; array-root elements are strict, nested relationship projections are lenient and partial. This is not comprehensive contract proof."
+    },
+    "frontendLocalValidation": {
+      "testFiles": 1,
+      "collected": 46,
+      "passed": 20,
+      "skipped": 26,
+      "liveServiceValidation": false,
+      "isComprehensiveProof": false,
+      "semantics": "Saved frontend contract spec shape checks executed offline; live HTTP tests not run."
+    },
+    "tsSynthesisCoverage": {
+      "executableContractChecks": 12,
+      "abstentions": 26,
+      "diagnostics": 0,
+      "partialChecks": 9,
+      "nonGetAbstentions": 24,
+      "noResponseAbstentions": 2,
+      "liveGetPassed": 12,
+      "localShapePassed": 6,
+      "isCurrentCoverage": true,
+      "isComprehensiveProof": false,
+      "semantics": "Current FastCheck generation with fixtures/auth; GET live and local shapes pass; non-GET live remains deferred."
+    }
+  },
+  "immutableLabels": {
+    "provider": "git-root:native/jhipster-sample-app@6b000b5d23a36c45e01472471b84a44fa2464044",
+    "consumer": "git-root:frontend-service/frontend-service@6b000b5d23a36c45e01472471b84a44fa2464044",
+    "bindingRule": "Bind these external observed-revision labels to the file and seal hashes below. Do not replace HEAD inside sealed envelopes, historical reports, or finding IDs."
+  },
+  "artifacts": {
+    ".gitignore": {
+      "sha256": "f34767338ece58d7ef18871c277d99038b23181f2f3494afbb58e6fda1c7718b",
+      "bytes": 1198,
+      "preservedOriginalSha256": "7081fadc2fd02ea0ce0ecd14b6e6ebcb2d0d2486aca676bbbcdbd13c7a6c3e98"
+    },
+    "BETA_TESTING_GUIDE.md": {
+      "sha256": "17654cfefdb656892414b110e24554569cfbcef1f6d836c50d6c9b412f14eae3",
+      "bytes": 21345,
+      "preservedOriginalSha256": "fa39c5e6a2c34cbfb924ecbdb721461925f2682309681dd134c267fb36b3833e"
+    },
+    "benchmarks/held-out-proofs/jhipster/backend-contract.json": {
+      "sha256": "dd9ce44f4d6cc6742317fe06bd87587df2d8b40c5a064938f078113a0db83d03",
+      "bytes": 255776,
+      "preservedOriginalSha256": "dd9ce44f4d6cc6742317fe06bd87587df2d8b40c5a064938f078113a0db83d03"
+    },
+    "benchmarks/held-out-proofs/jhipster/candidate-contract.json": {
+      "sha256": "145f99a768747353c490f81b7c466d3a10eee602ddf215ef10f368c6b638b8c6",
+      "bytes": 169331
+    },
+    "benchmarks/held-out-proofs/jhipster/change-evaluation.json": {
+      "sha256": "3471131887a99b8a3cc9ad121ea06e4c3842959bb139c8bf6bb2a6510a9414a6",
+      "bytes": 27150
+    },
+    "benchmarks/held-out-proofs/jhipster/contract.spec.ts": {
+      "sha256": "7c4a50018242f32fcc9d814514bfb14feab634c2e0803ff94119570ae8f78db8",
+      "bytes": 54396
+    },
+    "benchmarks/held-out-proofs/jhipster/ecm.json": {
+      "sha256": "ac5798c707851c492928970948d62908ec84c976589c65d39664522fac82dfff",
+      "bytes": 367
+    },
+    "benchmarks/held-out-proofs/jhipster/endpoint-impact.json": {
+      "sha256": "80f1e8a066027c7cfcdb3e9a201754b5f24ef5d464e7ac707a9c64e65c45ee16",
+      "bytes": 60367
+    },
+    "benchmarks/held-out-proofs/jhipster/frontend-contract.json": {
+      "sha256": "1684c5e901b575a95fba801c03fa9f25d50f6e66bb7770923dad1c3f1bf39950",
+      "bytes": 618411
+    },
+    "benchmarks/held-out-proofs/jhipster/impact-report-bench.json": {
+      "sha256": "77c2749690e31986b7ed6ff938f539c4f6ffb993a215d65e585c447e41595c64",
+      "bytes": 442284
+    },
+    "benchmarks/held-out-proofs/jhipster/impact-report-reseal.json": {
+      "sha256": "70496ef49e0947a1a7a80ffe8d70c642d0a0d7826a04b1b4d82849aa0bcc6d85",
+      "bytes": 468894,
+      "preservedOriginalSha256": "70496ef49e0947a1a7a80ffe8d70c642d0a0d7826a04b1b4d82849aa0bcc6d85"
+    },
+    "benchmarks/held-out-proofs/jhipster/impact-report.json": {
+      "sha256": "33e5843b5c352d40c0ea67ef7e11849a968d6cd867682a56b5f9aa7c4f5dac65",
+      "bytes": 443419
+    },
+    "benchmarks/held-out-proofs/jhipster/init-manifest.json": {
+      "sha256": "beb295329af3704ae6354581ef2a8a1ac994fd3c512214597a2a9e7b4e095381",
+      "bytes": 513
+    },
+    "benchmarks/held-out-proofs/jhipster/jhipster-proof-run.log": {
+      "sha256": "f2eccf6e8d37ab9282b94c8ae7f31a0fc2711c349d7279b03232f4e2bc4a30eb",
+      "bytes": 85074,
+      "preservedOriginalSha256": "01d013557ef5daafbcc6cbf568ca828f66867d936fd14c9edbfd89342b92e026"
+    },
+    "benchmarks/held-out-proofs/jhipster/jhipster-proof-run.xml": {
+      "sha256": "529353c172559dd6788e0bf335f93691b072f00ba63807936300c1ee2953ef9f",
+      "bytes": 116107,
+      "preservedOriginalSha256": "cdca2711b756ffd33c079c577e234dbaa70e57fe1b12555550f48c85103706f2"
+    },
+    "benchmarks/held-out-proofs/jhipster/jhipster-request-fixtures.json": {
+      "sha256": "8015540574e0b5917fb68fa5fec42b094208fc5c139ab569c24395fe17842e30",
+      "bytes": 6387,
+      "preservedOriginalSha256": "17de761ec80c4f6b6dc7053487cd99ae4f72c6868b62782e73d042d960dfdddb"
+    },
+    "benchmarks/held-out-proofs/jhipster/JHipsterContractTest.java": {
+      "sha256": "df9e08943290cbd1107f4401d9f7a7fad953b7c517cef5603f0985e1e81ea599",
+      "bytes": 179413,
+      "preservedOriginalSha256": "df9e08943290cbd1107f4401d9f7a7fad953b7c517cef5603f0985e1e81ea599"
+    },
+    "benchmarks/held-out-proofs/jhipster/native-recheck-frontend.json": {
+      "sha256": "834fc87e2d46e7edc88f0e507cbd05ffc51fa413adf3d951df7ffbc2bb967aa1",
+      "bytes": 618227
+    },
+    "benchmarks/held-out-proofs/jhipster/pipeline-report.json": {
+      "sha256": "dd048675468cf16b7579dac1ad5ff28fc2cec147299f8277a1b2ed676ee83e37",
+      "bytes": 3122
+    },
+    "benchmarks/held-out-proofs/jhipster/contract-current.spec.ts": {
+      "sha256": "00248fb87737669936e0782f44072cb345ffc963cc0e06b1240197a6bcd83614",
+      "bytes": 24402
+    },
+    "benchmarks/held-out-proofs/jhipster/frontend-live-receipt.json": {
+      "sha256": "7f5d76570b3c09aac909e45cc033dcdd7e8e97a82dcaf8709bd9478a1fe5ceb6",
+      "bytes": 3591
+    }
+  },
+  "originalCommittedBackend": {
+    "revision": "dcaab00146dd8ef4eac18499a7f6dc047900d734",
+    "file": "benchmarks/held-out-proofs/jhipster/backend-contract.json",
+    "sha256": "145f99a768747353c490f81b7c466d3a10eee602ddf215ef10f368c6b638b8c6",
+    "sealSha256": "68dbfa94c28ee19ddd3cc339ced3084f87a52d6f0b586cb3e76acfe34a89547c",
+    "sealCheck": "MATCH",
+    "semantics": "Verified from the immutable committed blob, without restoring or overwriting the preserved resealed candidate backend."
+  },
+  "sealChecks": {
+    "backend-contract.json": "f25d64a54d5dd9dbd1a3e91d03e1fbbc7accdf908f753da95c9b2c3e33a5d430",
+    "frontend-contract.json": "f8fbc4904ba4cfe13c8ce1a4f76dcfbeef939d8b42df20a9e6ede5df9c60e4ad",
+    "candidate-contract.json": "68dbfa94c28ee19ddd3cc339ced3084f87a52d6f0b586cb3e76acfe34a89547c",
+    "native-recheck-frontend.json": "6d67f7dcf125ff46f0f4393caeb616946ab7e035fe880bbfa0bdd54fc8f29792"
+  },
+  "sanitation": {
+    "method": "Secret-safe in-memory text transformation after verifying preserved bytes; UTF-8 and existing newline bytes retained. XML is validated but not reserialized. All outcome/counter fields remain intact.",
+    "credentialSemantics": "One credential-bearing id_token JWT value redacted per artifact. No additional non-empty credential-bearing headers, JSON values, or assignments were found by these rules. Empty password properties and empty cookie lists remain empty. Non-JWT Maven dotted property names are preserved.",
+    "counts": {
+      "jhipster-proof-run.log": {
+        "jwtOccurrences": 1,
+        "credentialHeaderValues": 0,
+        "credentialJsonValues": 0,
+        "credentialAssignmentValues": 0
+      },
+      "jhipster-proof-run.xml": {
+        "jwtOccurrences": 1,
+        "credentialHeaderValues": 0,
+        "credentialJsonValues": 0,
+        "credentialAssignmentValues": 0
+      }
+    },
+    "python": "import base64, json, re\nJWT_PATTERN = re.compile(r'(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}(?![A-Za-z0-9_-])')\ndef jwt_tokens(text):\n    result = []\n    for match in JWT_PATTERN.finditer(text):\n        try:\n            parts = match.group().split('.')\n            header = json.loads(base64.urlsafe_b64decode(parts[0] + '=' * (-len(parts[0]) % 4)))\n            payload = json.loads(base64.urlsafe_b64decode(parts[1] + '=' * (-len(parts[1]) % 4)))\n            if isinstance(header, dict) and 'alg' in header and isinstance(payload, dict):\n                result.append(match.group())\n        except (ValueError, UnicodeError):\n            pass\n    return result\ndef sanitize(text):\n    counts = {'jwtOccurrences': 0, 'credentialHeaderValues': 0, 'credentialJsonValues': 0, 'credentialAssignmentValues': 0}\n    tokens = set(jwt_tokens(text))\n    def token_redaction(match):\n        if match.group() in tokens:\n            counts['jwtOccurrences'] += 1\n            return '[REDACTED]'\n        return match.group()\n    text = JWT_PATTERN.sub(token_redaction, text)\n    def value_redaction(match, key, suffix=''):\n        value = match.group(2)\n        if not value.strip() or value.strip() == '[REDACTED]':\n            return match.group()\n        counts[key] += 1\n        return match.group(1) + '[REDACTED]' + suffix\n    headers = re.compile(r'(?im)((?:proxy-)?authorization\\s*:\\s*|(?:set-)?cookie\\s*:\\s*|(?:bearer|basic)\\s+)([^\\r\\n]+)')\n    text = headers.sub(lambda m: value_redaction(m, 'credentialHeaderValues'), text)\n    keys = r'(?:password|currentPassword|newPassword|secret|client_secret|id_token|access_token|refresh_token|api_key|authorization|cookie|set-cookie)'\n    for quote in ['\"', chr(92) + '\"', '&quot;']:\n        q = re.escape(quote)\n        field = re.compile('(' + q + keys + q + r'\\s*:\\s*' + q + ')(.*?)' + q, re.IGNORECASE)\n        text = field.sub(lambda m, end=quote: value_redaction(m, 'credentialJsonValues', end), text)\n    assignments = re.compile(r'(?i)((?:password|secret|client_secret|access_token|refresh_token|api_key)\\s*=\\s*)([^\\r\\n\\\"\\x27,;]+)')\n    text = assignments.sub(lambda m: value_redaction(m, 'credentialAssignmentValues'), text)\n    return text, counts\n"
+  },
+  "audit": {
+    "environment": "Python 3.12.10; local Git; no network, dependencies, build, generation, or held-out suite execution",
+    "result": "OFFLINE_EVIDENCE_CHECKS_PASS",
+    "observedResults": {
+      "exitCode": 0,
+      "unittestChecksRun": 8,
+      "unittestFailures": 0,
+      "unittestErrors": 0,
+      "elapsedSecondsAtFirstSuccessfulRun": 0.769,
+      "stdoutReceipt": "OFFLINE_EVIDENCE_CHECKS_PASS; tests=8; preserved=39; historical_tests=38; failures=2; assertions=150; held_out_suite=NOT_RUN",
+      "passedChecks": [
+        "test_artifact_hashes",
+        "test_documentation_evidence_semantics",
+        "test_narrow_gitignore",
+        "test_original_seals_and_report_bindings",
+        "test_preservation_and_immutable_corpus",
+        "test_sanitation_and_no_jwt",
+        "test_sanitizer_credentials_and_idempotence",
+        "test_xml_and_historical_failure_counters"
+      ],
+      "sanitationCommandExitCode": 0,
+      "sanitationCommandResult": "One JWT credential value redacted in each saved log/XML; both derived SHA-256 hashes match artifacts. No non-empty additional credential matches. XML parses. Preserved originals remain byte-identical.",
+      "currentChecksAreNotHeldOutTests": true
+    },
+    "additionalChecks": [
+      {
+        "command": "git check-ignore -v --no-index benchmarks/held-out-proofs/jhipster/jhipster-proof-run.log benchmarks/held-out-proofs/jhipster/unrelated-corpus.log benchmarks/held-out-proofs/other/corpus.log benchmarks/polyrepo/corpus.log logs/corpus.log",
+        "exitCode": 0,
+        "result": "Intended log matched only the line-6 exception. Other representative corpus logs matched *.log at line 5 or benchmarks/* at line 53. Unittest additionally checked actual ignored/not-ignored return codes separately."
+      },
+      {
+        "command": "git diff --check -- .gitignore BETA_TESTING_GUIDE.md",
+        "exitCode": 0,
+        "result": "No whitespace errors; Git emitted only a working-copy CRLF-to-LF warning for the guide. No Git configuration changed."
+      },
+      {
+        "tool": "Grep",
+        "path": "E:/sajimora-v32/BETA_TESTING_GUIDE.md",
+        "pattern": "RestAssured|5-[Ss]tage|mathematically proven|Mathematically proves|Proven Invariants Synthesized",
+        "result": "No matches found. Required six-stage, MockMvc, historical-failure, non-proof, and pending-final-build documentation strings verified by unittest and positive Grep."
+      }
+    ],
+    "command": "python -c \"import json,pathlib; m=json.loads(pathlib.Path('E:/sajimora-v32/benchmarks/held-out-proofs/jhipster/evidence-provenance.json').read_text(encoding='utf-8')); exec(m['sanitation']['python']); exec(m['audit']['python'])\"",
+    "sanitationCommand": "python -c \"import json,pathlib,hashlib,xml.etree.ElementTree as ET; p=pathlib.Path('E:/sajimora-v32/benchmarks/held-out-proofs/jhipster'); m=json.loads((p/'evidence-provenance.json').read_text(encoding='utf-8')); exec(m['sanitation']['python']); s=pathlib.Path(m['preservation']['directory']); original=json.loads((s/'manifest.json').read_text(encoding='utf-8')); assert hashlib.sha256((s/'manifest.json').read_bytes()).hexdigest()==m['preservation']['manifestSha256']; assert len(original['files'])==39; assert all(hashlib.sha256((s/'files'/r).read_bytes()).hexdigest()==v['sha256'] for r,v in original['files'].items()); outputs=[]; [outputs.append((p/('jhipster-proof-run.'+ext),sanitize((s/'files/benchmarks/held-out-proofs/jhipster'/('jhipster-proof-run.'+ext)).read_bytes().decode('utf-8')))) for ext in ['log','xml']]; assert all(path.read_bytes()==(s/'files/benchmarks/held-out-proofs/jhipster'/path.name).read_bytes() for path,_ in outputs); ET.fromstring(outputs[1][1][0]); assert all(not jwt_tokens(value[0]) for _,value in outputs); [(path.write_bytes(value[0].encode('utf-8')),print(path.name,json.dumps(value[1]),hashlib.sha256(path.read_bytes()).hexdigest())) for path,value in outputs]\"",
+    "python": "import hashlib, pathlib, subprocess, unittest, xml.etree.ElementTree as ET\nroot = pathlib.Path(m['workspace']['path'])\nproof = root / 'benchmarks/held-out-proofs/jhipster'\nsaved = pathlib.Path(m['preservation']['directory'])\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\ndef git(*args):\n    return subprocess.run(['git', *args], cwd=root, capture_output=True, check=True).stdout.decode('utf-8').strip()\ndef seal(data):\n    value = json.loads(data)\n    expected = value['integrity']['sha256']\n    value['integrity'] = None\n    value.pop('signature', None)\n    def supported(v):\n        if isinstance(v, float):\n            raise AssertionError('Non-integer number requires an ECMAScript serializer')\n        if isinstance(v, int) and not isinstance(v, bool):\n            assert abs(v) <= 9007199254740991\n        if isinstance(v, dict):\n            assert all(k.isascii() for k in v)\n            for child in v.values():\n                supported(child)\n        if isinstance(v, list):\n            for child in v:\n                supported(child)\n    supported(value)\n    calculated = sha(json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))\n    assert calculated == expected\n    return calculated\ndef records(text):\n    result = []\n    for line in text.splitlines():\n        if 'SAJIMORA_RESULT ' in line:\n            record = line.split('SAJIMORA_RESULT ', 1)[1]\n            result.append(json.JSONDecoder().raw_decode(record)[0])\n    return result\nclass EvidenceChecks(unittest.TestCase):\n    def test_preservation_and_immutable_corpus(self):\n        self.assertEqual(sha((saved / 'manifest.json').read_bytes()), m['preservation']['manifestSha256'])\n        original = json.loads((saved / 'manifest.json').read_text(encoding='utf-8'))\n        self.assertEqual(len(original['files']), 39)\n        for rel, entry in original['files'].items():\n            self.assertEqual(sha((saved / 'files' / rel).read_bytes()), entry['sha256'], rel)\n        self.assertEqual(git('-C', m['corpus']['path'], 'rev-parse', 'HEAD'), m['corpus']['immutableRevision'])\n        self.assertEqual(git('-C', m['corpus']['path'], 'rev-parse', m['corpus']['immutableRevision'] + '^{tree}'), m['corpus']['gitTree'])\n        self.assertEqual(git('-C', m['corpus']['path'], 'diff', '--name-only', m['corpus']['immutableRevision'], '--'), '')\n    def test_artifact_hashes(self):\n        self.assertGreaterEqual(len(m['artifacts']), 17)\n        for rel, entry in m['artifacts'].items():\n            self.assertEqual(sha((root / rel).read_bytes()), entry['sha256'], rel)\n    def test_original_seals_and_report_bindings(self):\n        for name, digest in m['sealChecks'].items():\n            self.assertEqual(seal((proof / name).read_bytes()), digest)\n        blob = subprocess.run(['git', 'show', m['originalCommittedBackend']['revision'] + ':' + m['originalCommittedBackend']['file']], cwd=root, capture_output=True, check=True).stdout\n        self.assertEqual(sha(blob), m['originalCommittedBackend']['sha256'])\n        self.assertEqual(seal(blob), m['originalCommittedBackend']['sealSha256'])\n        preserved_backend = saved / 'files/benchmarks/held-out-proofs/jhipster/backend-contract.json'\n        self.assertEqual(seal(preserved_backend.read_bytes()), m['sealChecks']['backend-contract.json'])\n        report = json.loads((proof / 'impact-report-reseal.json').read_text(encoding='utf-8'))\n        self.assertEqual((proof / 'impact-report-reseal.json').read_bytes(), (saved / 'files/benchmarks/held-out-proofs/jhipster/impact-report-reseal.json').read_bytes())\n        self.assertEqual(report['assurance'], 'ADVISORY_ONLY')\n        self.assertEqual(report['verdict'], 'LIKELY_VIOLATED')\n        self.assertEqual(len(report['findings']), 112)\n        self.assertEqual(len(report['delta']['existingFindings']), 112)\n        self.assertEqual(len(report['delta']['newFindings']), 0)\n        self.assertEqual(report['artifacts']['base']['digest'], m['sealChecks']['backend-contract.json'])\n        self.assertEqual(report['artifacts']['candidate']['digest'], m['sealChecks']['backend-contract.json'])\n    def test_sanitation_and_no_jwt(self):\n        for ext in ['log', 'xml']:\n            name = 'jhipster-proof-run.' + ext\n            before = (saved / 'files/benchmarks/held-out-proofs/jhipster' / name).read_bytes().decode('utf-8')\n            after = (proof / name).read_bytes().decode('utf-8')\n            sanitized, counts = sanitize(before)\n            self.assertEqual(after, sanitized)\n            self.assertEqual(counts, m['sanitation']['counts'][name])\n            self.assertEqual(len(jwt_tokens(before)), 1)\n            self.assertEqual(jwt_tokens(after), [])\n            self.assertNotRegex(after, r'eyJ[A-Za-z0-9_-]*\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+')\n            self.assertEqual(sanitize(after)[0], after)\n    def test_xml_and_historical_failure_counters(self):\n        before = ET.fromstring((saved / 'files/benchmarks/held-out-proofs/jhipster/jhipster-proof-run.xml').read_bytes())\n        after = ET.fromstring((proof / 'jhipster-proof-run.xml').read_bytes())\n        self.assertEqual(after.attrib, before.attrib)\n        self.assertEqual((after.get('tests'), after.get('failures'), after.get('errors'), after.get('skipped')), ('38', '2', '0', '0'))\n        self.assertEqual(len(after.findall('.//testcase')), 38)\n        self.assertEqual(len(after.findall('.//failure')), 2)\n        self.assertEqual([c.attrib for c in before.findall('.//testcase')], [c.attrib for c in after.findall('.//testcase')])\n        self.assertEqual([c.get('name') for c in after.findall('.//testcase') if c.find('failure') is not None], m['classification']['savedLiveExecution']['failedTestcases'])\n        self.assertEqual([ET.tostring(f) for f in before.findall('.//failure')], [ET.tostring(f) for f in after.findall('.//failure')])\n        for ext in ['log', 'xml']:\n            old = (saved / 'files/benchmarks/held-out-proofs/jhipster' / ('jhipster-proof-run.' + ext)).read_bytes().decode('utf-8')\n            new = (proof / ('jhipster-proof-run.' + ext)).read_bytes().decode('utf-8')\n            rows = records(new)\n            self.assertEqual(len(rows), 38)\n            self.assertEqual(sum(v['assertionsAttempted'] for v in rows), 150)\n            self.assertEqual(sum(v['assertionsCompleted'] for v in rows), 150)\n            self.assertEqual([{k:v for k,v in row.items() if k != 'response'} for row in records(old)], [{k:v for k,v in row.items() if k != 'response'} for row in rows])\n        log = (proof / 'jhipster-proof-run.log').read_text(encoding='utf-8')\n        self.assertIn('Tests run: 38, Failures: 2, Errors: 0, Skipped: 0', log)\n        self.assertIn('BUILD FAILURE', log)\n    def test_sanitizer_credentials_and_idempotence(self):\n        samples = ['Authorization: Bearer SAMPLE_SECRET', 'Cookie: session=SAMPLE_SECRET', 'Set-Cookie: session=SAMPLE_SECRET', '{\"password\":\"SAMPLE_SECRET\",\"status\":400}', '{\"id_token\":\"SAMPLE_SECRET\"}', 'client_secret=SAMPLE_SECRET']\n        for sample in samples:\n            sanitized, counts = sanitize(sample)\n            self.assertNotIn('SAMPLE_SECRET', sanitized)\n            self.assertGreater(sum(counts.values()), 0)\n            self.assertEqual(sanitize(sanitized)[0], sanitized)\n        self.assertEqual(sanitize('sonar.issue.ignore.multicriteria.S2694.resourceKey=src/main/java/domain')[0], 'sonar.issue.ignore.multicriteria.S2694.resourceKey=src/main/java/domain')\n    def test_narrow_gitignore(self):\n        paths = ['benchmarks/held-out-proofs/jhipster/jhipster-proof-run.log', 'benchmarks/held-out-proofs/jhipster/unrelated-corpus.log', 'benchmarks/held-out-proofs/other/corpus.log', 'benchmarks/polyrepo/corpus.log', 'logs/corpus.log']\n        for i, path in enumerate(paths):\n            result = subprocess.run(['git', 'check-ignore', '--quiet', '--no-index', path], cwd=root, capture_output=True)\n            self.assertEqual(result.returncode, 1 if i == 0 else 0, path)\n        config = (root / '.gitignore').read_text(encoding='utf-8')\n        self.assertNotIn('!benchmarks/**/*.log', config)\n        self.assertIn('!benchmarks/held-out-proofs/jhipster/jhipster-proof-run.log', config)\n    def test_documentation_evidence_semantics(self):\n        guide = (root / 'BETA_TESTING_GUIDE.md').read_text(encoding='utf-8')\n        for unsupported in ['RestAssured', '5-stage', '5-Stage', 'mathematically proven', 'Mathematically proves', 'Proven Invariants Synthesized']:\n            self.assertNotIn(unsupported, guide)\n        for required in ['Six Stages', 'Spring MockMvc', 'not mathematical', '38 testcases, 2 failures', '150 attempted / 150 completed', 'historical, not a current test run', 'final-build validation is pending']:\n            self.assertIn(required, guide)\n        for stage in ['health_check', 'contract_extraction', 'cross_language_verification', 'git_endpoint_impact', 'test_synthesis', 'live_contract_tests']:\n            self.assertIn(stage, guide)\nresult = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(EvidenceChecks))\nif not result.wasSuccessful():\n    raise SystemExit(1)\nprint('OFFLINE_EVIDENCE_CHECKS_PASS; tests=' + str(result.testsRun) + '; preserved=39; historical_tests=38; failures=2; assertions=150; held_out_suite=NOT_RUN')\n"
+  },
+  "followUpValidation": {
+    "recordedAtUtc": "2026-10-28T18:05:49.779536+00:00",
+    "workspaceRevision": "71bf1d359fd6a8040ca09fcd154de623487a35dc",
+    "workingTreeWasDirty": true,
+    "sourceDigest": "3fec4624db79becec0d07cb0a78fe400b1278c69635c7ae638f978117d10fe26",
+    "cliSha256": "aa4d5b39fa02b27f46be7c1a4dec1651edfa7288b0ede6b259d9a99477849f4b",
+    "requestFixturesSha256": "bff7a32e580f2123caa8048cff18313d6361440dd7d98c3951b14300405c5f93",
+    "generatedJavaSha256": "853c65eb1f0748af7bd5d3385a83af81deaf44f5d0a85dc3f0e47e3352ccc3b8",
+    "backendContractSha256": "bbf9f8ff51414bf84c01f2c84c3979634b4c3d74ab6874349de04786478dcfbf",
+    "receipt": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\final\\receipt.json",
+    "receiptSha256": "901657c20ac75f5ff5748eb90b43d1c3ac623257cd9d763624b985e8302c0e6c",
+    "buildCommand": [
+      "cargo",
+      "build",
+      "-p",
+      "sajimora-cli",
+      "--bin",
+      "sajimora",
+      "--offline",
+      "--locked"
+    ],
+    "rustWorkspace": {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--offline",
+        "--locked"
+      ],
+      "workingDirectory": "E:/sajimora-v32/rust",
+      "exit": 0,
+      "passed": 817,
+      "failed": 0,
+      "ignored": 0,
+      "suiteSummaries": 74,
+      "capturedOutput": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\final\\rust-workspace-test.log",
+      "capturedOutputSha256": "8efa29dd5c2a77dfab0b4e6a0b3667b5f27cac15e568d5c26141c9636894abfe"
+    },
+    "generation": {
+      "outcome": "partial",
+      "failures": 0,
+      "summary": {
+        "framework": "junit5",
+        "executable_contract_checks": 11,
+        "diagnostics": 23,
+        "abstentions": 0,
+        "partial_checks": 2,
+        "status_only_checks": 4,
+        "assertions_generated": 39
+      },
+      "generatedJavaSha256": "853c65eb1f0748af7bd5d3385a83af81deaf44f5d0a85dc3f0e47e3352ccc3b8",
+      "deterministic": true,
+      "matchesExecutedJava": true
+    },
+    "heldOutReplay": {
+      "receipt": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\final\\receipt.json",
+      "receiptSha256": "901657c20ac75f5ff5748eb90b43d1c3ac623257cd9d763624b985e8302c0e6c",
+      "commandSemantics": "Exact clone, extraction, generation, break/restore and offline Maven argv, working directories and exits are in the receipt. Test failures were not suppressed.",
+      "generationExits": [
+        0,
+        0
+      ],
+      "generationOutcome": "partial",
+      "deterministicGeneratedJava": true,
+      "matchesPreviouslyExecutedJava": true,
+      "mavenExit": 1,
+      "tests": 38,
+      "passed": 15,
+      "failed": 23,
+      "errors": 0,
+      "skipped": 0,
+      "diagnosticOnlyFailures": 23,
+      "actualHttpFailures": 0,
+      "instrumentedJsonPathChecksAttempted": 34,
+      "instrumentedJsonPathChecksCompleted": 34,
+      "classifications": {
+        "INSUFFICIENT_EVIDENCE_TO_SYNTHESIZE_VALID_REQUEST": 3,
+        "INSUFFICIENT_EVIDENCE_TO_ASSERT_RESPONSE_CONTRACT": 20,
+        "PASS_PARTIAL": 2,
+        "PASS_NO_CONTENT": 5,
+        "PASS": 4,
+        "PASS_STATUS_ONLY": 4
+      },
+      "assertionScope": "Instrumented JSONPath checks exclude status and empty-body assertions; the 15 passes include 4 full, 2 partial, 5 no-content and 4 status-only checks.",
+      "proofStatus": "PARTIAL_FAILED",
+      "isPassEvidence": false,
+      "credentialsDetectedInSanitizedOutputs": false,
+      "rawMavenLogCredentialMatches": {
+        "outputs/maven-base.raw.log": 2,
+        "outputs/maven-break.raw.log": 2,
+        "outputs/maven-restored.raw.log": 2
+      },
+      "securityScope": "Two JWT values were present in each raw Maven log and remain local; sanitized copies and the receipt contain neither token. Detection scans are heuristic."
+    },
+    "breakRestore": {
+      "injection": "JsonProperty wire-name change for Authority.name to \"nameV2\"",
+      "newFailureCount": 2,
+      "newFailures": [
+        "test_get_api_authorities_id_18",
+        "test_post_api_authorities_16"
+      ],
+      "restoredEqualsBase": true
+    },
+    "fixtureCorrections": [
+      {
+        "endpoint": "GET /api/authenticate",
+        "correction": "The fixture now expects 204 for an authenticated request.",
+        "evidence": "src/main/java/io/github/jhipster/sample/web/rest/AuthenticateController.java:71-77 returns NO_CONTENT when the principal is non-null and UNAUTHORIZED otherwise."
+      },
+      {
+        "endpoint": "POST /api/account/reset-password/init",
+        "correction": "A root-level plain String request body is emitted as raw text/plain instead of a JSON-quoted document.",
+        "evidence": "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java:163 binds @RequestBody @Email @Size String mail."
+      }
+    ],
+    "remainingLimitations": [
+      "23 diagnostic-only failures remain: 20 nullable non-scalar response assertions and 3 request-synthesis diagnostics.",
+      "The 15 passes include 4 status-only and 5 no-content checks; only 34 JSONPath assertions were executed.",
+      "Real Gradle and NestJS framework suites were not executed.",
+      "No beta publication, release, staging, or commit is authorized by these results."
+    ],
+    "proofStatus": "PARTIAL_FAILED",
+    "isPassEvidence": false,
+    "publicationAuthorized": false,
+    "supersededForCurrentResults": "diagnosticFixValidation",
+    "supersededSemantics": "Historical 15-pass/23-diagnostic run before nullable-container support and the expanded proof fixtures."
+  },
+  "diagnosticFixValidation": {
+    "recordedAtUtc": "2026-10-29T01:26:18.799146+00:00",
+    "workspaceRevision": "71bf1d359fd6a8040ca09fcd154de623487a35dc",
+    "workingTreeWasDirty": true,
+    "sourceDigest": "6bf920ec45020c2f0b77004ba2d5d89f746d7e4b5f14d4ec5b9348e2bac20a6d",
+    "cliSha256": "c2365701ba31f5227e5f15b541257584a341bd807bae363261a980c459e4710e",
+    "suiteGeneratorCliSha256": "949e71a7b73cb8ae668363889a20cfbe0258b8e59a7de931acc9f8b970e3d70c",
+    "finalCliReproducesExecutedJava": true,
+    "requestFixturesSha256": "8015540574e0b5917fb68fa5fec42b094208fc5c139ab569c24395fe17842e30",
+    "generatedJavaSha256": "1b03e474feed7507c1ec7edcdcac8be4f82c3071dccbc6fc89aa3bf42fa01a69",
+    "backendContractSha256": "bbf9f8ff51414bf84c01f2c84c3979634b4c3d74ab6874349de04786478dcfbf",
+    "receipt": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\generator2\\receipt.json",
+    "receiptSha256": "103c757ddaa2e3df4c9777230d56814ea7556f166a0fb60c3cb1b36d46e74b1b",
+    "buildCommand": [
+      "cargo",
+      "build",
+      "-p",
+      "sajimora-cli",
+      "--bin",
+      "sajimora",
+      "--offline",
+      "--locked"
+    ],
+    "rustWorkspace": {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--offline",
+        "--locked"
+      ],
+      "workingDirectory": "E:/sajimora-v32/rust",
+      "exit": 0,
+      "passed": 819,
+      "failed": 0,
+      "ignored": 0,
+      "suiteSummaries": 74,
+      "capturedOutput": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\generator2\\rust-workspace-test-final.log",
+      "capturedOutputSha256": "a39b6003a5c25d0815e8d47cfdc74a90f9a23e87a2e439073946e13bc727c675"
+    },
+    "generation": {
+      "outcome": "partial",
+      "failures": 0,
+      "summary": {
+        "framework": "junit5",
+        "executable_contract_checks": 32,
+        "diagnostics": 0,
+        "abstentions": 0,
+        "partial_checks": 22,
+        "status_only_checks": 6,
+        "assertions_generated": 248
+      },
+      "generatedJavaSha256": "1b03e474feed7507c1ec7edcdcac8be4f82c3071dccbc6fc89aa3bf42fa01a69",
+      "deterministic": true,
+      "matchesExecutedJava": true,
+      "suiteGeneratorAlsoMatches": true
+    },
+    "heldOutReplay": {
+      "receipt": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\generator2\\receipt.json",
+      "receiptSha256": "103c757ddaa2e3df4c9777230d56814ea7556f166a0fb60c3cb1b36d46e74b1b",
+      "commandSemantics": "Exact extraction, generation, break/restore and offline Maven argv, working directories and exits are in the receipt. Test failures were not suppressed.",
+      "generationExits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "generationOutcome": "partial",
+      "deterministicGeneratedJava": true,
+      "matchesExecutedJava": true,
+      "mavenExit": 0,
+      "tests": 38,
+      "passed": 38,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "jsonPathChecksAttempted": 242,
+      "jsonPathChecksCompleted": 242,
+      "classifications": {
+        "PASS_STATUS_ONLY": 6,
+        "PASS_PARTIAL": 22,
+        "PASS_NO_CONTENT": 6,
+        "PASS": 4
+      },
+      "coverage": {
+        "fullChecks": 4,
+        "partialChecks": 22,
+        "noContentChecks": 6,
+        "statusOnlyChecks": 6,
+        "generatedAssertions": 248,
+        "runtimeJsonPathChecks": 242,
+        "semantics": "All 38 methods execute. Four are full contract checks; 22 are partial, 6 are no-content, and 6 are status-only. Array-root checks do not assert element contents; nullable containers are checked only as null-or-container."
+      },
+      "assertionScope": "All 38 methods execute; 4 are full contract checks, 22 partial, 6 no-content and 6 status-only. Array-root checks do not assert element contents; nullable containers are null-or-container checks.",
+      "executionStatus": "PASS",
+      "coverageStatus": "PARTIAL",
+      "proofStatus": "PARTIAL_PASS",
+      "isComprehensiveProof": false,
+      "isPassEvidence": true,
+      "credentialsDetectedInSanitizedOutputs": false,
+      "rawMavenLogCredentialMatches": {
+        "maven-base.raw.log": 2,
+        "maven-break.raw.log": 2,
+        "maven-restored.raw.log": 2
+      },
+      "securityScope": "Two JWT values were present in each raw Maven log and remain local; sanitized copies and the receipt contain neither token. Detection scans are heuristic."
+    },
+    "breakRestore": {
+      "injection": "JsonProperty wire-name change for the nullable Label.operations field to \"operationsV2\"",
+      "newFailureCount": 4,
+      "newFailures": [
+        "test_get_api_labels_id_28",
+        "test_patch_api_labels_id_29",
+        "test_post_api_labels_26",
+        "test_put_api_labels_id_30"
+      ],
+      "restoredEqualsBase": true
+    },
+    "diagnosticCorrections": [
+      {
+        "kind": "RESPONSE_NULLABLE_CONTAINER",
+        "count": 20,
+        "change": "Required nullable object/array response fields now emit a null-or-container assertion and are marked partial instead of failing the whole endpoint as a diagnostic.",
+        "source": "rust/crates/contract-core/src/synthesis.rs"
+      },
+      {
+        "kind": "REQUEST_FIXTURE_GAP",
+        "count": 14,
+        "change": "Explicit proof fixtures now supply request bodies and path parameters for the three original request diagnostics and eleven additional gaps exposed once the response checks proceeded.",
+        "source": "benchmarks/held-out-proofs/jhipster/jhipster-request-fixtures.json"
+      }
+    ],
+    "remainingLimitations": [
+      "22 partial checks remain: nullable object/array fields are checked as null-or-container, and array-root checks do not assert element contents.",
+      "6 status-only checks and 6 no-content checks remain; these are not response-contract assertions.",
+      "Request prerequisites are supplied by explicit proof fixtures; fixtures cannot establish unknown response contracts.",
+      "Real Gradle and NestJS framework suites were not executed.",
+      "No beta publication, release, staging, or commit is authorized by these results."
+    ],
+    "proofStatus": "PARTIAL_PASS",
+    "executionStatus": "PASS",
+    "coverageStatus": "PARTIAL",
+    "isComprehensiveProof": false,
+    "isPassEvidence": true,
+    "publicationAuthorized": false,
+    "supersededForCurrentResults": "recursiveMatcherValidation",
+    "supersededSemantics": "Historical 38-pass/4-full run before strict array-element checks and nested relationship handling."
+  },
+  "recursiveMatcherValidation": {
+    "recordedAtUtc": "2026-10-29T01:52:22.928805+00:00",
+    "workspaceRevision": "71bf1d359fd6a8040ca09fcd154de623487a35dc",
+    "workingTreeWasDirty": true,
+    "sourceDigest": "07f94e8695a9e41c04786a243d646665a77830d891c82f5c68903ef3fc7ab625",
+    "cliSha256": "6f115513fff2764c4baafdced47b2482fb88a409f80b13ecdc1f366fe4c4346f",
+    "suiteGeneratorCliSha256": "6f115513fff2764c4baafdced47b2482fb88a409f80b13ecdc1f366fe4c4346f",
+    "finalCliReproducesExecutedJava": true,
+    "requestFixturesSha256": "8015540574e0b5917fb68fa5fec42b094208fc5c139ab569c24395fe17842e30",
+    "generatedJavaSha256": "a94400d4923db38bec5b26fe4cbe7f1b18abd01d10b6d7eb3ce725b765977a18",
+    "backendContractSha256": "bbf9f8ff51414bf84c01f2c84c3979634b4c3d74ab6874349de04786478dcfbf",
+    "receipt": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\matcher5\\receipt.json",
+    "receiptSha256": "ccbbe153cae44e718ddab9f937a0921eae461bf0f6d056b0b93116b56bd4988a",
+    "buildCommand": [
+      "cargo",
+      "build",
+      "-p",
+      "sajimora-cli",
+      "--bin",
+      "sajimora",
+      "--offline",
+      "--locked"
+    ],
+    "rustWorkspace": {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--offline",
+        "--locked"
+      ],
+      "workingDirectory": "E:/sajimora-v32/rust",
+      "exit": 0,
+      "passed": 819,
+      "failed": 0,
+      "ignored": 0,
+      "suiteSummaries": 74,
+      "capturedOutput": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\matcher5\\rust-workspace-test-final.log",
+      "capturedOutputSha256": "3eadd22b3306345ed36bfac20d523cc7f41678b985ddf0e4fcd435895d77fa8b"
+    },
+    "generation": {
+      "outcome": "partial",
+      "failures": 0,
+      "summary": {
+        "framework": "junit5",
+        "executable_contract_checks": 32,
+        "diagnostics": 0,
+        "abstentions": 0,
+        "partial_checks": 20,
+        "status_only_checks": 6,
+        "assertions_generated": 254
+      },
+      "generatedJavaSha256": "a94400d4923db38bec5b26fe4cbe7f1b18abd01d10b6d7eb3ce725b765977a18",
+      "deterministic": true,
+      "matchesExecutedJava": true
+    },
+    "heldOutReplay": {
+      "receipt": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\matcher5\\receipt.json",
+      "receiptSha256": "ccbbe153cae44e718ddab9f937a0921eae461bf0f6d056b0b93116b56bd4988a",
+      "commandSemantics": "Exact extraction, generation, break/restore and offline Maven argv, working directories and exits are in the receipt. Test failures were not suppressed.",
+      "generationExits": [
+        0,
+        0
+      ],
+      "generationOutcome": "partial",
+      "deterministicGeneratedJava": true,
+      "matchesExecutedJava": true,
+      "mavenExit": 0,
+      "tests": 38,
+      "passed": 38,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "jsonPathChecksAttempted": 248,
+      "jsonPathChecksCompleted": 248,
+      "classifications": {
+        "PASS_STATUS_ONLY": 6,
+        "PASS_PARTIAL": 20,
+        "PASS": 6,
+        "PASS_NO_CONTENT": 6
+      },
+      "coverage": {
+        "fullChecks": 6,
+        "partialChecks": 20,
+        "noContentChecks": 6,
+        "statusOnlyChecks": 6,
+        "generatedAssertions": 254,
+        "runtimeJsonPathChecks": 248,
+        "semantics": "All 38 methods execute. Array-root elements are checked strictly; nested relationship projections are checked field-by-field when present and are partial when fields are absent. Maps are container-only partial checks."
+      },
+      "assertionScope": "6 full, 20 partial, 6 no-content and 6 status-only checks. Array-root elements are strict; nested relationship projections are lenient (fields type-checked when present) and partial.",
+      "executionStatus": "PASS",
+      "coverageStatus": "PARTIAL",
+      "proofStatus": "PARTIAL_PASS",
+      "isComprehensiveProof": false,
+      "isPassEvidence": true,
+      "credentialsDetectedInSanitizedOutputs": false,
+      "rawMavenLogCredentialMatches": {
+        "maven-base.raw.log": 2,
+        "maven-break.raw.log": 2,
+        "maven-restored.raw.log": 2
+      },
+      "securityScope": "Two JWT values were present in each raw Maven log and remain local; sanitized copies and the receipt contain neither token. Detection scans are heuristic."
+    },
+    "breakRestore": {
+      "injection": "JsonProperty wire-name change for Authority.name to \"nameV2\"",
+      "newFailureCount": 3,
+      "newFailures": [
+        "test_get_api_authorities_15",
+        "test_get_api_authorities_id_18",
+        "test_post_api_authorities_16"
+      ],
+      "restoredEqualsBase": true
+    },
+    "diagnosticCorrections": [
+      {
+        "kind": "RESPONSE_NULLABLE_CONTAINER",
+        "count": 20,
+        "change": "Nullable object/array fields emit null-or-container checks; nested contents are checked where the runtime shape is stable and marked partial where projections omit fields."
+      },
+      {
+        "kind": "REQUEST_FIXTURE_GAP",
+        "count": 14,
+        "change": "Explicit proof fixtures supply request bodies and path parameters for the original 3 request diagnostics and 11 exposed gaps."
+      }
+    ],
+    "matcherCorrections": [
+      "Array-root elements now get everyItem matchers with strict required fields.",
+      "Nested relationship objects use present-field checks because live responses projected partial objects such as {\"id\":1}; four strict nested probes failed and are recorded in the matcher5 debug logs.",
+      "Map responses no longer deep-reject unsupported value shapes; maps remain container-only partial checks.",
+      "Nested hasEntry now uses the two-matcher overload so value matchers are applied instead of compared to the matcher object."
+    ],
+    "remainingLimitations": [
+      "20 partial checks remain: nested relationship projections may omit fields, optional fields are skipped, and map values are not asserted.",
+      "6 status-only checks and 6 no-content checks remain; these are not response-contract assertions.",
+      "Request prerequisites are supplied by explicit proof fixtures; fixtures cannot establish unknown response contracts.",
+      "Real Gradle and NestJS framework suites were not executed.",
+      "No beta publication, release, staging, or commit is authorized by these results."
+    ],
+    "proofStatus": "PARTIAL_PASS",
+    "executionStatus": "PASS",
+    "coverageStatus": "PARTIAL",
+    "isComprehensiveProof": false,
+    "isPassEvidence": true,
+    "publicationAuthorized": false,
+    "frontendLocalValidation": {
+      "spec": "E:\\sajimora-v32\\benchmarks\\held-out-proofs\\jhipster\\contract.spec.ts",
+      "specSha256": "7c4a50018242f32fcc9d814514bfb14feab634c2e0803ff94119570ae8f78db8",
+      "harness": "temporary offline npm harness with vitest 2.1.9 and fast-check 4.10.2",
+      "install": "npm install --offline --ignore-scripts --no-audit --no-fund (exit 0)",
+      "command": "npx vitest run contract.spec.ts -t \"shape check is not vacuous\"",
+      "exit": 0,
+      "testFiles": 1,
+      "collected": 46,
+      "passed": 20,
+      "skipped": 26,
+      "liveServiceValidation": false,
+      "reason": "The 26 live HTTP tests require a booted authenticated service and were skipped; this is local shape/property-test validation of the saved spec, not live consumer validation.",
+      "isComprehensiveProof": false,
+      "currentGeneratorRegeneration": {
+        "contractSha256": "bbf9f8ff51414bf84c01f2c84c3979634b4c3d74ab6874349de04786478dcfbf",
+        "framework": "fast-check",
+        "output": "C:/Users/jagad/AppData/Local/Temp/sajimora-remediation-validation-9815s67a/rerun-20261028-a/frontend-lane/contract-current.spec.ts",
+        "executableContractChecks": 2,
+        "diagnostics": 0,
+        "abstentions": 36,
+        "partialChecks": 0,
+        "statusOnlyChecks": 0,
+        "assertionsGenerated": null,
+        "liveServiceValidation": false,
+        "semantics": "Current TS synthesis is deliberately deferred; non-GET requests and unresolved/nullable response shapes abstain. The saved-spec 20/20 is historical.",
+        "supersededForCurrentResults": "frontendLiveValidation",
+        "supersededSemantics": "2 executable checks / 36 abstentions before fixture-aware FastCheck and nullable shape support."
+      },
+      "historicalSavedSpec": true
+    },
+    "frontendLiveValidation": {
+      "receipt": "E:\\sajimora-v32\\benchmarks\\held-out-proofs\\jhipster\\frontend-live-receipt.json",
+      "receiptSha256": "7f5d76570b3c09aac909e45cc033dcdd7e8e97a82dcaf8709bd9478a1fe5ceb6",
+      "spec": "E:\\sajimora-v32\\benchmarks\\held-out-proofs\\jhipster\\contract-current.spec.ts",
+      "specSha256": "00248fb87737669936e0782f44072cb345ffc963cc0e06b1240197a6bcd83614",
+      "specBytes": 24402,
+      "generator": {
+        "cliSha256": "16443c9ac5a96bd7d3a1259004956ff79a4d0acaf9d413e078cd39057e0c2012",
+        "contractSha256": "bbf9f8ff51414bf84c01f2c84c3979634b4c3d74ab6874349de04786478dcfbf",
+        "requestFixturesSha256": "8015540574e0b5917fb68fa5fec42b094208fc5c139ab569c24395fe17842e30",
+        "sourceDigest": "90244056ac46f14bc54471854c1bd1fda854fd76d3f3716cbb5ffac020e83b04",
+        "junitGeneratedJavaSha256": "a94400d4923db38bec5b26fe4cbe7f1b18abd01d10b6d7eb3ce725b765977a18",
+        "junitReproducedByCurrentCli": true
+      },
+      "app": {
+        "corpusRevision": "6b000b5d23a36c45e01472471b84a44fa2464044",
+        "profile": "dev",
+        "healthStatus": 200,
+        "loginStatus": 200,
+        "tokenHandling": "Bearer token obtained locally and used only through SAJIMORA_TOKEN; token is not recorded in this receipt or the spec.",
+        "data": "Liquibase dev fake-data; read-only GET checks",
+        "stoppedAfterRun": true
+      },
+      "tests": {
+        "runner": "vitest 2.1.9 with fast-check 4.10.2",
+        "node": "v22.19.0",
+        "npm": "10.9.3",
+        "command": "npx vitest run contract-current.spec.ts",
+        "baseUrlEnv": "SAJIMORA_BASE_URL",
+        "tokenEnv": "SAJIMORA_TOKEN",
+        "collected": 18,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0,
+        "liveGet": 12,
+        "localShapeChecks": 6
+      },
+      "generation": {
+        "framework": "fast-check",
+        "executableContractChecks": 12,
+        "diagnostics": 0,
+        "abstentions": 26,
+        "nonGetAbstentions": 24,
+        "noResponseSchemaAbstentions": 2,
+        "partialChecks": 9,
+        "statusOnlyChecks": 0,
+        "liveMethods": [
+          "GET"
+        ],
+        "nonGetLive": "deferred; no GET substituted"
+      },
+      "rustWorkspace": {
+        "command": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--offline",
+          "--locked"
+        ],
+        "workingDirectory": "E:/sajimora-v32/rust",
+        "exit": 0,
+        "passed": 820,
+        "failed": 0,
+        "ignored": 0,
+        "suiteSummaries": 74,
+        "capturedOutput": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\tslane\\rust-workspace-test-final.log",
+        "capturedOutputSha256": "a8b1ae30db0be72ad64ff70b10452e06a1ae6371993749801f883d6b2a885dc0"
+      },
+      "security": {
+        "tokenInSpec": false,
+        "tokenInReceipt": false,
+        "tokenLocalOnly": true,
+        "appLogLocalOnly": true,
+        "notes": "Raw app/vitest logs and the token file remain local; only this sanitized receipt and the generated spec are committed."
+      },
+      "limitations": [
+        "Live execution covers GET endpoints only; 24 non-GET endpoints remain deferred and are not represented as passing requests.",
+        "Two endpoints have no response schema and abstain.",
+        "Nine checks are partial because nullable/ref/array shapes use key/container checks; this is not comprehensive contract proof.",
+        "The saved 20/20 spec run is historical; the current generated spec is the one executed here."
+      ],
+      "proofStatus": "PARTIAL_PASS",
+      "executionStatus": "PASS",
+      "coverageStatus": "PARTIAL",
+      "isComprehensiveProof": false,
+      "isPassEvidence": true
+    }
+  }
+}

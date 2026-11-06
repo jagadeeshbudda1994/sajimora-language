@@ -1,0 +1,13 @@
+platform: Windows-11-10.0.26200-SP0
+machine: AMD64
+processor: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD
+cpu_count: 12
+python: 3.12.10
+rustc: rustc 1.99.0 (b940084d7 2026-09-28)
+cargo: cargo 1.99.0 (5f94df478 2026-08-27)
+git: git version 2.51.0.windows.1
+toolchain_file: [toolchain]
+channel = "1.99.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"
+cargo_lock_sha256: 885c71ded42a1f22aaed128ae80c08862fb1a50e2bd88dacddd3b62fd1c94f17

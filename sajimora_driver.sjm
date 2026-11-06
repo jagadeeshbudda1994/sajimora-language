@@ -1,0 +1,676 @@
+# =========================================================================
+# Sajimora Native Compiler Driver (Standalone Toolchain Driver)
+# Written entirely in Sajimora (.sjm)
+# Coordinates the 4 compiler stages via native process management.
+# P1.1: Concurrent build isolation with unique workspaces and staging locks.
+# =========================================================================
+
+to path_dir_verif -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 0]
+
+to path_dir_workspaces -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 119, 111, 114, 107, 115, 112, 97, 99, 101, 115, 0]
+
+to path_pipeline_lock -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 119, 111, 114, 107, 115, 112, 97, 99, 101, 115, 47, 112, 105, 112, 101, 108, 105, 110, 101, 46, 108, 111, 99, 107, 0]
+
+to path_pipeline_active -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 119, 111, 114, 107, 115, 112, 97, 99, 101, 115, 47, 112, 105, 112, 101, 108, 105, 110, 101, 46, 97, 99, 116, 105, 118, 101, 0]
+
+to path_ws_seq -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 119, 111, 114, 107, 115, 112, 97, 99, 101, 115, 47, 99, 111, 117, 110, 116, 101, 114, 46, 115, 101, 113, 0]
+
+to path_dir_fe -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 0]
+
+to path_dir_fe_work -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 0]
+
+to path_dir_pb -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 0]
+
+to path_dir_pb_work -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 0]
+
+to path_fe_input -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 105, 110, 112, 117, 116, 46, 115, 106, 109, 0]
+
+to path_fe_diag -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 100, 105, 97, 103, 46, 116, 120, 116, 0]
+
+to path_ck_diag -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 102, 114, 111, 110, 116, 101, 110, 100, 47, 119, 111, 114, 107, 47, 116, 121, 112, 101, 95, 100, 105, 97, 103, 46, 116, 120, 116, 0]
+
+to path_lw_diag -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 95, 100, 105, 97, 103, 46, 116, 120, 116, 0]
+
+to path_nt_diag -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 110, 97, 116, 105, 118, 101, 95, 100, 105, 97, 103, 46, 116, 120, 116, 0]
+
+to path_c7ir -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 99, 55, 105, 114, 46, 116, 120, 116, 0]
+
+to path_nt_out -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 112, 117, 114, 101, 95, 98, 97, 99, 107, 101, 110, 100, 47, 119, 111, 114, 107, 47, 110, 97, 116, 105, 118, 101, 46, 101, 120, 101, 0]
+
+to path_stage_fe -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 98, 111, 111, 116, 115, 116, 114, 97, 112, 47, 115, 116, 97, 103, 101, 50, 47, 102, 114, 111, 110, 116, 101, 110, 100, 46, 101, 120, 101, 0]
+
+to path_stage_ck -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 98, 111, 111, 116, 115, 116, 114, 97, 112, 47, 115, 116, 97, 103, 101, 50, 47, 99, 104, 101, 99, 107, 101, 114, 46, 101, 120, 101, 0]
+
+to path_stage_lw -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 98, 111, 111, 116, 115, 116, 114, 97, 112, 47, 115, 116, 97, 103, 101, 50, 47, 99, 55, 95, 108, 111, 119, 101, 114, 46, 101, 120, 101, 0]
+
+to path_stage_nt -> returns List of Int:
+    return List of Int [118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 47, 98, 111, 111, 116, 115, 116, 114, 97, 112, 47, 115, 116, 97, 103, 101, 50, 47, 99, 55, 95, 110, 97, 116, 105, 118, 101, 46, 101, 120, 101, 0]
+
+to str_eq with a as List of Int, b as List of Int -> returns Int:
+    let la be host_buf_len(a)
+    let lb be host_buf_len(b)
+    let mutable ea be la
+    if ea > 0:
+        if host_buf_get(a, ea - 1) == 0:
+            set ea to ea - 1
+    let mutable eb be lb
+    if eb > 0:
+        if host_buf_get(b, eb - 1) == 0:
+            set eb to eb - 1
+    if ea != eb:
+        return 0
+    for i from 0 to ea:
+        if host_buf_get(a, i) != host_buf_get(b, i):
+            return 0
+    return 1
+
+to str_print with s as List of Int -> returns Int:
+    let r be host_print(s)
+    return 0
+
+to str_concat with a as List of Int, b as List of Int -> returns List of Int:
+    let la be host_buf_len(a)
+    let lb be host_buf_len(b)
+    let mutable ea be la
+    if ea > 0:
+        if host_buf_get(a, ea - 1) == 0:
+            set ea to ea - 1
+    let mutable eb be lb
+    if eb > 0:
+        if host_buf_get(b, eb - 1) == 0:
+            set eb to eb - 1
+    let mutable out be host_buf_new()
+    for i from 0 to ea:
+        set out to host_buf_push(out, host_buf_get(a, i))
+    for i from 0 to eb:
+        set out to host_buf_push(out, host_buf_get(b, i))
+    return out
+
+to print_file_diag with diag_path as List of Int -> returns Int:
+    let d be host_read_file(diag_path)
+    let nd be host_buf_len(d)
+    if nd > 1:
+        if host_buf_get(d, 0) == 0:
+            let mutable msg be host_buf_new()
+            for i from 1 to nd:
+                set msg to host_buf_push(msg, host_buf_get(d, i))
+            let p be str_print(msg)
+    return 0
+
+to derive_stem_exe with path as List of Int -> returns List of Int:
+    let n be host_buf_len(path)
+    let mutable last_slash be 0 - 1
+    let mutable last_dot be 0 - 1
+    for i from 0 to n:
+        let c be host_buf_get(path, i)
+        if c == 47 or c == 92:
+            set last_slash to i
+        if c == 46:
+            set last_dot to i
+    let mutable start_idx be 0
+    if last_slash >= 0:
+        set start_idx to last_slash + 1
+    let mutable end_idx be n
+    if last_dot > start_idx:
+        set end_idx to last_dot
+    let mutable out be host_buf_new()
+    for i from start_idx to end_idx:
+        set out to host_buf_push(out, host_buf_get(path, i))
+    set out to host_buf_push(out, 46)
+    set out to host_buf_push(out, 101)
+    set out to host_buf_push(out, 120)
+    set out to host_buf_push(out, 101)
+    return out
+
+to ensure_work_dirs -> returns Int:
+    let c1 be host_create_dir(path_dir_verif())
+    let c2 be host_create_dir(path_dir_workspaces())
+    let c3 be host_create_dir(path_dir_fe())
+    let c4 be host_create_dir(path_dir_fe_work())
+    let c5 be host_create_dir(path_dir_pb())
+    let c6 be host_create_dir(path_dir_pb_work())
+    return 0
+
+to compute_hash with s as List of Int -> returns Int:
+    let n be host_buf_len(s)
+    let mutable h be 5381
+    for i from 0 to n:
+        let c be host_buf_get(s, i)
+        if c != 0:
+            set h to (h * 33 + c)
+            if h < 0:
+                set h to 0 - h
+            let q be h / 1000000000
+            set h to h - q * 1000000000
+    return h
+
+to int_to_chars with val as Int -> returns List of Int:
+    let mutable v be val
+    if v < 0:
+        set v to 0 - v
+    if v == 0:
+        return List of Int [48, 0]
+    let mutable rev be host_buf_new()
+    for step from 0 to 20:
+        if v <= 0:
+            break
+        let q be v / 10
+        let rem be v - q * 10
+        set rev to host_buf_push(rev, 48 + rem)
+        set v to q
+    let nr be host_buf_len(rev)
+    let mutable out be host_buf_new()
+    for i from 0 to nr:
+        let idx be nr - 1 - i
+        set out to host_buf_push(out, host_buf_get(rev, idx))
+    return out
+
+to next_sequence_id -> returns Int:
+    let seq_data be host_read_file(path_ws_seq())
+    let n be host_buf_len(seq_data)
+    let mutable cur_val be 1
+    if n > 1 and host_buf_get(seq_data, 0) == 0:
+        let mutable v be 0
+        for i from 1 to n:
+            let c be host_buf_get(seq_data, i)
+            if c >= 48 and c <= 57:
+                set v to v * 10 + (c - 48)
+        if v > 0:
+            set cur_val to v + 1
+    let next_str be int_to_chars(cur_val)
+    let w be host_write_file(path_ws_seq(), next_str)
+    return cur_val
+
+to update_active_heartbeat with gen as Int, stage_num as Int, tick as Int -> returns Int:
+    let s_str be int_to_chars(stage_num)
+    let g_str be int_to_chars(gen)
+    let t_str be int_to_chars(tick)
+    let sp be List of Int [32, 0]
+    let nl be List of Int [10, 0]
+    let p1 be str_concat(s_str, sp)
+    let p2 be str_concat(p1, g_str)
+    let p3 be str_concat(p2, sp)
+    let p4 be str_concat(p3, t_str)
+    let p5 be str_concat(p4, nl)
+    return host_write_file(path_pipeline_active(), p5)
+
+to update_active_stage with gen as Int, stage_num as Int -> returns Int:
+    return update_active_heartbeat(gen, stage_num, 0)
+
+to acquire_pipeline_lock -> returns Int:
+    let c_dir be ensure_work_dirs()
+    let mutable last_hash be 0
+    let mutable stale_count be 0
+    let mutable empty_count be 0
+    for attempt from 0 to 100000:
+        let del be host_delete_file(path_pipeline_lock())
+        if del == 0:
+            let my_gen be next_sequence_id()
+            let u0 be update_active_stage(my_gen, 1)
+            return my_gen
+
+        let cur_d be host_read_file(path_pipeline_active())
+        let cur_hash be compute_hash(cur_d)
+        if cur_hash > 0:
+            set empty_count to 0
+            if cur_hash != last_hash:
+                set last_hash to cur_hash
+                set stale_count to 0
+            otherwise:
+                set stale_count to stale_count + 1
+        otherwise:
+            set empty_count to empty_count + 1
+
+        if stale_count > 500:
+            let check_d be host_read_file(path_pipeline_active())
+            let check_h be compute_hash(check_d)
+            if check_h == last_hash and check_h > 0:
+                let won_reclaim be host_delete_file(path_pipeline_active())
+                if won_reclaim == 0:
+                    let d_clean be clean_shared_staging()
+                    let my_gen be next_sequence_id()
+                    let u0 be update_active_stage(my_gen, 1)
+                    return my_gen
+            set stale_count to 0
+            set last_hash to 0
+
+        if empty_count > 500:
+            let dummy be List of Int [49, 10, 0]
+            let wl be host_write_file(path_pipeline_lock(), dummy)
+            set empty_count to 0
+
+        let mutable dummy_accum be 0
+        let q_att be attempt / 10
+        let jitter be (attempt - q_att * 10) * 1000000
+        for s from 0 to 10000000 + jitter:
+            set dummy_accum to dummy_accum + s
+    return 0
+
+to release_pipeline_lock -> returns Int:
+    let da be host_delete_file(path_pipeline_active())
+    let dummy be List of Int [49, 10, 0]
+    let wl be host_write_file(path_pipeline_lock(), dummy)
+    return 0
+
+to clean_shared_staging -> returns Int:
+    let c_dir be ensure_work_dirs()
+    let d1 be host_delete_file(path_nt_out())
+    let d3 be host_delete_file(path_fe_diag())
+    let d4 be host_delete_file(path_ck_diag())
+    let d5 be host_delete_file(path_lw_diag())
+    let d6 be host_delete_file(path_nt_diag())
+    return 0
+
+to copy_file with src_p as List of Int, dst_p as List of Int -> returns Int:
+    let d be host_read_file(src_p)
+    let n be host_buf_len(d)
+    if n <= 1:
+        return 1
+    if host_buf_get(d, 0) != 0:
+        return 1
+    let mutable b be host_buf_new()
+    for i from 1 to n:
+        set b to host_buf_push(b, host_buf_get(d, i))
+    return host_write_file(dst_p, b)
+
+to make_workspace_dir with src as List of Int, seq as Int -> returns List of Int:
+    let h be compute_hash(src)
+    let h_str be int_to_chars(h)
+    let seq_str be int_to_chars(seq)
+    let p1 be str_concat(path_dir_workspaces(), List of Int [47, 119, 115, 95, 0])
+    let p2 be str_concat(p1, seq_str)
+    let p3 be str_concat(p2, List of Int [95, 0])
+    let p4 be str_concat(p3, h_str)
+    return p4
+
+to ws_file_input with ws_dir as List of Int -> returns List of Int:
+    return str_concat(ws_dir, List of Int [47, 105, 110, 112, 117, 116, 46, 115, 106, 109, 0])
+
+to ws_file_diag with ws_dir as List of Int -> returns List of Int:
+    return str_concat(ws_dir, List of Int [47, 100, 105, 97, 103, 46, 116, 120, 116, 0])
+
+to ws_file_out with ws_dir as List of Int -> returns List of Int:
+    return str_concat(ws_dir, List of Int [47, 110, 97, 116, 105, 118, 101, 46, 101, 120, 101, 0])
+
+to clean_workspace with ws_dir as List of Int -> returns Int:
+    let d1 be host_delete_file(ws_file_input(ws_dir))
+    let d2 be host_delete_file(ws_file_diag(ws_dir))
+    let d3 be host_delete_file(ws_file_out(ws_dir))
+    return 0
+
+to run_stage with stage_exe as List of Int, stage_num as Int, gen as Int -> returns Int:
+    let h be host_spawn(stage_exe, stage_exe)
+    if h <= 0:
+        return 0 - 1
+    let mutable ec be host_process_exit_code(h)
+    let mutable tick be 0
+    let mutable spin_accum be 0
+    for step from 0 to 100000000:
+        if ec != 259:
+            break
+        set tick to tick + 1
+        let u be update_active_heartbeat(gen, stage_num, tick)
+        for s from 0 to 25000000:
+            set spin_accum to spin_accum + s
+        set ec to host_process_exit_code(h)
+    let cl be host_close_process(h)
+    return ec
+
+to run_pipeline with src as List of Int, out_dest as List of Int -> returns Int:
+    let src_data be host_read_file(src)
+    let nsrc be host_buf_len(src_data)
+    if nsrc <= 0:
+        let m1 be str_concat(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 83, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 110, 111, 116, 32, 102, 111, 117, 110, 100, 58, 32], src)
+        let m2 be str_concat(m1, List of Int [10, 0])
+        let p be str_print(m2)
+        return 1
+    if host_buf_get(src_data, 0) != 0:
+        let m1 be str_concat(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 83, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 110, 111, 116, 32, 102, 111, 117, 110, 100, 58, 32], src)
+        let m2 be str_concat(m1, List of Int [10, 0])
+        let p be str_print(m2)
+        return 1
+
+    let mutable content be host_buf_new()
+    for i from 1 to nsrc:
+        set content to host_buf_push(content, host_buf_get(src_data, i))
+
+    let c_dir be ensure_work_dirs()
+    let seq be acquire_pipeline_lock()
+    if seq == 0:
+        let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 97, 99, 113, 117, 105, 114, 101, 32, 98, 117, 105, 108, 100, 32, 119, 111, 114, 107, 115, 112, 97, 99, 101, 32, 108, 111, 99, 107, 10, 0])
+        return 1
+
+    let ws_dir be make_workspace_dir(src, seq)
+    let c_ws be host_create_dir(ws_dir)
+    let ws_in be ws_file_input(ws_dir)
+    let ws_in_w be host_write_file(ws_in, content)
+
+    let c_clean be clean_shared_staging()
+    let mutable stage_w be host_write_file(path_fe_input(), content)
+    if stage_w != 0:
+        for r_try from 0 to 30:
+            let mutable d_accum be 0
+            for s from 0 to 25000000:
+                set d_accum to d_accum + s
+            set stage_w to host_write_file(path_fe_input(), content)
+            if stage_w == 0:
+                break
+    if stage_w != 0:
+        let m1 be str_concat(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 115, 116, 97, 103, 101, 32, 105, 110, 112, 117, 116, 32, 102, 105, 108, 101, 58, 32], src)
+        let m2 be str_concat(m1, List of Int [10, 0])
+        let p be str_print(m2)
+        let r_lock be release_pipeline_lock()
+        let cl_ws be clean_workspace(ws_dir)
+        return 2
+
+    # Pass 1: Frontend
+    let u1 be update_active_stage(seq, 2)
+    let fe_ret be run_stage(path_stage_fe(), 2, seq)
+    if fe_ret != 0:
+        let ws_dg be ws_file_diag(ws_dir)
+        let cp_dg be copy_file(path_fe_diag(), ws_dg)
+        let c_clean_fail be clean_shared_staging()
+        let r_lock be release_pipeline_lock()
+        let m1 be str_concat(List of Int [91, 70, 65, 73, 76, 93, 32, 70, 114, 111, 110, 116, 101, 110, 100, 32, 112, 97, 114, 115, 105, 110, 103, 32, 101, 114, 114, 111, 114, 32, 105, 110, 32, 39], src)
+        let m2 be str_concat(m1, List of Int [39, 10])
+        let p be str_print(m2)
+        let pd be print_file_diag(ws_dg)
+        let cl_ws be clean_workspace(ws_dir)
+        if fe_ret < 0:
+            return 1
+        return fe_ret
+
+    # Pass 2: Checker
+    let u2 be update_active_stage(seq, 3)
+    let ck_ret be run_stage(path_stage_ck(), 3, seq)
+    if ck_ret != 0:
+        let ws_dg be ws_file_diag(ws_dir)
+        let cp_dg be copy_file(path_ck_diag(), ws_dg)
+        let c_clean_fail be clean_shared_staging()
+        let r_lock be release_pipeline_lock()
+        let m1 be str_concat(List of Int [91, 70, 65, 73, 76, 93, 32, 83, 101, 109, 97, 110, 116, 105, 99, 32, 116, 121, 112, 101, 32, 99, 104, 101, 99, 107, 32, 101, 114, 114, 111, 114, 32, 105, 110, 32, 39], src)
+        let m2 be str_concat(m1, List of Int [39, 10])
+        let p be str_print(m2)
+        let pd be print_file_diag(ws_dg)
+        let cl_ws be clean_workspace(ws_dir)
+        if ck_ret < 0:
+            return 1
+        return ck_ret
+
+    # Pass 3: C7 Lowerer
+    let u3 be update_active_stage(seq, 4)
+    let lw_ret be run_stage(path_stage_lw(), 4, seq)
+    if lw_ret != 0:
+        let ws_dg be ws_file_diag(ws_dir)
+        let cp_dg be copy_file(path_lw_diag(), ws_dg)
+        let c_clean_fail be clean_shared_staging()
+        let r_lock be release_pipeline_lock()
+        let p be str_print(List of Int [91, 70, 65, 73, 76, 93, 32, 73, 82, 32, 108, 111, 119, 101, 114, 105, 110, 103, 32, 112, 97, 115, 115, 32, 102, 97, 105, 108, 101, 100, 10, 0])
+        let pd be print_file_diag(ws_dg)
+        let cl_ws be clean_workspace(ws_dir)
+        if lw_ret < 0:
+            return 1
+        return lw_ret
+
+    # Pass 4: C7 Native
+    let u4 be update_active_stage(seq, 5)
+    let nt_ret be run_stage(path_stage_nt(), 5, seq)
+    if nt_ret != 0:
+        let ws_dg be ws_file_diag(ws_dir)
+        let cp_dg be copy_file(path_nt_diag(), ws_dg)
+        let c_clean_fail be clean_shared_staging()
+        let r_lock be release_pipeline_lock()
+        let p be str_print(List of Int [91, 70, 65, 73, 76, 93, 32, 78, 97, 116, 105, 118, 101, 32, 98, 97, 99, 107, 101, 110, 100, 32, 112, 97, 115, 115, 32, 102, 97, 105, 108, 101, 100, 10, 0])
+        let pd be print_file_diag(ws_dg)
+        let cl_ws be clean_workspace(ws_dir)
+        if nt_ret < 0:
+            return 1
+        return nt_ret
+
+    let cp_res be copy_file(path_nt_out(), out_dest)
+    let c_clean_done be clean_shared_staging()
+    let r_lock be release_pipeline_lock()
+    let cl_ws be clean_workspace(ws_dir)
+    if cp_res != 0:
+        let m1 be str_concat(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 119, 114, 105, 116, 101, 32, 111, 117, 116, 112, 117, 116, 32, 98, 105, 110, 97, 114, 121, 32, 116, 111, 32, 39], out_dest)
+        let m2 be str_concat(m1, List of Int [39, 10])
+        let p be str_print(m2)
+        return 4
+
+    let m1 be str_concat(List of Int [91, 79, 75, 93, 32, 67, 111, 109, 112, 105, 108, 101, 100, 32, 39], src)
+    let m2 be str_concat(m1, List of Int [39, 32, 45, 62, 32, 39])
+    let m3 be str_concat(m2, out_dest)
+    let m4 be str_concat(m3, List of Int [39, 10])
+    let p be str_print(m4)
+    return 0
+
+to cmd_version -> returns Int:
+    let p1 be str_print(List of Int [83, 97, 106, 105, 109, 111, 114, 97, 32, 78, 97, 116, 105, 118, 101, 32, 84, 111, 111, 108, 99, 104, 97, 105, 110, 32, 118, 48, 46, 53, 46, 48, 32, 40, 120, 56, 54, 95, 54, 52, 45, 112, 99, 45, 119, 105, 110, 100, 111, 119, 115, 45, 109, 115, 118, 99, 41, 10, 0])
+    let p2 be str_print(List of Int [66, 97, 99, 107, 101, 110, 100, 58, 32, 78, 97, 116, 105, 118, 101, 32, 67, 55, 32, 120, 56, 54, 45, 54, 52, 32, 80, 69, 51, 50, 43, 32, 40, 67, 111, 109, 112, 111, 110, 101, 110, 116, 32, 55, 32, 83, 101, 108, 102, 45, 72, 111, 115, 116, 105, 110, 103, 41, 10, 0])
+    let p3 be str_print(List of Int [84, 111, 111, 108, 99, 104, 97, 105, 110, 32, 73, 110, 100, 101, 112, 101, 110, 100, 101, 110, 99, 101, 32, 76, 101, 118, 101, 108, 58, 32, 76, 69, 86, 69, 76, 32, 51, 32, 40, 78, 97, 116, 105, 118, 101, 32, 67, 111, 109, 112, 105, 108, 101, 114, 32, 68, 114, 105, 118, 101, 114, 41, 10, 0])
+    return 0
+
+to cmd_help -> returns Int:
+    let p1 be str_print(List of Int [83, 97, 106, 105, 109, 111, 114, 97, 32, 78, 97, 116, 105, 118, 101, 32, 84, 111, 111, 108, 99, 104, 97, 105, 110, 32, 67, 76, 73, 32, 40, 83, 101, 108, 102, 45, 72, 111, 115, 116, 105, 110, 103, 32, 120, 56, 54, 45, 54, 52, 41, 10, 10, 85, 115, 97, 103, 101, 58, 10, 32, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 98, 117, 105, 108, 100, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 67, 111, 109, 112, 105, 108, 101, 32, 115, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 116, 111, 32, 110, 97, 116, 105, 118, 101, 32, 101, 120, 101, 99, 117, 116, 97, 98, 108, 101, 10, 32, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 99, 104, 101, 99, 107, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 84, 121, 112, 101, 45, 99, 104, 101, 99, 107, 32, 115, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 97, 110, 100, 32, 118, 97, 108, 105, 100, 97, 116, 101, 32, 99, 111, 110, 116, 114, 97, 99, 116, 115, 10, 32, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 99, 111, 109, 112, 105, 108, 101, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 32, 45, 111, 32, 60, 111, 117, 116, 46, 101, 120, 101, 62, 32, 32, 67, 111, 109, 112, 105, 108, 101, 32, 115, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 116, 111, 32, 101, 120, 112, 108, 105, 99, 105, 116, 32, 100, 101, 115, 116, 105, 110, 97, 116, 105, 111, 110, 10, 32, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 114, 117, 110, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 67, 111, 109, 112, 105, 108, 101, 32, 97, 110, 100, 32, 101, 120, 101, 99, 117, 116, 101, 32, 115, 111, 117, 114, 99, 101, 32, 112, 114, 111, 103, 114, 97, 109, 32, 105, 109, 109, 101, 100, 105, 97, 116, 101, 108, 121, 10, 32, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 118, 101, 114, 115, 105, 111, 110, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 80, 114, 105, 110, 116, 32, 110, 97, 116, 105, 118, 101, 32, 116, 111, 111, 108, 99, 104, 97, 105, 110, 32, 118, 101, 114, 115, 105, 111, 110, 32, 105, 110, 102, 111, 114, 109, 97, 116, 105, 111, 110, 10, 32, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 100, 111, 99, 116, 111, 114, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 86, 101, 114, 105, 102, 121, 32, 99, 111, 109, 112, 105, 108, 101, 114, 32, 98, 105, 110, 97, 114, 105, 101, 115, 32, 97, 110, 100, 32, 101, 110, 118, 105, 114, 111, 110, 109, 101, 110, 116, 10, 32, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 104, 101, 108, 112, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 80, 114, 105, 110, 116, 32, 116, 104, 105, 115, 32, 104, 101, 108, 112, 32, 109, 101, 115, 115, 97, 103, 101, 10, 10, 0])
+    return 0
+
+to check_stage_binary with path as List of Int, name as List of Int -> returns Int:
+    let r be host_read_file(path)
+    let n be host_buf_len(r)
+    if n > 1:
+        if host_buf_get(r, 0) == 0:
+            let m1 be str_concat(List of Int [32, 32, 91, 79, 75, 93, 32, 83, 116, 97, 103, 101, 32, 50, 32], name)
+            let m2 be str_concat(m1, List of Int [32, 98, 105, 110, 97, 114, 121, 32, 102, 111, 117, 110, 100, 58, 32])
+            let m3 be str_concat(m2, path)
+            let m4 be str_concat(m3, List of Int [10, 0])
+            let p be str_print(m4)
+            return 1
+    let m1 be str_concat(List of Int [32, 32, 91, 70, 65, 73, 76, 93, 32, 77, 105, 115, 115, 105, 110, 103, 32], path)
+    let m2 be str_concat(m1, List of Int [10, 0])
+    let p be str_print(m2)
+    return 0
+
+to cmd_doctor -> returns Int:
+    let p1 be str_print(List of Int [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 10, 83, 97, 106, 105, 109, 111, 114, 97, 32, 78, 97, 116, 105, 118, 101, 32, 84, 111, 111, 108, 99, 104, 97, 105, 110, 32, 69, 110, 118, 105, 114, 111, 110, 109, 101, 110, 116, 32, 67, 104, 101, 99, 107, 10, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 10, 0])
+    let mutable ok be 1
+    if check_stage_binary(path_stage_fe(), List of Int [102, 114, 111, 110, 116, 101, 110, 100]) == 0:
+        set ok to 0
+    if check_stage_binary(path_stage_ck(), List of Int [99, 104, 101, 99, 107, 101, 114]) == 0:
+        set ok to 0
+    if check_stage_binary(path_stage_lw(), List of Int [99, 55, 95, 108, 111, 119, 101, 114]) == 0:
+        set ok to 0
+    if check_stage_binary(path_stage_nt(), List of Int [99, 55, 95, 110, 97, 116, 105, 118, 101]) == 0:
+        set ok to 0
+
+    if ok == 1:
+        let p be str_print(List of Int [91, 79, 75, 93, 32, 68, 111, 99, 116, 111, 114, 32, 118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110, 32, 99, 111, 109, 112, 108, 101, 116, 101, 58, 32, 65, 108, 108, 32, 110, 97, 116, 105, 118, 101, 32, 99, 111, 109, 112, 105, 108, 101, 114, 32, 115, 116, 97, 103, 101, 115, 32, 114, 101, 97, 100, 121, 46, 10, 0])
+        return 0
+    otherwise:
+        let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 68, 111, 99, 116, 111, 114, 32, 99, 104, 101, 99, 107, 32, 102, 97, 105, 108, 101, 100, 46, 32, 82, 101, 98, 117, 105, 108, 100, 32, 115, 116, 97, 103, 101, 50, 32, 98, 105, 110, 97, 114, 105, 101, 115, 32, 102, 105, 114, 115, 116, 46, 10, 0])
+        return 1
+
+to cmd_check with src as List of Int -> returns Int:
+    let src_data be host_read_file(src)
+    let nsrc be host_buf_len(src_data)
+    if nsrc <= 0:
+        let m1 be str_concat(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 83, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 110, 111, 116, 32, 102, 111, 117, 110, 100, 58, 32], src)
+        let m2 be str_concat(m1, List of Int [10, 0])
+        let p be str_print(m2)
+        return 1
+    if host_buf_get(src_data, 0) != 0:
+        let m1 be str_concat(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 83, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 110, 111, 116, 32, 102, 111, 117, 110, 100, 58, 32], src)
+        let m2 be str_concat(m1, List of Int [10, 0])
+        let p be str_print(m2)
+        return 1
+
+    let mutable content be host_buf_new()
+    for i from 1 to nsrc:
+        set content to host_buf_push(content, host_buf_get(src_data, i))
+
+    let c_dir be ensure_work_dirs()
+    let seq be acquire_pipeline_lock()
+    if seq == 0:
+        let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 97, 99, 113, 117, 105, 114, 101, 32, 98, 117, 105, 108, 100, 32, 119, 111, 114, 107, 115, 112, 97, 99, 101, 32, 108, 111, 99, 107, 10, 0])
+        return 1
+
+    let ws_dir be make_workspace_dir(src, seq)
+    let c_ws be host_create_dir(ws_dir)
+    let ws_in be ws_file_input(ws_dir)
+    let ws_in_w be host_write_file(ws_in, content)
+
+    let c_clean be clean_shared_staging()
+    let mutable stage_w be host_write_file(path_fe_input(), content)
+    if stage_w != 0:
+        for r_try from 0 to 30:
+            let mutable d_accum be 0
+            for s from 0 to 25000000:
+                set d_accum to d_accum + s
+            set stage_w to host_write_file(path_fe_input(), content)
+            if stage_w == 0:
+                break
+    if stage_w != 0:
+        let m1 be str_concat(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 115, 116, 97, 103, 101, 32, 105, 110, 112, 117, 116, 32, 102, 105, 108, 101, 58, 32], src)
+        let m2 be str_concat(m1, List of Int [10, 0])
+        let p be str_print(m2)
+        let r_lock be release_pipeline_lock()
+        let cl_ws be clean_workspace(ws_dir)
+        return 2
+
+    # Pass 1: Frontend
+    let u1 be update_active_stage(seq, 2)
+    let fe_ret be run_stage(path_stage_fe(), 2, seq)
+    if fe_ret != 0:
+        let ws_dg be ws_file_diag(ws_dir)
+        let cp_dg be copy_file(path_fe_diag(), ws_dg)
+        let c_clean_fail be clean_shared_staging()
+        let r_lock be release_pipeline_lock()
+        let m1 be str_concat(List of Int [91, 70, 65, 73, 76, 93, 32, 70, 114, 111, 110, 116, 101, 110, 100, 32, 112, 97, 114, 115, 105, 110, 103, 32, 101, 114, 114, 111, 114, 32, 105, 110, 32, 39], src)
+        let m2 be str_concat(m1, List of Int [39, 10])
+        let p be str_print(m2)
+        let pd be print_file_diag(ws_dg)
+        let cl_ws be clean_workspace(ws_dir)
+        if fe_ret < 0:
+            return 1
+        return fe_ret
+
+    # Pass 2: Checker
+    let u2 be update_active_stage(seq, 3)
+    let ck_ret be run_stage(path_stage_ck(), 3, seq)
+    let ws_dg be ws_file_diag(ws_dir)
+    let cp_dg be copy_file(path_ck_diag(), ws_dg)
+    let c_clean_done be clean_shared_staging()
+    let r_lock be release_pipeline_lock()
+
+    if ck_ret != 0:
+        let m1 be str_concat(List of Int [91, 70, 65, 73, 76, 93, 32, 83, 101, 109, 97, 110, 116, 105, 99, 32, 116, 121, 112, 101, 32, 99, 104, 101, 99, 107, 32, 101, 114, 114, 111, 114, 32, 105, 110, 32, 39], src)
+        let m2 be str_concat(m1, List of Int [39, 10])
+        let p be str_print(m2)
+        let pd be print_file_diag(ws_dg)
+        let cl_ws be clean_workspace(ws_dir)
+        if ck_ret < 0:
+            return 1
+        return ck_ret
+
+    let cl_ws be clean_workspace(ws_dir)
+    let m1 be str_concat(List of Int [91, 79, 75, 93, 32, 67, 104, 101, 99, 107, 32, 112, 97, 115, 115, 101, 100, 58, 32, 39], src)
+    let m2 be str_concat(m1, List of Int [39, 32, 40, 115, 121, 110, 116, 97, 120, 32, 97, 110, 100, 32, 116, 121, 112, 101, 115, 32, 118, 101, 114, 105, 102, 105, 101, 100, 41, 10])
+    let p be str_print(m2)
+    return 0
+
+to start application with permission to read files, write files -> returns Int:
+    let argc be host_argc()
+    if argc <= 1:
+        return cmd_help()
+
+    let subcmd be host_arg(1)
+
+    # Check help
+    if str_eq(subcmd, List of Int [104, 101, 108, 112]) == 1 or str_eq(subcmd, List of Int [45, 45, 104, 101, 108, 112]) == 1 or str_eq(subcmd, List of Int [45, 104]) == 1:
+        return cmd_help()
+
+    # Check version
+    if str_eq(subcmd, List of Int [118, 101, 114, 115, 105, 111, 110]) == 1 or str_eq(subcmd, List of Int [45, 45, 118, 101, 114, 115, 105, 111, 110]) == 1 or str_eq(subcmd, List of Int [45, 118]) == 1:
+        return cmd_version()
+
+    # Check doctor
+    if str_eq(subcmd, List of Int [100, 111, 99, 116, 111, 114]) == 1:
+        return cmd_doctor()
+
+    # Check 'check'
+    if str_eq(subcmd, List of Int [99, 104, 101, 99, 107]) == 1:
+        if argc < 3:
+            let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 77, 105, 115, 115, 105, 110, 103, 32, 115, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 97, 114, 103, 117, 109, 101, 110, 116, 46, 32, 85, 115, 97, 103, 101, 58, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 99, 104, 101, 99, 107, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 10, 0])
+            return 1
+        let src be host_arg(2)
+        return cmd_check(src)
+
+    # Check 'build'
+    if str_eq(subcmd, List of Int [98, 117, 105, 108, 100]) == 1:
+        if argc < 3:
+            let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 77, 105, 115, 115, 105, 110, 103, 32, 115, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 97, 114, 103, 117, 109, 101, 110, 116, 46, 32, 85, 115, 97, 103, 101, 58, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 98, 117, 105, 108, 100, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 10, 0])
+            return 1
+        let src be host_arg(2)
+        let out_target be derive_stem_exe(src)
+        return run_pipeline(src, out_target)
+
+    # Check 'compile'
+    if str_eq(subcmd, List of Int [99, 111, 109, 112, 105, 108, 101]) == 1:
+        if argc < 5:
+            let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 85, 115, 97, 103, 101, 58, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 99, 111, 109, 112, 105, 108, 101, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 32, 45, 111, 32, 60, 111, 117, 116, 46, 101, 120, 101, 62, 10, 0])
+            return 1
+        let src be host_arg(2)
+        let flag be host_arg(3)
+        if str_eq(flag, List of Int [45, 111]) == 0:
+            let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 69, 120, 112, 101, 99, 116, 101, 100, 32, 39, 45, 111, 39, 32, 102, 108, 97, 103, 46, 32, 85, 115, 97, 103, 101, 58, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 99, 111, 109, 112, 105, 108, 101, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 32, 45, 111, 32, 60, 111, 117, 116, 46, 101, 120, 101, 62, 10, 0])
+            return 1
+        let out_dest be host_arg(4)
+        return run_pipeline(src, out_dest)
+
+    # Check 'run'
+    if str_eq(subcmd, List of Int [114, 117, 110]) == 1:
+        if argc < 3:
+            let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 77, 105, 115, 115, 105, 110, 103, 32, 115, 111, 117, 114, 99, 101, 32, 102, 105, 108, 101, 32, 97, 114, 103, 117, 109, 101, 110, 116, 46, 32, 85, 115, 97, 103, 101, 58, 32, 115, 97, 106, 105, 109, 111, 114, 97, 32, 114, 117, 110, 32, 60, 102, 105, 108, 101, 46, 115, 106, 109, 62, 10, 0])
+            return 1
+        let src be host_arg(2)
+        let seq be next_sequence_id()
+        let ws_dir be make_workspace_dir(src, seq)
+        let c_ws be host_create_dir(ws_dir)
+        let ws_run_exe be ws_file_out(ws_dir)
+        let pipe_ret be run_pipeline(src, ws_run_exe)
+        if pipe_ret != 0:
+            let cl_ws be clean_workspace(ws_dir)
+            return pipe_ret
+        let h be host_spawn(ws_run_exe, ws_run_exe)
+        if h <= 0:
+            let p be str_print(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 101, 120, 101, 99, 117, 116, 101, 32, 99, 111, 109, 112, 105, 108, 101, 100, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 46, 10, 0])
+            let cl_ws be clean_workspace(ws_dir)
+            return 1
+        let w be host_wait(h)
+        let prog_exit be host_process_exit_code(h)
+        let cl be host_close_process(h)
+        let cl_ws be clean_workspace(ws_dir)
+        return prog_exit
+
+    let m1 be str_concat(List of Int [91, 69, 82, 82, 79, 82, 93, 32, 85, 110, 107, 110, 111, 119, 110, 32, 99, 111, 109, 109, 97, 110, 100, 58, 32, 39], subcmd)
+    let m2 be str_concat(m1, List of Int [39, 10, 82, 117, 110, 32, 39, 115, 97, 106, 105, 109, 111, 114, 97, 32, 104, 101, 108, 112, 39, 32, 102, 111, 114, 32, 117, 115, 97, 103, 101, 32, 105, 110, 115, 116, 114, 117, 99, 116, 105, 111, 110, 115, 46, 10])
+    let p be str_print(m2)
+    return 1

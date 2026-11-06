@@ -583,6 +583,24 @@ to encode_mov_rsp_rbp -> returns EncodedInst:
 to encode_mov_rbp_rsp -> returns EncodedInst:
     return make_inst3(72, 137, 229)
 
+# 23. or reg, reg: 0x48 0x09 <modrm> (reg=src, rm=dest)
+to encode_or_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, dest_hw)
+    let modrm be encode_modrm(3, src_hw, dest_hw)
+    return make_inst3(rex, 9, modrm)
+
+# 24. and reg, reg: 0x48 0x21 <modrm> (reg=src, rm=dest)
+to encode_and_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, dest_hw)
+    let modrm be encode_modrm(3, src_hw, dest_hw)
+    return make_inst3(rex, 33, modrm)
+
+# 25. not reg: 0x48 0xF7 /2 <modrm> (rm=dest)
+to encode_not_r with dest_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, 0, dest_hw)
+    let modrm be encode_modrm(3, 2, dest_hw)
+    return make_inst3(rex, 247, modrm)
+
 # -------------------------------------------------------------------------
 # MachineInst Dispatcher: Lowering IR MachineInst to Encoded Machine Code
 # -------------------------------------------------------------------------
@@ -597,7 +615,7 @@ to phys_ok with reg as Int -> returns Int:
 to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
     if inst.is_valid == 0:
         return make_invalid_inst()
-    if inst.opcode < 0 or inst.opcode > 29:
+    if inst.opcode < 0 or inst.opcode > 32:
         return make_invalid_inst()
 
     # MMovRR (0): mov reg_d, reg_s
@@ -755,6 +773,24 @@ to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
         if inst.stack_offset < 0:
             return make_invalid_inst()
         return encode_mov_mr_base(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg), inst.stack_offset)
+
+    # MOrRR (30): or reg_d, reg_s
+    if inst.opcode == 30:
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_or_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
+
+    # MAndRR (31): and reg_d, reg_s
+    if inst.opcode == 31:
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_and_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
+
+    # MNotR (32): not reg_d
+    if inst.opcode == 32:
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_not_r(phys_to_hw(inst.dest_reg))
 
     return make_invalid_inst()
 
@@ -924,7 +960,7 @@ to encoder_extended_tests -> returns Int:
     if es2.b5 != 1:
         return 19
     # Unsupported opcodes must invalidate, never fall through to RET.
-    let bad be make_machine_inst(4, 30, 0, 0, 0, 0, 0, 1, 1)
+    let bad be make_machine_inst(4, 33, 0, 0, 0, 0, 0, 1, 1)
     let eb as EncodedInst be encode_machine_inst(bad)
     if eb.is_valid != 0:
         return 20

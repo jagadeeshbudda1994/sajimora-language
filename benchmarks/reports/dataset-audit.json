@@ -1,0 +1,20 @@
+{
+  "audit_version": "SAJIMORA_AUDIT_V1",
+  "training_dataset": {
+    "path": "scripts/campaign/sajimora_3b_dataset.jsonl",
+    "sample_count": 351,
+    "unique_code_hashes": 132
+  },
+  "benchmark_dataset": {
+    "total_primary_fixtures": 500,
+    "total_adversarial_fixtures": 50,
+    "splits": {
+      "dev": 250,
+      "holdout": 300
+    }
+  },
+  "leakage_findings": [],
+  "overlap_count": 0,
+  "overlap_percentage": 0.0,
+  "audit_verdict": "ZERO_LEAKAGE_CERTIFIED"
+}

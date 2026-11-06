@@ -26,7 +26,7 @@
 # 0 Const, 1 Copy, 2 Add, 3 Sub, 4 Mul, 5 Div, 6 CmpEq, 7 CmpNe,
 # 8 CmpLt, 9 CmpLe, 10 CmpGt, 11 CmpGe, 12 Jump, 13 BranchIf,
 # 14 Call, 15 Return, 16 RecordAlloc, 17 FieldStore, 18 FieldLoad,
-# 19 Trap, 99 Invalid.
+# 19 WordUnion, 20 WordDiff, 99 Invalid.
 
 # Machine opcodes
 # 0 MovRR(dest,src), 1 MovRI(dest,imm), 2 MovRM(dest,[rbp-off]),
@@ -351,48 +351,390 @@ to func_xarg with f as Func, k as Int, v as Int -> returns Func:
 # in = use | (out - def). Only the representation is dynamic.
 # -------------------------------------------------------------------------
 
+to bit_pow2 with k as Int -> returns Int:
+    if k <= 31:
+        if k <= 15:
+            if k <= 7:
+                if k <= 3:
+                    if k <= 1:
+                        if k <= 0:
+                            return 1
+                        otherwise:
+                            return 2
+                    otherwise:
+                        if k <= 2:
+                            return 4
+                        otherwise:
+                            return 8
+                otherwise:
+                    if k <= 5:
+                        if k <= 4:
+                            return 16
+                        otherwise:
+                            return 32
+                    otherwise:
+                        if k <= 6:
+                            return 64
+                        otherwise:
+                            return 128
+            otherwise:
+                if k <= 11:
+                    if k <= 9:
+                        if k <= 8:
+                            return 256
+                        otherwise:
+                            return 512
+                    otherwise:
+                        if k <= 10:
+                            return 1024
+                        otherwise:
+                            return 2048
+                otherwise:
+                    if k <= 13:
+                        if k <= 12:
+                            return 4096
+                        otherwise:
+                            return 8192
+                    otherwise:
+                        if k <= 14:
+                            return 16384
+                        otherwise:
+                            return 32768
+        otherwise:
+            if k <= 23:
+                if k <= 19:
+                    if k <= 17:
+                        if k <= 16:
+                            return 65536
+                        otherwise:
+                            return 131072
+                    otherwise:
+                        if k <= 18:
+                            return 262144
+                        otherwise:
+                            return 524288
+                otherwise:
+                    if k <= 21:
+                        if k <= 20:
+                            return 1048576
+                        otherwise:
+                            return 2097152
+                    otherwise:
+                        if k <= 22:
+                            return 4194304
+                        otherwise:
+                            return 8388608
+            otherwise:
+                if k <= 27:
+                    if k <= 25:
+                        if k <= 24:
+                            return 16777216
+                        otherwise:
+                            return 33554432
+                    otherwise:
+                        if k <= 26:
+                            return 67108864
+                        otherwise:
+                            return 134217728
+                otherwise:
+                    if k <= 29:
+                        if k <= 28:
+                            return 268435456
+                        otherwise:
+                            return 536870912
+                    otherwise:
+                        if k <= 30:
+                            return 1073741824
+                        otherwise:
+                            return 2147483648
+    otherwise:
+        if k <= 47:
+            if k <= 39:
+                if k <= 35:
+                    if k <= 33:
+                        if k <= 32:
+                            return 4294967296
+                        otherwise:
+                            return 8589934592
+                    otherwise:
+                        if k <= 34:
+                            return 17179869184
+                        otherwise:
+                            return 34359738368
+                otherwise:
+                    if k <= 37:
+                        if k <= 36:
+                            return 68719476736
+                        otherwise:
+                            return 137438953472
+                    otherwise:
+                        if k <= 38:
+                            return 274877906944
+                        otherwise:
+                            return 549755813888
+            otherwise:
+                if k <= 43:
+                    if k <= 41:
+                        if k <= 40:
+                            return 1099511627776
+                        otherwise:
+                            return 2199023255552
+                    otherwise:
+                        if k <= 42:
+                            return 4398046511104
+                        otherwise:
+                            return 8796093022208
+                otherwise:
+                    if k <= 45:
+                        if k <= 44:
+                            return 17592186044416
+                        otherwise:
+                            return 35184372088832
+                    otherwise:
+                        if k <= 46:
+                            return 70368744177664
+                        otherwise:
+                            return 140737488355328
+        otherwise:
+            if k <= 55:
+                if k <= 51:
+                    if k <= 49:
+                        if k <= 48:
+                            return 281474976710656
+                        otherwise:
+                            return 562949953421312
+                    otherwise:
+                        if k <= 50:
+                            return 1125899906842624
+                        otherwise:
+                            return 2251799813685248
+                otherwise:
+                    if k <= 53:
+                        if k <= 52:
+                            return 4503599627370496
+                        otherwise:
+                            return 9007199254740992
+                    otherwise:
+                        if k <= 54:
+                            return 18014398509481984
+                        otherwise:
+                            return 36028797018963968
+            otherwise:
+                if k <= 59:
+                    if k <= 57:
+                        if k <= 56:
+                            return 72057594037927936
+                        otherwise:
+                            return 144115188075855872
+                    otherwise:
+                        if k <= 58:
+                            return 288230376151711744
+                        otherwise:
+                            return 576460752303423488
+                otherwise:
+                    if k <= 61:
+                        if k <= 60:
+                            return 1152921504606846976
+                        otherwise:
+                            return 2305843009213693952
+                    otherwise:
+                        if k <= 62:
+                            return 4611686018427387904
+                        otherwise:
+                            return 0 - 9223372036854775807 - 1
+
+
+to word_union with w1 as Int, w2 as Int -> returns Int:
+    if w1 == w2:
+        return w1
+    if w2 == 0:
+        return w1
+    if w1 == 0:
+        return w2
+    if w1 == 0 - 1 or w2 == 0 - 1:
+        return 0 - 1
+    let min_int be 0 - 9223372036854775807 - 1
+    let mutable res be w1
+    if w2 < 0 and res >= 0:
+        set res to res + min_int
+    let mutable u1 be res
+    if u1 < 0:
+        set u1 to u1 - min_int
+    let mutable u2 be w2
+    if u2 < 0:
+        set u2 to u2 - min_int
+    let mutable p be 1
+    for bit from 0 to 63:
+        if u2 <= 0:
+            break
+        let b2 be u2 - (u2 / 2) * 2
+        let b1 be u1 - (u1 / 2) * 2
+        if b2 == 1:
+            if b1 == 0:
+                set res to res + p
+        set u1 to u1 / 2
+        set u2 to u2 / 2
+        if bit < 62:
+            set p to p * 2
+    return res
+
+to word_diff with w1 as Int, w2 as Int -> returns Int:
+    if w1 == 0 or w1 == w2:
+        return 0
+    if w2 == 0:
+        return w1
+    let min_int be 0 - 9223372036854775807 - 1
+    let mutable res be w1
+    if w1 < 0 and w2 < 0:
+        set res to res - min_int
+    let mutable u1 be res
+    if u1 < 0:
+        set u1 to u1 - min_int
+    let mutable u2 be w2
+    if u2 < 0:
+        set u2 to u2 - min_int
+    let mutable p be 1
+    for bit from 0 to 63:
+        if u1 <= 0 or u2 <= 0:
+            break
+        let b2 be u2 - (u2 / 2) * 2
+        let b1 be u1 - (u1 / 2) * 2
+        if b2 == 1:
+            if b1 == 1:
+                set res to res - p
+        set u1 to u1 / 2
+        set u2 to u2 / 2
+        if bit < 62:
+            set p to p * 2
+    return res
+
+to bit_get with w as Int, bit as Int -> returns Int:
+    if bit < 0 or bit >= 64:
+        return 0
+    if bit == 63:
+        if w < 0:
+            return 1
+        return 0
+    let min_int be 0 - 9223372036854775807 - 1
+    let mutable u be w
+    if u < 0:
+        set u to u - min_int
+    let p be bit_pow2(bit)
+    if u < p:
+        return 0
+    let q be u / p
+    return q - (q / 2) * 2
+
+to bit_set with w as Int, bit as Int, val as Int -> returns Int:
+    if bit < 0 or bit >= 64:
+        return w
+    let cur be bit_get(w, bit)
+    if cur == val:
+        return w
+    let min_int be 0 - 9223372036854775807 - 1
+    if val == 1:
+        if bit == 63:
+            return w + min_int
+        return w + bit_pow2(bit)
+    otherwise:
+        if bit == 63:
+            return w - min_int
+        return w - bit_pow2(bit)
+
+to live_wp with n as Int -> returns Int:
+    return (n + 63) / 64
+
+
 to make_liveness with n as Int -> returns Liveness:
     return Liveness { n: n, in_bits: zero_vec(), out_bits: zero_vec(), use_bits: zero_vec(), def_bits: zero_vec(), is_valid: 1 }
 
 to live_in with lv as Liveness, b as Int, v as Int -> returns Int:
     if v < 0:
         return 0
-    let ib be lv.in_bits
-    return host_buf_get(ib.xs, b * lv.n + v)
+    let wp be live_wp(lv.n)
+    let widx be b * wp + (v / 64)
+    let bit be v - (v / 64) * 64
+    let w be vec_get(lv.in_bits, widx)
+    return bit_get(w, bit)
 
 to live_out with lv as Liveness, b as Int, v as Int -> returns Int:
     if v < 0:
         return 0
-    let ob be lv.out_bits
-    return host_buf_get(ob.xs, b * lv.n + v)
+    let wp be live_wp(lv.n)
+    let widx be b * wp + (v / 64)
+    let bit be v - (v / 64) * 64
+    let w be vec_get(lv.out_bits, widx)
+    return bit_get(w, bit)
 
 to live_use with lv as Liveness, b as Int, v as Int -> returns Int:
     if v < 0:
         return 0
-    let ub be lv.use_bits
-    return host_buf_get(ub.xs, b * lv.n + v)
+    let wp be live_wp(lv.n)
+    let widx be b * wp + (v / 64)
+    let bit be v - (v / 64) * 64
+    let w be vec_get(lv.use_bits, widx)
+    return bit_get(w, bit)
 
 to live_def with lv as Liveness, b as Int, v as Int -> returns Int:
     if v < 0:
         return 0
-    let db be lv.def_bits
-    return host_buf_get(db.xs, b * lv.n + v)
+    let wp be live_wp(lv.n)
+    let widx be b * wp + (v / 64)
+    let bit be v - (v / 64) * 64
+    let w be vec_get(lv.def_bits, widx)
+    return bit_get(w, bit)
 
 to live_set_in with lv as Liveness, b as Int, v as Int, val as Int -> returns Liveness:
-    let nb be vec_set(lv.in_bits, b * lv.n + v, val)
+    if v < 0:
+        return lv
+    let wp be live_wp(lv.n)
+    let widx be b * wp + (v / 64)
+    let bit be v - (v / 64) * 64
+    let w be vec_get(lv.in_bits, widx)
+    let nw be bit_set(w, bit, val)
+    let nb be vec_set(lv.in_bits, widx, nw)
     return Liveness { n: lv.n, in_bits: nb, out_bits: lv.out_bits, use_bits: lv.use_bits, def_bits: lv.def_bits, is_valid: lv.is_valid }
 
 to live_set_out with lv as Liveness, b as Int, v as Int, val as Int -> returns Liveness:
-    let nb be vec_set(lv.out_bits, b * lv.n + v, val)
+    if v < 0:
+        return lv
+    let wp be live_wp(lv.n)
+    let widx be b * wp + (v / 64)
+    let bit be v - (v / 64) * 64
+    let w be vec_get(lv.out_bits, widx)
+    let nw be bit_set(w, bit, val)
+    let nb be vec_set(lv.out_bits, widx, nw)
     return Liveness { n: lv.n, in_bits: lv.in_bits, out_bits: nb, use_bits: lv.use_bits, def_bits: lv.def_bits, is_valid: lv.is_valid }
 
 to live_set_use with lv as Liveness, b as Int, v as Int, val as Int -> returns Liveness:
-    let nb be vec_set(lv.use_bits, b * lv.n + v, val)
-    return Liveness { n: lv.n, in_bits: lv.in_bits, out_bits: lv.out_bits, use_bits: nb, def_bits: lv.def_bits, is_valid: lv.is_valid }
+    if v < 0:
+        return lv
+    let wp be live_wp(lv.n)
+    let widx be b * wp + (v / 64)
+    let bit be v - (v / 64) * 64
+    let w be vec_get(lv.use_bits, widx)
+    let nw be bit_set(w, bit, val)
+    let nb be vec_set(lv.use_bits, widx, nw)
+    return lv
 
 to live_set_def with lv as Liveness, b as Int, v as Int, val as Int -> returns Liveness:
-    let nb be vec_set(lv.def_bits, b * lv.n + v, val)
-    return Liveness { n: lv.n, in_bits: lv.in_bits, out_bits: lv.out_bits, use_bits: lv.use_bits, def_bits: nb, is_valid: lv.is_valid }
+    if v < 0:
+        return lv
+    let wp be live_wp(lv.n)
+    let widx be b * wp + (v / 64)
+    let bit be v - (v / 64) * 64
+    let w be vec_get(lv.def_bits, widx)
+    let nw be bit_set(w, bit, val)
+    let nb be vec_set(lv.def_bits, widx, nw)
+    return lv
+
+to live_set_in_word with lv as Liveness, widx as Int, val as Int -> returns Liveness:
+    let nb be vec_set(lv.in_bits, widx, val)
+    return lv
+
+to live_set_out_word with lv as Liveness, widx as Int, val as Int -> returns Liveness:
+    let nb be vec_set(lv.out_bits, widx, val)
+    return lv
 
 to live_invalid with lv as Liveness -> returns Liveness:
     return Liveness { n: lv.n, in_bits: lv.in_bits, out_bits: lv.out_bits, use_bits: lv.use_bits, def_bits: lv.def_bits, is_valid: 0 }
@@ -411,7 +753,21 @@ to live_mark_def with lv as Liveness, b as Int, v as Int -> returns Liveness:
         return lv
     return live_set_def(lv, b, v, 1)
 
-to compute_liveness with f as Func -> returns Liveness:
+to liveness_reset with lv as Liveness, n as Int, nb as Int -> returns Liveness:
+    let wp be live_wp(n)
+    let total be nb * wp
+    let mutable in_b be lv.in_bits
+    let mutable out_b be lv.out_bits
+    let mutable use_b be lv.use_bits
+    let mutable def_b be lv.def_bits
+    for w from 0 to total:
+        set in_b to vset(in_b, w, 0)
+        set out_b to vset(out_b, w, 0)
+        set use_b to vset(use_b, w, 0)
+        set def_b to vset(def_b, w, 0)
+    return Liveness { n: n, in_bits: in_b, out_bits: out_b, use_bits: use_b, def_bits: def_b, is_valid: 1 }
+
+to compute_liveness_scratch with f as Func, lv_s as Liveness -> returns Liveness:
     let n be f.vreg_count
     let nb be f.block_count
     let ov be f.ops
@@ -427,7 +783,8 @@ to compute_liveness with f as Func -> returns Liveness:
     let blv be f.block_len
     let bs1v be f.block_succ1
     let bs2v be f.block_succ2
-    let mutable lv be make_liveness(n)
+    let mutable lv be liveness_reset(lv_s, n, nb)
+    let wp be live_wp(n)
 
     # Local use/def sets per block.
     for b from 0 to nb:
@@ -491,6 +848,11 @@ to compute_liveness with f as Func -> returns Liveness:
             if op == 18:
                 set lv to live_mark_use(lv, b, s1)
                 set lv to live_mark_def(lv, b, d)
+            if op >= 19:
+                if op <= 20:
+                    set lv to live_mark_use(lv, b, s1)
+                    set lv to live_mark_use(lv, b, s2)
+                    set lv to live_mark_def(lv, b, d)
 
     # Fixed point: out[b] = union(in[succ]); in[b] = use | (out - def).
     # Round-robin with change detection; failure to converge marks the
@@ -503,27 +865,22 @@ to compute_liveness with f as Func -> returns Liveness:
             for b from 0 to nb:
                 let s1 be vec_get(bs1v, b)
                 let s2 be vec_get(bs2v, b)
-                for v from 0 to n:
+                let b_base be b * wp
+                for w from 0 to wp:
+                    let widx be b_base + w
                     let mutable ovv be 0
                     if s1 >= 0:
-                        if live_in(lv, s1, v) == 1:
-                            set ovv to 1
+                        set ovv to word_union(ovv, vec_get(lv.in_bits, s1 * wp + w))
                     if s2 >= 0:
-                        if live_in(lv, s2, v) == 1:
-                            set ovv to 1
-                    if live_out(lv, b, v) != ovv:
-                        set lv to live_set_out(lv, b, v, ovv)
+                        set ovv to word_union(ovv, vec_get(lv.in_bits, s2 * wp + w))
+                    if vec_get(lv.out_bits, widx) != ovv:
+                        set lv to live_set_out_word(lv, widx, ovv)
                         set changed to 1
-                for v from 0 to n:
-                    let u be live_use(lv, b, v)
-                    let o be live_out(lv, b, v)
-                    let d be live_def(lv, b, v)
-                    let mutable ivv be u
-                    if d == 0:
-                        if o == 1:
-                            set ivv to 1
-                    if live_in(lv, b, v) != ivv:
-                        set lv to live_set_in(lv, b, v, ivv)
+                    let u be vec_get(lv.use_bits, widx)
+                    let d be vec_get(lv.def_bits, widx)
+                    let ivv be word_union(u, word_diff(ovv, d))
+                    if vec_get(lv.in_bits, widx) != ivv:
+                        set lv to live_set_in_word(lv, widx, ivv)
                         set changed to 1
             if changed == 0:
                 set conv to 1
@@ -532,9 +889,8 @@ to compute_liveness with f as Func -> returns Liveness:
 
     return lv
 
-# -------------------------------------------------------------------------
-# Allocation state helpers.
-# -------------------------------------------------------------------------
+to compute_liveness with f as Func -> returns Liveness:
+    return compute_liveness_scratch(f, make_liveness(f.vreg_count))
 
 to make_alloc -> returns Alloc:
     let z1 be zero_vec()
@@ -550,147 +906,39 @@ to make_alloc -> returns Alloc:
 
 to alloc_set_start with a as Alloc, idx as Int, val as Int -> returns Alloc:
     let ns be vset(a.starts, idx, val)
-    let e be a.ends
-    let p be a.phys
-    let sp be a.spill
-    let sl be a.slots
-    let cr be a.crosses
-    let ac be a.active
-    let pr be a.processed
-    let ur be a.used_regs
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: ns, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_set_end with a as Alloc, idx as Int, val as Int -> returns Alloc:
-    let s be a.starts
     let ne be vset(a.ends, idx, val)
-    let p be a.phys
-    let sp be a.spill
-    let sl be a.slots
-    let cr be a.crosses
-    let ac be a.active
-    let pr be a.processed
-    let ur be a.used_regs
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: s, ends: ne, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_set_phys with a as Alloc, idx as Int, val as Int -> returns Alloc:
-    let s be a.starts
-    let e be a.ends
     let np be vset(a.phys, idx, val)
-    let sp be a.spill
-    let sl be a.slots
-    let cr be a.crosses
-    let ac be a.active
-    let pr be a.processed
-    let ur be a.used_regs
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: s, ends: e, phys: np, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_set_spill with a as Alloc, idx as Int, val as Int -> returns Alloc:
-    let s be a.starts
-    let e be a.ends
-    let p be a.phys
     let ns be vset(a.spill, idx, val)
-    let sl be a.slots
-    let cr be a.crosses
-    let ac be a.active
-    let pr be a.processed
-    let ur be a.used_regs
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: s, ends: e, phys: p, spill: ns, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_set_slot with a as Alloc, idx as Int, val as Int -> returns Alloc:
-    let s be a.starts
-    let e be a.ends
-    let p be a.phys
-    let sp be a.spill
     let ns be vset(a.slots, idx, val)
-    let cr be a.crosses
-    let ac be a.active
-    let pr be a.processed
-    let ur be a.used_regs
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: ns, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_set_cross with a as Alloc, idx as Int, val as Int -> returns Alloc:
-    let s be a.starts
-    let e be a.ends
-    let p be a.phys
-    let sp be a.spill
-    let sl be a.slots
     let nc be vset(a.crosses, idx, val)
-    let ac be a.active
-    let pr be a.processed
-    let ur be a.used_regs
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: nc, active: ac, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_set_active with a as Alloc, idx as Int, val as Int -> returns Alloc:
-    let s be a.starts
-    let e be a.ends
-    let p be a.phys
-    let sp be a.spill
-    let sl be a.slots
-    let cr be a.crosses
     let na be vset(a.active, idx, val)
-    let pr be a.processed
-    let ur be a.used_regs
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: na, processed: pr, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_set_processed with a as Alloc, idx as Int, val as Int -> returns Alloc:
-    let s be a.starts
-    let e be a.ends
-    let p be a.phys
-    let sp be a.spill
-    let sl be a.slots
-    let cr be a.crosses
-    let ac be a.active
     let np be vset(a.processed, idx, val)
-    let ur be a.used_regs
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: np, used_regs: ur, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_set_used with a as Alloc, idx as Int, val as Int -> returns Alloc:
-    let s be a.starts
-    let e be a.ends
-    let p be a.phys
-    let sp be a.spill
-    let sl be a.slots
-    let cr be a.crosses
-    let ac be a.active
-    let pr be a.processed
     let nu be vset(a.used_regs, idx, val)
-    let cc be a.callee_count
-    let sc be a.spill_count
-    let fs be a.frame_size
-    let ok be a.is_valid
-    return Alloc { starts: s, ends: e, phys: p, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: nu, callee_count: cc, spill_count: sc, frame_size: fs, is_valid: ok }
+    return a
 
 to alloc_finish with a as Alloc, callee as Int, spills as Int, frame as Int, ok as Int -> returns Alloc:
     let s be a.starts
@@ -773,7 +1021,30 @@ to interval_use with a as Alloc, i as Int, v as Int -> returns Alloc:
         set a1 to alloc_set_end(a1, v, i)
     return a1
 
-to build_intervals with f as Func, lv as Liveness -> returns Alloc:
+to alloc_reset with a as Alloc, n as Int -> returns Alloc:
+    let mutable st be a.starts
+    let mutable en be a.ends
+    let mutable ph be a.phys
+    let mutable sp be a.spill
+    let mutable sl be a.slots
+    let mutable cr be a.crosses
+    let mutable ac be a.active
+    let mutable pr be a.processed
+    let mutable ur be a.used_regs
+    for v from 0 to n:
+        set st to vset(st, v, 999)
+        set en to vset(en, v, 0 - 1)
+        set ph to vset(ph, v, 0)
+        set sp to vset(sp, v, 0)
+        set sl to vset(sl, v, 0)
+        set cr to vset(cr, v, 0)
+        set ac to vset(ac, v, 0)
+        set pr to vset(pr, v, 0)
+    for r from 0 to 8:
+        set ur to vset(ur, r, 0)
+    return Alloc { starts: st, ends: en, phys: ph, spill: sp, slots: sl, crosses: cr, active: ac, processed: pr, used_regs: ur, callee_count: 0, spill_count: 0, frame_size: 0, is_valid: 1 }
+
+to build_intervals_scratch with f as Func, lv as Liveness, a_s as Alloc -> returns Alloc:
     let n be f.vreg_count
     let m be f.inst_count
     let nb be f.block_count
@@ -789,11 +1060,7 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
     let pv be f.params
     let bfv be f.block_first
     let blv be f.block_len
-    let mutable a be make_alloc()
-
-    for v from 0 to n:
-        set a to alloc_set_start(a, v, 999)
-        set a to alloc_set_end(a, v, 0 - 1)
+    let mutable a be alloc_reset(a_s, n)
     for p from 0 to f.param_count:
         let pvreg be vec_get(pv, p)
         set a to alloc_set_start(a, pvreg, 0 - 1)
@@ -856,20 +1123,32 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
         if op == 18:
             set a to interval_use(a, i, s1)
             set a to interval_def(a, i, d)
+        if op >= 19:
+            if op <= 20:
+                set a to interval_use(a, i, s1)
+                set a to interval_use(a, i, s2)
+                set a to interval_def(a, i, d)
 
     # Extend intervals to cover blocks where liveness says the vreg is live-in.
     for b from 0 to nb:
         let first be vec_get(bfv, b)
         let blen be vec_get(blv, b)
         let last be first + blen - 1
-        for v from 0 to n:
-            if live_in(lv, b, v) == 1:
-                let s be alloc_start(a, v)
-                if s > first:
-                    set a to alloc_set_start(a, v, first)
-                let e be alloc_end(a, v)
-                if e < last:
-                    set a to alloc_set_end(a, v, last)
+        let wp be live_wp(n)
+        for w from 0 to wp:
+            let w_val be vec_get(lv.in_bits, b * wp + w)
+            if w_val != 0:
+                let base_v be w * 64
+                for bit from 0 to 64:
+                    let v be base_v + bit
+                    if v < n:
+                        if bit_get(w_val, bit) == 1:
+                            let s be alloc_start(a, v)
+                            if s > first:
+                                set a to alloc_set_start(a, v, first)
+                            let e be alloc_end(a, v)
+                            if e < last:
+                                set a to alloc_set_end(a, v, last)
 
     # Record intervals that span a call instruction.
     for i from 0 to m:
@@ -888,9 +1167,12 @@ to build_intervals with f as Func, lv as Liveness -> returns Alloc:
 # the farthest end. Spill slots are allocated exactly once per spilled vreg.
 # -------------------------------------------------------------------------
 
-to allocate_func with f as Func, lv as Liveness -> returns Alloc:
+to build_intervals with f as Func, lv as Liveness -> returns Alloc:
+    return build_intervals_scratch(f, lv, make_alloc())
+
+to allocate_func_scratch with f as Func, lv as Liveness, a_s as Alloc -> returns Alloc:
     let n be f.vreg_count
-    let a0 be build_intervals(f, lv)
+    let a0 be build_intervals_scratch(f, lv, a_s)
     if lv.is_valid == 0:
         return alloc_finish(a0, 0, 0, 0, 0)
     let mutable bad be 0
@@ -991,6 +1273,9 @@ to allocate_func with f as Func, lv as Liveness -> returns Alloc:
             set used_count to used_count + 1
 
     return alloc_finish(a, used_count, next_slot, 0, 1)
+
+to allocate_func with f as Func, lv as Liveness -> returns Alloc:
+    return allocate_func_scratch(f, lv, make_alloc())
 
 # -------------------------------------------------------------------------
 # Windows x64 frame layout.
@@ -1473,7 +1758,79 @@ to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
             set cc to emit(cc, 28, pd, br, imm)
 
     if op == 19:
-        set cc to code_invalid(cc)
+        let sp_d be alloc_spill(a, d)
+        let sp_1 be alloc_spill(a, s1)
+        let sp_2 be alloc_spill(a, s2)
+        let mutable s1r be 0
+        if sp_1 == 1:
+            set s1r to 5
+            let off be spill_off(a, s1)
+            set cc to emit(cc, 2, 5, 0, off)
+        otherwise:
+            set s1r to alloc_phys(a, s1)
+        let mutable s2r be 0
+        if sp_2 == 1:
+            set s2r to 6
+            let off be spill_off(a, s2)
+            set cc to emit(cc, 2, 6, 0, off)
+        otherwise:
+            set s2r to alloc_phys(a, s2)
+        let mutable rr be alloc_phys(a, d)
+        let mutable need_store be 0
+        if sp_d == 1:
+            set rr to 0
+            set need_store to 1
+        if rr == s2r:
+            if rr != s1r:
+                set rr to 0
+                set need_store to 1
+        if rr != s1r:
+            set cc to emit(cc, 0, rr, s1r, 0)
+        set cc to emit(cc, 30, rr, s2r, 0)
+        if need_store == 1:
+            if sp_d == 1:
+                let off be spill_off(a, d)
+                set cc to emit(cc, 3, 0, rr, off)
+            otherwise:
+                set cc to emit(cc, 0, d, rr, 0)
+
+    if op == 20:
+        let sp_d be alloc_spill(a, d)
+        let sp_1 be alloc_spill(a, s1)
+        let sp_2 be alloc_spill(a, s2)
+        let mutable s1r be 0
+        if sp_1 == 1:
+            set s1r to 5
+            let off be spill_off(a, s1)
+            set cc to emit(cc, 2, 5, 0, off)
+        otherwise:
+            set s1r to alloc_phys(a, s1)
+        let mutable s2r be 0
+        if sp_2 == 1:
+            let off be spill_off(a, s2)
+            set cc to emit(cc, 2, 6, 0, off)
+        otherwise:
+            let p be alloc_phys(a, s2)
+            set cc to emit(cc, 0, 6, p, 0)
+        set cc to emit(cc, 32, 6, 0, 0)
+        let mutable rr be alloc_phys(a, d)
+        let mutable need_store be 0
+        if sp_d == 1:
+            set rr to 0
+            set need_store to 1
+        if rr != s1r:
+            set cc to emit(cc, 0, rr, s1r, 0)
+        set cc to emit(cc, 31, rr, 6, 0)
+        if need_store == 1:
+            if sp_d == 1:
+                let off be spill_off(a, d)
+                set cc to emit(cc, 3, 0, rr, off)
+            otherwise:
+                set cc to emit(cc, 0, d, rr, 0)
+
+    if op > 20:
+        if op != 99:
+            set cc to code_invalid(cc)
     if op == 99:
         set cc to code_invalid(cc)
     if op < 0:
@@ -1486,11 +1843,14 @@ to lower_ir with f as Func, a as Alloc, c as Code, i as Int -> returns Code:
 # default return.
 # -------------------------------------------------------------------------
 
-to lower_func with f as Func, a as Alloc -> returns Code:
+to code_reset with c as Code -> returns Code:
+    return Code { code_count: 0, code_valid: 1, ops: c.ops, dsts: c.dsts, srcs: c.srcs, auxes: c.auxes }
+
+to lower_func_scratch with f as Func, a as Alloc, c_s as Code -> returns Code:
     let pv be f.params
     let bfv be f.block_first
     let blv be f.block_len
-    let mutable c be make_empty_code()
+    let mutable c be code_reset(c_s)
 
     set c to emit(c, 19, 0, 15, 0)
     set c to emit(c, 27, 0, 0, 0)
@@ -1554,6 +1914,9 @@ to lower_func with f as Func, a as Alloc -> returns Code:
     set c to emit(c, 1, 0, 0, 0)
     set c to emit_epilogue(a, c)
     return c
+
+to lower_func with f as Func, a as Alloc -> returns Code:
+    return lower_func_scratch(f, a, make_empty_code())
 
 # -------------------------------------------------------------------------
 # In-language x86-64 subset interpreter. It executes the lowered machine
@@ -2031,10 +2394,58 @@ to machine_step with m as Machine -> returns Machine:
         let addr be basev + aux
         let v be reg_get(rf, src)
         set mem to mem_set(mem, addr, v)
+    if opx == 30:
+        # MOrRR: or dest, src
+        if dest < 0:
+            set bad to 1
+            set halted to 1
+        if dest > 15:
+            set bad to 1
+            set halted to 1
+        if src < 0:
+            set bad to 1
+            set halted to 1
+        if src > 15:
+            set bad to 1
+            set halted to 1
+        let a be reg_get(rf, dest)
+        let b be reg_get(rf, src)
+        let r be word_union(a, b)
+        set rf to reg_set(rf, dest, r)
+    if opx == 31:
+        # MAndRR: and dest, src
+        if dest < 0:
+            set bad to 1
+            set halted to 1
+        if dest > 15:
+            set bad to 1
+            set halted to 1
+        if src < 0:
+            set bad to 1
+            set halted to 1
+        if src > 15:
+            set bad to 1
+            set halted to 1
+        let a be reg_get(rf, dest)
+        let b be reg_get(rf, src)
+        let not_b be word_diff(0 - 1, b)
+        let r be word_diff(a, not_b)
+        set rf to reg_set(rf, dest, r)
+    if opx == 32:
+        # MNotR: not dest
+        if dest < 0:
+            set bad to 1
+            set halted to 1
+        if dest > 15:
+            set bad to 1
+            set halted to 1
+        let a be reg_get(rf, dest)
+        let r be word_diff(0 - 1, a)
+        set rf to reg_set(rf, dest, r)
     if opx < 0:
         set bad to 1
         set halted to 1
-    if opx >= 30:
+    if opx > 32:
         set bad to 1
         set halted to 1
 
@@ -2677,6 +3088,24 @@ to encode_mov_rsp_rbp -> returns EncodedInst:
 to encode_mov_rbp_rsp -> returns EncodedInst:
     return make_inst3(72, 137, 229)
 
+# 23. or reg, reg: 0x48 0x09 <modrm> (reg=src, rm=dest)
+to encode_or_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, dest_hw)
+    let modrm be encode_modrm(3, src_hw, dest_hw)
+    return make_inst3(rex, 9, modrm)
+
+# 24. and reg, reg: 0x48 0x21 <modrm> (reg=src, rm=dest)
+to encode_and_rr with dest_hw as Int, src_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, src_hw, dest_hw)
+    let modrm be encode_modrm(3, src_hw, dest_hw)
+    return make_inst3(rex, 33, modrm)
+
+# 25. not reg: 0x48 0xF7 /2 <modrm> (rm=dest)
+to encode_not_r with dest_hw as Int -> returns EncodedInst:
+    let rex be calc_rex(1, 0, dest_hw)
+    let modrm be encode_modrm(3, 2, dest_hw)
+    return make_inst3(rex, 247, modrm)
+
 # -------------------------------------------------------------------------
 # MachineInst Dispatcher: Lowering IR MachineInst to Encoded Machine Code
 # -------------------------------------------------------------------------
@@ -2691,7 +3120,7 @@ to phys_ok with reg as Int -> returns Int:
 to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
     if inst.is_valid == 0:
         return make_invalid_inst()
-    if inst.opcode < 0 or inst.opcode > 29:
+    if inst.opcode < 0 or inst.opcode > 32:
         return make_invalid_inst()
 
     # MMovRR (0): mov reg_d, reg_s
@@ -2850,6 +3279,24 @@ to encode_machine_inst with inst as MachineInst -> returns EncodedInst:
             return make_invalid_inst()
         return encode_mov_mr_base(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg), inst.stack_offset)
 
+    # MOrRR (30): or reg_d, reg_s
+    if inst.opcode == 30:
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_or_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
+
+    # MAndRR (31): and reg_d, reg_s
+    if inst.opcode == 31:
+        if phys_ok(inst.dest_reg) == 0 or phys_ok(inst.src_reg) == 0:
+            return make_invalid_inst()
+        return encode_and_rr(phys_to_hw(inst.dest_reg), phys_to_hw(inst.src_reg))
+
+    # MNotR (32): not reg_d
+    if inst.opcode == 32:
+        if phys_ok(inst.dest_reg) == 0:
+            return make_invalid_inst()
+        return encode_not_r(phys_to_hw(inst.dest_reg))
+
     return make_invalid_inst()
 
 # -------------------------------------------------------------------------
@@ -2985,17 +3432,21 @@ to append_int with out as List of Int, n as Int -> returns List of Int:
     if x < 0:
         set b to host_buf_push(b, 45)
         set x to 0 - x
-    let tmp be host_buf_new()
-    let mutable t be tmp
-    for k from 0 to 30:
-        if x > 0:
-            let d be x - (x / 10) * 10
-            set t to host_buf_push(t, d + 48)
-            set x to x / 10
-    let ln be host_buf_len(t)
-    let last be ln - 1
-    for k from 0 to ln:
-        set b to host_buf_push(b, host_buf_get(t, last - k))
+    let mutable d be 1
+    let mutable more be 1
+    for step from 0 to 20:
+        if more == 1:
+            let t be x / d
+            if t >= 10:
+                set d to d * 10
+            otherwise:
+                set more to 0
+    for i from 0 to 20:
+        if d > 0:
+            let q be x / d
+            set b to host_buf_push(b, 48 + q)
+            set x to x - q * d
+            set d to d / 10
     return b
 
 to path_c7ir -> returns List of Int:
@@ -3012,17 +3463,14 @@ to path_c7emit -> returns List of Int:
 
 to ir_skip_ws with src as List of Int, p as Int, n as Int -> returns Int:
     let mutable i be p
-    let mutable go be 1
     for k from 0 to n:
-        if go == 1:
-            if i < n:
-                let c be item_at(src, i + 1)
-                if c == 32 or c == 10 or c == 13 or c == 9:
-                    set i to i + 1
-                otherwise:
-                    set go to 0
-            otherwise:
-                set go to 0
+        if i >= n:
+            break
+        let c be item_at(src, i + 1)
+        if c == 32 or c == 10 or c == 13 or c == 9:
+            set i to i + 1
+        otherwise:
+            break
     return i
 
 to ir_int with src as List of Int, p as Int, n as Int -> returns IR:
@@ -3140,7 +3588,7 @@ to read_c7ir -> returns RPROG:
             set p to r14.p
             let r15 as IR be ir_int(src, p, n)
             set p to r15.p
-            if r1.v < 0 or r1.v > 18:
+            if r1.v < 0 or r1.v > 20:
                 set ok to 0
             if r1.v == 14:
                 if r2.v >= 0:

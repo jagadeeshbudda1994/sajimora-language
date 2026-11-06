@@ -1,13 +1,16 @@
 """
-Source-Grounded Retrieval Engine — Phase B
-Retrieves relevant capability definitions and interface signatures to ground the AI model as data.
+Source-Grounded Retrieval Engine — Phase 0.5
+Retrieves relevant capability definitions and project workspace evidence (.sjm, .java, .ts, .json)
+to ground Model A (intent interpreter) and Model B (engineering specialist) as verifiable data.
 """
 
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Set
 from importlib.machinery import SourceFileLoader
 import os
+import re
 
-indexer_mod = SourceFileLoader("source_indexer", "ai-engine/retrieval/source_indexer.py").load_module()
+_curr_dir = os.path.dirname(os.path.abspath(__file__))
+indexer_mod = SourceFileLoader("source_indexer", os.path.join(_curr_dir, "source_indexer.py")).load_module()
 SourceIndexer = indexer_mod.SourceIndexer
 
 class GroundedRetriever:
@@ -25,7 +28,6 @@ class GroundedRetriever:
         matched_caps = []
         seen_caps = set()
 
-        # Search capabilities by primary keywords
         for kw in keywords:
             if len(kw) < 3:
                 continue
@@ -36,12 +38,10 @@ class GroundedRetriever:
                     seen_caps.add(cid)
                     matched_caps.append(c)
 
-        # Fallback to general toolchain capabilities if none matched
         if not matched_caps:
             matched_caps = self.indexer.search_capabilities("salsa", limit=2)
             matched_caps.extend(self.indexer.search_capabilities("contract", limit=2))
 
-        # Format into concise, grounded prompt block
         formatted_lines = [
             "GROUNDED SAJIMORA COMPILER INTERFACES (DATA REFERENCE ONLY):"
         ]
@@ -61,8 +61,65 @@ class GroundedRetriever:
             "retrieved_count": len(matched_caps[:max_items])
         }
 
-if __name__ == "__main__":
-    retriever = GroundedRetriever()
-    res = retriever.retrieve_context_for_intent("evaluate_contract_evolution", "payment_service")
-    print("Retrieved context:\n")
-    print(res["grounded_context_str"])
+    def retrieve_project_context(self, prompt: str, repo_root: Optional[str] = None, max_items: int = 5) -> Dict[str, Any]:
+        """
+        Extracts symbol keywords from the developer prompt and retrieves matching project evidence.
+        Covers .sjm, .java, .ts/.js, and .json workspace files.
+        """
+        # Extract potential symbol words: alphanumeric, CamelCase, or snake_case
+        tokens = re.findall(r"\b[A-Za-z0-9_]{3,}\b", prompt)
+        
+        # Stopwords to avoid searching generic English words
+        stopwords = {
+            "the", "and", "for", "with", "all", "what", "happens", "change",
+            "verify", "check", "make", "application", "service", "from", "into",
+            "under", "routes", "route", "token", "auth", "permission", "permissions"
+        }
+        
+        candidate_kws = [t for t in tokens if t.lower() not in stopwords]
+        
+        matched_symbols = []
+        seen = set()
+
+        for kw in candidate_kws:
+            syms = self.indexer.search_project_symbols(kw, repo_root=repo_root, limit=max_items)
+            for s in syms:
+                key = (s["file_path"], s["symbol_name"], s["line_number"])
+                if key not in seen:
+                    seen.add(key)
+                    matched_symbols.append(s)
+
+        if not matched_symbols:
+            return {
+                "grounded_project_str": "",
+                "symbols": [],
+                "retrieved_count": 0
+            }
+
+        lines = ["GROUNDED WORKSPACE EVIDENCE:"]
+        for sym in matched_symbols[:max_items]:
+            lines.append(
+                f"- [{sym['language']}:{sym['kind']}] {sym['symbol_name']} in {sym['file_path']} (line {sym['line_number']})\n"
+                f"  Signature: {sym['signature']}"
+            )
+
+        return {
+            "grounded_project_str": "\n".join(lines),
+            "symbols": matched_symbols[:max_items],
+            "retrieved_count": len(matched_symbols[:max_items])
+        }
+
+    def get_combined_grounding(self, prompt: str, intent: Optional[str] = None, domain: Optional[str] = None, repo_root: Optional[str] = None) -> str:
+        """Returns combined compiler interfaces and project symbol grounding."""
+        parts = []
+        
+        proj_res = self.retrieve_project_context(prompt, repo_root=repo_root)
+        if proj_res["grounded_project_str"]:
+            parts.append(proj_res["grounded_project_str"])
+
+        if intent:
+            comp_res = self.retrieve_context_for_intent(intent, domain=domain)
+            if comp_res["grounded_context_str"]:
+                parts.append(comp_res["grounded_context_str"])
+
+        return "\n\n".join(parts)

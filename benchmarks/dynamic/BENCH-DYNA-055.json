@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-DYNA-055",
+  "category": "dynamic",
+  "language": "Java",
+  "framework": "Spring Boot",
+  "source_file": "src/services/dyn_55.ja",
+  "ast_context": "String root = \"/api/v1/accounts/\";\nString endpoint = root + accountId + \"/balance\";\nrestTemplate.getForObject(endpoint, Balance.class);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/accounts/:accountId/balance",
+    "path_variables": [
+      "accountId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_55.ja",
+      "symbol": "template_expression",
+      "source_expression": "restTemplate.getForObject(endpoint, Balance.class);",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "holdout"
+}

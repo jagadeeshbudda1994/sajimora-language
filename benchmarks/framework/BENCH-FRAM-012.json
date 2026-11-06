@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-FRAM-012",
+  "category": "framework",
+  "language": "Python",
+  "framework": "FastAPI",
+  "source_file": "src/controllers/framework_12.py",
+  "ast_context": "router = APIRouter(prefix=\"/api/v1/analytics_12\", tags=[\"analytics\"])\n@router.delete(\"/dashboards/:dashId\")\ndef delete_dash(): pass",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "DELETE",
+    "resolved_path": "/api/v1/analytics_12/dashboards/:dashId",
+    "path_variables": [
+      "dashId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/framework_12.py",
+      "symbol": "framework_routing",
+      "source_expression": "router = APIRouter(prefix=\"/api/v1/analytics_12\", tags=[\"analytics\"])",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Multi-level framework hierarchical router prefix and method resolution.",
+  "difficulty": "HARD",
+  "split": "dev"
+}

@@ -1,28 +1,61 @@
 {
-    "manifest_version":  "1.0",
-    "distribution_channel":  "release_assets_or_lfs",
-    "models":  [
-                   {
-                       "parameters":  "3.1B",
-                       "id":  "sajimora-intelligent-ai-3b",
-                       "architecture":  "qwen2",
-                       "compatibility_gate":  "v0.5.0",
-                       "file_name":  "sajimora-intelligent-ai-q4_k_m.gguf",
-                       "sha256":  "9917C965785B4F56F4F8DDCA83460A067537F153C454DF5027FC4DA8B705BEE9",
-                       "quantization":  "Q4_K_M",
-                       "relative_path":  "models/production/sajimora-intelligent-ai-q4_k_m.gguf",
-                       "license":  "Apache-2.0"
-                   },
-                   {
-                       "parameters":  "1.5B",
-                       "id":  "sajimora-intelligent-1.5b",
-                       "architecture":  "qwen2.5-coder",
-                       "compatibility_gate":  "v0.5.0",
-                       "file_name":  "sajimora-intelligent-1.5b-q4_k_m.gguf",
-                       "sha256":  "390A5D32EA668DE9B8B737946E8CA1D143791226E53C01A84DC7506A5BC188C8",
-                       "quantization":  "Q4_K_M",
-                       "relative_path":  "models/production/sajimora-intelligent-1.5b-q4_k_m.gguf",
-                       "license":  "Apache-2.0"
-                   }
-               ]
+    "manifest_version": "2.0",
+    "architecture_tier": "dual-model-mesh-v1",
+    "distribution_channel": "release_assets_or_lfs",
+    "active_topology": {
+        "model_a_intent": "qwen2.5-coder-0.5b-instruct",
+        "model_b_engineering": "sajimora-round3-1.5b",
+        "memory_policy": "single_model_resident"
+    },
+    "models": [
+        {
+            "parameters": "0.49B",
+            "id": "qwen2.5-coder-0.5b-instruct",
+            "role": "model_a_intent_interpreter",
+            "architecture": "qwen2.5-coder",
+            "compatibility_gate": "v0.5.0",
+            "file_name": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+            "sha256": "1D9614638D18024D0FBB36575A15F1302A3ADF044DF10345688EC4F6E1C4FF32",
+            "quantization": "Q4_K_M",
+            "relative_path": "models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+            "license": "Apache-2.0"
+        },
+        {
+            "parameters": "1.54B",
+            "id": "sajimora-round3-1.5b",
+            "role": "model_b_engineering_intelligence",
+            "architecture": "qwen2.5-coder",
+            "compatibility_gate": "v0.5.0",
+            "file_name": "sajimora-round3-q4_k_m.gguf",
+            "sha256": "6417903D2E4E46E68EBD386A7C6988DC97682A85A630FF63A057758041302F28",
+            "quantization": "Q4_K_M",
+            "relative_path": "models/sajimora-round3-q4_k_m.gguf",
+            "training_stage": "Round3_SFT_Protected_Baseline",
+            "license": "Apache-2.0"
+        },
+        {
+            "parameters": "1.54B",
+            "id": "sajimora-round2-1.5b",
+            "role": "archive_rollback_reference",
+            "architecture": "qwen2.5-coder",
+            "compatibility_gate": "v0.5.0",
+            "file_name": "sajimora-round2-q4_k_m.gguf",
+            "sha256": "173874B5170DE0BC5CEBF1C92569C9781B851FD76D1F17FFC87E23190A2E2C8E",
+            "quantization": "Q4_K_M",
+            "relative_path": "models/sajimora-round2-q4_k_m.gguf",
+            "license": "Apache-2.0"
+        },
+        {
+            "parameters": "3.09B",
+            "id": "sajimora-intelligent-ai-3b",
+            "role": "legacy_baseline",
+            "architecture": "qwen2",
+            "compatibility_gate": "v0.5.0",
+            "file_name": "sajimora-intelligent-ai-q4_k_m.gguf",
+            "sha256": "9917C965785B4F56F4F8DDCA83460A067537F153C454DF5027FC4DA8B705BEE9",
+            "quantization": "Q4_K_M",
+            "relative_path": "models/production/sajimora-intelligent-ai-q4_k_m.gguf",
+            "license": "Apache-2.0"
+        }
+    ]
 }

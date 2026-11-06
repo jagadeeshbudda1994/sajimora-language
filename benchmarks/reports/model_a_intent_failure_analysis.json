@@ -1,0 +1,178 @@
+{
+  "total_cases": 40,
+  "correct": 14,
+  "incorrect": 26,
+  "breakdown": {
+    "classification": 21,
+    "synonym_semantic": 4,
+    "extraction": 0,
+    "formatting": 1
+  },
+  "details": {
+    "classification": [
+      {
+        "case_id": "NL_INTENT_001",
+        "prompt": "Verify contract compatibility against production baseline with zero breaking changes allowed",
+        "expected": "check_contract",
+        "got": "verify_native"
+      },
+      {
+        "case_id": "NL_INTENT_002",
+        "prompt": "Check symbols and inferred capabilities for services in gateway.sjm",
+        "expected": "symbols",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_003",
+        "prompt": "Generate contract lockfile for telemetry service in strict verification mode",
+        "expected": "lock",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_005",
+        "prompt": "Run security verification on two-tier native library isolation for crypto plugin",
+        "expected": "verify_native",
+        "got": "run_jit"
+      },
+      {
+        "case_id": "NL_INTENT_011",
+        "prompt": "Inspect lossless Rowan CST for payment.sjm with full token trivia",
+        "expected": "parse",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_012",
+        "prompt": "Start native HTTP server binding UserAPI service to port 8080",
+        "expected": "serve",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_013",
+        "prompt": "Compile sensors.sjm into standalone native binary with release optimizations",
+        "expected": "build_binary",
+        "got": "compile"
+      },
+      {
+        "case_id": "NL_INTENT_015",
+        "prompt": "Run automated compiler benchmark measuring JIT and arena allocation latency",
+        "expected": "bench",
+        "got": "run_jit"
+      },
+      {
+        "case_id": "NL_INTENT_017",
+        "prompt": "Check capability permissions for file system read access in backup service",
+        "expected": "check_capabilities",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_018",
+        "prompt": "Start LSP daemon communicating over stdio for IDE integration",
+        "expected": "lsp",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_019",
+        "prompt": "Verify contract envelope SHA-256 digest integrity in lockfile",
+        "expected": "verify_envelope",
+        "got": "verify_native"
+      },
+      {
+        "case_id": "NL_INTENT_020",
+        "prompt": "Build native shared library with C-ABI interface for telemetry agent",
+        "expected": "export_c_lib",
+        "got": "build_binary"
+      },
+      {
+        "case_id": "NL_INTENT_025",
+        "prompt": "Define a POST route to AuthService taking LoginRequest and returning AuthToken or 401",
+        "expected": "add_route",
+        "got": "define_route"
+      },
+      {
+        "case_id": "NL_INTENT_027",
+        "prompt": "Attach SQLite database driver to InventoryService connecting to inventory.db",
+        "expected": "connect_database",
+        "got": "attach_native"
+      },
+      {
+        "case_id": "NL_INTENT_028",
+        "prompt": "Define a downcast rule for deprecated legacy_code field in Product schema",
+        "expected": "add_downcast",
+        "got": "define_downcast"
+      },
+      {
+        "case_id": "NL_INTENT_030",
+        "prompt": "Define a DELETE route for removing device telemetry logs by device_id",
+        "expected": "add_route",
+        "got": "define_route"
+      },
+      {
+        "case_id": "NL_INTENT_034",
+        "prompt": "Declare an isolated subprocess worker for PDF generation with restricted memory",
+        "expected": "attach_native",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_035",
+        "prompt": "Configure health check route /healthz returning 200 OK for k8s liveness",
+        "expected": "add_route",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_036",
+        "prompt": "Require bearer token permission on all routes under /api/v2/protected",
+        "expected": "set_permission",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_039",
+        "prompt": "Set default HTTP timeout to 5000 milliseconds for external webhook calls",
+        "expected": "configure_timeout",
+        "got": "set_default_http_timeout"
+      },
+      {
+        "case_id": "NL_INTENT_040",
+        "prompt": "Bind telemetry WebSocket stream to /live/telemetry on port 8081",
+        "expected": "bind_stream",
+        "got": "bind"
+      }
+    ],
+    "synonym_semantic": [
+      {
+        "case_id": "NL_INTENT_004",
+        "prompt": "Export C-ABI header file for embedding sajimora runtime into C++ engine",
+        "expected": "export_c",
+        "got": "export_cabi"
+      },
+      {
+        "case_id": "NL_INTENT_006",
+        "prompt": "Analyze inter-service dependency graph and shared wire schemas across repo",
+        "expected": "graph",
+        "got": "analyze_inter_service_dependency_graph"
+      },
+      {
+        "case_id": "NL_INTENT_008",
+        "prompt": "Check syntax and type invariants for customer service and output JSON report",
+        "expected": "check",
+        "got": "check_contract"
+      },
+      {
+        "case_id": "NL_INTENT_010",
+        "prompt": "Lock current wire schema versions across all services before release tag",
+        "expected": "lock_all",
+        "got": "lock"
+      }
+    ],
+    "extraction": [],
+    "formatting": [
+      {
+        "case_id": "NL_INTENT_037",
+        "prompt": "Define a concurrent task runner executing sensor sync and alert dispatch concurrently",
+        "expected": "define_concurrent",
+        "got": null,
+        "raw": "{\"action\": \"define_concurrent\", \"task_category\": \"simple_cli\", \"requires_engineering_intelligence\": true, \"clarification_prompt\": \"Define a concurrent task runner that executes sensor sync and alert dispatch concurrently. This task runner should be able to handle multiple sensor sync and alert dispatch tasks simultaneously, ensuring that",
+        "error": "Unterminated string starting at: line 1 column 131 (char 130)"
+      }
+    ]
+  }
+}

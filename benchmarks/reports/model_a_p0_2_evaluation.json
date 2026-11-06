@@ -1,0 +1,97 @@
+{
+  "total": 10,
+  "correct": 9,
+  "accuracy_pct": 90.0,
+  "results": [
+    {
+      "case_id": "NL_INTENT_001",
+      "prompt": "Verify contract compatibility against production baseline with zero breaking changes allowed",
+      "expected": "check_contract",
+      "got_raw": "check_contract",
+      "got_norm": "check_contract",
+      "match": true,
+      "latency_ms": 11481.29569995217
+    },
+    {
+      "case_id": "NL_INTENT_002",
+      "prompt": "Check symbols and inferred capabilities for services in gateway.sjm",
+      "expected": "symbols",
+      "got_raw": "symbols",
+      "got_norm": "symbols",
+      "match": true,
+      "latency_ms": 10076.236200053245
+    },
+    {
+      "case_id": "NL_INTENT_003",
+      "prompt": "Generate contract lockfile for telemetry service in strict verification mode",
+      "expected": "lock",
+      "got_raw": "lock",
+      "got_norm": "lock",
+      "match": true,
+      "latency_ms": 9249.149600043893
+    },
+    {
+      "case_id": "NL_INTENT_004",
+      "prompt": "Export C-ABI header file for embedding sajimora runtime into C++ engine",
+      "expected": "export_c",
+      "got_raw": "export_c",
+      "got_norm": "export_c",
+      "match": true,
+      "latency_ms": 10662.342599825934
+    },
+    {
+      "case_id": "NL_INTENT_005",
+      "prompt": "Run security verification on two-tier native library isolation for crypto plugin",
+      "expected": "verify_native",
+      "got_raw": "verify_native",
+      "got_norm": "verify_native",
+      "match": true,
+      "latency_ms": 14359.897800022736
+    },
+    {
+      "case_id": "NL_INTENT_006",
+      "prompt": "Analyze inter-service dependency graph and shared wire schemas across repo",
+      "expected": "graph",
+      "got_raw": "graph",
+      "got_norm": "graph",
+      "match": true,
+      "latency_ms": 12943.419700022787
+    },
+    {
+      "case_id": "NL_INTENT_007",
+      "prompt": "Audit breaking changes in auth service allowing backward-compatible downcasts",
+      "expected": "check_contract",
+      "got_raw": "what_if_simulation",
+      "got_norm": "what_if_simulation",
+      "match": false,
+      "latency_ms": 19359.835299896076
+    },
+    {
+      "case_id": "NL_INTENT_008",
+      "prompt": "Check syntax and type invariants for customer service and output JSON report",
+      "expected": "check",
+      "got_raw": "check",
+      "got_norm": "check",
+      "match": true,
+      "latency_ms": 16965.368499979377
+    },
+    {
+      "case_id": "NL_INTENT_009",
+      "prompt": "Run Cranelift JIT compilation on orders endpoint for local benchmarking",
+      "expected": "run_jit",
+      "got_raw": "run_jit",
+      "got_norm": "run_jit",
+      "match": true,
+      "latency_ms": 25651.728499913588
+    },
+    {
+      "case_id": "NL_INTENT_010",
+      "prompt": "Lock current wire schema versions across all services before release tag",
+      "expected": "lock_all",
+      "got_raw": "lock_all",
+      "got_norm": "lock_all",
+      "match": true,
+      "latency_ms": 28531.047300202772
+    }
+  ]
+}

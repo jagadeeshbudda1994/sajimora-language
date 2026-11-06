@@ -51,17 +51,21 @@ to append_int with out as List of Int, n as Int -> returns List of Int:
     if x < 0:
         set b to host_buf_push(b, 45)
         set x to 0 - x
-    let tmp be host_buf_new()
-    let mutable t be tmp
-    for k from 0 to 30:
-        if x > 0:
-            let d be x - (x / 10) * 10
-            set t to host_buf_push(t, d + 48)
-            set x to x / 10
-    let ln be host_buf_len(t)
-    let last be ln - 1
-    for k from 0 to ln:
-        set b to host_buf_push(b, host_buf_get(t, last - k))
+    let mutable d be 1
+    let mutable more be 1
+    for step from 0 to 20:
+        if more == 1:
+            let t be x / d
+            if t >= 10:
+                set d to d * 10
+            otherwise:
+                set more to 0
+    for i from 0 to 20:
+        if d > 0:
+            let q be x / d
+            set b to host_buf_push(b, 48 + q)
+            set x to x - q * d
+            set d to d / 10
     return b
 
 to path_c7ir -> returns List of Int:
@@ -78,17 +82,14 @@ to path_c7emit -> returns List of Int:
 
 to ir_skip_ws with src as List of Int, p as Int, n as Int -> returns Int:
     let mutable i be p
-    let mutable go be 1
     for k from 0 to n:
-        if go == 1:
-            if i < n:
-                let c be item_at(src, i + 1)
-                if c == 32 or c == 10 or c == 13 or c == 9:
-                    set i to i + 1
-                otherwise:
-                    set go to 0
-            otherwise:
-                set go to 0
+        if i >= n:
+            break
+        let c be item_at(src, i + 1)
+        if c == 32 or c == 10 or c == 13 or c == 9:
+            set i to i + 1
+        otherwise:
+            break
     return i
 
 to ir_int with src as List of Int, p as Int, n as Int -> returns IR:
@@ -206,7 +207,7 @@ to read_c7ir -> returns RPROG:
             set p to r14.p
             let r15 as IR be ir_int(src, p, n)
             set p to r15.p
-            if r1.v < 0 or r1.v > 18:
+            if r1.v < 0 or r1.v > 20:
                 set ok to 0
             if r1.v == 14:
                 if r2.v >= 0:

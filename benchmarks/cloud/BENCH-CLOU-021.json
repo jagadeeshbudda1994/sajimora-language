@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-CLOU-021",
+  "category": "cloud",
+  "language": "JavaScript",
+  "framework": "Express",
+  "source_file": "src/cloud/deployment_21.ja",
+  "ast_context": "// Ingress rule: /proxy-ingress maps to root backend\nconst PROXY_ROOT = '/api/v1';\nrouter.post(`${PROXY_ROOT}/cloud_jobs_21/:jobId/cancel`, cancelJob);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v1/cloud_jobs_21/:jobId/cancel",
+    "path_variables": [
+      "jobId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/cloud/deployment_21.ja",
+      "symbol": "env_context_binding",
+      "source_expression": "// Ingress rule: /proxy-ingress maps to root backend",
+      "evidence_type": "CONFIG_BINDING"
+    }
+  ],
+  "rationale": "Deployment context with deterministic fallback prefix resolution.",
+  "difficulty": "HARD",
+  "split": "dev"
+}

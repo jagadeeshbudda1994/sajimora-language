@@ -1,0 +1,154 @@
+{
+  "Case_A_5s": {
+    "case": "Case_A_5s",
+    "type": "held_stage",
+    "target_hold_s": 5.0,
+    "actual_hold_s": 5.022,
+    "acq_latency_ms": 45.58,
+    "false_eviction": false,
+    "eviction_latency_ms": null,
+    "staging_overwritten": false,
+    "staging_wiped": false,
+    "build_a": {
+      "pid": 16112,
+      "rc": 0,
+      "duration_ms": 6195.99,
+      "output_exists": true,
+      "execution_rc": 105,
+      "expected_rc": 105,
+      "correct": true,
+      "stdout": "[OK] Compiled 'E:\\sajimora\\verification\\driver\\p1_2_1_qa\\work\\Case_A_5s_a.sjm' -> 'E:\\sajimora\\verification\\driver\\p1_2_1_qa\\work\\Case_A_5s_a.exe'",
+      "stderr": ""
+    },
+    "build_b": {
+      "pid": 33724,
+      "rc": 0,
+      "duration_ms": 12856.87,
+      "output_exists": true,
+      "execution_rc": 205,
+      "expected_rc": 205
+    },
+    "build_c": {
+      "pid": 21040,
+      "rc": 0,
+      "duration_ms": 12857.78,
+      "output_exists": true,
+      "execution_rc": 305,
+      "expected_rc": 305
+    }
+  },
+  "Case_B_15s": {
+    "case": "Case_B_15s",
+    "type": "held_stage",
+    "target_hold_s": 15.0,
+    "actual_hold_s": 15.047,
+    "acq_latency_ms": 37.94,
+    "false_eviction": true,
+    "eviction_latency_ms": 10260.01,
+    "staging_overwritten": true,
+    "staging_wiped": false,
+    "build_a": {
+      "pid": 25916,
+      "rc": 0,
+      "duration_ms": 18180.65,
+      "output_exists": true,
+      "execution_rc": 215,
+      "expected_rc": 115,
+      "correct": false,
+      "stdout": "[OK] Compiled 'E:\\sajimora\\verification\\driver\\p1_2_1_qa\\work\\Case_B_15s_a.sjm' -> 'E:\\sajimora\\verification\\driver\\p1_2_1_qa\\work\\Case_B_15s_a.exe'",
+      "stderr": ""
+    },
+    "build_b": {
+      "pid": 22976,
+      "rc": 0,
+      "duration_ms": 18924.13,
+      "output_exists": true,
+      "execution_rc": 215,
+      "expected_rc": 215
+    },
+    "build_c": {
+      "pid": 37144,
+      "rc": 0,
+      "duration_ms": 18925.0,
+      "output_exists": true,
+      "execution_rc": 315,
+      "expected_rc": 315
+    }
+  },
+  "Case_C_30s": {
+    "case": "Case_C_30s",
+    "type": "held_stage",
+    "target_hold_s": 30.0,
+    "actual_hold_s": 30.046,
+    "acq_latency_ms": 44.21,
+    "false_eviction": true,
+    "eviction_latency_ms": 9256.34,
+    "staging_overwritten": true,
+    "staging_wiped": false,
+    "build_a": {
+      "pid": 39088,
+      "rc": 0,
+      "duration_ms": 33352.08,
+      "output_exists": true,
+      "execution_rc": 230,
+      "expected_rc": 130,
+      "correct": false,
+      "stdout": "[OK] Compiled 'E:\\sajimora\\verification\\driver\\p1_2_1_qa\\work\\Case_C_30s_a.sjm' -> 'E:\\sajimora\\verification\\driver\\p1_2_1_qa\\work\\Case_C_30s_a.exe'",
+      "stderr": ""
+    },
+    "build_b": {
+      "pid": 38732,
+      "rc": 0,
+      "duration_ms": 33280.71,
+      "output_exists": true,
+      "execution_rc": 230,
+      "expected_rc": 230
+    },
+    "build_c": {
+      "pid": 19776,
+      "rc": 0,
+      "duration_ms": 33281.58,
+      "output_exists": true,
+      "execution_rc": 330,
+      "expected_rc": 330
+    }
+  },
+  "Case_D_realistic": {
+    "case": "Case_D_realistic",
+    "type": "realistic_long_compile",
+    "source": "E:\\sajimora\\sjm-core\\codegen\\pure_coff_writer.sjm",
+    "acq_latency_ms": 34.33,
+    "false_eviction": true,
+    "eviction_latency_ms": 9923.01,
+    "staging_overwritten": false,
+    "staging_wiped": false,
+    "build_a": {
+      "pid": 13952,
+      "rc": 0,
+      "duration_ms": 28343.57,
+      "output_exists": true,
+      "output_size": 20480,
+      "execution_rc": 214,
+      "expected_rc": 0,
+      "correct": false,
+      "stdout": "[OK] Compiled 'E:\\sajimora\\sjm-core\\codegen\\pure_coff_writer.sjm' -> 'E:\\sajimora\\verification\\driver\\p1_2_1_qa\\work\\Case_D_realistic_a.exe'",
+      "stderr": ""
+    },
+    "build_b": {
+      "pid": 12232,
+      "rc": 0,
+      "duration_ms": 36506.47,
+      "output_exists": true,
+      "execution_rc": 250,
+      "expected_rc": 250
+    },
+    "build_c": {
+      "pid": 11568,
+      "rc": 0,
+      "duration_ms": 36507.43,
+      "output_exists": true,
+      "execution_rc": 251,
+      "expected_rc": 251
+    }
+  }
+}

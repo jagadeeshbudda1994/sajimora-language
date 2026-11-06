@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-043",
+  "category": "static",
+  "language": "Java",
+  "framework": "Spring Boot",
+  "source_file": "src/controllers/stat_43.ja",
+  "ast_context": "@RequestMapping(value = \"/api/v1/telemetry/heartbeat\", method = RequestMethod.POST)\npublic ResponseEntity<?> handler() {}",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v1/telemetry/heartbeat",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_43.ja",
+      "symbol": "route_declaration",
+      "source_expression": "@RequestMapping(value = \"/api/v1/telemetry/heartbeat\", method = RequestMethod.POST)",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit POST HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

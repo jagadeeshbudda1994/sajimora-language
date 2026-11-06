@@ -1,0 +1,273 @@
+{
+  "scope": "Untimed diagnosis; benchmark fixtures and expectations are unchanged",
+  "issues": [
+    {
+      "tool": "tree-sitter",
+      "id": "python_22_incomplete_class",
+      "basic": {
+        "parse_ok": true,
+        "errors": [],
+        "node_count": 52,
+        "positions_ok": true,
+        "leaf_span_ok": true,
+        "comment_markers_covered": true,
+        "comment_nodes": 1,
+        "anchors": {
+          "before": true,
+          "after": true
+        }
+      },
+      "source": "import math\n\ndef target():\n    marker = 17 + 23\n    return 17\n\ndef before():\n    return 1\n\nclass Broken:\n    # The required suite is intentionally absent.\n\ndef after():\n    return 2\n"
+    },
+    {
+      "tool": "lezer",
+      "id": "typescript_20_missing_parameter",
+      "basic": {
+        "parse_ok": true,
+        "errors": [],
+        "node_count": 86,
+        "positions_ok": true,
+        "leaf_span_ok": true,
+        "comment_nodes": 0,
+        "comment_markers_covered": null,
+        "anchors": {
+          "before": true,
+          "after": true
+        }
+      },
+      "source": "import { helper } from \"fixture_support\";\n\nfunction target(): number {\n    const marker = 17 + 23;\n    return 17;\n}\n\nfunction before(): number { return 1; }\n\nfunction brokenParameter(first: number, , second: number) {}\n\nfunction after(): number { return 2; }\n"
+    },
+    {
+      "tool": "lezer",
+      "id": "rust_21_missing_parameter",
+      "basic": {
+        "parse_ok": true,
+        "errors": [],
+        "node_count": 78,
+        "positions_ok": true,
+        "leaf_span_ok": true,
+        "comment_nodes": 0,
+        "comment_markers_covered": null,
+        "anchors": {
+          "before": true,
+          "after": true
+        }
+      },
+      "source": "use std::fmt;\n\nfn target() -> i32 {\n    let marker = 17 + 23;\n    return 17;\n}\n\nfn before() -> i32 { 1 }\n\nfn broken_parameter(first: i32, , second: i32) {}\n\nfn after() -> i32 { 2 }\n"
+    },
+    {
+      "tool": "lezer",
+      "id": "cpp_09_dependent_names",
+      "basic": {
+        "parse_ok": false,
+        "errors": [
+          {
+            "type": "\u26a0",
+            "start": 189,
+            "end": 197
+          },
+          {
+            "type": "\u26a0",
+            "start": 205,
+            "end": 205
+          }
+        ],
+        "node_count": 94,
+        "positions_ok": true,
+        "leaf_span_ok": true,
+        "comment_nodes": 0,
+        "comment_markers_covered": null,
+        "anchors": {
+          "before": true,
+          "after": true
+        }
+      },
+      "source": "#include <cstddef>\n\nint target() {\n    int marker = 17 + 23;\n    return 17;\n}\n\nint before() { return 1; }\n\ntemplate <typename T>\ntypename T::value_type first(T& values) {\n    return values.template get<0>();\n}\n\nint after() { return 2; }\n"
+    },
+    {
+      "tool": "lezer",
+      "id": "cpp_17_unicode_crlf_comments",
+      "basic": {
+        "parse_ok": false,
+        "errors": [
+          {
+            "type": "\u26a0",
+            "start": 57,
+            "end": 57
+          }
+        ],
+        "node_count": 71,
+        "positions_ok": true,
+        "leaf_span_ok": true,
+        "comment_nodes": 3,
+        "comment_markers_covered": true,
+        "anchors": {
+          "before": true,
+          "after": true
+        }
+      },
+      "source": "// Unicode offset probe: caf\u00e9, \u03bb, \u6771\u4eac.\r\n#include <cstddef>\r\n\r\nint target() {\r\n    int marker = 17 + 23;\r\n    return 17;\r\n}\r\n\r\nint before() { return 1; }\r\n\r\n/** Return a value: caf\u00e9, \u03bb, \u6771\u4eac. */\r\nint documented(int value) {\r\n    // Unicode stays in comments: na\u00efve r\u00e9sum\u00e9.\r\n    return value;\r\n}\r\n\r\nint after() { return 2; }\r\n"
+    }
+  ],
+  "cpython_syntax_checks": [
+    {
+      "id": "python_01_variable_declarations",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_02_function_parameters",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_03_class_methods",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_04_imports_exports",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_05_nested_expressions",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_06_conditionals_loops",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_07_typing_generics",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_08_typing_callable",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_09_comprehensions",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_10_lambda_expression",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_11_generator_yield",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_12_async_await",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_13_decorated_function",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_14_try_with_finally",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_15_unpacking_slices",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_16_generator_expression",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_17_unicode_crlf_comments",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_18_semicolons_not_required",
+      "declared_valid": true,
+      "cpython_accepts": true
+    },
+    {
+      "id": "python_19_unclosed_bracket",
+      "declared_valid": false,
+      "cpython_accepts": false,
+      "error": "'[' was never closed (<unknown>, line 11)"
+    },
+    {
+      "id": "python_20_missing_parameter",
+      "declared_valid": false,
+      "cpython_accepts": false,
+      "error": "invalid syntax (<unknown>, line 10)"
+    },
+    {
+      "id": "python_21_invalid_expression",
+      "declared_valid": false,
+      "cpython_accepts": false,
+      "error": "invalid syntax (<unknown>, line 11)"
+    },
+    {
+      "id": "python_22_incomplete_class",
+      "declared_valid": false,
+      "cpython_accepts": false,
+      "error": "expected an indented block after class definition on line 10 (<unknown>, line 13)"
+    },
+    {
+      "id": "python_23_incomplete_generic",
+      "declared_valid": false,
+      "cpython_accepts": false,
+      "error": "closing parenthesis ')' does not match opening parenthesis '[' (<unknown>, line 13)"
+    },
+    {
+      "id": "python_24_unexpected_token",
+      "declared_valid": false,
+      "cpython_accepts": false,
+      "error": "invalid syntax (<unknown>, line 11)"
+    },
+    {
+      "id": "python_25_malformed_control_flow",
+      "declared_valid": false,
+      "cpython_accepts": false,
+      "error": "expected ':' (<unknown>, line 11)"
+    }
+  ],
+  "lezer_cpp_line_ending_controls": {
+    "original": {
+      "source": "// Unicode offset probe: caf\u00e9, \u03bb, \u6771\u4eac.\r\n#include <cstddef>\r\n\r\nint target() {\r\n    int marker = 17 + 23;\r\n    return 17;\r\n}\r\n\r\nint before() { return 1; }\r\n\r\n/** Return a value: caf\u00e9, \u03bb, \u6771\u4eac. */\r\nint documented(int value) {\r\n    // Unicode stays in comments: na\u00efve r\u00e9sum\u00e9.\r\n    return value;\r\n}\r\n\r\nint after() { return 2; }\r\n",
+      "errors": [
+        {
+          "from": 57,
+          "to": 57
+        }
+      ],
+      "error_free": false
+    },
+    "LF_only": {
+      "source": "// Unicode offset probe: caf\u00e9, \u03bb, \u6771\u4eac.\n#include <cstddef>\n\nint target() {\n    int marker = 17 + 23;\n    return 17;\n}\n\nint before() { return 1; }\n\n/** Return a value: caf\u00e9, \u03bb, \u6771\u4eac. */\nint documented(int value) {\n    // Unicode stays in comments: na\u00efve r\u00e9sum\u00e9.\n    return value;\n}\n\nint after() { return 2; }\n",
+      "errors": [],
+      "error_free": true
+    },
+    "ASCII_comments_CRLF": {
+      "source": "// Unicode offset probe: caf?, ?, ??.\r\n#include <cstddef>\r\n\r\nint target() {\r\n    int marker = 17 + 23;\r\n    return 17;\r\n}\r\n\r\nint before() { return 1; }\r\n\r\n/** Return a value: caf?, ?, ??. */\r\nint documented(int value) {\r\n    // Unicode stays in comments: na?ve r?sum?.\r\n    return value;\r\n}\r\n\r\nint after() { return 2; }\r\n",
+      "errors": [
+        {
+          "from": 57,
+          "to": 57
+        }
+      ],
+      "error_free": false
+    }
+  }
+}

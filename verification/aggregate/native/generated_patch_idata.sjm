@@ -1,0 +1,89 @@
+to build_idata_io with idata_rva as Int -> returns List of Int:
+    let nm_exit be List of Int [69, 120, 105, 116, 80, 114, 111, 99, 101, 115, 115, 0]
+    let nm_create be List of Int [67, 114, 101, 97, 116, 101, 70, 105, 108, 101, 65, 0]
+    let nm_size be List of Int [71, 101, 116, 70, 105, 108, 101, 83, 105, 122, 101, 69, 120, 0]
+    let nm_read be List of Int [82, 101, 97, 100, 70, 105, 108, 101, 0]
+    let nm_write be List of Int [87, 114, 105, 116, 101, 70, 105, 108, 101, 0]
+    let nm_close be List of Int [67, 108, 111, 115, 101, 72, 97, 110, 100, 108, 101, 0]
+    let nm_cmd be List of Int [71, 101, 116, 67, 111, 109, 109, 97, 110, 100, 76, 105, 110, 101, 65, 0]
+    let nm_proc be List of Int [67, 114, 101, 97, 116, 101, 80, 114, 111, 99, 101, 115, 115, 65, 0]
+    let nm_wait be List of Int [87, 97, 105, 116, 70, 111, 114, 83, 105, 110, 103, 108, 101, 79, 98, 106, 101, 99, 116, 0]
+    let nm_exitcode be List of Int [71, 101, 116, 69, 120, 105, 116, 67, 111, 100, 101, 80, 114, 111, 99, 101, 115, 115, 0]
+    let nm_dll be List of Int [107, 101, 114, 110, 101, 108, 51, 50, 46, 100, 108, 108, 0]
+    let out be host_buf_new()
+    let mutable b be b32(out, idata_rva + 40)
+    set b to b32(b, 0)
+    set b to b32(b, 0)
+    set b to b32(b, idata_rva + 378)
+    set b to b32(b, idata_rva + 128)
+    for i from 0 to 20:
+        set b to host_buf_push(b, 0)
+    let hs be List of Int [216, 230, 244, 260, 272, 284, 298, 316, 334, 356]
+    for i from 0 to 10:
+        set b to b64(b, idata_rva + host_buf_get(hs, i))
+    set b to b64(b, 0)
+    for i from 0 to 10:
+        set b to b64(b, idata_rva + host_buf_get(hs, i))
+    set b to b64(b, 0)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_exit)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_create)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_size)
+    set b to bpad_even(b)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_read)
+    set b to bpad_even(b)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_write)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_close)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_cmd)
+    set b to bpad_even(b)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_proc)
+    set b to bpad_even(b)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_wait)
+    set b to bpad_even(b)
+    set b to b16(b, 0)
+    set b to bappend(b, nm_exitcode)
+    set b to bappend(b, nm_dll)
+    set b to bpad_even(b)
+    return b
+
+to patch_file_stubs with text as List of Int, blob_base as Int, rt_base as Int, iat_base as Int -> returns List of Int:
+    let mutable b be text
+    set b to patch_file_at(b, blob_base, 24, 4096 + rt_base + 0)
+    set b to patch_file_at(b, blob_base, 131, iat_base + 8)
+    set b to patch_file_at(b, blob_base, 160, iat_base + 16)
+    set b to patch_file_at(b, blob_base, 173, 4096 + rt_base + 105)
+    set b to patch_file_at(b, blob_base, 188, 4096 + rt_base + 177)
+    set b to patch_file_at(b, blob_base, 205, 4096 + rt_base + 0)
+    set b to patch_file_at(b, blob_base, 255, iat_base + 24)
+    set b to patch_file_at(b, blob_base, 303, 4096 + rt_base + 177)
+    set b to patch_file_at(b, blob_base, 334, iat_base + 40)
+    set b to patch_file_at(b, blob_base, 358, iat_base + 40)
+    set b to patch_file_at(b, blob_base, 363, 4096 + rt_base + 105)
+    set b to patch_file_at(b, blob_base, 376, 4096 + rt_base + 177)
+    set b to patch_file_at(b, blob_base, 417, 4096 + rt_base + 0)
+    set b to patch_file_at(b, blob_base, 521, iat_base + 8)
+    set b to patch_file_at(b, blob_base, 557, 4096 + rt_base + 0)
+    set b to patch_file_at(b, blob_base, 639, iat_base + 32)
+    set b to patch_file_at(b, blob_base, 654, iat_base + 40)
+    set b to patch_file_at(b, blob_base, 675, iat_base + 40)
+    set b to patch_file_at(b, blob_base, 698, iat_base + 48)
+    set b to patch_file_at(b, blob_base, 814, iat_base + 48)
+    set b to patch_file_at(b, blob_base, 930, 4096 + rt_base + 105)
+    set b to patch_file_at(b, blob_base, 999, 4096 + rt_base + 177)
+    set b to patch_file_at(b, blob_base, 1024, 4096 + rt_base + 105)
+    set b to patch_file_at(b, blob_base, 1099, 4096 + rt_base + 0)
+    set b to patch_file_at(b, blob_base, 1195, 4096 + rt_base + 0)
+    set b to patch_file_at(b, blob_base, 1411, iat_base + 56)
+    set b to patch_file_at(b, blob_base, 1434, iat_base + 40)
+    set b to patch_file_at(b, blob_base, 1490, iat_base + 64)
+    set b to patch_file_at(b, blob_base, 1538, iat_base + 72)
+    set b to patch_file_at(b, blob_base, 1578, iat_base + 40)
+    return b

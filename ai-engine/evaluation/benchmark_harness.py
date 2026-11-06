@@ -23,8 +23,11 @@ prompt_mod = SourceFileLoader("system_prompt", "ai-engine/prompts/system_prompt.
 format_inference_prompt = prompt_mod.format_inference_prompt
 PROMPT_VERSION = prompt_mod.PROMPT_VERSION
 
-MODEL_PATH = "e:/sajimora-v32/models/sajimora-intelligent-ai-q4_k_m.gguf"
-MODEL_SHA256 = "9917c965785b4f56f4f8ddca83460a067537f153c454df5027fc4da8b705bee9"
+base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+MODEL_PATH = os.environ.get("SAJIMORA_MODEL_PATH", os.path.join(base_dir, "models", "sajimora-round3-q4_k_m.gguf"))
+if not os.path.isfile(MODEL_PATH):
+    MODEL_PATH = os.path.join(base_dir, "models", "production", "sajimora-intelligent-ai-q4_k_m.gguf")
+MODEL_SHA256 = "6417903d2e4e46e68ebd386a7c6988dc97682a85a630ff63a057758041302f28"
 
 def get_process_memory_mb():
     return psutil.Process(os.getpid()).memory_info().rss / (1024 * 1024)

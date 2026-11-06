@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-080",
+  "category": "static",
+  "language": "Go",
+  "framework": "Gin",
+  "source_file": "src/controllers/stat_80.go",
+  "ast_context": "r.GET(\"/api/v2/billing/invoices\", handler)",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v2/billing/invoices",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_80.go",
+      "symbol": "route_declaration",
+      "source_expression": "r.GET(\"/api/v2/billing/invoices\", handler)",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "holdout"
+}

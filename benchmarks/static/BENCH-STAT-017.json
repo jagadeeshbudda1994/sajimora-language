@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-017",
+  "category": "static",
+  "language": "Python",
+  "framework": "Flask",
+  "source_file": "src/controllers/stat_17.py",
+  "ast_context": "@app.get('/api/v1/users/search')\ndef handler(): pass",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/users/search",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_17.py",
+      "symbol": "route_declaration",
+      "source_expression": "@app.get('/api/v1/users/search')",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

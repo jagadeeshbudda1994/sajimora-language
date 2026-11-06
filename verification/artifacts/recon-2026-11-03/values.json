@@ -1,0 +1,3050 @@
+{
+  "site-index": {
+    "841 distinct Spring endpoints": {
+      "count": 1,
+      "contexts": [
+        "Private Beta Active • Measured on ThingsBoard: 841 distinct Spring endpoints (1,669 contract records) and 687 TypeScript contracts Request pilot access →"
+      ]
+    },
+    "1,669 contract records": {
+      "count": 2,
+      "contexts": [
+        "Private Beta Active • Measured on ThingsBoard: 841 distinct Spring endpoints (1,669 contract records) and 687 TypeScript contracts Request pilot access →",
+        "841 Distinct Java Endpoints Parsed ThingsBoard application • 1,669 contract records (887 responses + 782 requests) Shape-distance and unresolved pos"
+      ]
+    },
+    "687 TypeScript contracts": {
+      "count": 1,
+      "contexts": [
+        "• Measured on ThingsBoard: 841 distinct Spring endpoints (1,669 contract records) and 687 TypeScript contracts Request pilot access → Sajimora"
+      ]
+    },
+    "1,000": {
+      "count": 1,
+      "contexts": [
+        "Sajimora™ Rust CLI New1,000-Repo Benchmark PDFWhitepaper HeroAuto-Heal Live Break Demo"
+      ]
+    },
+    "25519": {
+      "count": 4,
+      "contexts": [
+        "Private Pilot Pre-release • Ed25519 Signed Native Binaries pilot carg",
+        "Canonical JSON (RFC-8785) contract envelopes are hashed and signed with Ed25519. Repeated runs on the same commit produce byte-identical artifacts."
+      ]
+    },
+    "100%": {
+      "count": 3,
+      "contexts": [
+        "y unit tests pass locally: The backend developer ran mvn test. All Java unit tests passed 100% because the Java getter matches. The developer opened a PR unaware that the frontend dash",
+        "es native Tree-sitter AST rewriting to auto-repair test call sites in milliseconds — with 100% determinism. 🌟"
+      ]
+    },
+    "93 endpoints": {
+      "count": 1,
+      "contexts": [
+        "Completed in 1.91s [+] Parsing Java AST: 93 endpoints, 43 DTOs (1.05s) [+] Parsing TypeScript AST: 36 client contracts (0.82s)"
+      ]
+    },
+    "36 client contracts": {
+      "count": 1,
+      "contexts": [
+        "Parsing Java AST: 93 endpoints, 43 DTOs (1.05s) [+] Parsing TypeScript AST: 36 client contracts (0.82s) [+] JCS Canonical Differential Comparison (0.04s)"
+      ]
+    },
+    "35 client contracts": {
+      "count": 1,
+      "contexts": [
+        "• Broken Consumer: frontend/src/api/dashboardApi.ts:22 • Contracts: 35 client contracts ingested (3 traversal-complete, 32 fail-closed UNRESOLVED)"
+      ]
+    },
+    "8785": {
+      "count": 4,
+      "contexts": [
+        "Deterministic Linker JCS RFC-8785 Canonical Diff ✓ Path normalization ✓ Wire shape",
+        "y, and Spring Pageable wrappers. 03 JCS RFC 8785 Hashing Canonical JSON (RFC-8785) contract envelopes are hashed and"
+      ]
+    },
+    "1,354": {
+      "count": 2,
+      "contexts": [
+        "Axios/Fetch calls file by file — on the ThingsBoard corpus named in the benchmarks below (1,354 production .java files in the served module, 5,479 across every module its build declares",
+        "e backend step walks every module the root pom.xml declares — 5,479 .java files, of which 1,354 sit in the served application module — so that it can resolve a DTO that lives in a sibli"
+      ]
+    },
+    "5,479": {
+      "count": 2,
+      "contexts": [
+        "corpus named in the benchmarks below (1,354 production .java files in the served module, 5,479 across every module its build declares, and 2,280 .ts files under ui-ngx/src) the backend",
+        "arm runs of each command; the backend step walks every module the root pom.xml declares — 5,479 .java files, of which 1,354 sit in the served application module — so that it can resolve"
+      ]
+    },
+    "2,280": {
+      "count": 2,
+      "contexts": [
+        "ction .java files in the served module, 5,479 across every module its build declares, and 2,280 .ts files under ui-ngx/src) the backend extraction takes 6–8 s and the frontend about 10",
+        "le serving endpoints only from the module you asked it to verify. The frontend step walks 2,280 .ts files under ui-ngx/src. Machine: AMD Ryzen 5 5625U, 12 logical cores, 15.3 GB RAM, Wi"
+      ]
+    },
+    "841 Distinct Java Endpoints": {
+      "count": 1,
+      "contexts": [
+        "figure names the corpus that produced it. 841 Distinct Java Endpoints Parsed ThingsBoard application • 1,669 contract records (887 responses + 782"
+      ]
+    },
+    "887": {
+      "count": 1,
+      "contexts": [
+        "tinct Java Endpoints Parsed ThingsBoard application • 1,669 contract records (887 responses + 782 requests) Shape-distance and unresolved position"
+      ]
+    },
+    "782": {
+      "count": 1,
+      "contexts": [
+        "ints Parsed ThingsBoard application • 1,669 contract records (887 responses + 782 requests) Shape-distance and unresolved positions are reported p"
+      ]
+    },
+    "690 TypeScript Consumer Contracts": {
+      "count": 1,
+      "contexts": [
+        "nresolved positions are reported per artifact 690 TypeScript Consumer Contracts ThingsBoard ui-ngx • annotated .ts • --ts-root src • 9,318 leaf positions"
+      ]
+    },
+    "9,318": {
+      "count": 1,
+      "contexts": [
+        "cript Consumer Contracts ThingsBoard ui-ngx • annotated .ts • --ts-root src • 9,318 leaf positions 81.4% leaf positions resolved • 128 of 690 roots"
+      ]
+    },
+    "81.4%": {
+      "count": 1,
+      "contexts": [
+        "rd ui-ngx • annotated .ts • --ts-root src • 9,318 leaf positions 81.4% leaf positions resolved • 128 of 690 roots fully shaped"
+      ]
+    },
+    "128 of 690": {
+      "count": 1,
+      "contexts": [
+        "-root src • 9,318 leaf positions 81.4% leaf positions resolved • 128 of 690 roots fully shaped 32 of 35 Contr"
+      ]
+    },
+    "35 Contracts": {
+      "count": 1,
+      "contexts": [
+        "esolved • 128 of 690 roots fully shaped 32 of 35 Contracts Abstained, Not Passed Groceries frontend • untyped JS / JSX • 1 fully-shaped"
+      ]
+    },
+    "2026": {
+      "count": 2,
+      "contexts": [
+        "• Sealed Artifact Reproduction: Re-measured 2026-10-25 against the checked-out public repositories at their current revisions, with one ca",
+        "Sajimora™ • © 2026 The Sajimora™ Project. All rights reserved. Architecture"
+      ]
+    },
+    "25 against the checked-out public repositories": {
+      "count": 1,
+      "contexts": [
+        "• Sealed Artifact Reproduction: Re-measured 2026-10-25 against the checked-out public repositories at their current revisions, with one canonical walker over the sealed artifacts. Each fig"
+      ]
+    },
+    "28 broken test call sites": {
+      "count": 1,
+      "contexts": [
+        "$ sajimora heal --test-dir src/test/java [SCAN] Discovered 28 broken test call sites across 7 suites [HEAL] Injected default parameter `(total, false /* isVip *"
+      ]
+    },
+    "7 suites": {
+      "count": 1,
+      "contexts": [
+        "--test-dir src/test/java [SCAN] Discovered 28 broken test call sites across 7 suites [HEAL] Injected default parameter `(total, false /* isVip */)`"
+      ]
+    },
+    "256": {
+      "count": 2,
+      "contexts": [
+        "Differential bisimulation gate: detects regressions between Git revisions with SHA-256 witnesses. Status: Evaluated an",
+        "➔ Emits backend-contract.json sealed with an Ed25519 signature and SHA-256 JCS digest. ✓ Zero business logic exported (str"
+      ]
+    },
+    "73 formal regression suites": {
+      "count": 1,
+      "contexts": [
+        "Status: Evaluated and verified across 73 formal regression suites. Polyrepo Architecture How veri"
+      ]
+    },
+    "12 MB": {
+      "count": 1,
+      "contexts": [
+        "ish Envelope The sealed contract envelope is a plain JSON file — 12 MB for the 1,669-record ThingsBoard backend above (841 distinct endpoints), and it scales wi"
+      ]
+    },
+    "1,669": {
+      "count": 1,
+      "contexts": [
+        "The sealed contract envelope is a plain JSON file — 12 MB for the 1,669-record ThingsBoard backend above (841 distinct endpoints), and it scales with the number"
+      ]
+    },
+    "841 distinct endpoints": {
+      "count": 2,
+      "contexts": [
+        "act envelope is a plain JSON file — 12 MB for the 1,669-record ThingsBoard backend above (841 distinct endpoints), and it scales with the number of wire shapes rather than with lines of source. It is pu",
+        "racted from this repo. On the ThingsBoard pair above that is 690 client contracts against 841 distinct endpoints and took 26.6–26.7 s at a 346 MB peak, on the laptop named in the FAQ below:"
+      ]
+    },
+    "690 client contracts": {
+      "count": 1,
+      "contexts": [
+        "inst the client contracts extracted from this repo. On the ThingsBoard pair above that is 690 client contracts against 841 distinct endpoints and took 26.6–26.7 s at a 346 MB peak, on the laptop named"
+      ]
+    },
+    "346 MB": {
+      "count": 1,
+      "contexts": [
+        "ove that is 690 client contracts against 841 distinct endpoints and took 26.6–26.7 s at a 346 MB peak, on the laptop named in the FAQ below: $ sajimor"
+      ]
+    },
+    "8785 Sealed Digests Contract": {
+      "count": 1,
+      "contexts": [
+        "calls by default. RFC-8785 Sealed Digests Contract envelopes are canonicalized and signed locally using Ed25519. A modified envelope fails v"
+      ]
+    },
+    "2027": {
+      "count": 2,
+      "contexts": [
+        "mora heal) Phase 2 • Q1 2027 Polyrepo Hub & Python AST Expanding language extr",
+        "extraction Phase 3 • Q2 2027 Go, .NET & Enterprise Matrix Universal multi-prot"
+      ]
+    },
+    "3 automated contract": {
+      "count": 1,
+      "contexts": [
+        "CI & Azure DevOps pipeline steps ○ OCI & S3 automated contract artifact sync ○ Next.js & Remix server-ac"
+      ]
+    },
+    "15 minutes": {
+      "count": 1,
+      "contexts": [
+        "ur platform or backend leads to configure Sajimora in your GitHub Actions or GitLab CI in 15 minutes. Free 30-day trial: every rate we quote names the corpus and command that produced it, an"
+      ]
+    },
+    "2,": {
+      "count": 1,
+      "contexts": [
+        "Profile REST Client). Not extracted: Micronaut, Play MVC, Vert.x, Spark, Struts2, JSF, Spring WebFlux functional routes, RSocket, gRPC, GraphQL, Next.js Pages Router, Koa,"
+      ]
+    },
+    "112 MB": {
+      "count": 1,
+      "contexts": [
+        "pipeline. On the ThingsBoard corpus above, extract-backend took 6.2–8.2 s and peaked at a 112 MB working set, and extract-frontend took 9.9–10.4 s and peaked at 182–184 MB. Those are two"
+      ]
+    },
+    "182": {
+      "count": 1,
+      "contexts": [
+        "s and peaked at a 112 MB working set, and extract-frontend took 9.9–10.4 s and peaked at 182–184 MB. Those are two consecutive warm runs of each command; the backend step walks every"
+      ]
+    },
+    "184 MB": {
+      "count": 1,
+      "contexts": [
+        "nd peaked at a 112 MB working set, and extract-frontend took 9.9–10.4 s and peaked at 182–184 MB. Those are two consecutive warm runs of each command; the backend step walks every module"
+      ]
+    },
+    "5625": {
+      "count": 1,
+      "contexts": [
+        "to verify. The frontend step walks 2,280 .ts files under ui-ngx/src. Machine: AMD Ryzen 5 5625U, 12 logical cores, 15.3 GB RAM, Windows 11 (build 26200). Every artifact was byte-identi"
+      ]
+    },
+    "15.3 GB": {
+      "count": 1,
+      "contexts": [
+        "tep walks 2,280 .ts files under ui-ngx/src. Machine: AMD Ryzen 5 5625U, 12 logical cores, 15.3 GB RAM, Windows 11 (build 26200). Every artifact was byte-identical across its repeated runs"
+      ]
+    },
+    "26200": {
+      "count": 1,
+      "contexts": [
+        "ui-ngx/src. Machine: AMD Ryzen 5 5625U, 12 logical cores, 15.3 GB RAM, Windows 11 (build 26200). Every artifact was byte-identical across its repeated runs. Reproduce it with"
+      ]
+    }
+  },
+  "site-benchmark": {
+    "1,000 Real-World Enterprise Repositories": {
+      "count": 1,
+      "contexts": [
+        "t Pilot Empirical Study: 1,000 Real-World Enterprise Repositories Cross-Language Monorepo Mining Explorer"
+      ]
+    },
+    "20 REST API": {
+      "count": 1,
+      "contexts": [
+        "Scope Notice 1. Verified Production Benchmark (ThingsBoard): The 20 REST API measurements reported in Section 4 of the Whitepaper reflect native Rust instrumentation"
+      ]
+    },
+    "1,000 Repositories": {
+      "count": 1,
+      "contexts": [
+        "ts, not third-party audited figures. 2. Monorepo Mining Explorer (1,000 Repositories): The dataset below represents Sajimora's™ target evaluation index of publicly accessible"
+      ]
+    },
+    "64,": {
+      "count": 1,
+      "contexts": [
+        "3. Test Conditions: Benchmarks executed locally on AMD Ryzen / Intel Core x86_64, NVMe SSD, single-threaded execution, measuring resident set size (RSS) memory and parser"
+      ]
+    },
+    "1,000": {
+      "count": 1,
+      "contexts": [
+        "ing. Total Repositories 1,000 ✓Java & TypeScript full-stack En"
+      ]
+    },
+    "48,290": {
+      "count": 1,
+      "contexts": [
+        "va & TypeScript full-stack Endpoints Mapped 48,290 Spring MVC, JAX-RS, Hono, Nest D"
+      ]
+    },
+    "142,810": {
+      "count": 1,
+      "contexts": [
+        "ing MVC, JAX-RS, Hono, Nest DTOs Reconciled 142,810 Page<T>, Optional<T> unwrapped P"
+      ]
+    },
+    "45 MB": {
+      "count": 1,
+      "contexts": [
+        ", Optional<T> unwrapped Peak Memory (RSS) < 45 MB Zero V8 Heap / Zero GC pauses"
+      ]
+    },
+    "8 featured enterprise repos": {
+      "count": 1,
+      "contexts": [
+        "Next.js App Router Showing: 8 featured enterprise repos Repos"
+      ]
+    },
+    "1 Discovered Consumer": {
+      "count": 1,
+      "contexts": [
+        "rn: res.data.lowStock (Required → Undefined) • Obligation Conservation: 1/1 Discovered Consumer Accounted (0 Silent Drops) • Production Blast Radius: Runtime blank-scree"
+      ]
+    },
+    "99.7%": {
+      "count": 1,
+      "contexts": [
+        "w replacing brute-force file context dumping with Sajimora's native MCP server eliminates 99.7% of token waste and saves AI companies millions in LLM API bills."
+      ]
+    },
+    "25 full files": {
+      "count": 1,
+      "contexts": [
+        "ajimora Workflow: Greps directory → Reads 25 full files → Dumps 75,000 raw source tokens into prompt context."
+      ]
+    },
+    "75,000 raw source tokens": {
+      "count": 1,
+      "contexts": [
+        "Workflow: Greps directory → Reads 25 full files → Dumps 75,000 raw source tokens into prompt context. Avg Tokens / Ta"
+      ]
+    },
+    "75,000": {
+      "count": 1,
+      "contexts": [
+        "xt. Avg Tokens / Task: 75,000+ Turn Latency: 25 – 45 sec"
+      ]
+    },
+    "$0.35": {
+      "count": 1,
+      "contexts": [
+        "ec Cost Per Verification: ~$0.35 – $0.90 USD Multi-turn LLM reasoning iterations and context fill."
+      ]
+    },
+    "$0.90": {
+      "count": 1,
+      "contexts": [
+        "Cost Per Verification: ~$0.35 – $0.90 USD Multi-turn LLM reasoning iterations and context fill."
+      ]
+    },
+    "65 exact tokens": {
+      "count": 1,
+      "contexts": [
+        "Single tool call sajimora_endpoint_impact → B-tree SQLite point-query → Returns 65 exact tokens. Avg Tokens / Task: ~6"
+      ]
+    },
+    "65 tokens": {
+      "count": 1,
+      "contexts": [
+        "s. Avg Tokens / Task: ~65 tokens Turn Latency: 3.8 ms"
+      ]
+    },
+    "3.8 ms": {
+      "count": 1,
+      "contexts": [
+        "~65 tokens Turn Latency: 3.8 ms Cost Per Verification: $0."
+      ]
+    },
+    "$0.0004": {
+      "count": 1,
+      "contexts": [
+        "ms Cost Per Verification: $0.0004 USD ⚡ 99.8% Cost Reduction per agent query!"
+      ]
+    },
+    "99.8%": {
+      "count": 1,
+      "contexts": [
+        "Cost Per Verification: $0.0004 USD ⚡ 99.8% Cost Reduction per agent query!"
+      ]
+    },
+    "$3.00": {
+      "count": 1,
+      "contexts": [
+        "LLM Model Baseline: Frontier Coding Model ($3.00 / M tokens) Standard Multi-Modal Model ($2.50 / M tokens) Advance"
+      ]
+    },
+    "$2.50": {
+      "count": 1,
+      "contexts": [
+        "Frontier Coding Model ($3.00 / M tokens) Standard Multi-Modal Model ($2.50 / M tokens) Advanced Reasoning Model ($15.00 / M tokens)"
+      ]
+    },
+    "$15.00": {
+      "count": 1,
+      "contexts": [
+        "Standard Multi-Modal Model ($2.50 / M tokens) Advanced Reasoning Model ($15.00 / M tokens) Daily Agent"
+      ]
+    },
+    "5,000 queries": {
+      "count": 1,
+      "contexts": [
+        "Daily Agent Verification Queries: 5,000 queries / day 500 (Small Startup) 10,000 (Mid-Ma"
+      ]
+    },
+    "500": {
+      "count": 1,
+      "contexts": [
+        "erification Queries: 5,000 queries / day 500 (Small Startup) 10,000 (Mid-Market) 50,000+ (High-Volume Autonomous A"
+      ]
+    },
+    "10,000": {
+      "count": 1,
+      "contexts": [
+        "5,000 queries / day 500 (Small Startup) 10,000 (Mid-Market) 50,000+ (High-Volume Autonomous Agent Scale)"
+      ]
+    },
+    "50,000": {
+      "count": 1,
+      "contexts": [
+        "500 (Small Startup) 10,000 (Mid-Market) 50,000+ (High-Volume Autonomous Agent Scale)"
+      ]
+    },
+    "11.25 Billion": {
+      "count": 1,
+      "contexts": [
+        "Monthly Tokens Saved 11.25 Billion Context dumping eliminated Monthly Hard-Dollar S"
+      ]
+    },
+    "$33,750": {
+      "count": 1,
+      "contexts": [
+        "t dumping eliminated Monthly Hard-Dollar Savings $33,750 / mo Direct savings on LLM API bill Annualized E"
+      ]
+    },
+    "$405,000": {
+      "count": 1,
+      "contexts": [
+        "gs on LLM API bill Annualized Enterprise Savings $405,000 / yr Immediate 10x+ ROI on license"
+      ]
+    },
+    "10x": {
+      "count": 1,
+      "contexts": [
+        "Annualized Enterprise Savings $405,000 / yr Immediate 10x+ ROI on license Dete"
+      ]
+    },
+    "41,": {
+      "count": 1,
+      "contexts": [
+        "dApi.ts:24 (calls res.data.lowStock)\" ], \"telemetry\": { \"execution_latency_ms\": 2.41, \"context_tokens_saved\": 82400, \"api_dollars_saved_usd\": 0.2472, \"prevented_fa"
+      ]
+    },
+    "82400,": {
+      "count": 1,
+      "contexts": [
+        "ock)\" ], \"telemetry\": { \"execution_latency_ms\": 2.41, \"context_tokens_saved\": 82400, \"api_dollars_saved_usd\": 0.2472, \"prevented_failed_agent_loop\": true } }"
+      ]
+    },
+    "2472,": {
+      "count": 1,
+      "contexts": [
+        "tion_latency_ms\": 2.41, \"context_tokens_saved\": 82400, \"api_dollars_saved_usd\": 0.2472, \"prevented_failed_agent_loop\": true } }"
+      ]
+    },
+    "22 Files": {
+      "count": 1,
+      "contexts": [
+        "Payload: B-Tree Index Point-Query for Active Route Blast Radius 22 Files Context-Dumping Bypassed { \"tool\": \"sajimora_endpoint_impact\","
+      ]
+    },
+    "79,": {
+      "count": 1,
+      "contexts": [
+        "\"target_endpoint\": \"POST /api/v1/orders\", \"telemetry\": { \"execution_latency_ms\": 3.79, \"context_files_bypassed\": 22, \"tokens_saved_estimate\": 74935, \"api_dollars_sa"
+      ]
+    },
+    "22,": {
+      "count": 1,
+      "contexts": [
+        "orders\", \"telemetry\": { \"execution_latency_ms\": 3.79, \"context_files_bypassed\": 22, \"tokens_saved_estimate\": 74935, \"api_dollars_saved_usd\": 0.2248, \"algorithm\":"
+      ]
+    },
+    "74935,": {
+      "count": 1,
+      "contexts": [
+        "ecution_latency_ms\": 3.79, \"context_files_bypassed\": 22, \"tokens_saved_estimate\": 74935, \"api_dollars_saved_usd\": 0.2248, \"algorithm\": \"sqlite-btree-contract-closure\" }"
+      ]
+    },
+    "2248,": {
+      "count": 1,
+      "contexts": [
+        "t_files_bypassed\": 22, \"tokens_saved_estimate\": 74935, \"api_dollars_saved_usd\": 0.2248, \"algorithm\": \"sqlite-btree-contract-closure\" } }"
+      ]
+    },
+    "20 ThingsBoard APIs": {
+      "count": 1,
+      "contexts": [
+        "Empirical Proof: Exact Tokens Measured Across 20 ThingsBoard APIs Derived directly from the live Rust engine test"
+      ]
+    },
+    "98.66%": {
+      "count": 2,
+      "contexts": [
+        "ype closure. 98.66% Token Reduction Avg 298 Tokens/API",
+        "5,963 tokens 369,453 54 Call Sites -98.66% * Note: On WhiteL"
+      ]
+    },
+    "298 Tokens": {
+      "count": 1,
+      "contexts": [
+        "98.66% Token Reduction Avg 298 Tokens/API"
+      ]
+    },
+    "46,025": {
+      "count": 6,
+      "contexts": [
+        "1 RuleChain.name 46,025 (1,097 l) 15,000 464 (1,786 c) 15,0",
+        "8 AgentAppProfile.name 46,025 (1,097 l) 101,241 338 (1,301 c) 17,"
+      ]
+    },
+    "1,097": {
+      "count": 6,
+      "contexts": [
+        "1 RuleChain.name 46,025 (1,097 l) 15,000 464 (1,786 c) 15,000",
+        "8 AgentAppProfile.name 46,025 (1,097 l) 101,241 338 (1,301 c) 17,742"
+      ]
+    },
+    "15,000": {
+      "count": 2,
+      "contexts": [
+        "1 RuleChain.name 46,025 (1,097 l) 15,000 464 (1,786 c) 15,000 8 call sites",
+        ",025 (1,097 l) 15,000 464 (1,786 c) 15,000 8 call sites -98.99%"
+      ]
+    },
+    "464": {
+      "count": 1,
+      "contexts": [
+        "eChain.name 46,025 (1,097 l) 15,000 464 (1,786 c) 15,000 8 call sites -98.9"
+      ]
+    },
+    "1,786": {
+      "count": 1,
+      "contexts": [
+        "n.name 46,025 (1,097 l) 15,000 464 (1,786 c) 15,000 8 call sites -98.99%"
+      ]
+    },
+    "8 call sites": {
+      "count": 1,
+      "contexts": [
+        "15,000 464 (1,786 c) 15,000 8 call sites -98.99% 2"
+      ]
+    },
+    "98.99%": {
+      "count": 1,
+      "contexts": [
+        "464 (1,786 c) 15,000 8 call sites -98.99% 2 TbResourceInfo.cust"
+      ]
+    },
+    "10,933": {
+      "count": 6,
+      "contexts": [
+        "2 TbResourceInfo.customerId 10,933 (287 l) 61,175 353 (1,359 c) 15,544",
+        "5 Alarm.customerId 10,933 (287 l) 76,890 259 (998 c) 16,701"
+      ]
+    },
+    "287": {
+      "count": 6,
+      "contexts": [
+        "2 TbResourceInfo.customerId 10,933 (287 l) 61,175 353 (1,359 c) 15,544",
+        "5 Alarm.customerId 10,933 (287 l) 76,890 259 (998 c) 16,701"
+      ]
+    },
+    "61,175": {
+      "count": 1,
+      "contexts": [
+        "TbResourceInfo.customerId 10,933 (287 l) 61,175 353 (1,359 c) 15,544 5 call sites"
+      ]
+    },
+    "353": {
+      "count": 1,
+      "contexts": [
+        "fo.customerId 10,933 (287 l) 61,175 353 (1,359 c) 15,544 5 call sites -96.7"
+      ]
+    },
+    "1,359": {
+      "count": 1,
+      "contexts": [
+        "stomerId 10,933 (287 l) 61,175 353 (1,359 c) 15,544 5 call sites -96.77%"
+      ]
+    },
+    "15,544": {
+      "count": 1,
+      "contexts": [
+        "10,933 (287 l) 61,175 353 (1,359 c) 15,544 5 call sites -96.77%"
+      ]
+    },
+    "5 call sites": {
+      "count": 4,
+      "contexts": [
+        "61,175 353 (1,359 c) 15,544 5 call sites -96.77% 3",
+        "72,258 372 (1,433 c) 15,977 5 call sites -69.46% 4"
+      ]
+    },
+    "96.77%": {
+      "count": 1,
+      "contexts": [
+        "353 (1,359 c) 15,544 5 call sites -96.77% 3 AgentApplication.ag"
+      ]
+    },
+    "1,218": {
+      "count": 1,
+      "contexts": [
+        "3 AgentApplication.agentId 1,218 (34 l) 72,258 372 (1,433 c) 15,977"
+      ]
+    },
+    "72,258": {
+      "count": 1,
+      "contexts": [
+        "AgentApplication.agentId 1,218 (34 l) 72,258 372 (1,433 c) 15,977 5 call sites"
+      ]
+    },
+    "372": {
+      "count": 1,
+      "contexts": [
+        "ication.agentId 1,218 (34 l) 72,258 372 (1,433 c) 15,977 5 call sites -69.4"
+      ]
+    },
+    "1,433": {
+      "count": 1,
+      "contexts": [
+        "on.agentId 1,218 (34 l) 72,258 372 (1,433 c) 15,977 5 call sites -69.46%"
+      ]
+    },
+    "15,977": {
+      "count": 1,
+      "contexts": [
+        "1,218 (34 l) 72,258 372 (1,433 c) 15,977 5 call sites -69.46%"
+      ]
+    },
+    "69.46%": {
+      "count": 1,
+      "contexts": [
+        "372 (1,433 c) 15,977 5 call sites -69.46% 4 JwtPair.token"
+      ]
+    },
+    "3,114": {
+      "count": 1,
+      "contexts": [
+        "4 JwtPair.token 3,114 (66 l) 73,626 192 (739 c) 16,429"
+      ]
+    },
+    "73,626": {
+      "count": 1,
+      "contexts": [
+        "4 JwtPair.token 3,114 (66 l) 73,626 192 (739 c) 16,429 0 call sites"
+      ]
+    },
+    "192": {
+      "count": 1,
+      "contexts": [
+        "JwtPair.token 3,114 (66 l) 73,626 192 (739 c) 16,429 0 call sites -93.83%"
+      ]
+    },
+    "739": {
+      "count": 1,
+      "contexts": [
+        "Pair.token 3,114 (66 l) 73,626 192 (739 c) 16,429 0 call sites -93.83%"
+      ]
+    },
+    "16,429": {
+      "count": 1,
+      "contexts": [
+        "3,114 (66 l) 73,626 192 (739 c) 16,429 0 call sites -93.83%"
+      ]
+    },
+    "0 call sites": {
+      "count": 3,
+      "contexts": [
+        "73,626 192 (739 c) 16,429 0 call sites -93.83% 5",
+        "194,282 187 (719 c) 19,400 0 call sites -99.59% 13"
+      ]
+    },
+    "93.83%": {
+      "count": 1,
+      "contexts": [
+        "192 (739 c) 16,429 0 call sites -93.83% 5 Alarm.customerId"
+      ]
+    },
+    "76,890": {
+      "count": 1,
+      "contexts": [
+        "5 Alarm.customerId 10,933 (287 l) 76,890 259 (998 c) 16,701 2 call sites"
+      ]
+    },
+    "259": {
+      "count": 2,
+      "contexts": [
+        "rm.customerId 10,933 (287 l) 76,890 259 (998 c) 16,701 2 call sites -97.63%",
+        "t.customerId 10,933 (287 l) 408,657 259 (998 c) 22,223 2 call sites -97.63%"
+      ]
+    },
+    "998": {
+      "count": 2,
+      "contexts": [
+        "stomerId 10,933 (287 l) 76,890 259 (998 c) 16,701 2 call sites -97.63%",
+        "tomerId 10,933 (287 l) 408,657 259 (998 c) 22,223 2 call sites -97.63%"
+      ]
+    },
+    "16,701": {
+      "count": 1,
+      "contexts": [
+        "10,933 (287 l) 76,890 259 (998 c) 16,701 2 call sites -97.63%"
+      ]
+    },
+    "2 call sites": {
+      "count": 5,
+      "contexts": [
+        "76,890 259 (998 c) 16,701 2 call sites -97.63% 6",
+        "333,225 266 (1,025 c) 20,794 2 call sites -98.10% 17"
+      ]
+    },
+    "97.63%": {
+      "count": 2,
+      "contexts": [
+        "259 (998 c) 16,701 2 call sites -97.63% 6 Device.customerId",
+        "259 (998 c) 22,223 2 call sites -97.63% TOTAL ACROSS"
+      ]
+    },
+    "87,973": {
+      "count": 1,
+      "contexts": [
+        "6 Device.customerId 10,933 (287 l) 87,973 291 (1,121 c) 17,040 3 call sites"
+      ]
+    },
+    "291": {
+      "count": 1,
+      "contexts": [
+        "ce.customerId 10,933 (287 l) 87,973 291 (1,121 c) 17,040 3 call sites -97.3"
+      ]
+    },
+    "1,121": {
+      "count": 1,
+      "contexts": [
+        "stomerId 10,933 (287 l) 87,973 291 (1,121 c) 17,040 3 call sites -97.34%"
+      ]
+    },
+    "17,040": {
+      "count": 1,
+      "contexts": [
+        "10,933 (287 l) 87,973 291 (1,121 c) 17,040 3 call sites -97.34%"
+      ]
+    },
+    "3 call sites": {
+      "count": 5,
+      "contexts": [
+        "87,973 291 (1,121 c) 17,040 3 call sites -97.34% 7",
+        "158,499 312 (1,200 c) 18,606 3 call sites -98.73% 11"
+      ]
+    },
+    "97.34%": {
+      "count": 1,
+      "contexts": [
+        "291 (1,121 c) 17,040 3 call sites -97.34% 7 OtaPackageInfo.devi"
+      ]
+    },
+    "2,035": {
+      "count": 1,
+      "contexts": [
+        "7 OtaPackageInfo.deviceProfileId 2,035 (53 l) 99,056 251 (966 c) 17,411"
+      ]
+    },
+    "99,056": {
+      "count": 1,
+      "contexts": [
+        "OtaPackageInfo.deviceProfileId 2,035 (53 l) 99,056 251 (966 c) 17,411 1 call site"
+      ]
+    },
+    "251": {
+      "count": 1,
+      "contexts": [
+        "deviceProfileId 2,035 (53 l) 99,056 251 (966 c) 17,411 1 call site -87.67%"
+      ]
+    },
+    "966": {
+      "count": 1,
+      "contexts": [
+        "eProfileId 2,035 (53 l) 99,056 251 (966 c) 17,411 1 call site -87.67%"
+      ]
+    },
+    "17,411": {
+      "count": 1,
+      "contexts": [
+        "2,035 (53 l) 99,056 251 (966 c) 17,411 1 call site -87.67%"
+      ]
+    },
+    "1 call site": {
+      "count": 1,
+      "contexts": [
+        "99,056 251 (966 c) 17,411 1 call site -87.67% 8"
+      ]
+    },
+    "87.67%": {
+      "count": 1,
+      "contexts": [
+        "251 (966 c) 17,411 1 call site -87.67% 8 AgentAppProfile.nam"
+      ]
+    },
+    "101,241": {
+      "count": 1,
+      "contexts": [
+        "AgentAppProfile.name 46,025 (1,097 l) 101,241 338 (1,301 c) 17,742 4 call sites"
+      ]
+    },
+    "338": {
+      "count": 1,
+      "contexts": [
+        "ofile.name 46,025 (1,097 l) 101,241 338 (1,301 c) 17,742 4 call sites -99.2"
+      ]
+    },
+    "1,301": {
+      "count": 1,
+      "contexts": [
+        ".name 46,025 (1,097 l) 101,241 338 (1,301 c) 17,742 4 call sites -99.27%"
+      ]
+    },
+    "17,742": {
+      "count": 1,
+      "contexts": [
+        "025 (1,097 l) 101,241 338 (1,301 c) 17,742 4 call sites -99.27%"
+      ]
+    },
+    "4 call sites": {
+      "count": 1,
+      "contexts": [
+        "101,241 338 (1,301 c) 17,742 4 call sites -99.27% 9"
+      ]
+    },
+    "99.27%": {
+      "count": 1,
+      "contexts": [
+        "338 (1,301 c) 17,742 4 call sites -99.27% 9 Edge.customerId"
+      ]
+    },
+    "147,416": {
+      "count": 1,
+      "contexts": [
+        "9 Edge.customerId 10,933 (287 l) 147,416 366 (1,409 c) 18,160 5 call sites"
+      ]
+    },
+    "366": {
+      "count": 1,
+      "contexts": [
+        "e.customerId 10,933 (287 l) 147,416 366 (1,409 c) 18,160 5 call sites -96.6"
+      ]
+    },
+    "1,409": {
+      "count": 1,
+      "contexts": [
+        "tomerId 10,933 (287 l) 147,416 366 (1,409 c) 18,160 5 call sites -96.65%"
+      ]
+    },
+    "18,160": {
+      "count": 1,
+      "contexts": [
+        "0,933 (287 l) 147,416 366 (1,409 c) 18,160 5 call sites -96.65%"
+      ]
+    },
+    "96.65%": {
+      "count": 1,
+      "contexts": [
+        "366 (1,409 c) 18,160 5 call sites -96.65% 10 Integration.config"
+      ]
+    },
+    "24,550": {
+      "count": 1,
+      "contexts": [
+        "10 Integration.configuration 24,550 (523 l) 158,499 312 (1,200 c) 18,60"
+      ]
+    },
+    "523": {
+      "count": 1,
+      "contexts": [
+        "10 Integration.configuration 24,550 (523 l) 158,499 312 (1,200 c) 18,606"
+      ]
+    },
+    "158,499": {
+      "count": 1,
+      "contexts": [
+        "Integration.configuration 24,550 (523 l) 158,499 312 (1,200 c) 18,606 3 call sites"
+      ]
+    },
+    "312": {
+      "count": 1,
+      "contexts": [
+        "onfiguration 24,550 (523 l) 158,499 312 (1,200 c) 18,606 3 call sites -98.7"
+      ]
+    },
+    "1,200": {
+      "count": 1,
+      "contexts": [
+        "uration 24,550 (523 l) 158,499 312 (1,200 c) 18,606 3 call sites -98.73%"
+      ]
+    },
+    "18,606": {
+      "count": 1,
+      "contexts": [
+        "4,550 (523 l) 158,499 312 (1,200 c) 18,606 3 call sites -98.73%"
+      ]
+    },
+    "98.73%": {
+      "count": 1,
+      "contexts": [
+        "312 (1,200 c) 18,606 3 call sites -98.73% 11 Job.customerId"
+      ]
+    },
+    "183,199": {
+      "count": 1,
+      "contexts": [
+        "11 Job.customerId 10,933 (287 l) 183,199 322 (1,241 c) 18,998 3 call sites"
+      ]
+    },
+    "322": {
+      "count": 1,
+      "contexts": [
+        "b.customerId 10,933 (287 l) 183,199 322 (1,241 c) 18,998 3 call sites -97.0"
+      ]
+    },
+    "1,241": {
+      "count": 1,
+      "contexts": [
+        "tomerId 10,933 (287 l) 183,199 322 (1,241 c) 18,998 3 call sites -97.05%"
+      ]
+    },
+    "18,998": {
+      "count": 1,
+      "contexts": [
+        "0,933 (287 l) 183,199 322 (1,241 c) 18,998 3 call sites -97.05%"
+      ]
+    },
+    "97.05%": {
+      "count": 1,
+      "contexts": [
+        "322 (1,241 c) 18,998 3 call sites -97.05% 12 Queue.name"
+      ]
+    },
+    "194,282": {
+      "count": 1,
+      "contexts": [
+        "12 Queue.name 46,025 (1,097 l) 194,282 187 (719 c) 19,400 0 call sites"
+      ]
+    },
+    "187": {
+      "count": 1,
+      "contexts": [
+        "Queue.name 46,025 (1,097 l) 194,282 187 (719 c) 19,400 0 call sites -99.59%"
+      ]
+    },
+    "719": {
+      "count": 1,
+      "contexts": [
+        ".name 46,025 (1,097 l) 194,282 187 (719 c) 19,400 0 call sites -99.59%"
+      ]
+    },
+    "19,400": {
+      "count": 1,
+      "contexts": [
+        "6,025 (1,097 l) 194,282 187 (719 c) 19,400 0 call sites -99.59%"
+      ]
+    },
+    "99.59%": {
+      "count": 2,
+      "contexts": [
+        "187 (719 c) 19,400 0 call sites -99.59% 13 WhiteLabelingParam",
+        "189 (728 c) 20,525 0 call sites -99.59% 16 EntityView.entityI"
+      ]
+    },
+    "268": {
+      "count": 1,
+      "contexts": [
+        "13 WhiteLabelingParams.logoImageUrl 268 (9 l) 240,457 396 (1,526 c) 19,667"
+      ]
+    },
+    "240,457": {
+      "count": 1,
+      "contexts": [
+        "WhiteLabelingParams.logoImageUrl 268 (9 l) 240,457 396 (1,526 c) 19,667 5 call sites"
+      ]
+    },
+    "396": {
+      "count": 1,
+      "contexts": [
+        "rams.logoImageUrl 268 (9 l) 240,457 396 (1,526 c) 19,667 5 call sites Grep"
+      ]
+    },
+    "1,526": {
+      "count": 1,
+      "contexts": [
+        "logoImageUrl 268 (9 l) 240,457 396 (1,526 c) 19,667 5 call sites Grep Missed*"
+      ]
+    },
+    "19,667": {
+      "count": 1,
+      "contexts": [
+        "268 (9 l) 240,457 396 (1,526 c) 19,667 5 call sites Grep Missed*"
+      ]
+    },
+    "240,875": {
+      "count": 1,
+      "contexts": [
+        "DeviceProfile.name 46,025 (1,097 l) 240,875 302 (1,164 c) 20,143 3 call sites"
+      ]
+    },
+    "302": {
+      "count": 2,
+      "contexts": [
+        "ofile.name 46,025 (1,097 l) 240,875 302 (1,164 c) 20,143 3 call sites -99.3",
+        "ofile.name 46,025 (1,097 l) 349,896 302 (1,161 c) 21,501 3 call sites -99.3"
+      ]
+    },
+    "1,164": {
+      "count": 1,
+      "contexts": [
+        ".name 46,025 (1,097 l) 240,875 302 (1,164 c) 20,143 3 call sites -99.34%"
+      ]
+    },
+    "20,143": {
+      "count": 1,
+      "contexts": [
+        "025 (1,097 l) 240,875 302 (1,164 c) 20,143 3 call sites -99.34%"
+      ]
+    },
+    "99.34%": {
+      "count": 2,
+      "contexts": [
+        "302 (1,164 c) 20,143 3 call sites -99.34% 15 EntityInfo.name",
+        "302 (1,161 c) 21,501 3 call sites -99.34% 19 AiModel.version"
+      ]
+    },
+    "287,050": {
+      "count": 1,
+      "contexts": [
+        "15 EntityInfo.name 46,025 (1,097 l) 287,050 189 (728 c) 20,525 0 call sites"
+      ]
+    },
+    "189": {
+      "count": 1,
+      "contexts": [
+        "yInfo.name 46,025 (1,097 l) 287,050 189 (728 c) 20,525 0 call sites -99.59%"
+      ]
+    },
+    "728": {
+      "count": 1,
+      "contexts": [
+        ".name 46,025 (1,097 l) 287,050 189 (728 c) 20,525 0 call sites -99.59%"
+      ]
+    },
+    "20,525": {
+      "count": 1,
+      "contexts": [
+        "6,025 (1,097 l) 287,050 189 (728 c) 20,525 0 call sites -99.59%"
+      ]
+    },
+    "13,989": {
+      "count": 1,
+      "contexts": [
+        "16 EntityView.entityId 13,989 (378 l) 333,225 266 (1,025 c) 20,79"
+      ]
+    },
+    "378": {
+      "count": 1,
+      "contexts": [
+        "16 EntityView.entityId 13,989 (378 l) 333,225 266 (1,025 c) 20,794"
+      ]
+    },
+    "333,225": {
+      "count": 1,
+      "contexts": [
+        "EntityView.entityId 13,989 (378 l) 333,225 266 (1,025 c) 20,794 2 call sites"
+      ]
+    },
+    "266": {
+      "count": 1,
+      "contexts": [
+        "iew.entityId 13,989 (378 l) 333,225 266 (1,025 c) 20,794 2 call sites -98.1"
+      ]
+    },
+    "1,025": {
+      "count": 1,
+      "contexts": [
+        "ntityId 13,989 (378 l) 333,225 266 (1,025 c) 20,794 2 call sites -98.10%"
+      ]
+    },
+    "20,794": {
+      "count": 1,
+      "contexts": [
+        "3,989 (378 l) 333,225 266 (1,025 c) 20,794 2 call sites -98.10%"
+      ]
+    },
+    "98.10%": {
+      "count": 1,
+      "contexts": [
+        "266 (1,025 c) 20,794 2 call sites -98.10% 17 HomeDashboardInfo."
+      ]
+    },
+    "2,382": {
+      "count": 1,
+      "contexts": [
+        "17 HomeDashboardInfo.dashboardId 2,382 (62 l) 347,364 281 (1,082 c) 21,140"
+      ]
+    },
+    "347,364": {
+      "count": 1,
+      "contexts": [
+        "HomeDashboardInfo.dashboardId 2,382 (62 l) 347,364 281 (1,082 c) 21,140 2 call sites"
+      ]
+    },
+    "281": {
+      "count": 1,
+      "contexts": [
+        "fo.dashboardId 2,382 (62 l) 347,364 281 (1,082 c) 21,140 2 call sites -88.2"
+      ]
+    },
+    "1,082": {
+      "count": 1,
+      "contexts": [
+        "shboardId 2,382 (62 l) 347,364 281 (1,082 c) 21,140 2 call sites -88.20%"
+      ]
+    },
+    "21,140": {
+      "count": 1,
+      "contexts": [
+        "2,382 (62 l) 347,364 281 (1,082 c) 21,140 2 call sites -88.20%"
+      ]
+    },
+    "88.20%": {
+      "count": 1,
+      "contexts": [
+        "281 (1,082 c) 21,140 2 call sites -88.20% 18 TenantProfile.name"
+      ]
+    },
+    "349,896": {
+      "count": 1,
+      "contexts": [
+        "TenantProfile.name 46,025 (1,097 l) 349,896 302 (1,161 c) 21,501 3 call sites"
+      ]
+    },
+    "1,161": {
+      "count": 1,
+      "contexts": [
+        ".name 46,025 (1,097 l) 349,896 302 (1,161 c) 21,501 3 call sites -99.34%"
+      ]
+    },
+    "21,501": {
+      "count": 1,
+      "contexts": [
+        "025 (1,097 l) 349,896 302 (1,161 c) 21,501 3 call sites -99.34%"
+      ]
+    },
+    "12,436": {
+      "count": 1,
+      "contexts": [
+        "19 AiModel.version 12,436 (321 l) 396,071 260 (1,001 c) 21,88"
+      ]
+    },
+    "321": {
+      "count": 1,
+      "contexts": [
+        "19 AiModel.version 12,436 (321 l) 396,071 260 (1,001 c) 21,883"
+      ]
+    },
+    "396,071": {
+      "count": 1,
+      "contexts": [
+        "19 AiModel.version 12,436 (321 l) 396,071 260 (1,001 c) 21,883 2 call sites"
+      ]
+    },
+    "260": {
+      "count": 1,
+      "contexts": [
+        "odel.version 12,436 (321 l) 396,071 260 (1,001 c) 21,883 2 call sites -97.9"
+      ]
+    },
+    "1,001": {
+      "count": 1,
+      "contexts": [
+        "version 12,436 (321 l) 396,071 260 (1,001 c) 21,883 2 call sites -97.91%"
+      ]
+    },
+    "21,883": {
+      "count": 1,
+      "contexts": [
+        "2,436 (321 l) 396,071 260 (1,001 c) 21,883 2 call sites -97.91%"
+      ]
+    },
+    "97.91%": {
+      "count": 1,
+      "contexts": [
+        "260 (1,001 c) 21,883 2 call sites -97.91% 20 Asset.customerId"
+      ]
+    },
+    "408,657": {
+      "count": 1,
+      "contexts": [
+        "20 Asset.customerId 10,933 (287 l) 408,657 259 (998 c) 22,223 2 call sites"
+      ]
+    },
+    "22,223": {
+      "count": 1,
+      "contexts": [
+        "10,933 (287 l) 408,657 259 (998 c) 22,223 2 call sites -97.63%"
+      ]
+    },
+    "20 APIS": {
+      "count": 1,
+      "contexts": [
+        "TOTAL ACROSS 20 APIS 445,785 tokens 3,874,210 5,963 toke"
+      ]
+    },
+    "445,785 tokens": {
+      "count": 1,
+      "contexts": [
+        "TOTAL ACROSS 20 APIS 445,785 tokens 3,874,210 5,963 tokens 369,453"
+      ]
+    },
+    "3,874,210": {
+      "count": 1,
+      "contexts": [
+        "TOTAL ACROSS 20 APIS 445,785 tokens 3,874,210 5,963 tokens 369,453 54 Call Sites"
+      ]
+    },
+    "5,963 tokens": {
+      "count": 1,
+      "contexts": [
+        "SS 20 APIS 445,785 tokens 3,874,210 5,963 tokens 369,453 54 Call Sites -98.66%"
+      ]
+    },
+    "369,453": {
+      "count": 1,
+      "contexts": [
+        "5,785 tokens 3,874,210 5,963 tokens 369,453 54 Call Sites -98.66%"
+      ]
+    },
+    "54 Call Sites": {
+      "count": 1,
+      "contexts": [
+        "3,874,210 5,963 tokens 369,453 54 Call Sites -98.66%"
+      ]
+    },
+    "268 tokens": {
+      "count": 1,
+      "contexts": [
+        "* Note: On WhiteLabelingParams.logoImageUrl, raw string Grep returned 268 tokens but completely missed 5 dynamic Angular template call sites due to variable binding. Saji"
+      ]
+    },
+    "5 dynamic Angular template call sites": {
+      "count": 1,
+      "contexts": [
+        "iteLabelingParams.logoImageUrl, raw string Grep returned 268 tokens but completely missed 5 dynamic Angular template call sites due to variable binding. Sajimora accurately resolved all 5 call sites using B-Tree contr"
+      ]
+    },
+    "5 call sites using B-Tree contract": {
+      "count": 1,
+      "contexts": [
+        "mic Angular template call sites due to variable binding. Sajimora accurately resolved all 5 call sites using B-Tree contract closures. Reposit"
+      ]
+    },
+    "0 MB Sample Reconciled Endpoints": {
+      "count": 1,
+      "contexts": [
+        "Cold Extraction: 0ms Peak Memory: 0 MB Sample Reconciled Endpoints: Close"
+      ]
+    },
+    "2026": {
+      "count": 1,
+      "contexts": [
+        "Close © 2026 The Sajimora™ Project. All rights reserved. Zero-Node Native Static Benchmark."
+      ]
+    }
+  },
+  "site-whitepaper": {
+    "2026": {
+      "count": 4,
+      "contexts": [
+        "Correspondence: admin@sajimora.com Document revision date: 1 November 2026 First public release: 1 November 2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0",
+        "a.com Document revision date: 1 November 2026 First public release: 1 November 2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f0165"
+      ]
+    },
+    "256": {
+      "count": 2,
+      "contexts": [
+        "ument revision date: 1 November 2026 First public release: 1 November 2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656",
+        "The Sajimora™ Architecture & Research Group • Contact: admin@sajimora.com • Document SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656. Impor"
+      ]
+    },
+    "9446": {
+      "count": 2,
+      "contexts": [
+        ": 1 November 2026 First public release: 1 November 2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656",
+        "itecture & Research Group • Contact: admin@sajimora.com • Document SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656. Important: This notice is"
+      ]
+    },
+    "203712": {
+      "count": 2,
+      "contexts": [
+        "vember 2026 First public release: 1 November 2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656",
+        "re & Research Group • Contact: admin@sajimora.com • Document SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656. Important: This notice is a publi"
+      ]
+    },
+    "636": {
+      "count": 2,
+      "contexts": [
+        "lic release: 1 November 2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656 Legal Notic",
+        "Contact: admin@sajimora.com • Document SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656. Important: This notice is a publication statement, n"
+      ]
+    },
+    "4316": {
+      "count": 2,
+      "contexts": [
+        "release: 1 November 2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656 Legal Notice & I",
+        "act: admin@sajimora.com • Document SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656. Important: This notice is a publication statement, not a"
+      ]
+    },
+    "387": {
+      "count": 2,
+      "contexts": [
+        "ovember 2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656 Legal Notice & Intellectual",
+        "ajimora.com • Document SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656. Important: This notice is a publication statement, not a legal opini"
+      ]
+    },
+    "01656": {
+      "count": 2,
+      "contexts": [
+        "2026 SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656 Legal Notice & Intellectual Property",
+        "com • Document SHA-256 Digest: 9c6a57e9446bf203712dd6f0f2e1c3ce0fb636a4316d6d5de6f387da00f01656. Important: This notice is a publication statement, not a legal opinion or a su"
+      ]
+    },
+    "102": {
+      "count": 2,
+      "contexts": [
+        "ilable for consideration as prior art under applicable patent laws, including 35 U.S.C. § 102 and EPC Article 54. Whether it affects a particular patent claim depends on the jurisdict",
+        "ilable for consideration as prior art under applicable patent laws, including 35 U.S.C. § 102 and Article 54 of the European Patent Convention. Whether it affects a particular patent"
+      ]
+    },
+    "98.66%": {
+      "count": 2,
+      "contexts": [
+        "ture of Sajimora™: (1) a cross-language Concrete Syntax Tree (CST) query engine achieving 98.66% context token reduction over lexical grep on enterprise codebases; (2) an evidence-ground",
+        "8,477 5,963 tokens 58 sites -98.66% OVERALL"
+      ]
+    },
+    "100%": {
+      "count": 2,
+      "contexts": [
+        "AI architecture where an embedded single-pass encoder proposes candidate evidence while a 100% deterministic Rust mathematical gate (VerdictAuthority) certifies soundness fail-closed.",
+        "STAGE 3: Deterministic VerdictAuthority (Pure Rust Math) • 100% Deterministic, Fail-Closed Verification Gate (Zero LLM in the decision loop)"
+      ]
+    },
+    "20 production REST APIs": {
+      "count": 1,
+      "contexts": [
+        "ice, agents invoke lexical search tools (grep, ripgrep). Across an empirical benchmark of 20 production REST APIs in the ThingsBoard enterprise repository (a multi-million line Java backend + Angular fro"
+      ]
+    },
+    "46,025 tokens": {
+      "count": 7,
+      "contexts": [
+        "Modifying common words like .name floods the context window with 46,025 tokens (1,097 matched lines), triggering \"Lost in the Middle\" attention degradation and hallucin",
+        "n Reduction 1 RuleChain.name 46,025 tokens 1,097 464 tokens 8 sites -98.99% 2 TbResourceInfo.customerId 10,9"
+      ]
+    },
+    "1,097 matched lines": {
+      "count": 1,
+      "contexts": [
+        "Modifying common words like .name floods the context window with 46,025 tokens (1,097 matched lines), triggering \"Lost in the Middle\" attention degradation and hallucinated repair loops."
+      ]
+    },
+    "1,097": {
+      "count": 6,
+      "contexts": [
+        "1 RuleChain.name 46,025 tokens 1,097 464 tokens 8 sites -98.99% 2 TbResourceInfo.customerId 10,933 toke",
+        "53 251 tokens 1 site -87.66% 8 AgentAppProfile.name 46,025 tokens 1,097 338 tokens 4 sites -99.26% 9 Edge.customerId 10,933 tokens 287 3"
+      ]
+    },
+    "464 tokens": {
+      "count": 1,
+      "contexts": [
+        "1 RuleChain.name 46,025 tokens 1,097 464 tokens 8 sites -98.99% 2 TbResourceInfo.customerId 10,933 tokens 287 353"
+      ]
+    },
+    "98.99%": {
+      "count": 1,
+      "contexts": [
+        "1 RuleChain.name 46,025 tokens 1,097 464 tokens 8 sites -98.99% 2 TbResourceInfo.customerId 10,933 tokens 287 353 tokens 5 sites"
+      ]
+    },
+    "10,933 tokens": {
+      "count": 6,
+      "contexts": [
+        "kens 1,097 464 tokens 8 sites -98.99% 2 TbResourceInfo.customerId 10,933 tokens 287 353 tokens 5 sites -96.77% 3 AgentApplication.agentId 1,218 t",
+        "en 3,114 tokens 66 192 tokens 0 sites -93.83% 5 Alarm.customerId 10,933 tokens 287 259 tokens 2 sites -97.63% 6 Device.customerId 10,933 tokens"
+      ]
+    },
+    "287": {
+      "count": 6,
+      "contexts": [
+        "4 tokens 8 sites -98.99% 2 TbResourceInfo.customerId 10,933 tokens 287 353 tokens 5 sites -96.77% 3 AgentApplication.agentId 1,218 tokens",
+        "s 66 192 tokens 0 sites -93.83% 5 Alarm.customerId 10,933 tokens 287 259 tokens 2 sites -97.63% 6 Device.customerId 10,933 tokens 287"
+      ]
+    },
+    "353 tokens": {
+      "count": 1,
+      "contexts": [
+        "ens 8 sites -98.99% 2 TbResourceInfo.customerId 10,933 tokens 287 353 tokens 5 sites -96.77% 3 AgentApplication.agentId 1,218 tokens 34 372 to"
+      ]
+    },
+    "96.77%": {
+      "count": 1,
+      "contexts": [
+        "2 TbResourceInfo.customerId 10,933 tokens 287 353 tokens 5 sites -96.77% 3 AgentApplication.agentId 1,218 tokens 34 372 tokens 5 sites -69"
+      ]
+    },
+    "1,218 tokens": {
+      "count": 1,
+      "contexts": [
+        "tokens 287 353 tokens 5 sites -96.77% 3 AgentApplication.agentId 1,218 tokens 34 372 tokens 5 sites -69.45% 4 JwtPair.token 3,114 tokens 66 1"
+      ]
+    },
+    "372 tokens": {
+      "count": 1,
+      "contexts": [
+        "tokens 5 sites -96.77% 3 AgentApplication.agentId 1,218 tokens 34 372 tokens 5 sites -69.45% 4 JwtPair.token 3,114 tokens 66 192 tokens 0 sit"
+      ]
+    },
+    "69.45%": {
+      "count": 1,
+      "contexts": [
+        "7% 3 AgentApplication.agentId 1,218 tokens 34 372 tokens 5 sites -69.45% 4 JwtPair.token 3,114 tokens 66 192 tokens 0 sites -93.83%"
+      ]
+    },
+    "3,114 tokens": {
+      "count": 1,
+      "contexts": [
+        "entId 1,218 tokens 34 372 tokens 5 sites -69.45% 4 JwtPair.token 3,114 tokens 66 192 tokens 0 sites -93.83% 5 Alarm.customerId 10,933 tokens 2"
+      ]
+    },
+    "192 tokens": {
+      "count": 1,
+      "contexts": [
+        "s 34 372 tokens 5 sites -69.45% 4 JwtPair.token 3,114 tokens 66 192 tokens 0 sites -93.83% 5 Alarm.customerId 10,933 tokens 287 259 tokens"
+      ]
+    },
+    "93.83%": {
+      "count": 1,
+      "contexts": [
+        "ites -69.45% 4 JwtPair.token 3,114 tokens 66 192 tokens 0 sites -93.83% 5 Alarm.customerId 10,933 tokens 287 259 tokens 2 sites -97.63%"
+      ]
+    },
+    "259 tokens": {
+      "count": 2,
+      "contexts": [
+        "192 tokens 0 sites -93.83% 5 Alarm.customerId 10,933 tokens 287 259 tokens 2 sites -97.63% 6 Device.customerId 10,933 tokens 287 291 tokens",
+        "260 tokens 2 sites -97.90% 20 Asset.customerId 10,933 tokens 287 259 tokens 2 sites -97.63% TOTAL"
+      ]
+    },
+    "97.63%": {
+      "count": 2,
+      "contexts": [
+        "-93.83% 5 Alarm.customerId 10,933 tokens 287 259 tokens 2 sites -97.63% 6 Device.customerId 10,933 tokens 287 291 tokens 3 sites -97.33%",
+        "-97.90% 20 Asset.customerId 10,933 tokens 287 259 tokens 2 sites -97.63% TOTAL 20 S"
+      ]
+    },
+    "291 tokens": {
+      "count": 1,
+      "contexts": [
+        "259 tokens 2 sites -97.63% 6 Device.customerId 10,933 tokens 287 291 tokens 3 sites -97.33% 7 OtaPackageInfo.deviceProfileId 2,035 tokens 53"
+      ]
+    },
+    "97.33%": {
+      "count": 1,
+      "contexts": [
+        "-97.63% 6 Device.customerId 10,933 tokens 287 291 tokens 3 sites -97.33% 7 OtaPackageInfo.deviceProfileId 2,035 tokens 53 251 tokens 1 site"
+      ]
+    },
+    "2,035 tokens": {
+      "count": 1,
+      "contexts": [
+        "s 287 291 tokens 3 sites -97.33% 7 OtaPackageInfo.deviceProfileId 2,035 tokens 53 251 tokens 1 site -87.66% 8 AgentAppProfile.name 46,025 tokens"
+      ]
+    },
+    "251 tokens": {
+      "count": 1,
+      "contexts": [
+        "3 sites -97.33% 7 OtaPackageInfo.deviceProfileId 2,035 tokens 53 251 tokens 1 site -87.66% 8 AgentAppProfile.name 46,025 tokens 1,097 338 tok"
+      ]
+    },
+    "87.66%": {
+      "count": 1,
+      "contexts": [
+        "7 OtaPackageInfo.deviceProfileId 2,035 tokens 53 251 tokens 1 site -87.66% 8 AgentAppProfile.name 46,025 tokens 1,097 338 tokens 4 sites -99"
+      ]
+    },
+    "338 tokens": {
+      "count": 1,
+      "contexts": [
+        "tokens 1 site -87.66% 8 AgentAppProfile.name 46,025 tokens 1,097 338 tokens 4 sites -99.26% 9 Edge.customerId 10,933 tokens 287 366 tokens 5"
+      ]
+    },
+    "99.26%": {
+      "count": 1,
+      "contexts": [
+        "6% 8 AgentAppProfile.name 46,025 tokens 1,097 338 tokens 4 sites -99.26% 9 Edge.customerId 10,933 tokens 287 366 tokens 5 sites -96.65%"
+      ]
+    },
+    "366 tokens": {
+      "count": 1,
+      "contexts": [
+        "7 338 tokens 4 sites -99.26% 9 Edge.customerId 10,933 tokens 287 366 tokens 5 sites -96.65% 10 Integration.configuration 24,550 tokens 523 31"
+      ]
+    },
+    "96.65%": {
+      "count": 1,
+      "contexts": [
+        "-99.26% 9 Edge.customerId 10,933 tokens 287 366 tokens 5 sites -96.65% 10 Integration.configuration 24,550 tokens 523 312 tokens 3 sites"
+      ]
+    },
+    "24,550 tokens": {
+      "count": 1,
+      "contexts": [
+        "okens 287 366 tokens 5 sites -96.65% 10 Integration.configuration 24,550 tokens 523 312 tokens 3 sites -98.72% 11 Job.customerId 10,933 tokens 2"
+      ]
+    },
+    "523": {
+      "count": 1,
+      "contexts": [
+        "tokens 5 sites -96.65% 10 Integration.configuration 24,550 tokens 523 312 tokens 3 sites -98.72% 11 Job.customerId 10,933 tokens 287 3"
+      ]
+    },
+    "312 tokens": {
+      "count": 1,
+      "contexts": [
+        "ns 5 sites -96.65% 10 Integration.configuration 24,550 tokens 523 312 tokens 3 sites -98.72% 11 Job.customerId 10,933 tokens 287 322 tokens 3"
+      ]
+    },
+    "98.72%": {
+      "count": 1,
+      "contexts": [
+        "10 Integration.configuration 24,550 tokens 523 312 tokens 3 sites -98.72% 11 Job.customerId 10,933 tokens 287 322 tokens 3 sites -97.05%"
+      ]
+    },
+    "322 tokens": {
+      "count": 1,
+      "contexts": [
+        "3 312 tokens 3 sites -98.72% 11 Job.customerId 10,933 tokens 287 322 tokens 3 sites -97.05% 12 Queue.name 46,025 tokens 1,097 187 tokens 0 s"
+      ]
+    },
+    "97.05%": {
+      "count": 1,
+      "contexts": [
+        "-98.72% 11 Job.customerId 10,933 tokens 287 322 tokens 3 sites -97.05% 12 Queue.name 46,025 tokens 1,097 187 tokens 0 sites -99.59%"
+      ]
+    },
+    "187 tokens": {
+      "count": 1,
+      "contexts": [
+        "287 322 tokens 3 sites -97.05% 12 Queue.name 46,025 tokens 1,097 187 tokens 0 sites -99.59% 13 WhiteLabelingParams.logoImageUrl 268 tokens 9"
+      ]
+    },
+    "99.59%": {
+      "count": 1,
+      "contexts": [
+        "es -97.05% 12 Queue.name 46,025 tokens 1,097 187 tokens 0 sites -99.59% 13 WhiteLabelingParams.logoImageUrl 268 tokens 9 396 tokens 5 site"
+      ]
+    },
+    "268 tokens": {
+      "count": 1,
+      "contexts": [
+        "097 187 tokens 0 sites -99.59% 13 WhiteLabelingParams.logoImageUrl 268 tokens 9 396 tokens 5 sites Grep missed 5 sites! 14 DeviceProfile.name 4"
+      ]
+    },
+    "396 tokens": {
+      "count": 1,
+      "contexts": [
+        "0 sites -99.59% 13 WhiteLabelingParams.logoImageUrl 268 tokens 9 396 tokens 5 sites Grep missed 5 sites! 14 DeviceProfile.name 46,025 tokens 1"
+      ]
+    },
+    "302 tokens": {
+      "count": 2,
+      "contexts": [
+        "tes Grep missed 5 sites! 14 DeviceProfile.name 46,025 tokens 1,097 302 tokens 3 sites -99.34% 15 EntityInfo.name 46,025 tokens 1,097 189 tokens",
+        "tokens 2 sites -88.20% 18 TenantProfile.name 46,025 tokens 1,097 302 tokens 3 sites -99.34% 19 AiModel.version 12,436 tokens 321 260 tokens"
+      ]
+    },
+    "99.34%": {
+      "count": 2,
+      "contexts": [
+        "es! 14 DeviceProfile.name 46,025 tokens 1,097 302 tokens 3 sites -99.34% 15 EntityInfo.name 46,025 tokens 1,097 189 tokens 0 sites -99.58%",
+        "20% 18 TenantProfile.name 46,025 tokens 1,097 302 tokens 3 sites -99.34% 19 AiModel.version 12,436 tokens 321 260 tokens 2 sites -97.90%"
+      ]
+    },
+    "189 tokens": {
+      "count": 1,
+      "contexts": [
+        "302 tokens 3 sites -99.34% 15 EntityInfo.name 46,025 tokens 1,097 189 tokens 0 sites -99.58% 16 EntityView.entityId 13,989 tokens 378 266 toke"
+      ]
+    },
+    "99.58%": {
+      "count": 1,
+      "contexts": [
+        "99.34% 15 EntityInfo.name 46,025 tokens 1,097 189 tokens 0 sites -99.58% 16 EntityView.entityId 13,989 tokens 378 266 tokens 2 sites -98.0"
+      ]
+    },
+    "13,989 tokens": {
+      "count": 1,
+      "contexts": [
+        "25 tokens 1,097 189 tokens 0 sites -99.58% 16 EntityView.entityId 13,989 tokens 378 266 tokens 2 sites -98.09% 17 HomeDashboardInfo.dashboardId 2"
+      ]
+    },
+    "378": {
+      "count": 1,
+      "contexts": [
+        "7 189 tokens 0 sites -99.58% 16 EntityView.entityId 13,989 tokens 378 266 tokens 2 sites -98.09% 17 HomeDashboardInfo.dashboardId 2,382"
+      ]
+    },
+    "266 tokens": {
+      "count": 1,
+      "contexts": [
+        "9 tokens 0 sites -99.58% 16 EntityView.entityId 13,989 tokens 378 266 tokens 2 sites -98.09% 17 HomeDashboardInfo.dashboardId 2,382 tokens 62"
+      ]
+    },
+    "98.09%": {
+      "count": 1,
+      "contexts": [
+        ".58% 16 EntityView.entityId 13,989 tokens 378 266 tokens 2 sites -98.09% 17 HomeDashboardInfo.dashboardId 2,382 tokens 62 281 tokens 2 site"
+      ]
+    },
+    "2,382 tokens": {
+      "count": 1,
+      "contexts": [
+        "s 378 266 tokens 2 sites -98.09% 17 HomeDashboardInfo.dashboardId 2,382 tokens 62 281 tokens 2 sites -88.20% 18 TenantProfile.name 46,025 tokens"
+      ]
+    },
+    "281 tokens": {
+      "count": 1,
+      "contexts": [
+        "2 sites -98.09% 17 HomeDashboardInfo.dashboardId 2,382 tokens 62 281 tokens 2 sites -88.20% 18 TenantProfile.name 46,025 tokens 1,097 302 tok"
+      ]
+    },
+    "88.20%": {
+      "count": 1,
+      "contexts": [
+        "17 HomeDashboardInfo.dashboardId 2,382 tokens 62 281 tokens 2 sites -88.20% 18 TenantProfile.name 46,025 tokens 1,097 302 tokens 3 sites -99."
+      ]
+    },
+    "12,436 tokens": {
+      "count": 1,
+      "contexts": [
+        "46,025 tokens 1,097 302 tokens 3 sites -99.34% 19 AiModel.version 12,436 tokens 321 260 tokens 2 sites -97.90% 20 Asset.customerId 10,933 tokens"
+      ]
+    },
+    "321": {
+      "count": 1,
+      "contexts": [
+        "1,097 302 tokens 3 sites -99.34% 19 AiModel.version 12,436 tokens 321 260 tokens 2 sites -97.90% 20 Asset.customerId 10,933 tokens 287"
+      ]
+    },
+    "260 tokens": {
+      "count": 1,
+      "contexts": [
+        "302 tokens 3 sites -99.34% 19 AiModel.version 12,436 tokens 321 260 tokens 2 sites -97.90% 20 Asset.customerId 10,933 tokens 287 259 tokens"
+      ]
+    },
+    "97.90%": {
+      "count": 1,
+      "contexts": [
+        "-99.34% 19 AiModel.version 12,436 tokens 321 260 tokens 2 sites -97.90% 20 Asset.customerId 10,933 tokens 287 259 tokens 2 sites -97.63%"
+      ]
+    },
+    "445,785 tokens": {
+      "count": 1,
+      "contexts": [
+        "TOTAL 20 Selected DTO/Field Cases 445,785 tokens 8,477 5,963 tokens 58 sites"
+      ]
+    },
+    "8,477": {
+      "count": 1,
+      "contexts": [
+        "20 Selected DTO/Field Cases 445,785 tokens 8,477 5,963 tokens 58 sites -98.66% OVERA"
+      ]
+    },
+    "5,963 tokens": {
+      "count": 1,
+      "contexts": [
+        "TO/Field Cases 445,785 tokens 8,477 5,963 tokens 58 sites -98.66% OVERALL"
+      ]
+    },
+    "2,": {
+      "count": 1,
+      "contexts": [
+        "atical representations, data structures, and empirical measurements described in Sections 2, 3, and 4. The scope is strictly limited to what is sufficiently described herein and does"
+      ]
+    },
+    "3,": {
+      "count": 1,
+      "contexts": [
+        "cal representations, data structures, and empirical measurements described in Sections 2, 3, and 4. The scope is strictly limited to what is sufficiently described herein and does no"
+      ]
+    },
+    "5.6 Publication record": {
+      "count": 1,
+      "contexts": [
+        "“Sajimora™” in this document does not itself establish trademark registration. 5.6 Publication record: Project: Sajimora™ • Document: Technical Whitepaper — Defensive Publication • Version: 1"
+      ]
+    }
+  },
+  "whitepaper-md": {
+    "1,": {
+      "count": 2,
+      "contexts": [
+        "AI Coding Agents **Technical Whitepaper — Defensive Publication — Version 1.1 (November 1, 2026)** **The Sajimora Project** **Canonical Publication Location:** [https://sajimor",
+        "al Whitepaper — Defensive Publication * **Version:** 1.1 * **Publication Date:** November 1, 2026 * **Canonical Publication Location:** [https://sajimora.com](https://sajimora.com) *"
+      ]
+    },
+    "2026": {
+      "count": 2,
+      "contexts": [
+        "Coding Agents **Technical Whitepaper — Defensive Publication — Version 1.1 (November 1, 2026)** **The Sajimora Project** **Canonical Publication Location:** [https://sajimora.com",
+        "Whitepaper — Defensive Publication * **Version:** 1.1 * **Publication Date:** November 1, 2026 * **Canonical Publication Location:** [https://sajimora.com](https://sajimora.com) * **Pu"
+      ]
+    },
+    "256": {
+      "count": 2,
+      "contexts": [
+        "**Official Correspondence:** `admin@sajimora.com` **Document Cryptographic Digest (SHA-256):** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` --- ## Abstrac",
+        "a Project * **Contact:** [admin@sajimora.com](mailto:admin@sajimora.com) * **Document SHA-256 Digest:** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` This docume"
+      ]
+    },
+    "023": {
+      "count": 2,
+      "contexts": [
+        "Correspondence:** `admin@sajimora.com` **Document Cryptographic Digest (SHA-256):** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` --- ## Abstract Modern so",
+        "act:** [admin@sajimora.com](mailto:admin@sajimora.com) * **Document SHA-256 Digest:** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` This document is intended to"
+      ]
+    },
+    "6132": {
+      "count": 2,
+      "contexts": [
+        ":** `admin@sajimora.com` **Document Cryptographic Digest (SHA-256):** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` --- ## Abstract Modern software engineer",
+        "sajimora.com](mailto:admin@sajimora.com) * **Document SHA-256 Digest:** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` This document is intended to remain publicly"
+      ]
+    },
+    "4868": {
+      "count": 2,
+      "contexts": [
+        "in@sajimora.com` **Document Cryptographic Digest (SHA-256):** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` --- ## Abstract Modern software engineering is i",
+        ".com](mailto:admin@sajimora.com) * **Document SHA-256 Digest:** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` This document is intended to remain publicly accessi"
+      ]
+    },
+    "437": {
+      "count": 2,
+      "contexts": [
+        "*Document Cryptographic Digest (SHA-256):** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` --- ## Abstract Modern software engineering is increasingly execute",
+        "ajimora.com) * **Document SHA-256 Digest:** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` This document is intended to remain publicly accessible as a permanent"
+      ]
+    },
+    "659526": {
+      "count": 2,
+      "contexts": [
+        "ument Cryptographic Digest (SHA-256):** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` --- ## Abstract Modern software engineering is increasingly executed by au",
+        "ora.com) * **Document SHA-256 Digest:** `86c023acd67d8a86b6132c39f4868edc5fa57b76dd21a437f659526a3a64c7c6` This document is intended to remain publicly accessible as a permanent technic"
+      ]
+    },
+    "98.66%": {
+      "count": 3,
+      "contexts": [
+        "Syntax Tree (AST) query engine operating via Model Context Protocol (MCP) that achieves **98.66% context token reduction** over lexical grep on enterprise codebases. 2. **Evidence-Ground",
+        "9 tokens 298 tokens │ │ Ingestion Token Reduction Ratio Baseline -98.66% (75x) │ │ Average Resolution Latency 15–25 seconds 14 milliseconds │ │ Se"
+      ]
+    },
+    "100%": {
+      "count": 3,
+      "contexts": [
+        "de-intelligence model proposes dynamic URL and data-flow evidence, but an uncompromising, 100% deterministic Rust mathematical gate (`VerdictAuthority`) certifies soundness with fail-c",
+        "5 seconds 14 milliseconds │ │ Semantic Precision ~12% (noisy) 100% (exact) │ │ False Negatives on Polymorphism Frequent 0 (Fail-closed) │ └"
+      ]
+    },
+    "20 production REST APIs": {
+      "count": 1,
+      "contexts": [
+        "agents invoke lexical search tools (`grep`, `ripgrep`). Across an empirical benchmark of 20 production REST APIs within the ThingsBoard enterprise repository (a multi-million line Java backend with an A"
+      ]
+    },
+    "20 THINGSBOARD APIS": {
+      "count": 1,
+      "contexts": [
+        "────────────────────────────────────────────────────┐ │ EMPIRICAL COMPARISON: 20 THINGSBOARD APIS │ ├─────────────────────────────────────────────────────────────────────"
+      ]
+    },
+    "445,785 tokens": {
+      "count": 2,
+      "contexts": [
+        "──────────────────────────────────────────────────┤ │ Total Tokens Ingested 445,785 tokens 5,963 tokens │ │ Average Tokens per API Modification 22,289 tokens 298 tokens",
+        "| **259 tokens** | 2 call sites | **-97.63%** | | **TOTAL** | **20 Enterprise APIs** | **445,785 tokens** | **8,477 lines** | **5,963 tokens** | **58 call sites** | **-98.66% Overall** | ---"
+      ]
+    },
+    "5,963 tokens": {
+      "count": 2,
+      "contexts": [
+        "───────────────────────────────┤ │ Total Tokens Ingested 445,785 tokens 5,963 tokens │ │ Average Tokens per API Modification 22,289 tokens 298 tokens │ │ Ingesti",
+        "7.63%** | | **TOTAL** | **20 Enterprise APIs** | **445,785 tokens** | **8,477 lines** | **5,963 tokens** | **58 call sites** | **-98.66% Overall** | --- ## 5. Defensive Publication and Intel"
+      ]
+    },
+    "22,289 tokens": {
+      "count": 1,
+      "contexts": [
+        "445,785 tokens 5,963 tokens │ │ Average Tokens per API Modification 22,289 tokens 298 tokens │ │ Ingestion Token Reduction Ratio Baseline -98.66% ("
+      ]
+    },
+    "298 tokens": {
+      "count": 1,
+      "contexts": [
+        "785 tokens 5,963 tokens │ │ Average Tokens per API Modification 22,289 tokens 298 tokens │ │ Ingestion Token Reduction Ratio Baseline -98.66% (75x) │ │ Avera"
+      ]
+    },
+    "75x": {
+      "count": 1,
+      "contexts": [
+        "298 tokens │ │ Ingestion Token Reduction Ratio Baseline -98.66% (75x) │ │ Average Resolution Latency 15–25 seconds 14 milliseconds │ │ Semanti"
+      ]
+    },
+    "25 seconds": {
+      "count": 1,
+      "contexts": [
+        "n Ratio Baseline -98.66% (75x) │ │ Average Resolution Latency 15–25 seconds 14 milliseconds │ │ Semantic Precision ~12% (noisy) 100% (exa"
+      ]
+    },
+    "12%": {
+      "count": 1,
+      "contexts": [
+        "ency 15–25 seconds 14 milliseconds │ │ Semantic Precision ~12% (noisy) 100% (exact) │ │ False Negatives on Polymorphism Frequent"
+      ]
+    },
+    "46,025 tokens": {
+      "count": 7,
+      "contexts": [
+        "h as `name`, `id`, or `status`) causes grep to match thousands of irrelevant lines (e.g., 46,025 tokens across 1,097 lines for `RuleChain.name`). This floods the LLM context window, triggering",
+        "ction | | :---: | :--- | :---: | :---: | :---: | :---: | :---: | | 1 | `RuleChain.name` | 46,025 tokens | 1,097 lines | **464 tokens** | 8 call sites | **-98.99%** | | 2 | `TbResourceInfo.custo"
+      ]
+    },
+    "1,097 lines": {
+      "count": 7,
+      "contexts": [
+        "`status`) causes grep to match thousands of irrelevant lines (e.g., 46,025 tokens across 1,097 lines for `RuleChain.name`). This floods the LLM context window, triggering \"Lost in the Middle",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | | 1 | `RuleChain.name` | 46,025 tokens | 1,097 lines | **464 tokens** | 8 call sites | **-98.99%** | | 2 | `TbResourceInfo.customerId` | 10,93"
+      ]
+    },
+    "2.1 The Route": {
+      "count": 1,
+      "contexts": [
+        "tion HTTP clients crash. --- ## 2. Enabling Implementation: Mathematical Formalism ### 2.1 The Route Segment Lattice & Canonical Path Language Let a path expression $P$ be a sequence of segm"
+      ]
+    },
+    "50 MB": {
+      "count": 1,
+      "contexts": [
+        "s: 3ms–5ms on standard consumer CPU │ │ • Resident memory footprint: < 50 MB RAM (mmap'd in daemon) │ │ • Proposes Structured Evidence:"
+      ]
+    },
+    "1 clients": {
+      "count": 1,
+      "contexts": [
+        "to v1.name set role to Role.Member # Outbound: Downcast response for older v1 clients downcast to version 1: set name to self.display_name define service UserServ"
+      ]
+    },
+    "20 Production APIs": {
+      "count": 1,
+      "contexts": [
+        "ue)` deep-copying to prevent dangling arena pointers. --- ## 5. Empirical Verification: 20 Production APIs The following empirical measurements were conducted directly on the ThingsBoard producti"
+      ]
+    },
+    "464 tokens": {
+      "count": 1,
+      "contexts": [
+        ":---: | :---: | :---: | :---: | | 1 | `RuleChain.name` | 46,025 tokens | 1,097 lines | **464 tokens** | 8 call sites | **-98.99%** | | 2 | `TbResourceInfo.customerId` | 10,933 tokens | 287"
+      ]
+    },
+    "8 call sites": {
+      "count": 1,
+      "contexts": [
+        "| :---: | :---: | | 1 | `RuleChain.name` | 46,025 tokens | 1,097 lines | **464 tokens** | 8 call sites | **-98.99%** | | 2 | `TbResourceInfo.customerId` | 10,933 tokens | 287 lines | **353 tok"
+      ]
+    },
+    "98.99%": {
+      "count": 1,
+      "contexts": [
+        "| 1 | `RuleChain.name` | 46,025 tokens | 1,097 lines | **464 tokens** | 8 call sites | **-98.99%** | | 2 | `TbResourceInfo.customerId` | 10,933 tokens | 287 lines | **353 tokens** | 5 ca"
+      ]
+    },
+    "10,933 tokens": {
+      "count": 6,
+      "contexts": [
+        "lines | **464 tokens** | 8 call sites | **-98.99%** | | 2 | `TbResourceInfo.customerId` | 10,933 tokens | 287 lines | **353 tokens** | 5 call sites | **-96.77%** | | 3 | `AgentApplication.agent",
+        "ens | 66 lines | **192 tokens** | 0 call sites | **-93.83%** | | 5 | `Alarm.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites | **-97.63%** | | 6 | `Device.customerId` | 1"
+      ]
+    },
+    "287 lines": {
+      "count": 6,
+      "contexts": [
+        "kens** | 8 call sites | **-98.99%** | | 2 | `TbResourceInfo.customerId` | 10,933 tokens | 287 lines | **353 tokens** | 5 call sites | **-96.77%** | | 3 | `AgentApplication.agentId` | 1,218",
+        "**192 tokens** | 0 call sites | **-93.83%** | | 5 | `Alarm.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites | **-97.63%** | | 6 | `Device.customerId` | 10,933 tokens"
+      ]
+    },
+    "353 tokens": {
+      "count": 1,
+      "contexts": [
+        "l sites | **-98.99%** | | 2 | `TbResourceInfo.customerId` | 10,933 tokens | 287 lines | **353 tokens** | 5 call sites | **-96.77%** | | 3 | `AgentApplication.agentId` | 1,218 tokens | 34 lin"
+      ]
+    },
+    "5 call sites": {
+      "count": 4,
+      "contexts": [
+        ".99%** | | 2 | `TbResourceInfo.customerId` | 10,933 tokens | 287 lines | **353 tokens** | 5 call sites | **-96.77%** | | 3 | `AgentApplication.agentId` | 1,218 tokens | 34 lines | **372 tokens",
+        "-96.77%** | | 3 | `AgentApplication.agentId` | 1,218 tokens | 34 lines | **372 tokens** | 5 call sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114 tokens | 66 lines | **192 tokens** | 0 call"
+      ]
+    },
+    "96.77%": {
+      "count": 1,
+      "contexts": [
+        "ResourceInfo.customerId` | 10,933 tokens | 287 lines | **353 tokens** | 5 call sites | **-96.77%** | | 3 | `AgentApplication.agentId` | 1,218 tokens | 34 lines | **372 tokens** | 5 call"
+      ]
+    },
+    "1,218 tokens": {
+      "count": 1,
+      "contexts": [
+        "lines | **353 tokens** | 5 call sites | **-96.77%** | | 3 | `AgentApplication.agentId` | 1,218 tokens | 34 lines | **372 tokens** | 5 call sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114"
+      ]
+    },
+    "34 lines": {
+      "count": 1,
+      "contexts": [
+        "tokens** | 5 call sites | **-96.77%** | | 3 | `AgentApplication.agentId` | 1,218 tokens | 34 lines | **372 tokens** | 5 call sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114 tokens | 66"
+      ]
+    },
+    "372 tokens": {
+      "count": 1,
+      "contexts": [
+        "call sites | **-96.77%** | | 3 | `AgentApplication.agentId` | 1,218 tokens | 34 lines | **372 tokens** | 5 call sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114 tokens | 66 lines | **192"
+      ]
+    },
+    "69.45%": {
+      "count": 1,
+      "contexts": [
+        "`AgentApplication.agentId` | 1,218 tokens | 34 lines | **372 tokens** | 5 call sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114 tokens | 66 lines | **192 tokens** | 0 call sites | **-"
+      ]
+    },
+    "3,114 tokens": {
+      "count": 1,
+      "contexts": [
+        "tokens | 34 lines | **372 tokens** | 5 call sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114 tokens | 66 lines | **192 tokens** | 0 call sites | **-93.83%** | | 5 | `Alarm.customerId` | 10,"
+      ]
+    },
+    "66 lines": {
+      "count": 1,
+      "contexts": [
+        "es | **372 tokens** | 5 call sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114 tokens | 66 lines | **192 tokens** | 0 call sites | **-93.83%** | | 5 | `Alarm.customerId` | 10,933 tokens"
+      ]
+    },
+    "192 tokens": {
+      "count": 1,
+      "contexts": [
+        "kens** | 5 call sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114 tokens | 66 lines | **192 tokens** | 0 call sites | **-93.83%** | | 5 | `Alarm.customerId` | 10,933 tokens | 287 lines | *"
+      ]
+    },
+    "0 call sites": {
+      "count": 3,
+      "contexts": [
+        "sites | **-69.45%** | | 4 | `JwtPair.token` | 3,114 tokens | 66 lines | **192 tokens** | 0 call sites | **-93.83%** | | 5 | `Alarm.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2",
+        "ites | **-97.05%** | | 12 | `Queue.name` | 46,025 tokens | 1,097 lines | **187 tokens** | 0 call sites | **-99.59%** | | 13 | `WhiteLabelingParams.logoImageUrl` | 268 tokens | 9 lines | **396"
+      ]
+    },
+    "93.83%": {
+      "count": 1,
+      "contexts": [
+        "** | | 4 | `JwtPair.token` | 3,114 tokens | 66 lines | **192 tokens** | 0 call sites | **-93.83%** | | 5 | `Alarm.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites"
+      ]
+    },
+    "259 tokens": {
+      "count": 2,
+      "contexts": [
+        "* | 0 call sites | **-93.83%** | | 5 | `Alarm.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites | **-97.63%** | | 6 | `Device.customerId` | 10,933 tokens | 287 lines |",
+        "| 2 call sites | **-97.90%** | | 20 | `Asset.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites | **-97.63%** | | **TOTAL** | **20 Enterprise APIs** | **445,785 tokens*"
+      ]
+    },
+    "2 call sites": {
+      "count": 5,
+      "contexts": [
+        "s | **-93.83%** | | 5 | `Alarm.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites | **-97.63%** | | 6 | `Device.customerId` | 10,933 tokens | 287 lines | **291 tokens** |",
+        "**-99.58%** | | 16 | `EntityView.entityId` | 13,989 tokens | 378 lines | **266 tokens** | 2 call sites | **-98.09%** | | 17 | `HomeDashboardInfo.dashboardId` | 2,382 tokens | 62 lines | **281"
+      ]
+    },
+    "97.63%": {
+      "count": 2,
+      "contexts": [
+        "| 5 | `Alarm.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites | **-97.63%** | | 6 | `Device.customerId` | 10,933 tokens | 287 lines | **291 tokens** | 3 call sites",
+        "20 | `Asset.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites | **-97.63%** | | **TOTAL** | **20 Enterprise APIs** | **445,785 tokens** | **8,477 lines** | **5,963"
+      ]
+    },
+    "291 tokens": {
+      "count": 1,
+      "contexts": [
+        "| 2 call sites | **-97.63%** | | 6 | `Device.customerId` | 10,933 tokens | 287 lines | **291 tokens** | 3 call sites | **-97.33%** | | 7 | `OtaPackageInfo.deviceProfileId` | 2,035 tokens |"
+      ]
+    },
+    "3 call sites": {
+      "count": 5,
+      "contexts": [
+        "| **-97.63%** | | 6 | `Device.customerId` | 10,933 tokens | 287 lines | **291 tokens** | 3 call sites | **-97.33%** | | 7 | `OtaPackageInfo.deviceProfileId` | 2,035 tokens | 53 lines | **251",
+        "65%** | | 10 | `Integration.configuration` | 24,550 tokens | 523 lines | **312 tokens** | 3 call sites | **-98.72%** | | 11 | `Job.customerId` | 10,933 tokens | 287 lines | **322 tokens** | 3"
+      ]
+    },
+    "97.33%": {
+      "count": 1,
+      "contexts": [
+        "6 | `Device.customerId` | 10,933 tokens | 287 lines | **291 tokens** | 3 call sites | **-97.33%** | | 7 | `OtaPackageInfo.deviceProfileId` | 2,035 tokens | 53 lines | **251 tokens** | 1"
+      ]
+    },
+    "2,035 tokens": {
+      "count": 1,
+      "contexts": [
+        "| **291 tokens** | 3 call sites | **-97.33%** | | 7 | `OtaPackageInfo.deviceProfileId` | 2,035 tokens | 53 lines | **251 tokens** | 1 call site | **-87.66%** | | 8 | `AgentAppProfile.name` |"
+      ]
+    },
+    "53 lines": {
+      "count": 1,
+      "contexts": [
+        "** | 3 call sites | **-97.33%** | | 7 | `OtaPackageInfo.deviceProfileId` | 2,035 tokens | 53 lines | **251 tokens** | 1 call site | **-87.66%** | | 8 | `AgentAppProfile.name` | 46,025 toke"
+      ]
+    },
+    "251 tokens": {
+      "count": 1,
+      "contexts": [
+        "ites | **-97.33%** | | 7 | `OtaPackageInfo.deviceProfileId` | 2,035 tokens | 53 lines | **251 tokens** | 1 call site | **-87.66%** | | 8 | `AgentAppProfile.name` | 46,025 tokens | 1,097 line"
+      ]
+    },
+    "1 call site": {
+      "count": 1,
+      "contexts": [
+        "%** | | 7 | `OtaPackageInfo.deviceProfileId` | 2,035 tokens | 53 lines | **251 tokens** | 1 call site | **-87.66%** | | 8 | `AgentAppProfile.name` | 46,025 tokens | 1,097 lines | **338 tokens"
+      ]
+    },
+    "87.66%": {
+      "count": 1,
+      "contexts": [
+        "ackageInfo.deviceProfileId` | 2,035 tokens | 53 lines | **251 tokens** | 1 call site | **-87.66%** | | 8 | `AgentAppProfile.name` | 46,025 tokens | 1,097 lines | **338 tokens** | 4 call"
+      ]
+    },
+    "338 tokens": {
+      "count": 1,
+      "contexts": [
+        "call site | **-87.66%** | | 8 | `AgentAppProfile.name` | 46,025 tokens | 1,097 lines | **338 tokens** | 4 call sites | **-99.26%** | | 9 | `Edge.customerId` | 10,933 tokens | 287 lines | **"
+      ]
+    },
+    "4 call sites": {
+      "count": 1,
+      "contexts": [
+        "-87.66%** | | 8 | `AgentAppProfile.name` | 46,025 tokens | 1,097 lines | **338 tokens** | 4 call sites | **-99.26%** | | 9 | `Edge.customerId` | 10,933 tokens | 287 lines | **366 tokens** | 5"
+      ]
+    },
+    "99.26%": {
+      "count": 1,
+      "contexts": [
+        "`AgentAppProfile.name` | 46,025 tokens | 1,097 lines | **338 tokens** | 4 call sites | **-99.26%** | | 9 | `Edge.customerId` | 10,933 tokens | 287 lines | **366 tokens** | 5 call sites |"
+      ]
+    },
+    "366 tokens": {
+      "count": 1,
+      "contexts": [
+        "** | 4 call sites | **-99.26%** | | 9 | `Edge.customerId` | 10,933 tokens | 287 lines | **366 tokens** | 5 call sites | **-96.65%** | | 10 | `Integration.configuration` | 24,550 tokens | 523"
+      ]
+    },
+    "96.65%": {
+      "count": 1,
+      "contexts": [
+        "| 9 | `Edge.customerId` | 10,933 tokens | 287 lines | **366 tokens** | 5 call sites | **-96.65%** | | 10 | `Integration.configuration` | 24,550 tokens | 523 lines | **312 tokens** | 3 c"
+      ]
+    },
+    "24,550 tokens": {
+      "count": 1,
+      "contexts": [
+        "ines | **366 tokens** | 5 call sites | **-96.65%** | | 10 | `Integration.configuration` | 24,550 tokens | 523 lines | **312 tokens** | 3 call sites | **-98.72%** | | 11 | `Job.customerId` | 10,"
+      ]
+    },
+    "523 lines": {
+      "count": 1,
+      "contexts": [
+        "ens** | 5 call sites | **-96.65%** | | 10 | `Integration.configuration` | 24,550 tokens | 523 lines | **312 tokens** | 3 call sites | **-98.72%** | | 11 | `Job.customerId` | 10,933 tokens |"
+      ]
+    },
+    "312 tokens": {
+      "count": 1,
+      "contexts": [
+        "sites | **-96.65%** | | 10 | `Integration.configuration` | 24,550 tokens | 523 lines | **312 tokens** | 3 call sites | **-98.72%** | | 11 | `Job.customerId` | 10,933 tokens | 287 lines | **"
+      ]
+    },
+    "98.72%": {
+      "count": 1,
+      "contexts": [
+        "tegration.configuration` | 24,550 tokens | 523 lines | **312 tokens** | 3 call sites | **-98.72%** | | 11 | `Job.customerId` | 10,933 tokens | 287 lines | **322 tokens** | 3 call sites |"
+      ]
+    },
+    "322 tokens": {
+      "count": 1,
+      "contexts": [
+        "** | 3 call sites | **-98.72%** | | 11 | `Job.customerId` | 10,933 tokens | 287 lines | **322 tokens** | 3 call sites | **-97.05%** | | 12 | `Queue.name` | 46,025 tokens | 1,097 lines | **18"
+      ]
+    },
+    "97.05%": {
+      "count": 1,
+      "contexts": [
+        "| 11 | `Job.customerId` | 10,933 tokens | 287 lines | **322 tokens** | 3 call sites | **-97.05%** | | 12 | `Queue.name` | 46,025 tokens | 1,097 lines | **187 tokens** | 0 call sites | *"
+      ]
+    },
+    "187 tokens": {
+      "count": 1,
+      "contexts": [
+        "ns** | 3 call sites | **-97.05%** | | 12 | `Queue.name` | 46,025 tokens | 1,097 lines | **187 tokens** | 0 call sites | **-99.59%** | | 13 | `WhiteLabelingParams.logoImageUrl` | 268 tokens |"
+      ]
+    },
+    "99.59%": {
+      "count": 1,
+      "contexts": [
+        "| | 12 | `Queue.name` | 46,025 tokens | 1,097 lines | **187 tokens** | 0 call sites | **-99.59%** | | 13 | `WhiteLabelingParams.logoImageUrl` | 268 tokens | 9 lines | **396 tokens** | 5"
+      ]
+    },
+    "268 tokens": {
+      "count": 1,
+      "contexts": [
+        "**187 tokens** | 0 call sites | **-99.59%** | | 13 | `WhiteLabelingParams.logoImageUrl` | 268 tokens | 9 lines | **396 tokens** | 5 call sites | **+47.76% (Grep missed 5 sites!)** | | 14 | `"
+      ]
+    },
+    "9 lines": {
+      "count": 1,
+      "contexts": [
+        "* | 0 call sites | **-99.59%** | | 13 | `WhiteLabelingParams.logoImageUrl` | 268 tokens | 9 lines | **396 tokens** | 5 call sites | **+47.76% (Grep missed 5 sites!)** | | 14 | `DeviceProf"
+      ]
+    },
+    "396 tokens": {
+      "count": 1,
+      "contexts": [
+        "ites | **-99.59%** | | 13 | `WhiteLabelingParams.logoImageUrl` | 268 tokens | 9 lines | **396 tokens** | 5 call sites | **+47.76% (Grep missed 5 sites!)** | | 14 | `DeviceProfile.name` | 46,"
+      ]
+    },
+    "47.76%": {
+      "count": 1,
+      "contexts": [
+        "eLabelingParams.logoImageUrl` | 268 tokens | 9 lines | **396 tokens** | 5 call sites | **+47.76% (Grep missed 5 sites!)** | | 14 | `DeviceProfile.name` | 46,025 tokens | 1,097 lines | **"
+      ]
+    },
+    "302 tokens": {
+      "count": 2,
+      "contexts": [
+        "(Grep missed 5 sites!)** | | 14 | `DeviceProfile.name` | 46,025 tokens | 1,097 lines | **302 tokens** | 3 call sites | **-99.34%** | | 15 | `EntityInfo.name` | 46,025 tokens | 1,097 lines |",
+        "call sites | **-88.20%** | | 18 | `TenantProfile.name` | 46,025 tokens | 1,097 lines | **302 tokens** | 3 call sites | **-99.34%** | | 19 | `AiModel.version` | 12,436 tokens | 321 lines | *"
+      ]
+    },
+    "99.34%": {
+      "count": 2,
+      "contexts": [
+        "| `DeviceProfile.name` | 46,025 tokens | 1,097 lines | **302 tokens** | 3 call sites | **-99.34%** | | 15 | `EntityInfo.name` | 46,025 tokens | 1,097 lines | **189 tokens** | 0 call site",
+        "| `TenantProfile.name` | 46,025 tokens | 1,097 lines | **302 tokens** | 3 call sites | **-99.34%** | | 19 | `AiModel.version` | 12,436 tokens | 321 lines | **260 tokens** | 2 call sites"
+      ]
+    },
+    "189 tokens": {
+      "count": 1,
+      "contexts": [
+        "| 3 call sites | **-99.34%** | | 15 | `EntityInfo.name` | 46,025 tokens | 1,097 lines | **189 tokens** | 0 call sites | **-99.58%** | | 16 | `EntityView.entityId` | 13,989 tokens | 378 lines"
+      ]
+    },
+    "99.58%": {
+      "count": 1,
+      "contexts": [
+        "15 | `EntityInfo.name` | 46,025 tokens | 1,097 lines | **189 tokens** | 0 call sites | **-99.58%** | | 16 | `EntityView.entityId` | 13,989 tokens | 378 lines | **266 tokens** | 2 call si"
+      ]
+    },
+    "13,989 tokens": {
+      "count": 1,
+      "contexts": [
+        ",097 lines | **189 tokens** | 0 call sites | **-99.58%** | | 16 | `EntityView.entityId` | 13,989 tokens | 378 lines | **266 tokens** | 2 call sites | **-98.09%** | | 17 | `HomeDashboardInfo.das"
+      ]
+    },
+    "378 lines": {
+      "count": 1,
+      "contexts": [
+        "89 tokens** | 0 call sites | **-99.58%** | | 16 | `EntityView.entityId` | 13,989 tokens | 378 lines | **266 tokens** | 2 call sites | **-98.09%** | | 17 | `HomeDashboardInfo.dashboardId` |"
+      ]
+    },
+    "266 tokens": {
+      "count": 1,
+      "contexts": [
+        "0 call sites | **-99.58%** | | 16 | `EntityView.entityId` | 13,989 tokens | 378 lines | **266 tokens** | 2 call sites | **-98.09%** | | 17 | `HomeDashboardInfo.dashboardId` | 2,382 tokens |"
+      ]
+    },
+    "98.09%": {
+      "count": 1,
+      "contexts": [
+        "| `EntityView.entityId` | 13,989 tokens | 378 lines | **266 tokens** | 2 call sites | **-98.09%** | | 17 | `HomeDashboardInfo.dashboardId` | 2,382 tokens | 62 lines | **281 tokens** | 2"
+      ]
+    },
+    "2,382 tokens": {
+      "count": 1,
+      "contexts": [
+        "| **266 tokens** | 2 call sites | **-98.09%** | | 17 | `HomeDashboardInfo.dashboardId` | 2,382 tokens | 62 lines | **281 tokens** | 2 call sites | **-88.20%** | | 18 | `TenantProfile.name` |"
+      ]
+    },
+    "62 lines": {
+      "count": 1,
+      "contexts": [
+        "** | 2 call sites | **-98.09%** | | 17 | `HomeDashboardInfo.dashboardId` | 2,382 tokens | 62 lines | **281 tokens** | 2 call sites | **-88.20%** | | 18 | `TenantProfile.name` | 46,025 toke"
+      ]
+    },
+    "281 tokens": {
+      "count": 1,
+      "contexts": [
+        "ites | **-98.09%** | | 17 | `HomeDashboardInfo.dashboardId` | 2,382 tokens | 62 lines | **281 tokens** | 2 call sites | **-88.20%** | | 18 | `TenantProfile.name` | 46,025 tokens | 1,097 line"
+      ]
+    },
+    "88.20%": {
+      "count": 1,
+      "contexts": [
+        "DashboardInfo.dashboardId` | 2,382 tokens | 62 lines | **281 tokens** | 2 call sites | **-88.20%** | | 18 | `TenantProfile.name` | 46,025 tokens | 1,097 lines | **302 tokens** | 3 call s"
+      ]
+    },
+    "12,436 tokens": {
+      "count": 1,
+      "contexts": [
+        "| 1,097 lines | **302 tokens** | 3 call sites | **-99.34%** | | 19 | `AiModel.version` | 12,436 tokens | 321 lines | **260 tokens** | 2 call sites | **-97.90%** | | 20 | `Asset.customerId` | 1"
+      ]
+    },
+    "321 lines": {
+      "count": 1,
+      "contexts": [
+        "**302 tokens** | 3 call sites | **-99.34%** | | 19 | `AiModel.version` | 12,436 tokens | 321 lines | **260 tokens** | 2 call sites | **-97.90%** | | 20 | `Asset.customerId` | 10,933 tokens"
+      ]
+    },
+    "260 tokens": {
+      "count": 1,
+      "contexts": [
+        "* | 3 call sites | **-99.34%** | | 19 | `AiModel.version` | 12,436 tokens | 321 lines | **260 tokens** | 2 call sites | **-97.90%** | | 20 | `Asset.customerId` | 10,933 tokens | 287 lines |"
+      ]
+    },
+    "97.90%": {
+      "count": 1,
+      "contexts": [
+        "| 19 | `AiModel.version` | 12,436 tokens | 321 lines | **260 tokens** | 2 call sites | **-97.90%** | | 20 | `Asset.customerId` | 10,933 tokens | 287 lines | **259 tokens** | 2 call sites"
+      ]
+    },
+    "20 Enterprise APIs": {
+      "count": 1,
+      "contexts": [
+        "10,933 tokens | 287 lines | **259 tokens** | 2 call sites | **-97.63%** | | **TOTAL** | **20 Enterprise APIs** | **445,785 tokens** | **8,477 lines** | **5,963 tokens** | **58 call sites** | **-98.6"
+      ]
+    },
+    "8,477 lines": {
+      "count": 1,
+      "contexts": [
+        "call sites | **-97.63%** | | **TOTAL** | **20 Enterprise APIs** | **445,785 tokens** | **8,477 lines** | **5,963 tokens** | **58 call sites** | **-98.66% Overall** | --- ## 5. Defensive Pu"
+      ]
+    },
+    "58 call sites": {
+      "count": 1,
+      "contexts": [
+        "** | **20 Enterprise APIs** | **445,785 tokens** | **8,477 lines** | **5,963 tokens** | **58 call sites** | **-98.66% Overall** | --- ## 5. Defensive Publication and Intellectual Property Dec"
+      ]
+    },
+    "5.6 Publication Record": {
+      "count": 1,
+      "contexts": [
+        "not included in any public-domain dedication made through this technical disclosure. ### 5.6 Publication Record * **Project:** Sajimora * **Document:** Technical Whitepaper — Defensive Publication * **"
+      ]
+    }
+  },
+  "patent-md": {
+    "1970": {
+      "count": 1,
+      "contexts": [
+        "# FORM 2 ## THE PATENTS ACT, 1970 ### (39 of 1970) ### & ### THE PATENTS RULES, 2003 ## PROVISIONAL SPECIFICATION **(See s"
+      ]
+    },
+    "39 of 1970": {
+      "count": 1,
+      "contexts": [
+        "# FORM 2 ## THE PATENTS ACT, 1970 ### (39 of 1970) ### & ### THE PATENTS RULES, 2003 ## PROVISIONAL SPECIFICATION **(See section 10 and ru"
+      ]
+    },
+    "2003": {
+      "count": 1,
+      "contexts": [
+        "# FORM 2 ## THE PATENTS ACT, 1970 ### (39 of 1970) ### & ### THE PATENTS RULES, 2003 ## PROVISIONAL SPECIFICATION **(See section 10 and rule 13)** --- ### 1. TITLE OF THE"
+      ]
+    },
+    "17,": {
+      "count": 2,
+      "contexts": [
+        "APPLICANT(S) * **Name:** BUDDA JAGADEESH * **Nationality:** Indian * **Address:** D.No. 5-17, 6th Ward, Nanduru, Ponnur (VTC), Guntur District, Andhra Pradesh - 522315, India --- ##",
+        "________ **BUDDA JAGADEESH** *(Applicant and Sole True and First Inventor)* D.No. 5-17, 6th Ward, Nanduru, Ponnur (VTC), Guntur District, Andhra Pradesh - 522315, India Email:"
+      ]
+    },
+    "522315,": {
+      "count": 2,
+      "contexts": [
+        "Address:** D.No. 5-17, 6th Ward, Nanduru, Ponnur (VTC), Guntur District, Andhra Pradesh - 522315, India --- ### 3. PREAMBLE TO THE DESCRIPTION **PROVISIONAL SPECIFICATION:** The follo",
+        "ventor)* D.No. 5-17, 6th Ward, Nanduru, Ponnur (VTC), Guntur District, Andhra Pradesh - 522315, India Email: jagadeeshbudda@outlook.com | Mobile: +91 9032527546"
+      ]
+    },
+    "4 GB": {
+      "count": 1,
+      "contexts": [
+        "requently induces fatal out-of-memory (OOM) crashes (such as V8 heap exhaustion exceeding 4 GB), aborting verification. 2. **Repeated Compiler Bootstrap Latency:** Conversely, co"
+      ]
+    },
+    "80%": {
+      "count": 1,
+      "contexts": [
+        "s) indiscriminately for every file in the directory tree. In fullstack repositories, over 80% of files (e.g., UI styling components, static assets, internal canvas helpers) do not dec"
+      ]
+    },
+    "50 MB": {
+      "count": 3,
+      "contexts": [
+        "n-interface source files, bounding peak memory during native cold source extraction below 50 MB RSS under tested 10,000+ file enterprise workloads. 4. To provide an automated **cross-la",
+        "ughput while bounding process Resident Set Size (RSS) during native cold extraction below 50 MB. * **Memory Boundary Clarification:** The low-memory profile (< 50 MB peak RSS) is measur"
+      ]
+    },
+    "10,000": {
+      "count": 1,
+      "contexts": [
+        "s, bounding peak memory during native cold source extraction below 50 MB RSS under tested 10,000+ file enterprise workloads. 4. To provide an automated **cross-language contract reconcil"
+      ]
+    },
+    "25519 cryptographic contract": {
+      "count": 1,
+      "contexts": [
+        "its updates via operating system atomic file replacement primitives. 7. To provide an **Ed25519 cryptographic contract admission policy engine** to enforce provenance and tamper-evident authorization over ser"
+      ]
+    },
+    "1970,": {
+      "count": 1,
+      "contexts": [
+        "examination standards (including Section 10(5) and Section 16 of the Indian Patents Act, 1970, and 35 U.S.C. § 121), subject to official examination and statutory requirements. --- #"
+      ]
+    },
+    "121": {
+      "count": 1,
+      "contexts": [
+        "(including Section 10(5) and Section 16 of the Indian Patents Act, 1970, and 35 U.S.C. § 121), subject to official examination and statutory requirements. --- ### 9. DETAILED DESCR"
+      ]
+    },
+    "6,": {
+      "count": 1,
+      "contexts": [
+        "ED DESCRIPTION OF SYSTEM ARCHITECTURE AND DATA STRUCTURES Referring to Figures 1 through 6, the system comprises the following subsystems: #### 9.1 Persistent Storage Schema and Co"
+      ]
+    },
+    "9.1 Persistent Storage Schema": {
+      "count": 1,
+      "contexts": [
+        "S Referring to Figures 1 through 6, the system comprises the following subsystems: #### 9.1 Persistent Storage Schema and Compiler Externalization (Class A) The persistent index is managed by an embedded rel"
+      ]
+    },
+    "256": {
+      "count": 4,
+      "contexts": [
+        "); * `type_ir_artifacts`: Stores vendor-neutral normalized TypeIR structures keyed by SHA-256 `ir_hash`; * `language_contract_artifacts`: Stores entity declarations keyed by repositor",
+        "`PRESERVED`, `VIOLATED`, `UNKNOWN`, `NOT_APPLICABLE`) carry an unbroken cryptographic SHA-256 HMAC provenance chain linking repository commit, source file, symbol identity, consumer o"
+      ]
+    },
+    "3,": {
+      "count": 1,
+      "contexts": [
+        "ompiler-State Release, Disconnection, and Process Lifecycle (Class A) Referring to Figure 3, the compiler-state object lifecycle proceeds from live accumulation to explicit disposal."
+      ]
+    },
+    "300": {
+      "count": 1,
+      "contexts": [
+        "t lifecycle proceeds from live accumulation to explicit disposal. In the ingestion phase (300), an `AnalysisContext` instance (302) holds root references to `ts.Program` (304), `TypeC"
+      ]
+    },
+    "302": {
+      "count": 1,
+      "contexts": [
+        "lation to explicit disposal. In the ingestion phase (300), an `AnalysisContext` instance (302) holds root references to `ts.Program` (304), `TypeChecker` (306), and internal mapping c"
+      ]
+    },
+    "304": {
+      "count": 1,
+      "contexts": [
+        "n phase (300), an `AnalysisContext` instance (302) holds root references to `ts.Program` (304), `TypeChecker` (306), and internal mapping caches `programBySourceFile` and `checkerByPr"
+      ]
+    },
+    "306": {
+      "count": 1,
+      "contexts": [
+        "alysisContext` instance (302) holds root references to `ts.Program` (304), `TypeChecker` (306), and internal mapping caches `programBySourceFile` and `checkerByProgram` (308). These s"
+      ]
+    },
+    "308": {
+      "count": 1,
+      "contexts": [
+        "Checker` (306), and internal mapping caches `programBySourceFile` and `checkerByProgram` (308). These structures hold the entire compiler-internal mutable graph (310), including sourc"
+      ]
+    },
+    "310": {
+      "count": 1,
+      "contexts": [
+        "heckerByProgram` (308). These structures hold the entire compiler-internal mutable graph (310), including source file text buffers, AST nodes, and symbol tables. Following selective"
+      ]
+    },
+    "312": {
+      "count": 1,
+      "contexts": [
+        "source file text buffers, AST nodes, and symbol tables. Following selective extraction (312) and persistence commit (314), the architecture initiates an explicit disposal sequence ("
+      ]
+    },
+    "314": {
+      "count": 1,
+      "contexts": [
+        "T nodes, and symbol tables. Following selective extraction (312) and persistence commit (314), the architecture initiates an explicit disposal sequence (316): * `AnalysisContext.disp"
+      ]
+    },
+    "316": {
+      "count": 1,
+      "contexts": [
+        ") and persistence commit (314), the architecture initiates an explicit disposal sequence (316): * `AnalysisContext.dispose()` severs all application-held references by setting `this.p"
+      ]
+    },
+    "114": {
+      "count": 1,
+      "contexts": [
+        "garbage collection heuristics, the architecture terminates the entire ingestion process (114). Process termination triggers operating-system kernel reclamation of allocated process v"
+      ]
+    },
+    "118,": {
+      "count": 1,
+      "contexts": [
+        "ubsequent semantic queries execute within an independent, fresh operating-system process (118, 320). The subsequent process reopens the persistent SQLite database file in read-only / W"
+      ]
+    },
+    "320": {
+      "count": 1,
+      "contexts": [
+        "uent semantic queries execute within an independent, fresh operating-system process (118, 320). The subsequent process reopens the persistent SQLite database file in read-only / WAL m"
+      ]
+    },
+    "9.6 Cache-Friendly Byte": {
+      "count": 1,
+      "contexts": [
+        "een pre-extracted TypeIR records using algebraic subtyping and assignability rules. #### 9.6 Cache-Friendly Byte-Level Source Pre-Filtering & Native Scoped Parser (Class A) In large polyglot repositorie"
+      ]
+    },
+    "3.17 GB": {
+      "count": 1,
+      "contexts": [
+        "s TypeScript V8 compiler services) exhibits higher intermediate memory consumption (e.g. ~3.17 GB RSS during cold Zod ingestion) prior to process exit. * **Hardware-Cooperative Pre-Filter"
+      ]
+    },
+    "9.7 Cross-Language Nominal-to-Structural Wire Schema": {
+      "count": 1,
+      "contexts": [
+        "exical pre-filtering does not compromise type soundness or obligation conservation. #### 9.7 Cross-Language Nominal-to-Structural Wire Schema Reconciliation (Class A) To eliminate runtime integration bugs between nominal backend se"
+      ]
+    },
+    "1,": {
+      "count": 1,
+      "contexts": [
+        "ranch conditions ($\\neg \\text{Condition}$) to synthesize concrete counterexample inputs (-1, 0, NaN, boundary overflows, and edge payloads) to stress-test error-handling paths. * **S"
+      ]
+    },
+    "0,": {
+      "count": 3,
+      "contexts": [
+        "ch conditions ($\\neg \\text{Condition}$) to synthesize concrete counterexample inputs (-1, 0, NaN, boundary overflows, and edge payloads) to stress-test error-handling paths. * **Stri",
+        "get_repo\": \"web-frontend-portal\", \"adapted_call_sites\": 18, \"safety_abstentions\": 0, \"status\": \"PENDING_MANAGER_APPROVAL\" } ``` * The companion PR requires explicit h"
+      ]
+    },
+    "50 ms per method": {
+      "count": 1,
+      "contexts": [
+        "ict Execution Budget Enforcement:** Operates under a strict wall-clock time budget (e.g., 50 ms per method). Exceeding the budget or encountering unmodeled non-linear operations immediately resolv"
+      ]
+    },
+    "9.9 Autonomous AST Test": {
+      "count": 1,
+      "contexts": [
+        "to a fail-closed `UNKNOWN` verdict, eliminating non-deterministic execution jitter. #### 9.9 Autonomous AST Test Call-Site Self-Healing (`sajimora heal`) (Class A) When backend method signatures undergo"
+      ]
+    },
+    "9.11 Ed25519 Cryptographic Contract": {
+      "count": 1,
+      "contexts": [
+        "wn`: Fails closed upon encountering unmodeled local mutations or budget expiration. #### 9.11 Ed25519 Cryptographic Contract Admission Policy (Class A) The system implements a cryptographic artifact admission core"
+      ]
+    },
+    "25519": {
+      "count": 4,
+      "contexts": [
+        "dmission core (`rust/crates/contract-core/src/admission.rs`): * Verifies Base64-encoded Ed25519 digital signatures computed over the UTF-8 lowercase hexadecimal SHA-256 digest of contra",
+        "loyment Admission Control Webhook (Class C) *(Contemplated Preferred Embodiment Notice: Ed25519 cryptographic artifact verification is implemented in Class A; live Kubernetes webhook da"
+      ]
+    },
+    "256 digest of contract": {
+      "count": 1,
+      "contexts": [
+        "se64-encoded Ed25519 digital signatures computed over the UTF-8 lowercase hexadecimal SHA-256 digest of contract artifact JSON files. * Enforces caller-supplied `TrustedProducer` policies specifying all"
+      ]
+    },
+    "1042,": {
+      "count": 1,
+      "contexts": [
+        "SyncManifest`): ```json { \"source_repo\": \"backend-auth-service\", \"source_pr\": 1042, \"target_repo\": \"web-frontend-portal\", \"adapted_call_sites\": 18, \"safety_abste"
+      ]
+    },
+    "18,": {
+      "count": 1,
+      "contexts": [
+        "\"source_pr\": 1042, \"target_repo\": \"web-frontend-portal\", \"adapted_call_sites\": 18, \"safety_abstentions\": 0, \"status\": \"PENDING_MANAGER_APPROVAL\" } ``` * The com"
+      ]
+    },
+    "403,": {
+      "count": 1,
+      "contexts": [
+        "```json { \"response\": { \"allowed\": false, \"status\": { \"code\": 403, \"message\": \"Deployment rejected: Contract signature invalid or broken consumer ob"
+      ]
+    },
+    "609": {
+      "count": 1,
+      "contexts": [
+        ":** Multi-revision commit evaluation on the Zod TypeScript repository (Parent Commit: `68a609ac9b...`, Candidate Commit: `2ec972ecc5...`). Environment: Node.js v22.19.0, V8 12.4.254.2"
+      ]
+    },
+    "972": {
+      "count": 1,
+      "contexts": [
+        "n on the Zod TypeScript repository (Parent Commit: `68a609ac9b...`, Candidate Commit: `2ec972ecc5...`). Environment: Node.js v22.19.0, V8 12.4.254.21, 64-bit platform. * **Conventiona"
+      ]
+    },
+    "254": {
+      "count": 1,
+      "contexts": [
+        "8a609ac9b...`, Candidate Commit: `2ec972ecc5...`). Environment: Node.js v22.19.0, V8 12.4.254.21, 64-bit platform. * **Conventional Baseline Observation:** Monolithic dual-compiler re"
+      ]
+    },
+    "21,": {
+      "count": 1,
+      "contexts": [
+        "9ac9b...`, Candidate Commit: `2ec972ecc5...`). Environment: Node.js v22.19.0, V8 12.4.254.21, 64-bit platform. * **Conventional Baseline Observation:** Monolithic dual-compiler recons"
+      ]
+    },
+    "234,458 ms": {
+      "count": 1,
+      "contexts": [
+        "in memory across passes, precipitating fatal V8 garbage collection heap exhaustion after 234,458 ms (~234.5 seconds). Continuous peak RSS sampling was not completed due to process abort, an"
+      ]
+    },
+    "234.5 seconds": {
+      "count": 1,
+      "contexts": [
+        "ross passes, precipitating fatal V8 garbage collection heap exhaustion after 234,458 ms (~234.5 seconds). Continuous peak RSS sampling was not completed due to process abort, and the downstream"
+      ]
+    },
+    "307,200 bytes": {
+      "count": 1,
+      "contexts": [
+        "ertificates into an embedded SQLite database (`zod-phase5-patent-evidence.db`, file size: 307,200 bytes) completed in 140,953.55 ms (~140.95 seconds). Initial ingestion process memory was measu"
+      ]
+    },
+    "140,953.55 ms": {
+      "count": 1,
+      "contexts": [
+        "SQLite database (`zod-phase5-patent-evidence.db`, file size: 307,200 bytes) completed in 140,953.55 ms (~140.95 seconds). Initial ingestion process memory was measured at RSS = 150.57 MB, whil"
+      ]
+    },
+    "140.95 seconds": {
+      "count": 1,
+      "contexts": [
+        "(`zod-phase5-patent-evidence.db`, file size: 307,200 bytes) completed in 140,953.55 ms (~140.95 seconds). Initial ingestion process memory was measured at RSS = 150.57 MB, while post-extraction"
+      ]
+    },
+    "150.57 MB": {
+      "count": 1,
+      "contexts": [
+        "n 140,953.55 ms (~140.95 seconds). Initial ingestion process memory was measured at RSS = 150.57 MB, while post-extraction memory reached RSS = 3,171.99 MB and Heap Used = 2,873.74 MB. Foll"
+      ]
+    },
+    "3,171.99 MB": {
+      "count": 1,
+      "contexts": [
+        "rocess memory was measured at RSS = 150.57 MB, while post-extraction memory reached RSS = 3,171.99 MB and Heap Used = 2,873.74 MB. Following database commit and close, the ingestion process t"
+      ]
+    },
+    "2,873.74 MB": {
+      "count": 1,
+      "contexts": [
+        "t RSS = 150.57 MB, while post-extraction memory reached RSS = 3,171.99 MB and Heap Used = 2,873.74 MB. Following database commit and close, the ingestion process terminated, and the operating"
+      ]
+    },
+    "126,128,128 bytes": {
+      "count": 1,
+      "contexts": [
+        "ened `zod-phase5-patent-evidence.db`. Process memory before queries was measured at RSS = 126,128,128 bytes (~126.13 MB) and Heap Used = 46,739,488 bytes (~46.74 MB). Three consecutive warm queries"
+      ]
+    },
+    "126.13 MB": {
+      "count": 1,
+      "contexts": [
+        "ent-evidence.db`. Process memory before queries was measured at RSS = 126,128,128 bytes (~126.13 MB) and Heap Used = 46,739,488 bytes (~46.74 MB). Three consecutive warm queries were execut"
+      ]
+    },
+    "46,739,488 bytes": {
+      "count": 1,
+      "contexts": [
+        "emory before queries was measured at RSS = 126,128,128 bytes (~126.13 MB) and Heap Used = 46,739,488 bytes (~46.74 MB). Three consecutive warm queries were executed across the candidate symbols:"
+      ]
+    },
+    "46.74 MB": {
+      "count": 1,
+      "contexts": [
+        "s was measured at RSS = 126,128,128 bytes (~126.13 MB) and Heap Used = 46,739,488 bytes (~46.74 MB). Three consecutive warm queries were executed across the candidate symbols: * **Query"
+      ]
+    },
+    "15.3851 ms": {
+      "count": 1,
+      "contexts": [
+        "queries were executed across the candidate symbols: * **Query 1:** Wall-Clock Latency = 15.3851 ms | Post-Query RSS = 126,992,384 bytes (~127.0 MB) | Post-Query Heap Used = 47,422,592 byte"
+      ]
+    },
+    "126,992,384 bytes": {
+      "count": 1,
+      "contexts": [
+        "he candidate symbols: * **Query 1:** Wall-Clock Latency = 15.3851 ms | Post-Query RSS = 126,992,384 bytes (~127.0 MB) | Post-Query Heap Used = 47,422,592 bytes (~47.4 MB against 68.7 MB total hea"
+      ]
+    },
+    "127.0 MB": {
+      "count": 1,
+      "contexts": [
+        ": * **Query 1:** Wall-Clock Latency = 15.3851 ms | Post-Query RSS = 126,992,384 bytes (~127.0 MB) | Post-Query Heap Used = 47,422,592 bytes (~47.4 MB against 68.7 MB total heap) | Instru"
+      ]
+    },
+    "47,422,592 bytes": {
+      "count": 1,
+      "contexts": [
+        "cy = 15.3851 ms | Post-Query RSS = 126,992,384 bytes (~127.0 MB) | Post-Query Heap Used = 47,422,592 bytes (~47.4 MB against 68.7 MB total heap) | Instrumented: `dualProgramBuilds = 0`, `singlePro"
+      ]
+    },
+    "47.4 MB": {
+      "count": 1,
+      "contexts": [
+        "ost-Query RSS = 126,992,384 bytes (~127.0 MB) | Post-Query Heap Used = 47,422,592 bytes (~47.4 MB against 68.7 MB total heap) | Instrumented: `dualProgramBuilds = 0`, `singleProgramBuilds"
+      ]
+    },
+    "68.7 MB": {
+      "count": 1,
+      "contexts": [
+        "126,992,384 bytes (~127.0 MB) | Post-Query Heap Used = 47,422,592 bytes (~47.4 MB against 68.7 MB total heap) | Instrumented: `dualProgramBuilds = 0`, `singleProgramBuilds = 0`, `analysis"
+      ]
+    },
+    "6.5964 ms": {
+      "count": 1,
+      "contexts": [
+        "= 0`, `gitValidate = 0`, `snapshotMaterialize = 0`. * **Query 2:** Wall-Clock Latency = 6.5964 ms | Post-Query RSS = 127,590,400 bytes (~127.6 MB) | Post-Query Heap Used = 47,964,728 byte"
+      ]
+    },
+    "127,590,400 bytes": {
+      "count": 1,
+      "contexts": [
+        "pshotMaterialize = 0`. * **Query 2:** Wall-Clock Latency = 6.5964 ms | Post-Query RSS = 127,590,400 bytes (~127.6 MB) | Post-Query Heap Used = 47,964,728 bytes (~48.0 MB) | Counters: all 0. * *"
+      ]
+    },
+    "127.6 MB": {
+      "count": 1,
+      "contexts": [
+        "`. * **Query 2:** Wall-Clock Latency = 6.5964 ms | Post-Query RSS = 127,590,400 bytes (~127.6 MB) | Post-Query Heap Used = 47,964,728 bytes (~48.0 MB) | Counters: all 0. * **Query 3:**"
+      ]
+    },
+    "47,964,728 bytes": {
+      "count": 1,
+      "contexts": [
+        "ncy = 6.5964 ms | Post-Query RSS = 127,590,400 bytes (~127.6 MB) | Post-Query Heap Used = 47,964,728 bytes (~48.0 MB) | Counters: all 0. * **Query 3:** Wall-Clock Latency = 5.0240 ms | Post-Quer"
+      ]
+    },
+    "48.0 MB": {
+      "count": 1,
+      "contexts": [
+        "ost-Query RSS = 127,590,400 bytes (~127.6 MB) | Post-Query Heap Used = 47,964,728 bytes (~48.0 MB) | Counters: all 0. * **Query 3:** Wall-Clock Latency = 5.0240 ms | Post-Query RSS = 12"
+      ]
+    },
+    "5.0240 ms": {
+      "count": 1,
+      "contexts": [
+        "ed = 47,964,728 bytes (~48.0 MB) | Counters: all 0. * **Query 3:** Wall-Clock Latency = 5.0240 ms | Post-Query RSS = 128,098,304 bytes (~128.1 MB) | Post-Query Heap Used = 48,428,360 byte"
+      ]
+    },
+    "128,098,304 bytes": {
+      "count": 2,
+      "contexts": [
+        "MB) | Counters: all 0. * **Query 3:** Wall-Clock Latency = 5.0240 ms | Post-Query RSS = 128,098,304 bytes (~128.1 MB) | Post-Query Heap Used = 48,428,360 bytes (~48.4 MB) | Counters: all 0. * **P",
+        "ion Notice:** Following completion of the three warm queries, process RSS was measured at 128,098,304 bytes (~128.10 MB) with managed heap used at 48,428,648 bytes (~48.43 MB). When an explicit gar"
+      ]
+    },
+    "128.1 MB": {
+      "count": 1,
+      "contexts": [
+        "0. * **Query 3:** Wall-Clock Latency = 5.0240 ms | Post-Query RSS = 128,098,304 bytes (~128.1 MB) | Post-Query Heap Used = 48,428,360 bytes (~48.4 MB) | Counters: all 0. * **Post-Query S"
+      ]
+    },
+    "48,428,360 bytes": {
+      "count": 1,
+      "contexts": [
+        "ncy = 5.0240 ms | Post-Query RSS = 128,098,304 bytes (~128.1 MB) | Post-Query Heap Used = 48,428,360 bytes (~48.4 MB) | Counters: all 0. * **Post-Query Stability & Technical Limitation Notice:** F"
+      ]
+    },
+    "48.4 MB": {
+      "count": 1,
+      "contexts": [
+        "ost-Query RSS = 128,098,304 bytes (~128.1 MB) | Post-Query Heap Used = 48,428,360 bytes (~48.4 MB) | Counters: all 0. * **Post-Query Stability & Technical Limitation Notice:** Following c"
+      ]
+    },
+    "128.10 MB": {
+      "count": 1,
+      "contexts": [
+        "ing completion of the three warm queries, process RSS was measured at 128,098,304 bytes (~128.10 MB) with managed heap used at 48,428,648 bytes (~48.43 MB). When an explicit garbage collect"
+      ]
+    },
+    "48,428,648 bytes": {
+      "count": 1,
+      "contexts": [
+        "ies, process RSS was measured at 128,098,304 bytes (~128.10 MB) with managed heap used at 48,428,648 bytes (~48.43 MB). When an explicit garbage collection was triggered (`global.gc()`), managed h"
+      ]
+    },
+    "48.43 MB": {
+      "count": 1,
+      "contexts": [
+        "s measured at 128,098,304 bytes (~128.10 MB) with managed heap used at 48,428,648 bytes (~48.43 MB). When an explicit garbage collection was triggered (`global.gc()`), managed heap used dr"
+      ]
+    },
+    "38,977,960 bytes": {
+      "count": 1,
+      "contexts": [
+        "n explicit garbage collection was triggered (`global.gc()`), managed heap used dropped to 38,977,960 bytes (~38.98 MB), while process RSS was observed at 129,277,952 bytes (~129.28 MB). *(Limita"
+      ]
+    },
+    "38.98 MB": {
+      "count": 1,
+      "contexts": [
+        "collection was triggered (`global.gc()`), managed heap used dropped to 38,977,960 bytes (~38.98 MB), while process RSS was observed at 129,277,952 bytes (~129.28 MB). *(Limitation Notice"
+      ]
+    },
+    "129,277,952 bytes": {
+      "count": 1,
+      "contexts": [
+        "aged heap used dropped to 38,977,960 bytes (~38.98 MB), while process RSS was observed at 129,277,952 bytes (~129.28 MB). *(Limitation Notice: Because the conventional monolithic baseline suffere"
+      ]
+    },
+    "129.28 MB": {
+      "count": 1,
+      "contexts": [
+        "ed to 38,977,960 bytes (~38.98 MB), while process RSS was observed at 129,277,952 bytes (~129.28 MB). *(Limitation Notice: Because the conventional monolithic baseline suffered fatal heap"
+      ]
+    },
+    "911": {
+      "count": 1,
+      "contexts": [
+        "hout compiler re-instantiation).* #### Benchmark B: Closed-Loop Obligation Conservation (911-Query Production Suite) * **Workload:** Semantic Coverage Specification v1 comprising 911"
+      ]
+    },
+    "911 multi-revision query pairs": {
+      "count": 1,
+      "contexts": [
+        "911-Query Production Suite) * **Workload:** Semantic Coverage Specification v1 comprising 911 multi-revision query pairs across 6 complexity tiers. Hardware: AMD Ryzen 5 5625U (12 logical cores), 16 GB RAM. * *"
+      ]
+    },
+    "5625": {
+      "count": 2,
+      "contexts": [
+        "omprising 911 multi-revision query pairs across 6 complexity tiers. Hardware: AMD Ryzen 5 5625U (12 logical cores), 16 GB RAM. * **Conservation Gate Finding:** 2,673 obligations were g",
+        "O type pools) and 2,279 TypeScript client files. Platform: Windows 11 x86_64, AMD Ryzen 5 5625U (12 logical processors), 16 GB RAM. * **Cache-Friendly Pre-Filtering Finding:** By inspe"
+      ]
+    },
+    "16 GB": {
+      "count": 2,
+      "contexts": [
+        "on query pairs across 6 complexity tiers. Hardware: AMD Ryzen 5 5625U (12 logical cores), 16 GB RAM. * **Conservation Gate Finding:** 2,673 obligations were generated from 1,814 discove",
+        "ipt client files. Platform: Windows 11 x86_64, AMD Ryzen 5 5625U (12 logical processors), 16 GB RAM. * **Cache-Friendly Pre-Filtering Finding:** By inspecting raw byte slices prior to c"
+      ]
+    },
+    "2,673": {
+      "count": 2,
+      "contexts": [
+        "rdware: AMD Ryzen 5 5625U (12 logical cores), 16 GB RAM. * **Conservation Gate Finding:** 2,673 obligations were generated from 1,814 discovered references (1,775 confirmed static refer",
+        "red references (1,775 confirmed static references, 39 unresolved dynamic boundaries). All 2,673 obligations were accounted for by the `ConservationGate`, achieving complete obligation a"
+      ]
+    },
+    "1,814": {
+      "count": 1,
+      "contexts": [
+        "cores), 16 GB RAM. * **Conservation Gate Finding:** 2,673 obligations were generated from 1,814 discovered references (1,775 confirmed static references, 39 unresolved dynamic boundarie"
+      ]
+    },
+    "1,775": {
+      "count": 1,
+      "contexts": [
+        "vation Gate Finding:** 2,673 obligations were generated from 1,814 discovered references (1,775 confirmed static references, 39 unresolved dynamic boundaries). All 2,673 obligations wer"
+      ]
+    },
+    "422": {
+      "count": 1,
+      "contexts": [
+        "ops = 0). * **Verdict Distribution & Accuracy Limitation:** Terminal verdicts resolved to 422 `VIOLATED`, 130 `NOT_APPLICABLE`, and 359 `UNKNOWN` (fail-closed abstentions where dynami"
+      ]
+    },
+    "130": {
+      "count": 1,
+      "contexts": [
+        "rdict Distribution & Accuracy Limitation:** Terminal verdicts resolved to 422 `VIOLATED`, 130 `NOT_APPLICABLE`, and 359 `UNKNOWN` (fail-closed abstentions where dynamic property looku"
+      ]
+    },
+    "359": {
+      "count": 1,
+      "contexts": [
+        "acy Limitation:** Terminal verdicts resolved to 422 `VIOLATED`, 130 `NOT_APPLICABLE`, and 359 `UNKNOWN` (fail-closed abstentions where dynamic property lookups or unresolved boundarie"
+      ]
+    },
+    "560": {
+      "count": 1,
+      "contexts": [
+        "nhandled runtime crashes. The exact match rate against expected ground-truth verdicts was 560 out of 911 queries (61.5%). The remaining 351 non-matching queries were conservatively de"
+      ]
+    },
+    "911 queries": {
+      "count": 1,
+      "contexts": [
+        "ntime crashes. The exact match rate against expected ground-truth verdicts was 560 out of 911 queries (61.5%). The remaining 351 non-matching queries were conservatively demoted to `UNKNOWN`"
+      ]
+    },
+    "61.5%": {
+      "count": 1,
+      "contexts": [
+        ". The exact match rate against expected ground-truth verdicts was 560 out of 911 queries (61.5%). The remaining 351 non-matching queries were conservatively demoted to `UNKNOWN` due to"
+      ]
+    },
+    "351 non-matching queries": {
+      "count": 1,
+      "contexts": [
+        "against expected ground-truth verdicts was 560 out of 911 queries (61.5%). The remaining 351 non-matching queries were conservatively demoted to `UNKNOWN` due to fail-closed safety gates encountering dyn"
+      ]
+    },
+    "6 worker threads": {
+      "count": 1,
+      "contexts": [
+        "ity. * **Throughput Finding:** Executing verification queries across a concurrent pool of 6 worker threads reduced total wall-clock execution time from 88.6 minutes (sequential baseline duration:"
+      ]
+    },
+    "88.6 minutes": {
+      "count": 1,
+      "contexts": [
+        "across a concurrent pool of 6 worker threads reduced total wall-clock execution time from 88.6 minutes (sequential baseline duration: 5,316,000 ms) to 28.1 minutes (parallel duration: 1,686,00"
+      ]
+    },
+    "5,316,000 ms": {
+      "count": 1,
+      "contexts": [
+        "reduced total wall-clock execution time from 88.6 minutes (sequential baseline duration: 5,316,000 ms) to 28.1 minutes (parallel duration: 1,686,000 ms), representing a 3.15x speedup. #### B"
+      ]
+    },
+    "28.1 minutes": {
+      "count": 1,
+      "contexts": [
+        "ll-clock execution time from 88.6 minutes (sequential baseline duration: 5,316,000 ms) to 28.1 minutes (parallel duration: 1,686,000 ms), representing a 3.15x speedup. #### Benchmark C: Cross"
+      ]
+    },
+    "1,686,000 ms": {
+      "count": 1,
+      "contexts": [
+        "minutes (sequential baseline duration: 5,316,000 ms) to 28.1 minutes (parallel duration: 1,686,000 ms), representing a 3.15x speedup. #### Benchmark C: Cross-Language Enterprise Fullstack Ev"
+      ]
+    },
+    "3.15x": {
+      "count": 1,
+      "contexts": [
+        "duration: 5,316,000 ms) to 28.1 minutes (parallel duration: 1,686,000 ms), representing a 3.15x speedup. #### Benchmark C: Cross-Language Enterprise Fullstack Evaluation (`grocery_full"
+      ]
+    },
+    "138 source files": {
+      "count": 1,
+      "contexts": [
+        ") * **Workload:** Multi-tier enterprise codebase comprising a Java Spring Boot 3 backend (138 source files) and a React 18 TypeScript frontend client. * **Extraction Finding:** 86 of 86 REST endpo"
+      ]
+    },
+    "18 TypeScript frontend client": {
+      "count": 1,
+      "contexts": [
+        "nterprise codebase comprising a Java Spring Boot 3 backend (138 source files) and a React 18 TypeScript frontend client. * **Extraction Finding:** 86 of 86 REST endpoint response schemas resolved successfully"
+      ]
+    },
+    "86 REST endpoint response schemas": {
+      "count": 1,
+      "contexts": [
+        "source files) and a React 18 TypeScript frontend client. * **Extraction Finding:** 86 of 86 REST endpoint response schemas resolved successfully (including Spring Data `Page<T>` pagination containers and interned"
+      ]
+    },
+    "54 property test suites": {
+      "count": 1,
+      "contexts": [
+        "e<T>` pagination containers and interned enum sets). * **Synthesis & Execution Finding:** 54 property test suites synthesized (49 `[CONTRACT_TEST]`, 5 `[ADVISORY_FALLBACK_TEST]`), achieving a 100% test p"
+      ]
+    },
+    "100%": {
+      "count": 1,
+      "contexts": [
+        "test suites synthesized (49 `[CONTRACT_TEST]`, 5 `[ADVISORY_FALLBACK_TEST]`), achieving a 100% test pass rate in both `mvn test-compile` (Java) and `npx vitest` execution (54/54 passin"
+      ]
+    },
+    "54/54": {
+      "count": 1,
+      "contexts": [
+        "eving a 100% test pass rate in both `mvn test-compile` (Java) and `npx vitest` execution (54/54 passing in 4.54s in TypeScript). #### Benchmark D: Ultra-Large Enterprise Monorepo Evalu"
+      ]
+    },
+    "13,866 source files": {
+      "count": 1,
+      "contexts": [
+        "orkload:** Production-grade enterprise IoT platform repository (`thingsboard`) comprising 13,866 source files, including 11,587 Java source files (containing 1,461 Spring Boot REST controller endpoin"
+      ]
+    },
+    "11,587 Java source files": {
+      "count": 1,
+      "contexts": [
+        "erprise IoT platform repository (`thingsboard`) comprising 13,866 source files, including 11,587 Java source files (containing 1,461 Spring Boot REST controller endpoints and complex DTO type pools) and 2"
+      ]
+    },
+    "1,461 Spring Boot REST controller endpoints": {
+      "count": 1,
+      "contexts": [
+        "ngsboard`) comprising 13,866 source files, including 11,587 Java source files (containing 1,461 Spring Boot REST controller endpoints and complex DTO type pools) and 2,279 TypeScript client files. Platform: Windows 11 x86_6"
+      ]
+    },
+    "2,279 TypeScript client files": {
+      "count": 1,
+      "contexts": [
+        "s (containing 1,461 Spring Boot REST controller endpoints and complex DTO type pools) and 2,279 TypeScript client files. Platform: Windows 11 x86_64, AMD Ryzen 5 5625U (12 logical processors), 16 GB RAM. * **C"
+      ]
+    },
+    "11 x": {
+      "count": 1,
+      "contexts": [
+        "ndpoints and complex DTO type pools) and 2,279 TypeScript client files. Platform: Windows 11 x86_64, AMD Ryzen 5 5625U (12 logical processors), 16 GB RAM. * **Cache-Friendly Pre-Filter"
+      ]
+    },
+    "64,": {
+      "count": 1,
+      "contexts": [
+        "s and complex DTO type pools) and 2,279 TypeScript client files. Platform: Windows 11 x86_64, AMD Ryzen 5 5625U (12 logical processors), 16 GB RAM. * **Cache-Friendly Pre-Filtering Fi"
+      ]
+    },
+    "1,200": {
+      "count": 1,
+      "contexts": [
+        "llocation, the TypeScript pre-filter bypassed AST construction entirely for approximately 1,200 non-HTTP UI/canvas files. * **Multi-Core Work-Stealing Throughput Finding:** Distributing"
+      ]
+    },
+    "4,886 ms": {
+      "count": 1,
+      "contexts": [
+        "on work-stealing parallel iterator reduced Java route extraction wall-clock duration from 4,886 ms to 1,425 ms (a 3.43x speedup). * **Concurrent Scoped Execution:** Concurrently executing"
+      ]
+    },
+    "1,425 ms": {
+      "count": 1,
+      "contexts": [
+        "ling parallel iterator reduced Java route extraction wall-clock duration from 4,886 ms to 1,425 ms (a 3.43x speedup). * **Concurrent Scoped Execution:** Concurrently executing backend Java"
+      ]
+    },
+    "3.43x": {
+      "count": 1,
+      "contexts": [
+        "l iterator reduced Java route extraction wall-clock duration from 4,886 ms to 1,425 ms (a 3.43x speedup). * **Concurrent Scoped Execution:** Concurrently executing backend Java extracti"
+      ]
+    },
+    "13,866 files": {
+      "count": 1,
+      "contexts": [
+        "peScript extraction within `std::thread::scope` completed full cold extraction across all 13,866 files in 3.79 seconds wall-clock time (full repository initialization completed in 4.15 seconds"
+      ]
+    },
+    "3.79 seconds": {
+      "count": 1,
+      "contexts": [
+        "ion within `std::thread::scope` completed full cold extraction across all 13,866 files in 3.79 seconds wall-clock time (full repository initialization completed in 4.15 seconds). * **Native Me"
+      ]
+    },
+    "4.15 seconds": {
+      "count": 1,
+      "contexts": [
+        "13,866 files in 3.79 seconds wall-clock time (full repository initialization completed in 4.15 seconds). * **Native Memory Profile Finding:** Peak Resident Set Size (RSS) during whole-reposito"
+      ]
+    },
+    "44.53 MB": {
+      "count": 1,
+      "contexts": [
+        "ak Resident Set Size (RSS) during whole-repository native cold extraction was measured at 44.53 MB (46,694,400 bytes) with zero managed garbage collection pause latency. --- ### 13. INDU"
+      ]
+    },
+    "46,694,400 bytes": {
+      "count": 1,
+      "contexts": [
+        "t Set Size (RSS) during whole-repository native cold extraction was measured at 44.53 MB (46,694,400 bytes) with zero managed garbage collection pause latency. --- ### 13. INDUSTRIAL APPLICABILI"
+      ]
+    },
+    "2026": {
+      "count": 1,
+      "contexts": [
+        "nt stalls. --- ### 14. DATED AND SIGNED Dated this ________ day of __________________, 2026. ____________________________________________ **BUDDA JAGADEESH** *(Applicant and"
+      ]
+    },
+    "9032527546": {
+      "count": 1,
+      "contexts": [
+        "istrict, Andhra Pradesh - 522315, India Email: jagadeeshbudda@outlook.com | Mobile: +91 9032527546"
+      ]
+    }
+  }
+}

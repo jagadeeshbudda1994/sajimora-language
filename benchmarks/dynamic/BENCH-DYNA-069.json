@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-DYNA-069",
+  "category": "dynamic",
+  "language": "Rust",
+  "framework": "Actix-Web",
+  "source_file": "src/services/dyn_69.ru",
+  "ast_context": "const version = isV2 ? '/v2' : '/v5';\n// constant resolved in context\nconst version = '/v2';\nrouter.get(`/api${version}/status/:serviceName`, checkStatus);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v2/status/:serviceName",
+    "path_variables": [
+      "serviceName"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_69.ru",
+      "symbol": "template_expression",
+      "source_expression": "router.get(`/api${version}/status/:serviceName`, checkStatus);",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "holdout"
+}

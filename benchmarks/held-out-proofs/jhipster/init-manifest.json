@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "status": "complete",
+  "sajimora_version": "0.1.0",
+  "initialized_at": "2026-10-27T00:00:00Z",
+  "roots": {
+    "repo_root": "E:\\sajimora_benchmark_repos\\jhipster-sample-app",
+    "backend_root": ".",
+    "frontend_root": "src/main/webapp",
+    "service_id": "jhipster-sample-app"
+  },
+  "owned": { "package_json": null, "hook": null, "gitignore": null },
+  "artifacts": [
+    { "path": ".sajimora/frontend-contract.json", "kind": "frontend-contract", "is_tracked": false }
+  ]
+}

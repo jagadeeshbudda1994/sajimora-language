@@ -1,0 +1,111 @@
+to str_child -> returns List of Int:
+    let out be host_buf_new()
+    let s be List of Int [116, 101, 115, 116, 95, 99, 104, 105, 108, 100, 46, 101, 120, 101]
+    let mutable b be out
+    for i from 0 to host_buf_len(s):
+        set b to host_buf_push(b, host_buf_get(s, i))
+    return b
+
+to str_bad -> returns List of Int:
+    let out be host_buf_new()
+    let s be List of Int [110, 111, 110, 101, 120, 105, 115, 116, 101, 110, 116, 46, 101, 120, 101]
+    let mutable b be out
+    for i from 0 to host_buf_len(s):
+        set b to host_buf_push(b, host_buf_get(s, i))
+    return b
+
+to str_arg1_expected -> returns List of Int:
+    # "arg1"
+    let out be host_buf_new()
+    let s be List of Int [97, 114, 103, 49]
+    let mutable b be out
+    for i from 0 to host_buf_len(s):
+        set b to host_buf_push(b, host_buf_get(s, i))
+    return b
+
+to str_arg2_expected -> returns List of Int:
+    # "arg two with spaces"
+    let out be host_buf_new()
+    let s be List of Int [97, 114, 103, 32, 116, 119, 111, 32, 119, 105, 116, 104, 32, 115, 112, 97, 99, 101, 115]
+    let mutable b be out
+    for i from 0 to host_buf_len(s):
+        set b to host_buf_push(b, host_buf_get(s, i))
+    return b
+
+to list_eq with a as List of Int, b as List of Int -> returns Int:
+    let la be host_buf_len(a)
+    let lb be host_buf_len(b)
+    if la != lb:
+        return 0
+    for i from 0 to la:
+        if host_buf_get(a, i) != host_buf_get(b, i):
+            return 0
+    return 1
+
+to start application with permission to read files, write files -> returns Int:
+    # 1. Test argc (expecting exactly 4: exe, arg1, arg two with spaces, arg3)
+    let argc be host_argc()
+    if argc != 4:
+        return 1
+
+    # 2. Test arg(0) non-empty
+    let a0 be host_arg(0)
+    if host_buf_len(a0) < 1:
+        return 2
+
+    # 3. Test exact matching of arg(1): "arg1"
+    let a1 be host_arg(1)
+    if list_eq(a1, str_arg1_expected()) != 1:
+        return 10
+
+    # 4. Test exact matching of quoted arg(2): "arg two with spaces"
+    let a2 be host_arg(2)
+    if list_eq(a2, str_arg2_expected()) != 1:
+        return 20
+
+    # 5. Test negative index and OOB index
+    let a_neg be host_arg(0 - 1)
+    if host_buf_len(a_neg) != 0:
+        return 3
+
+    let a_oob be host_arg(9999)
+    if host_buf_len(a_oob) != 0:
+        return 4
+
+    # 6. Spawn child process
+    let c_path be str_child()
+    let h be host_spawn(c_path, c_path)
+    if h <= 0:
+        return 101
+
+    let w be host_wait(h)
+    if w != 0:
+        return 102
+
+    let ec be host_process_exit_code(h)
+    if ec != 42:
+        return 103
+
+    let cl be host_close_process(h)
+    if cl != 0:
+        return 104
+
+    # 7. Bad executable test (fails safely)
+    let b_path be str_bad()
+    let bad_h be host_spawn(b_path, b_path)
+    if bad_h != 0 - 1:
+        return 105
+
+    let bad_w be host_wait(bad_h)
+    if bad_w != 0 - 1:
+        return 106
+
+    let bad_ec be host_process_exit_code(bad_h)
+    if bad_ec != 0 - 1:
+        return 107
+
+    let bad_cl be host_close_process(bad_h)
+    if bad_cl != 0 - 1:
+        return 108
+
+    return 0

@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-084",
+  "category": "static",
+  "language": "Ruby",
+  "framework": "Rails",
+  "source_file": "src/controllers/stat_84.ru",
+  "ast_context": "route('POST', '/api/v2/system/backup', handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v2/system/backup",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_84.ru",
+      "symbol": "route_declaration",
+      "source_expression": "route('POST', '/api/v2/system/backup', handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit POST HTTP verb.",
+  "difficulty": "EASY",
+  "split": "holdout"
+}

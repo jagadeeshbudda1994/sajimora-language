@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-009",
+  "category": "static",
+  "language": "Rust",
+  "framework": "Actix-Web",
+  "source_file": "src/controllers/stat_9.ru",
+  "ast_context": "#[actix_web::post(\"/api/v1/auth/logout\")]\nasync fn handler() -> impl Responder {}",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v1/auth/logout",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_9.ru",
+      "symbol": "route_declaration",
+      "source_expression": "#[actix_web::post(\"/api/v1/auth/logout\")]",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit POST HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

@@ -1,0 +1,627 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------< io.github.jhipster.sample:jhipster-sample-application >--------
+[INFO] Building Jhipster Sample Application 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-versions) @ jhipster-sample-application ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-dependencyConvergence) @ jhipster-sample-application ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- properties:1.3.1:read-project-properties (default) @ jhipster-sample-application ---
+[INFO] Loading 40 properties from File: E:\sajimora_benchmark_repos\jhipster-sample-app\sonar-project.properties
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (pre-unit-tests) @ jhipster-sample-application ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- spotless:3.10.2:apply (spotless) @ jhipster-sample-application ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] clean file: E:\sajimora_benchmark_repos\jhipster-sample-app\src\test\java\io\github\jhipster\sample\web\rest\JHipsterContractTest.java
+[INFO] Spotless.Java is keeping 137 files clean - 1 were changed to be clean, 136 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- spring-boot:4.1.1:build-info (build-info) @ jhipster-sample-application ---
+[INFO] 
+[INFO] --- checksum:1.11:files (create-pre-compiled-webapp-checksum) @ jhipster-sample-application ---
+[INFO] 
+[INFO] --- antrun:3.2.0:run (eval-frontend-checksum) @ jhipster-sample-application ---
+[INFO] Executing tasks
+[INFO] Executed tasks
+[WARNING] Ant property 'jtds.version=1.3.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'logback.version=1.5.38' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'r2dbc-h2.version=1.1.0.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'infinispan.version=16.1.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-enforcer-plugin.version=3.6.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'profile.tls=' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jaxen.version=2.0.6' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'thymeleaf-extras-data-attribute.version=2.0.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria=S7027-domain, S3437, S7027-dto, UndocumentedApi, S125, S4502, S4684, S5145, S6437, S6437-2, S6418, S2187, S1192' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-boot.run.main-class=io.github.jhipster.sample.JhipsterSampleApplicationApp' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-source-plugin.version=3.4.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'httpclient5.version=5.6.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-deploy-plugin.version=3.1.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar-maven-plugin.version=5.8.0.7211' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.testExecutionReportPaths=target/test-results/TESTS-results-sonar-vitest.xml' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'r2dbc-pool.version=1.0.2.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jetty.version=12.1.12' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-jar-plugin.version=3.5.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'webjars-locator-core.version=0.59' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.UndocumentedApi.resourceKey=src/main/java/io/github/jhipster/sample/**/*' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'mongodb.version=5.8.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-xml-bind.version=4.0.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'commons-logging.version=1.3.6' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sqlite-jdbc.version=3.53.2.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'liquibase-plugin.password=' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'caffeine.version=3.2.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'httpcore.version=4.4.16' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S4684.ruleKey=java:S4684' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'javax-cache.version=1.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'awaitility.version=4.3.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-pulsar.version=2.0.7' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'project.build.sourceEncoding=UTF-8' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'netty.version=4.2.17.Final' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'hsqldb.version=2.7.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'nohttp-checkstyle.version=0.0.11' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'hibernate.version=7.4.5.Final' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'derby.version=10.16.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-javadoc-plugin.version=3.12.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.java.codeCoveragePlugin=jacoco' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'xmlunit2.version=2.11.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'protobuf-java.version=4.35.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-websocket.version=2.2.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'r2dbc-mysql.version=1.4.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'groovy.version=5.0.8' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'couchbase-client.version=3.11.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'liquibase-plugin.username=jhipsterSampleApplication' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'r2dbc-spi.version=1.0.0.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S6437-2.resourceKey=src/main/resources/config/application-tls.yml' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'aspectj.version=1.9.25.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'json-smart.version=2.6.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'frontend-maven-plugin.version=2.0.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S4502.ruleKey=java:S4502' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'mssql-jdbc.version=13.4.0.jre11' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring.profiles.active=dev' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S7027-domain.ruleKey=javaarchitecture:S7027' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-cloud-dependencies.version=2025.1.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven.version=3.2.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S1192.resourceKey=src/main/java/io/github/jhipster/sample/config/CacheConfiguration.java' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'profile.api-docs=' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'angus-mail.version=2.0.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'lifecycle-mapping.version=1.0.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'r2dbc-mssql.version=1.0.5.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.UndocumentedApi.ruleKey=squid:UndocumentedApi' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'zipkin-reporter.version=3.5.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jersey.version=4.0.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-integration.version=7.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'profile.test=test,testdev' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'wsdl4j.version=1.6.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-activation.version=2.1.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'reactive-streams.version=1.0.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'glassfish-jstl.version=3.0.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'dependency-management-plugin.version=1.1.7' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'profile.e2e=' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'artemis.version=2.53.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'graphql-java.version=25.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'commons-dbcp2.version=2.14.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-grpc.version=1.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'rsocket.version=1.1.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'git-commit-id-maven-plugin.version=9.2.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'xml-maven-plugin.version=1.2.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jib-maven-plugin.architecture=amd64' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'kotlin.version=2.3.21' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jmustache.version=1.16' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-json-bind.version=3.0.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S125.resourceKey=src/main/resources/logback-spring.xml' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-hateoas.version=3.1.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'kafka.version=4.2.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S5145.resourceKey=src/main/java/io/github/jhipster/sample/**/*' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-antrun-plugin.version=3.2.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'testcontainers-redis-module.version=2.2.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'activemq.version=6.2.9' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'rabbit-amqp-client.version=5.30.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'httpasyncclient.version=4.1.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-servlet.version=6.1.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-ws.version=5.0.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.tests=src' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'gson.version=2.13.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'nekohtml.version=1.9.22' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'classmate.version=1.7.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'tomcat.version=11.0.24' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'cassandra-driver.version=4.19.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'reactor-bom.version=2025.0.7' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'hamcrest.version=3.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'brave.version=6.3.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jacoco-maven-plugin.version=0.8.15' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'liquibase.version=5.0.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'rabbit-stream-client.version=1.6.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'modernizer-maven-plugin.version=3.5.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jib-maven-plugin.image=eclipse-temurin:25-jre-noble' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jhipster-framework.version=9.4.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S4684.resourceKey=src/main/java/io/github/jhipster/sample/web/rest/**/*' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-jms.version=3.1.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-restdocs.version=4.0.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'snakeyaml.version=2.6' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'protobuf-maven-plugin.version=5.1.8' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S6437.resourceKey=src/main/resources/config/application-secret-samples.yml' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-session.version=4.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'opentelemetry.version=1.62.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'build-helper-maven-plugin.version=3.6.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'byte-buddy.version=1.18.11' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'log4j2.version=2.25.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'liquibase-plugin.hibernate-dialect=org.hibernate.dialect.H2Dialect' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'slf4j.version=2.0.18' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'selenium-htmlunit.version=4.43.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'springdoc-openapi-starter-webmvc-api.version=3.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'thymeleaf-layout-dialect.version=4.0.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'quartz.version=2.5.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'junit.version=4.13.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-annotation.version=3.0.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'cyclonedx-maven-plugin.version=2.9.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-persistence.version=3.2.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'javax-money.version=1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'h2.version=2.4.240' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-boot.version=4.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'micrometer-tracing.version=1.7.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'junit-jupiter.version=6.0.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'commons-codec.version=1.21.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'pooled-jms.version=3.2.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-checkstyle-plugin.version=3.6.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'assertj.version=3.27.7' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'gatling-maven-plugin.version=4.21.12' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'native-build-tools-plugin.version=1.1.8' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'oracle-r2dbc.version=1.3.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-xml-soap.version=3.0.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-surefire-plugin.version=3.5.6' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S7027-dto.resourceKey=src/main/java/io/github/jhipster/sample/service/dto/**/*' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jackson-2-bom.version=2.21.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven.compiler.target=21' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-install-plugin.version=3.1.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'versions-maven-plugin.version=2.21.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'npm.version=12.0.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'lombok.version=1.18.46' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-transaction.version=2.0.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'pulsar.version=4.2.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-ldap.version=4.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'r2dbc-mariadb.version=1.4.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven.compiler.release=21' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'commons-pool.version=1.6' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'vibur.version=26.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S6418.ruleKey=yaml:S6418' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-framework.version=7.0.9' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-mail.version=2.1.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'lettuce.version=7.5.2.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-validation.version=3.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sendgrid.version=4.10.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'mysql.version=9.7.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'properties-maven-plugin.version=1.3.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-kafka.version=4.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.sourceEncoding=UTF-8' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'saaj-impl.version=3.0.6' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jsonassert.version=1.5.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'janino.version=3.1.12' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'thymeleaf.version=3.1.5.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S7027-domain.resourceKey=src/main/java/io/github/jhipster/sample/domain/**/*' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'prometheus-client.version=1.7.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven.build.timestamp.format=yyyyMMddHHmmss' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'liquibase-plugin.driver=org.h2.Driver' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'oracle-database.version=23.26.3.0.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jooq.version=3.21.7' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'flyway.version=12.4.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S6437.ruleKey=java:S6437' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'neo4j-java-driver.version=6.1.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jboss-logging.version=3.6.3.Final' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'prometheus-simpleclient.version=0.16.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-management.version=1.1.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'rxjava3.version=3.1.12' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'java.version=21' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jaybird.version=6.0.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'run.addResources=false' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'micrometer.version=1.17.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'profile.no-liquibase=' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-shade-plugin.version=3.6.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S3437.ruleKey=squid:S3437' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-json.version=2.1.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jdom2.version=2.0.6.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S2187.resourceKey=src/test/java/gatling/**/*' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'webjars-locator-lite.version=1.1.4' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S4502.resourceKey=src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'gatling.version=3.15.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'unboundid-ldapsdk.version=7.0.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-failsafe-plugin.version=3.5.6' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'mockito.version=5.23.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'r2dbc-proxy.version=1.1.6.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-ws-rs.version=4.0.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.sources=src' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'postgresql.version=42.7.13' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'hazelcast.version=5.5.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.coverage.jacoco.xmlReportPaths=target/site/**/jacoco*.xml' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jedis.version=7.4.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spotless-maven-plugin.version=3.10.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'grpc-java.version=1.83.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jetty-reactive-httpclient.version=4.1.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-servlet-jsp-jstl.version=3.0.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'node.version=v24.21.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-clean-plugin.version=3.5.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S6437-2.ruleKey=java:S6437' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'httpcore5.version=5.4.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'm2e.apt.activation=jdt_apt' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'liquibase-plugin.url=jdbc:h2:tcp://localhost:18080/mem:jhipsterSampleApplication' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.exclusions=src/main/webapp/content/**/*.*, src/main/webapp/i18n/*.ts, target/classes/static/**/*.*' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.host.url=http://localhost:9001' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'hibernate-validator.version=9.1.3.Final' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S7027-dto.ruleKey=javaarchitecture:S7027' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'mapstruct.version=1.6.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'resource.delimiter=@' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'checkstyle.version=14.1.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'argLine=-Xmx1G' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.projectName=jhipsterSampleApplication generated by jhipster' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'kotlin-coroutines.version=1.10.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'hikaricp.version=7.0.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S125.ruleKey=xml:S125' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-data-bom.version=2026.0.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.junit.reportPaths=target/surefire-reports,target/failsafe-reports' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven.compiler.source=21' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-invoker-plugin.version=3.9.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.test.inclusions=src/test/**/*.*, src/main/webapp/app/**/*.spec.ts' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-dependency-plugin.version=3.10.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-amqp.version=4.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'commons-lang3.version=3.20.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'checksum-maven-plugin.version=1.11' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.javascript.lcov.reportPaths=target/test-results/lcov.info' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-inject.version=2.0.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'r2dbc-postgresql.version=1.1.2.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jackson-bom.version=3.1.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'querydsl.version=5.1.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-batch.version=6.0.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S5145.ruleKey=javasecurity:S5145' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'freemarker.version=2.3.34' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jspecify.version=1.0.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S2187.ruleKey=java:S2187' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'selenium.version=4.43.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-war-plugin.version=3.5.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'influxdb-java.version=2.25' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-help-plugin.version=3.5.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-resources-plugin.version=3.5.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'json-path.version=2.10.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S3437.resourceKey=src/main/java/io/github/jhipster/sample/**/*' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S1192.ruleKey=java:S1192' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'glassfish-jaxb.version=4.0.9' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'yasson.version=3.0.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'thymeleaf-extras-springsecurity.version=3.1.5.RELEASE' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'db2-jdbc.version=12.1.5.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'archunit-junit5.version=1.5.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'commons-pool2.version=2.13.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-security.version=7.1.1' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'mariadb.version=3.5.10' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'cache2k.version=2.6.1.Final' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'start-class=io.github.jhipster.sample.JhipsterSampleApplicationApp' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jakarta-xml-ws.version=4.0.3' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'jib-maven-plugin.version=3.5.2' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'kotlin-serialization.version=1.11.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'spring-graphql.version=2.0.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.issue.ignore.multicriteria.S6418.resourceKey=src/main/resources/config/application-secret-samples.yml' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'project.reporting.outputEncoding=UTF-8' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'elasticsearch-client.version=9.4.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'sonar.projectKey=jhipsterSampleApplication' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'testcontainers.version=2.0.5' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-assembly-plugin.version=3.8.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'maven-compiler-plugin.version=3.15.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'ehcache3.version=3.12.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'htmlunit.version=4.21.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'qpid-protonj2.version=1.1.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'crac.version=1.5.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[WARNING] Ant property 'grpc-kotlin.version=1.5.0' clashes with an existing Maven property, SKIPPING this Ant property propagation.
+[INFO] 
+[INFO] --- frontend:2.0.2:install-node-and-npm (install-node-and-npm) @ jhipster-sample-application ---
+[INFO] Skipping execution.
+[INFO] 
+[INFO] --- frontend:2.0.2:npm (npm install) @ jhipster-sample-application ---
+[INFO] Skipping execution.
+[INFO] 
+[INFO] --- frontend:2.0.2:npm (webapp build dev) @ jhipster-sample-application ---
+[INFO] Skipping execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jhipster-sample-application ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] Copying 23 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ jhipster-sample-application ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 81 source files with javac [debug parameters release 21] to target\classes
+[INFO] Hibernate compile-time tooling 7.4.5.Final
+[INFO] 
+[INFO] --- checksum:1.11:files (create-compiled-webapp-checksum) @ jhipster-sample-application ---
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jhipster-sample-application ---
+[INFO] Copying 11 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ jhipster-sample-application ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 55 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Hibernate compile-time tooling 7.4.5.Final
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ jhipster-sample-application ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.github.jhipster.sample.web.rest.JHipsterContractTest
+
+        ??? ???   ??? ????????? ????????   ??????? ????????? ????????? ????????
+        ??? ???   ??? ????????? ????????? ???????? ????????? ????????? ?????????
+        ??? ?????????    ???    ????????? ???????     ???    ???????   ?????????
+  ???   ??? ?????????    ???    ????????   ???????    ???    ???????   ????????
+  ????????? ???   ??? ????????? ???       ????????    ???    ????????? ???  ????
+   ???????  ???   ??? ????????? ???       ???????     ???    ????????? ???   ???
+
+:: JHipster ?  :: Running Spring Boot 4.1.1 :: Startup profile(s) ${spring.profiles.active} ::
+:: https://www.jhipster.tech ::
+
+2026-10-28T17:46:08.691+05:30  INFO 39484 --- [jhipsterSampleApplication] [           main] i.g.j.s.web.rest.JHipsterContractTest    : Starting JHipsterContractTest using Java 21.0.1 with PID 39484 (started by jagad in E:\sajimora_benchmark_repos\jhipster-sample-app)
+2026-10-28T17:46:08.700+05:30  INFO 39484 --- [jhipsterSampleApplication] [           main] i.g.j.s.web.rest.JHipsterContractTest    : The following 1 profile is active: "test"
+2026-10-28T17:46:24.448+05:30  WARN 39484 --- [jhipsterSampleApplication] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-10-28T17:46:27.247+05:30  INFO 39484 --- [jhipsterSampleApplication] [           main] i.g.j.s.web.rest.JHipsterContractTest    : Started JHipsterContractTest in 19.378 seconds (process running for 23.271)
+2026-10-28T17:46:27.260+05:30  WARN 39484 --- [jhipsterSampleApplication] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\jagad\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+SAJIMORA_RESULT {"endpoint":"POST /api/account","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_STATUS_ONLY","response":"HTTP 200; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"PATCH /api/labels/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":4,"assertionsCompleted":4,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"id\":1,\"label\":\"sajimora\",\"operations\":null}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"GET /api/bank-accounts/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":6,"assertionsCompleted":6,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"balance\":100.00,\"id\":1,\"name\":\"Sajimora Account\",\"operations\":null,\"user\":{\"activated\":true,\"createdBy\":\"system\",\"createdDate\":null,\"email\":\"admin@example.com\",\"firstName\":\"Administrator\",\"id\":1,\"imageUrl\":\"\",\"langKey\":\"en\",\"lastModifiedBy\":\"system\",\"lastModifiedDate\":null,\"lastName\":\"Administrator\",\"login\":\"admin\",\"resetDate\":\"2026-10-28T12:16:29.323284Z\"}}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"GET /api/authorities","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":1,"assertionsCompleted":1,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body=[{\"name\":\"ROLE_ADMIN\"},{\"name\":\"ROLE_USER\"}]","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"DELETE /api/operations/{id}","reasonCode":null,"status":204,"expectedStatus":204,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_NO_CONTENT","response":"HTTP 204; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"POST /api/authenticate","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":2,"assertionsCompleted":2,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"id_token\":\"[REDACTED]\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: request body; schema/domain constraints are the configured fixture's responsibility (including Pattern)"}
+SAJIMORA_RESULT {"endpoint":"GET /api/users","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":1,"assertionsCompleted":1,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body=[{\"id\":1,\"login\":\"admin\"},{\"id\":2,\"login\":\"user\"}]","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"DELETE /api/admin/users/{login}","reasonCode":null,"status":204,"expectedStatus":204,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_NO_CONTENT","response":"HTTP 204; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter login; not proof of entity existence; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"POST /api/labels","reasonCode":null,"status":201,"expectedStatus":201,"assertionsAttempted":4,"assertionsCompleted":4,"classification":"PASS","response":"HTTP 201; exception=null; error=null; body={\"id\":1001,\"label\":\"sajimora\",\"operations\":[]}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"PUT /api/operations/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":7,"assertionsCompleted":7,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"amount\":1,\"bankAccount\":{\"id\":1},\"date\":\"2024-01-01T00:00:00Z\",\"description\":\"sajimora\",\"id\":1,\"labels\":[]}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"POST /api/account/reset-password/finish","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_STATUS_ONLY","response":"HTTP 200; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: request body; schema/domain constraints are the configured fixture's responsibility (including Pattern)"}
+SAJIMORA_RESULT {"endpoint":"GET /api/activate","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_STATUS_ONLY","response":"HTTP 200; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: query parameter key; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"PUT /api/bank-accounts/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":6,"assertionsCompleted":6,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"balance\":1,\"id\":1,\"name\":\"sajimora\",\"operations\":null,\"user\":{\"id\":1}}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"GET /api/authorities/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":2,"assertionsCompleted":2,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"name\":\"ROLE_USER\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: path parameter id (configured dataset responsibility); no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"PATCH /api/bank-accounts/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":6,"assertionsCompleted":6,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"balance\":1,\"id\":1,\"name\":\"sajimora\",\"operations\":null,\"user\":{\"id\":1}}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"GET /api/admin/users/{login}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":14,"assertionsCompleted":14,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"activated\":true,\"authorities\":[\"ROLE_USER\",\"ROLE_ADMIN\"],\"createdBy\":\"system\",\"createdDate\":null,\"email\":\"admin@example.com\",\"firstName\":\"Administrator\",\"id\":1,\"imageUrl\":\"\",\"langKey\":\"en\",\"lastModifiedBy\":\"system\",\"lastModifiedDate\":null,\"lastName\":\"Administrator\",\"login\":\"admin\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: path parameter login (configured dataset responsibility); no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"PUT /api/admin/users/{login}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":14,"assertionsCompleted":14,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"activated\":true,\"authorities\":[],\"createdBy\":\"system\",\"createdDate\":null,\"email\":\"sajimora@example.test\",\"firstName\":\"sajimora\",\"id\":1,\"imageUrl\":\"sajimora\",\"langKey\":\"sajimora\",\"lastModifiedBy\":\"system\",\"lastModifiedDate\":null,\"lastName\":\"sajimora\",\"login\":\"a@a\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter login; not proof of entity existence; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"GET /api/account","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":14,"assertionsCompleted":14,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"activated\":true,\"authorities\":[\"ROLE_USER\",\"ROLE_ADMIN\"],\"createdBy\":\"system\",\"createdDate\":null,\"email\":\"admin@example.com\",\"firstName\":\"Administrator\",\"id\":1,\"imageUrl\":\"\",\"langKey\":\"en\",\"lastModifiedBy\":\"system\",\"lastModifiedDate\":null,\"lastName\":\"Administrator\",\"login\":\"admin\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"DELETE /api/authorities/{id}","reasonCode":null,"status":204,"expectedStatus":204,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_NO_CONTENT","response":"HTTP 204; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"POST /api/authorities","reasonCode":null,"status":201,"expectedStatus":201,"assertionsAttempted":2,"assertionsCompleted":2,"classification":"PASS","response":"HTTP 201; exception=null; error=null; body={\"name\":\"sajimora\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"GET /api/bank-accounts","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":1,"assertionsCompleted":1,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body=[{\"balance\":100.00,\"id\":1,\"name\":\"Sajimora Account\",\"operations\":null,\"user\":{\"activated\":true,\"createdBy\":\"system\",\"createdDate\":null,\"email\":\"admin@example.com\",\"firstName\":\"Administrator\",\"id\":1,\"imageUrl\":\"\",\"langKey\":\"en\",\"lastModifiedBy\":\"system\",\"lastModifiedDate\":null,\"lastName\":\"Administrator\",\"login\":\"admin\",\"resetDate\":\"2026-10-28T12:16:30.610327Z\"}}]","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"POST /api/operations","reasonCode":null,"status":201,"expectedStatus":201,"assertionsAttempted":7,"assertionsCompleted":7,"classification":"PASS","response":"HTTP 201; exception=null; error=null; body={\"amount\":1,\"bankAccount\":{\"balance\":1,\"id\":null,\"name\":\"sajimora\"},\"date\":\"2024-01-01T00:00:00Z\",\"description\":\"sajimora\",\"id\":1051,\"labels\":[]}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"DELETE /api/labels/{id}","reasonCode":null,"status":204,"expectedStatus":204,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_NO_CONTENT","response":"HTTP 204; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"GET /api/operations","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":1,"assertionsCompleted":1,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body=[{\"amount\":10.00,\"bankAccount\":{\"balance\":100.00,\"id\":1,\"name\":\"Sajimora Account\"},\"date\":\"2026-10-28T12:16:30.669488Z\",\"description\":\"Sajimora Operation\",\"id\":1,\"labels\":[]}]","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"GET /api/operations/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":7,"assertionsCompleted":7,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"amount\":10.00,\"bankAccount\":{\"balance\":100.00,\"id\":1,\"name\":\"Sajimora Account\"},\"date\":\"2026-10-28T12:16:30.711267Z\",\"description\":\"Sajimora Operation\",\"id\":1,\"labels\":[]}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"PUT /api/admin/users","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":14,"assertionsCompleted":14,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"activated\":true,\"authorities\":[],\"createdBy\":\"system\",\"createdDate\":null,\"email\":\"sajimora@example.test\",\"firstName\":\"sajimora\",\"id\":1,\"imageUrl\":\"sajimora\",\"langKey\":\"sajimora\",\"lastModifiedBy\":\"system\",\"lastModifiedDate\":null,\"lastName\":\"sajimora\",\"login\":\"a@a\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"GET /api/authenticate","reasonCode":null,"status":204,"expectedStatus":200,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"INSUFFICIENT_EVIDENCE_TO_SYNTHESIZE_VALID_REQUEST","response":"HTTP 204; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body; java.lang.AssertionError: Response status expected:<200> but was:<204>"}
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/authenticate
+       Parameters = {}
+          Headers = [Accept:"application/json"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = io.github.jhipster.sample.web.rest.AuthenticateController
+           Method = io.github.jhipster.sample.web.rest.AuthenticateController#isAuthenticated(Principal)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 204
+    Error message = null
+          Headers = []
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+SAJIMORA_RESULT {"endpoint":"POST /api/register","reasonCode":null,"status":201,"expectedStatus":201,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_STATUS_ONLY","response":"HTTP 201; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"GET /api/labels","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":1,"assertionsCompleted":1,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body=[{\"id\":1,\"label\":\"Sajimora Label\",\"operations\":null}]","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"POST /api/admin/users","reasonCode":null,"status":201,"expectedStatus":201,"assertionsAttempted":14,"assertionsCompleted":14,"classification":"PASS","response":"HTTP 201; exception=null; error=null; body={\"activated\":true,\"createdBy\":\"admin\",\"createdDate\":\"2026-10-28T12:16:31.177229400Z\",\"email\":\"sajimora-user@example.com\",\"firstName\":\"Sajimora\",\"id\":1102,\"imageUrl\":null,\"langKey\":\"en\",\"lastModifiedBy\":\"admin\",\"lastModifiedDate\":\"2026-10-28T12:16:31.177229400Z\",\"lastName\":\"User\",\"login\":\"sajimora-user\",\"resetDate\":\"2026-10-28T12:16:31.174900500Z\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: request body; schema/domain constraints are the configured fixture's responsibility (including Pattern)"}
+SAJIMORA_RESULT {"endpoint":"GET /api/admin/users","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":1,"assertionsCompleted":1,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body=[{\"activated\":true,\"authorities\":[\"ROLE_USER\",\"ROLE_ADMIN\"],\"createdBy\":\"system\",\"createdDate\":null,\"email\":\"admin@example.com\",\"firstName\":\"Administrator\",\"id\":1,\"imageUrl\":\"\",\"langKey\":\"en\",\"lastModifiedBy\":\"system\",\"lastModifiedDate\":null,\"lastName\":\"Administrator\",\"login\":\"admin\"},{\"activated\":true,\"authorities\":[\"ROLE_USER\"],\"createdBy\":\"system\",\"createdDate\":null,\"email\":\"user@localhost\",\"firstName\":\"User\",\"id\":2,\"imageUrl\":\"\",\"langKey\":\"en\",\"lastModifiedBy\":\"system\",\"lastModifiedDate\":null,\"lastName\":\"User\",\"login\":\"user\"},{\"activated\":false,\"authorities\":[],\"createdBy\":\"system\",\"createdDate\":\"2026-10-28T12:16:31.194674Z\",\"email\":\"pending@example.com\",\"firstName\":\"Sajimora\",\"id\":999001,\"imageUrl\":null,\"langKey\":\"en\",\"lastModifiedBy\":null,\"lastModifiedDate\":null,\"lastName\":\"Pending\",\"login\":\"sajimorapending\"}]","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"PATCH /api/operations/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":7,"assertionsCompleted":7,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"amount\":1,\"bankAccount\":{\"id\":1},\"date\":\"2024-01-01T00:00:00Z\",\"description\":\"sajimora\",\"id\":1,\"labels\":null}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"POST /api/account/reset-password/init","reasonCode":null,"status":400,"expectedStatus":200,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"INSUFFICIENT_EVIDENCE_TO_SYNTHESIZE_VALID_REQUEST","response":"HTTP 400; exception=jakarta.validation.ConstraintViolationException: requestPasswordReset.mail: must be a well-formed email address; error=null; body={\"detail\":\"requestPasswordReset.mail: must be a well-formed email address\",\"instance\":\"/api/account/reset-password/init\",\"status\":400,\"title\":\"Method argument not valid\",\"type\":\"https://www.jhipster.tech/problem/constraint-violation\",\"message\":\"error.validation\",\"path\":\"/api/account/reset-password/init\"}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: request body; schema/domain constraints are the configured fixture's responsibility (including Pattern); java.lang.AssertionError: Response status expected:<200> but was:<400>"}
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/account/reset-password/init
+       Parameters = {}
+          Headers = [Content-Type:"application/json", Accept:"application/json", Content-Length:"19"]
+             Body = <no character encoding set>
+    Session Attrs = {}
+
+Handler:
+             Type = io.github.jhipster.sample.web.rest.AccountResource
+           Method = io.github.jhipster.sample.web.rest.AccountResource#requestPasswordReset(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = jakarta.validation.ConstraintViolationException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Content-Type:"application/problem+json"]
+     Content type = application/problem+json
+             Body = {"detail":"requestPasswordReset.mail: must be a well-formed email address","instance":"/api/account/reset-password/init","status":400,"title":"Method argument not valid","type":"https://www.jhipster.tech/problem/constraint-violation","message":"error.validation","path":"/api/account/reset-password/init"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+SAJIMORA_RESULT {"endpoint":"DELETE /api/bank-accounts/{id}","reasonCode":null,"status":204,"expectedStatus":204,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_NO_CONTENT","response":"HTTP 204; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+SAJIMORA_RESULT {"endpoint":"PUT /api/labels/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":4,"assertionsCompleted":4,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"id\":1,\"label\":\"sajimora\",\"operations\":null}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; schema sample: body from exact matching REQUEST record"}
+SAJIMORA_RESULT {"endpoint":"GET /api/labels/{id}","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":4,"assertionsCompleted":4,"classification":"PASS","response":"HTTP 200; exception=null; error=null; body={\"id\":1,\"label\":\"Sajimora Label\",\"operations\":null}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: path parameter id; not proof of entity existence; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body"}
+2026-10-28T17:46:31.614+05:30  WARN 39484 --- [jhipsterSampleApplication] [lication-task-1] i.g.jhipster.sample.service.MailService  : Email could not be sent to user 'sajimora@example.test'
+
+org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: org.eclipse.angus.mail.util.MailConnectException: Couldn't connect to host, port: localhost, 25; timeout -1;
+  nested exception is:
+	java.net.ConnectException: Connection refused: connect; message exceptions (1) are:
+Failed message 1: org.eclipse.angus.mail.util.MailConnectException: Couldn't connect to host, port: localhost, 25; timeout -1;
+  nested exception is:
+	java.net.ConnectException: Connection refused: connect
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:397)
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:337)
+	at org.springframework.mail.javamail.JavaMailSender.send(JavaMailSender.java:101)
+	at io.github.jhipster.sample.service.MailService.sendEmailSync(MailService.java:77)
+	at io.github.jhipster.sample.service.MailService.sendEmailFromTemplateSync(MailService.java:100)
+	at io.github.jhipster.sample.service.MailService.sendActivationEmail(MailService.java:106)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.aop.interceptor.AsyncExecutionInterceptor.lambda$invoke$0(AsyncExecutionInterceptor.java:112)
+	at tech.jhipster.async.ExceptionHandlingAsyncTaskExecutor.lambda$createCallable$0(ExceptionHandlingAsyncTaskExecutor.java:71)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.eclipse.angus.mail.util.MailConnectException: Couldn't connect to host, port: localhost, 25; timeout -1;
+  nested exception is:
+	java.net.ConnectException: Connection refused: connect
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2243)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729)
+	at jakarta.mail.Service.connect(Service.java:345)
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:467)
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:386)
+	... 16 common frames omitted
+Caused by: java.net.ConnectException: Connection refused: connect
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:589)
+	at java.base/sun.nio.ch.Net.connect(Net.java:578)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:583)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at java.base/java.net.Socket.connect(Socket.java:686)
+	at org.eclipse.angus.mail.util.SocketFetcher.createSocket(SocketFetcher.java:368)
+	at org.eclipse.angus.mail.util.SocketFetcher.getSocket(SocketFetcher.java:243)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2193)
+	... 20 common frames omitted
+
+2026-10-28T17:46:31.631+05:30  WARN 39484 --- [jhipsterSampleApplication] [lication-task-1] i.g.jhipster.sample.service.MailService  : Email could not be sent to user 'sajimora-user@example.com'
+
+org.springframework.mail.MailSendException: Mail server connection failed. Failed messages: org.eclipse.angus.mail.util.MailConnectException: Couldn't connect to host, port: localhost, 25; timeout -1;
+  nested exception is:
+	java.net.ConnectException: Connection refused: connect; message exceptions (1) are:
+Failed message 1: org.eclipse.angus.mail.util.MailConnectException: Couldn't connect to host, port: localhost, 25; timeout -1;
+  nested exception is:
+	java.net.ConnectException: Connection refused: connect
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:397)
+	at org.springframework.mail.javamail.JavaMailSenderImpl.send(JavaMailSenderImpl.java:337)
+	at org.springframework.mail.javamail.JavaMailSender.send(JavaMailSender.java:101)
+	at io.github.jhipster.sample.service.MailService.sendEmailSync(MailService.java:77)
+	at io.github.jhipster.sample.service.MailService.sendEmailFromTemplateSync(MailService.java:100)
+	at io.github.jhipster.sample.service.MailService.sendCreationEmail(MailService.java:112)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.aop.interceptor.AsyncExecutionInterceptor.lambda$invoke$0(AsyncExecutionInterceptor.java:112)
+	at tech.jhipster.async.ExceptionHandlingAsyncTaskExecutor.lambda$createCallable$0(ExceptionHandlingAsyncTaskExecutor.java:71)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.eclipse.angus.mail.util.MailConnectException: Couldn't connect to host, port: localhost, 25; timeout -1;
+  nested exception is:
+	java.net.ConnectException: Connection refused: connect
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2243)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729)
+	at jakarta.mail.Service.connect(Service.java:345)
+	at org.springframework.mail.javamail.JavaMailSenderImpl.connectTransport(JavaMailSenderImpl.java:467)
+	at org.springframework.mail.javamail.JavaMailSenderImpl.doSend(JavaMailSenderImpl.java:386)
+	... 16 common frames omitted
+Caused by: java.net.ConnectException: Connection refused: connect
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:589)
+	at java.base/sun.nio.ch.Net.connect(Net.java:578)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:583)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at java.base/java.net.Socket.connect(Socket.java:686)
+	at org.eclipse.angus.mail.util.SocketFetcher.createSocket(SocketFetcher.java:368)
+	at org.eclipse.angus.mail.util.SocketFetcher.getSocket(SocketFetcher.java:243)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2193)
+	... 20 common frames omitted
+
+SAJIMORA_RESULT {"endpoint":"POST /api/account/change-password","reasonCode":null,"status":200,"expectedStatus":200,"assertionsAttempted":0,"assertionsCompleted":0,"classification":"PASS_STATUS_ONLY","response":"HTTP 200; exception=null; error=null; body=","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: request body; schema/domain constraints are the configured fixture's responsibility (including Pattern)"}
+SAJIMORA_RESULT {"endpoint":"POST /api/bank-accounts","reasonCode":null,"status":201,"expectedStatus":201,"assertionsAttempted":6,"assertionsCompleted":6,"classification":"PASS","response":"HTTP 201; exception=null; error=null; body={\"balance\":1,\"id\":1151,\"name\":\"sajimora\",\"operations\":[],\"user\":{\"activated\":true,\"createdBy\":null,\"createdDate\":\"2026-10-28T12:16:31.705341700Z\",\"email\":\"sajimora@example.test\",\"firstName\":\"sajimora\",\"id\":null,\"imageUrl\":\"sajimora\",\"langKey\":\"sajimora\",\"lastModifiedBy\":null,\"lastModifiedDate\":\"2026-10-28T12:16:31.705341700Z\",\"lastName\":\"sajimora\",\"login\":\"a@a\",\"resetDate\":\"2024-01-01T00:00:00Z\"}}","evidence":"Schema samples are not evidence of domain validity or dataset/entity existence.; schema sample: body from exact matching REQUEST record"}
+[ERROR] Tests run: 38, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 24.99 s <<< FAILURE! -- in io.github.jhipster.sample.web.rest.JHipsterContractTest
+[ERROR] io.github.jhipster.sample.web.rest.JHipsterContractTest.test_get_api_authenticate_13 -- Time elapsed: 0.026 s <<< FAILURE!
+java.lang.AssertionError: GET /api/authenticate [INSUFFICIENT_EVIDENCE_TO_SYNTHESIZE_VALID_REQUEST] HTTP 204; exception=null; error=null; body=; Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body
+	at io.github.jhipster.sample.web.rest.JHipsterContractTest.test_get_api_authenticate_13(JHipsterContractTest.java:955)
+Caused by: java.lang.AssertionError: Response status expected:<200> but was:<204>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$is$1(StatusResultMatchers.java:65)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at io.github.jhipster.sample.web.rest.JHipsterContractTest.test_get_api_authenticate_13(JHipsterContractTest.java:950)
+
+[ERROR] io.github.jhipster.sample.web.rest.JHipsterContractTest.test_post_api_account_resetpassword_init_5 -- Time elapsed: 0.073 s <<< FAILURE!
+java.lang.AssertionError: POST /api/account/reset-password/init [INSUFFICIENT_EVIDENCE_TO_SYNTHESIZE_VALID_REQUEST] HTTP 400; exception=jakarta.validation.ConstraintViolationException: requestPasswordReset.mail: must be a well-formed email address; error=null; body={"detail":"requestPasswordReset.mail: must be a well-formed email address","instance":"/api/account/reset-password/init","status":400,"title":"Method argument not valid","type":"https://www.jhipster.tech/problem/constraint-violation","message":"error.validation","path":"/api/account/reset-password/init"}; Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: request body; schema/domain constraints are the configured fixture's responsibility (including Pattern)
+	at io.github.jhipster.sample.web.rest.JHipsterContractTest.test_post_api_account_resetpassword_init_5(JHipsterContractTest.java:339)
+Caused by: java.lang.AssertionError: Response status expected:<200> but was:<400>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$is$1(StatusResultMatchers.java:65)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at io.github.jhipster.sample.web.rest.JHipsterContractTest.test_post_api_account_resetpassword_init_5(JHipsterContractTest.java:334)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   JHipsterContractTest.test_get_api_authenticate_13:955 GET /api/authenticate [INSUFFICIENT_EVIDENCE_TO_SYNTHESIZE_VALID_REQUEST] HTTP 204; exception=null; error=null; body=; Schema samples are not evidence of domain validity or dataset/entity existence.; no REQUEST body evidence; no body invented from HTTP method or RESPONSE body
+[ERROR]   JHipsterContractTest.test_post_api_account_resetpassword_init_5:339 POST /api/account/reset-password/init [INSUFFICIENT_EVIDENCE_TO_SYNTHESIZE_VALID_REQUEST] HTTP 400; exception=jakarta.validation.ConstraintViolationException: requestPasswordReset.mail: must be a well-formed email address; error=null; body={"detail":"requestPasswordReset.mail: must be a well-formed email address","instance":"/api/account/reset-password/init","status":400,"title":"Method argument not valid","type":"https://www.jhipster.tech/problem/constraint-violation","message":"error.validation","path":"/api/account/reset-password/init"}; Schema samples are not evidence of domain validity or dataset/entity existence.; explicit fixture: request body; schema/domain constraints are the configured fixture's responsibility (including Pattern)
+[INFO] 
+[ERROR] Tests run: 38, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  59.851 s
+[INFO] Finished at: 2026-10-28T17:46:32+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project jhipster-sample-application: There are test failures.
+[ERROR] 
+[ERROR] See E:\sajimora_benchmark_repos\jhipster-sample-app\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+MVN_EXIT=1

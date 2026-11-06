@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-FRAM-081",
+  "category": "framework",
+  "language": "TypeScript",
+  "framework": "Express",
+  "source_file": "src/controllers/framework_81.ty",
+  "ast_context": "const orderRouter = express.Router();\norderRouter.post('/:orderId/finalize', handleFinalize);\napp.use('/api/v2/tenant_81', orderRouter);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v2/tenant_81/:orderId/finalize",
+    "path_variables": [
+      "orderId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/framework_81.ty",
+      "symbol": "framework_routing",
+      "source_expression": "const orderRouter = express.Router();",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Multi-level framework hierarchical router prefix and method resolution.",
+  "difficulty": "HARD",
+  "split": "holdout"
+}

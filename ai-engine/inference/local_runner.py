@@ -13,8 +13,34 @@ def get_process_memory_mb():
     process = psutil.Process(os.getpid())
     return process.memory_info().rss / (1024 * 1024)
 
+def get_default_model_path():
+    env_path = os.environ.get("SAJIMORA_MODEL_PATH")
+    if env_path and os.path.isfile(env_path):
+        return os.path.abspath(env_path)
+    base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+    candidates = [
+        os.path.join(base_dir, "models", "sajimora-round3-q4_k_m.gguf"),
+        os.path.join(base_dir, "models", "sajimora-round2-q4_k_m.gguf"),
+        os.path.join(base_dir, "models", "production", "sajimora-intelligent-1.5b-q4_k_m.gguf"),
+        os.path.join(base_dir, "models", "production", "sajimora-intelligent-ai-q4_k_m.gguf"),
+    ]
+    for p in candidates:
+        if os.path.isfile(p):
+            return os.path.abspath(p)
+    return os.path.join(base_dir, "models", "sajimora-round3-q4_k_m.gguf")
+
+def clean_json_str(s: str) -> str:
+    s = s.strip()
+    if s.startswith("```json"):
+        s = s[7:]
+    elif s.startswith("```"):
+        s = s[3:]
+    if s.endswith("```"):
+        s = s[:-3]
+    return s.strip()
+
 def run_phase1_verification():
-    model_path = "e:/sajimora-v32/models/sajimora-intelligent-ai-q4_k_m.gguf"
+    model_path = sys.argv[1] if len(sys.argv) > 1 else get_default_model_path()
     
     print("=" * 65)
     print("PHASE 1: LIVE LOCAL MODEL VERIFICATION (WINDOWS NATIVE)")
@@ -76,7 +102,8 @@ def run_phase1_verification():
     rss_a = get_process_memory_mb()
     
     print(f"    • Latency: {lat_a:.2f} ms | Tokens: {tok_a} ({tok_a/(lat_a/1000):.2f} t/s) | Peak RSS: {rss_a:.2f} MB")
-    parsed_a = json.loads(res_a)
+    print(f"    • Raw Output: {res_a}")
+    parsed_a = json.loads(clean_json_str(res_a))
     print(f"    • Status: {parsed_a.get('status')}")
     print(f"    • Resolved Path: {parsed_a.get('candidate', {}).get('resolved_path')}")
     print(f"    • Evidence count: {len(parsed_a.get('evidence', []))}")
@@ -95,7 +122,8 @@ def run_phase1_verification():
     rss_b = get_process_memory_mb()
     
     print(f"    • Latency: {lat_b:.2f} ms | Tokens: {tok_b} ({tok_b/(lat_b/1000):.2f} t/s) | Peak RSS: {rss_b:.2f} MB")
-    parsed_b = json.loads(res_b)
+    print(f"    • Raw Output: {res_b}")
+    parsed_b = json.loads(clean_json_str(res_b))
     print(f"    • Status: {parsed_b.get('status')}")
     print(f"    • Unresolved: {parsed_b.get('unresolved_dependencies')}")
     assert parsed_b.get('status') == "INCONCLUSIVE"

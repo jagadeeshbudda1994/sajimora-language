@@ -1,39 +1,39 @@
 {
   "schema": "sajimora-backend-evidence-v1",
-  "generated_at_utc": "2026-11-04T17:53:52Z",
-  "git_commit": "e65b11db375cfa7332f38e1a15dc5f5daa1f3bbd",
+  "generated_at_utc": "2026-11-05T19:16:27Z",
+  "git_commit": "4c6cefe2d127c42accbd442bd981bc6b0b9ab9f3",
   "builds": [
     {
       "stage": "parser",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "13c774a4455e590fbe76e74e300f754f91aaa5d94758cc6199ac985a595c6b2f",
-      "binary_bytes": 73216
+      "binary_sha256": "536191c8fad7b0e4ca4ddc8099d07b4057d120d8d1b498148d5f1243f6232b1c",
+      "binary_bytes": 72704
     },
     {
       "stage": "checker",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "da127c575a0a163fe0bddbe57b20b5b676fdc799e633e2205a2a9a3732ab10c8",
-      "binary_bytes": 67072
+      "binary_sha256": "55ebef7ede4f862b21285188d951e7f806d59db6b2288a4dd524ce910e6acf6d",
+      "binary_bytes": 67584
     },
     {
       "stage": "c7_lower",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "ac8de6fd3c1c1991bae3f1ab31185708ffdd88d117ddb4c5a71ed2d0c74a6afd",
-      "binary_bytes": 63488
+      "binary_sha256": "8b8b187a072fa41d84de7eb865339a99c051e1aa534a22fd262475ce6a80b283",
+      "binary_bytes": 76800
     },
     {
       "stage": "c7_exec",
       "exit": 0,
       "cranelift_native_object": true,
       "rustc_fallback": false,
-      "binary_sha256": "af7d24418b7e229115c7c50f0f947a353a29d6ca79b40a989b086d4828d7f053",
-      "binary_bytes": 51200
+      "binary_sha256": "4f97a89acbf5e6bbcc4055101588aa2c9a7f56073952de6f9b116be602690c16",
+      "binary_bytes": 62976
     }
   ],
   "corpus": {
@@ -43,7 +43,7 @@
     "c7_matches_stage0": 100,
     "c7_matches_expected": 100,
     "emitter_invoked": 100,
-    "seconds": 42.2
+    "seconds": 35.6
   },
   "unsupported": [
     {
@@ -60,18 +60,20 @@
       "stages": {
         "parser": 0,
         "checker": 0,
-        "c7_lower": 9
+        "c7_lower": 0,
+        "c7_exec": 0
       },
-      "fail_closed": true
+      "fail_closed": false
     },
     {
       "file": "record.sjm",
       "stages": {
         "parser": 0,
         "checker": 0,
-        "c7_lower": 9
+        "c7_lower": 0,
+        "c7_exec": 0
       },
-      "fail_closed": true
+      "fail_closed": false
     },
     {
       "file": "string.sjm",
@@ -135,28 +137,28 @@
   "frozen": [
     {
       "file": "sjm-core/frontend/frontend.sjm",
-      "unchanged": true,
-      "sha256": "3c7c1e552f78a2b2b765c411d6aac27ba87f6177a5945eae9c57427f0b97d3ab"
+      "unchanged": false,
+      "sha256": "a53b1b4ca296a860661f15da389be151a7f4a886da3e62ab427ee5a9f4f75815"
     },
     {
       "file": "sjm-core/frontend/checker.sjm",
-      "unchanged": true,
-      "sha256": "5299fab908a8595a32cc1dd18f39d24dbaacc62dc49df08e82a27e78abe9add5"
+      "unchanged": false,
+      "sha256": "5a936debc31ae12f295fac74176d52dbb942b47504ba8469f2e3818be074f08d"
     },
     {
       "file": "sjm-core/frontend/lowerer.sjm",
-      "unchanged": true,
-      "sha256": "7a180cb44702ecc07d556c915e14575c721d041b4df940be8096d82d13b4b6d2"
+      "unchanged": false,
+      "sha256": "052ba026a3b7b1ddc1f58cccbf12abf5070cfa727a728e42669422af67cb1da3"
     },
     {
       "file": "sjm-core/codegen/pure_regalloc.sjm",
-      "unchanged": true,
-      "sha256": "4a0d05d23d45f61212439ba1fb34fa94ab216a2fe591fcbb5c07b199232a954d"
+      "unchanged": false,
+      "sha256": "2d7fa3a6acfddd5f880d3cd36cc6d6f5f46454dd57abb0eec5eceb6adfb21960"
     },
     {
       "file": "sjm-core/codegen/pure_x86_emitter.sjm",
-      "unchanged": true,
-      "sha256": "ca7221bcfa5a8d795535fa03351b2617704fc9806cc998c7740911fca550acfb"
+      "unchanged": false,
+      "sha256": "5c27f438513d92f4f521177de16fb21321ae7ae980c812afc409f8c9e35e9a8c"
     }
   ],
   "gates": {
@@ -165,14 +167,14 @@
     "c7_matches_stage0": true,
     "c7_matches_expected": true,
     "emitter_invoked": true,
-    "unsupported_fail_closed": true,
+    "unsupported_fail_closed": false,
     "supported_control_flow": true,
     "malformed_rejected": true,
     "mutation_tests": true,
     "capacity_probe": true,
-    "frozen_unchanged": true
+    "frozen_unchanged": false
   },
-  "status": "PASS",
+  "status": "FAIL",
   "scope": "Foundational Component 7 subset. The authoritative full acceptance run is BACKEND-DIFFERENTIAL-EVIDENCE.json (205 valid + 20 malformed programs).",
   "classifications": {
     "integer_core_c7_integration": "PASS: arithmetic, variables, assignments, functions, calls, recursion, conditionals and for-range loops; unsupported records/lists/strings/indexing fail closed",

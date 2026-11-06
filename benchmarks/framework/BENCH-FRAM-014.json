@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-FRAM-014",
+  "category": "framework",
+  "language": "TypeScript",
+  "framework": "NestJS",
+  "source_file": "src/controllers/framework_14.ty",
+  "ast_context": "@Controller('api/v1/payments_14')\nexport class PaymentController {\n    @Get(':paymentId/receipt')\n    getReceipt() {}\n}",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/payments_14/:paymentId/receipt",
+    "path_variables": [
+      "paymentId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/framework_14.ty",
+      "symbol": "framework_routing",
+      "source_expression": "@Controller('api/v1/payments_14')",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Multi-level framework hierarchical router prefix and method resolution.",
+  "difficulty": "HARD",
+  "split": "dev"
+}

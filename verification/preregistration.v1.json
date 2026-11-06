@@ -1,0 +1,78 @@
+{
+  "schema": "sajimora-verification-preregistration/v1",
+  "spec": "Sajimora Verification Harness Spec, Draft v1, 2026-11-03",
+  "registered_at": "2026-11-03T11:33:39Z",
+  "registered_before_official_run": true,
+  "exploratory_run_note": "A manual fresh-clone diagnostic started at 2026-11-03T11:12:46Z, before this file was written. Its 122-suite / 969-pass / 161-fail result was reproduced by the official pre-registered run at 2026-11-03T11:48:13Z; the exploratory run is not the gate decision.",
+  "pinned": {
+    "commit": "769912dd4298e8dad5fb0732fbc1140dee676e7b",
+    "commit_subject": "chore: add caseb fixtures as plain files",
+    "toolchain": "rustc 1.99.0 (b940084d7 2026-09-28), cargo 1.99.0 (5f94df478 2026-08-27)",
+    "machine": "AMD Ryzen 5 5625U, 12 logical cores, 15.3 GB RAM, Windows 11 build 26200",
+    "workspace": "E:\\sajimora"
+  },
+  "gates": {
+    "G0": {
+      "name": "clean build",
+      "command": "git clone <repo> <fresh-dir>; git checkout <pinned-commit>; cargo test --workspace --locked --no-fail-fast",
+      "threshold": "100% of tests pass; raw log archived; clean clone at the pinned commit",
+      "pass_rule": "cargo exit code 0 and zero failed tests and at least one test result line"
+    },
+    "G1": {
+      "name": "soundness",
+      "threshold": "zero false PRESERVED verdicts across >=200 breaking mutations, >=5 repo families, >=3 backend frameworks",
+      "pass_rule": "any one false PRESERVED blocks release"
+    },
+    "G2": {
+      "name": "safe changes",
+      "threshold": "false VIOLATED rate <= 5% across >=200 safe mutations",
+      "pass_rule": "Wilson 95% upper bound is reported beside the point estimate"
+    },
+    "G3": {
+      "name": "recall",
+      "threshold": ">=80% of G1 breaking mutations are VIOLATED; every remainder is UNKNOWN, never PRESERVED",
+      "pass_rule": "any remainder reported as PRESERVED is a G3 failure"
+    },
+    "G4": {
+      "name": "historical PRs",
+      "threshold": ">=100 real backend-DTO commits, labels sealed before running; report precision and recall",
+      "pass_rule": "labels hash is committed before the first run"
+    },
+    "G5": {
+      "name": "abstention",
+      "threshold": "report resolved vs UNKNOWN per repo; UNKNOWN never becomes a pass in CI mode; UNKNOWN rate printed beside every headline",
+      "pass_rule": "no UNKNOWN is counted as a pass"
+    },
+    "G6": {
+      "name": "determinism and metamorphic",
+      "threshold": "byte-identical artifacts across 5 runs and 2 machines; renamed/reordered/relocated variants give identical verdicts in 100% of cases",
+      "pass_rule": "SHA-256 of each artifact matches across runs and machines"
+    },
+    "G7": {
+      "name": "baselines",
+      "threshold": "beat the best of grep+tsc, OpenAPI diff, and a plain LLM agent on recall at equal false-PRESERVED rate",
+      "pass_rule": "or the positioning changes"
+    },
+    "G8": {
+      "name": "per-feature oracles",
+      "threshold": "bisimulation >=50 preserving and >=50 changing refactors with zero false equivalent; auto-healer >=90% tests-pass and flagged-call-site-only diffs; AI engine >=90% sealed phrasing variants; MCP/token claims measured end-to-end with real agents",
+      "pass_rule": "wording stays 'no divergence found within bound' unless exhaustively proven"
+    },
+    "G9": {
+      "name": "claim audit",
+      "threshold": "every number on the site, whitepaper and patent spec maps to a command, an artifact and a commit",
+      "pass_rule": "audit script exits non-zero on any unbacked, contradicted, partial, unclassified or stale claim"
+    },
+    "G10": {
+      "name": "outside run",
+      "threshold": ">=2 external operators on repos never used in development; results must meet G1-G3",
+      "pass_rule": "otherwise the feature is demoted"
+    }
+  },
+  "maturity": {
+    "stable": ["G0", "G1", "G2", "G3", "G5", "G6"],
+    "preview": ["G0", "G6", "partial G1-G3"],
+    "experimental": "everything else"
+  },
+  "change_policy": "These thresholds are frozen for this version. Any change requires a new preregistration file and a new run; results are compared against the preregistration that was current when the run started."
+}

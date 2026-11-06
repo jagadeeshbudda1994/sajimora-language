@@ -1,0 +1,1131 @@
+[
+  {
+    "tool": "tree-sitter",
+    "language": "typescript",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 7,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 1,
+    "comment_applicable": 1,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 1.352975,
+      "variance": 0.007275619465999998,
+      "samples": [
+        1.352975,
+        1.41163,
+        1.298875,
+        1.414595,
+        1.18476
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 3.585135,
+      "variance": 0.06595284917400003,
+      "samples": [
+        3.68332,
+        3.903915,
+        3.55737,
+        3.585135,
+        3.11719
+      ]
+    },
+    "full_edits_ms": {
+      "median": 10.040645,
+      "variance": 0.614043133164,
+      "samples": [
+        10.040645,
+        10.8347,
+        9.53354,
+        10.50361,
+        8.60455
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 28.1875,
+      "variance": 0.004459228515625,
+      "samples": [
+        28.1875,
+        28.17578125,
+        28.23046875,
+        28.046875,
+        28.2265625
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 25.9140625,
+      "variance": 0.00456787109375,
+      "samples": [
+        25.9140625,
+        25.8984375,
+        25.953125,
+        25.76953125,
+        25.953125
+      ]
+    },
+    "cst_nodes": 2809,
+    "reused_nodes": 17220,
+    "edit_nodes": 21037,
+    "valid_failures": [],
+    "unflagged_invalid": [],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 2277,
+        "nodes": 2809
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 2252,
+        "nodes": 2959
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 2680,
+        "nodes": 3383
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 2680,
+        "nodes": 2959
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 2577,
+        "nodes": 2959
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 2327,
+        "nodes": 3009
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 2427,
+        "nodes": 2959
+      }
+    }
+  },
+  {
+    "tool": "tree-sitter",
+    "language": "java",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 7,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 1,
+    "comment_applicable": 1,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 1.276965,
+      "variance": 0.008258512126000001,
+      "samples": [
+        1.276965,
+        1.41181,
+        1.24831,
+        1.271605,
+        1.478245
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 3.845695,
+      "variance": 0.06104532117399998,
+      "samples": [
+        3.726675,
+        3.983495,
+        3.60389,
+        3.845695,
+        4.32149
+      ]
+    },
+    "full_edits_ms": {
+      "median": 9.71113,
+      "variance": 0.2252763607259997,
+      "samples": [
+        9.65211,
+        10.061985,
+        9.153345,
+        9.71113,
+        10.584295
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 27.5859375,
+      "variance": 0.0011376953125,
+      "samples": [
+        27.65625,
+        27.58203125,
+        27.5859375,
+        27.5859375,
+        27.5546875
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 25.8828125,
+      "variance": 0.000809326171875,
+      "samples": [
+        25.953125,
+        25.87890625,
+        25.87890625,
+        25.8828125,
+        25.890625
+      ]
+    },
+    "cst_nodes": 2952,
+    "reused_nodes": 16420,
+    "edit_nodes": 22014,
+    "valid_failures": [],
+    "unflagged_invalid": [],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 1973,
+        "nodes": 2952
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 2168,
+        "nodes": 3102
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 2473,
+        "nodes": 3502
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 2548,
+        "nodes": 3102
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 2727,
+        "nodes": 3102
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 2178,
+        "nodes": 3152
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 2353,
+        "nodes": 3102
+      }
+    }
+  },
+  {
+    "tool": "tree-sitter",
+    "language": "python",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 6,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 2,
+    "comment_applicable": 2,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 1.43983,
+      "variance": 0.04567426051000001,
+      "samples": [
+        1.62443,
+        1.528385,
+        1.43983,
+        1.06145,
+        1.173605
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 8.089165,
+      "variance": 0.9669655385239999,
+      "samples": [
+        8.11102,
+        8.089165,
+        8.12459,
+        5.73509,
+        6.64158
+      ]
+    },
+    "full_edits_ms": {
+      "median": 11.779575,
+      "variance": 2.2433719206740004,
+      "samples": [
+        12.52889,
+        11.944525,
+        11.779575,
+        8.551245,
+        9.81146
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 27.625,
+      "variance": 0.0033349609375,
+      "samples": [
+        27.625,
+        27.65234375,
+        27.48828125,
+        27.59765625,
+        27.62890625
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 25.89453125,
+      "variance": 0.004813232421875,
+      "samples": [
+        25.89453125,
+        25.90625,
+        25.73828125,
+        25.9375,
+        25.88671875
+      ]
+    },
+    "cst_nodes": 2186,
+    "reused_nodes": 7409,
+    "edit_nodes": 16527,
+    "valid_failures": [],
+    "unflagged_invalid": [
+      "python_22_incomplete_class"
+    ],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 1464,
+        "nodes": 2186
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 1526,
+        "nodes": 2336
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 1732,
+        "nodes": 2611
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 1857,
+        "nodes": 2336
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 60,
+        "nodes": 2336
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 377,
+        "nodes": 2386
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 393,
+        "nodes": 2336
+      }
+    }
+  },
+  {
+    "tool": "tree-sitter",
+    "language": "rust",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 7,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 1,
+    "comment_applicable": 1,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 1.197425,
+      "variance": 0.013396593096000015,
+      "samples": [
+        1.197425,
+        1.399995,
+        1.073775,
+        1.105605,
+        1.247465
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 2.97914,
+      "variance": 0.08969646315399994,
+      "samples": [
+        3.185405,
+        3.40764,
+        2.63666,
+        2.654735,
+        2.97914
+      ]
+    },
+    "full_edits_ms": {
+      "median": 9.308635,
+      "variance": 0.919978646406,
+      "samples": [
+        9.3348,
+        10.21738,
+        7.75053,
+        7.809895,
+        9.308635
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 28.078125,
+      "variance": 0.008768310546875,
+      "samples": [
+        28.078125,
+        27.91015625,
+        28.03515625,
+        28.1796875,
+        28.140625
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 25.98046875,
+      "variance": 0.00568603515625,
+      "samples": [
+        25.97265625,
+        25.8515625,
+        25.98046875,
+        26.07421875,
+        26.03515625
+      ]
+    },
+    "cst_nodes": 2519,
+    "reused_nodes": 15357,
+    "edit_nodes": 18883,
+    "valid_failures": [],
+    "unflagged_invalid": [],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 1994,
+        "nodes": 2519
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 1977,
+        "nodes": 2669
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 2365,
+        "nodes": 2969
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 2365,
+        "nodes": 2669
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 2352,
+        "nodes": 2669
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 2152,
+        "nodes": 2719
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 2152,
+        "nodes": 2669
+      }
+    }
+  },
+  {
+    "tool": "tree-sitter",
+    "language": "cpp",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 7,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 1,
+    "comment_applicable": 1,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 1.30569,
+      "variance": 0.01570584164600001,
+      "samples": [
+        1.43411,
+        1.55278,
+        1.243665,
+        1.30569,
+        1.219345
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 3.65305,
+      "variance": 0.05809663760999997,
+      "samples": [
+        3.8448,
+        4.2493,
+        3.65305,
+        3.612645,
+        3.626955
+      ]
+    },
+    "full_edits_ms": {
+      "median": 9.231295,
+      "variance": 0.5481549596940005,
+      "samples": [
+        10.11822,
+        10.852945,
+        9.231295,
+        9.01302,
+        8.946465
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 28.46484375,
+      "variance": 0.002982177734375,
+      "samples": [
+        28.4921875,
+        28.46484375,
+        28.58203125,
+        28.4453125,
+        28.42578125
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 25.90625,
+      "variance": 0.00278564453125,
+      "samples": [
+        25.94140625,
+        25.90625,
+        26.01953125,
+        25.88671875,
+        25.87109375
+      ]
+    },
+    "cst_nodes": 2429,
+    "reused_nodes": 14324,
+    "edit_nodes": 18303,
+    "valid_failures": [],
+    "unflagged_invalid": [],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 1791,
+        "nodes": 2429
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 1846,
+        "nodes": 2579
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 2212,
+        "nodes": 2929
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 2212,
+        "nodes": 2579
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 2221,
+        "nodes": 2579
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 2021,
+        "nodes": 2629
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 2021,
+        "nodes": 2579
+      }
+    }
+  },
+  {
+    "tool": "lezer",
+    "language": "typescript",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 6,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 1,
+    "comment_applicable": 1,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 3.989965,
+      "variance": 0.20446456591599987,
+      "samples": [
+        3.989965,
+        4.84331,
+        3.55552,
+        4.3789,
+        3.80907
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 29.079615,
+      "variance": 7.098735784074002,
+      "samples": [
+        29.079615,
+        31.33852,
+        24.15723,
+        30.641085,
+        26.56063
+      ]
+    },
+    "full_edits_ms": {
+      "median": 27.990105,
+      "variance": 8.368246119255996,
+      "samples": [
+        27.990105,
+        31.426395,
+        23.206185,
+        28.865145,
+        25.03528
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 122.1015625,
+      "variance": 0.020755615234375,
+      "samples": [
+        122.19921875,
+        122.3046875,
+        121.87109375,
+        122.08203125,
+        122.1015625
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 110.28515625,
+      "variance": 0.00873046875,
+      "samples": [
+        110.30078125,
+        110.11328125,
+        110.09765625,
+        110.28515625,
+        110.30078125
+      ]
+    },
+    "cst_nodes": 2491,
+    "reused_nodes": 0,
+    "edit_nodes": 18787,
+    "valid_failures": [],
+    "unflagged_invalid": [
+      "typescript_20_missing_parameter"
+    ],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2491
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2641
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 3041
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2641
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2641
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2691
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2641
+      }
+    }
+  },
+  {
+    "tool": "lezer",
+    "language": "java",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 7,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 1,
+    "comment_applicable": 1,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 2.368775,
+      "variance": 0.06624671966600001,
+      "samples": [
+        2.22883,
+        2.60238,
+        2.63789,
+        1.937985,
+        2.368775
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 15.094375,
+      "variance": 1.8426051317660008,
+      "samples": [
+        14.719,
+        16.670015,
+        16.30892,
+        12.831855,
+        15.094375
+      ]
+    },
+    "full_edits_ms": {
+      "median": 13.94794,
+      "variance": 1.3315345436140005,
+      "samples": [
+        13.837955,
+        15.61533,
+        15.242115,
+        12.36318,
+        13.94794
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 120.3203125,
+      "variance": 1.152144775390625,
+      "samples": [
+        120.25390625,
+        122.96875,
+        120.3203125,
+        120.234375,
+        120.33984375
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 109.8125,
+      "variance": 1.169815673828125,
+      "samples": [
+        109.79296875,
+        112.50390625,
+        109.83984375,
+        109.7578125,
+        109.8125
+      ]
+    },
+    "cst_nodes": 2811,
+    "reused_nodes": 0,
+    "edit_nodes": 21152,
+    "valid_failures": [],
+    "unflagged_invalid": [],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2811
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2961
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 3336
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2961
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2961
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 3161
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2961
+      }
+    }
+  },
+  {
+    "tool": "lezer",
+    "language": "python",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 7,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 2,
+    "comment_applicable": 2,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 3.0362,
+      "variance": 0.06745198966399998,
+      "samples": [
+        3.07296,
+        3.36598,
+        2.87435,
+        2.57328,
+        3.0362
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 17.58332,
+      "variance": 5.232887420094,
+      "samples": [
+        21.694035,
+        18.11184,
+        16.803275,
+        14.65871,
+        17.58332
+      ]
+    },
+    "full_edits_ms": {
+      "median": 16.677985,
+      "variance": 3.883772602815999,
+      "samples": [
+        19.94757,
+        16.677985,
+        15.664805,
+        13.937595,
+        17.117085
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 120.82421875,
+      "variance": 0.036807861328125,
+      "samples": [
+        120.82421875,
+        121.015625,
+        120.90625,
+        120.5234375,
+        120.56640625
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 109.73046875,
+      "variance": 0.006539306640625,
+      "samples": [
+        109.7578125,
+        109.87109375,
+        109.671875,
+        109.63671875,
+        109.73046875
+      ]
+    },
+    "cst_nodes": 2017,
+    "reused_nodes": 0,
+    "edit_nodes": 15544,
+    "valid_failures": [],
+    "unflagged_invalid": [],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2017
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2192
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2467
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2192
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2192
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2292
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2192
+      }
+    }
+  },
+  {
+    "tool": "lezer",
+    "language": "rust",
+    "valid_accepted": 18,
+    "valid_total": 18,
+    "invalid_flagged": 6,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 1,
+    "comment_applicable": 1,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 3.816,
+      "variance": 0.2539683876239999,
+      "samples": [
+        3.816,
+        3.87542,
+        3.912105,
+        3.05567,
+        2.68346
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 23.182615,
+      "variance": 9.841552086826,
+      "samples": [
+        23.182615,
+        23.99184,
+        23.93988,
+        18.019785,
+        16.74299
+      ]
+    },
+    "full_edits_ms": {
+      "median": 21.44702,
+      "variance": 8.967595045653997,
+      "samples": [
+        22.227905,
+        23.63188,
+        21.44702,
+        17.047745,
+        16.01238
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 122.2578125,
+      "variance": 1.013260498046875,
+      "samples": [
+        122.24609375,
+        124.6640625,
+        122.2578125,
+        122.28125,
+        121.90234375
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 109.9453125,
+      "variance": 1.160465087890625,
+      "samples": [
+        109.90234375,
+        112.625,
+        109.9453125,
+        109.97265625,
+        109.91015625
+      ]
+    },
+    "cst_nodes": 2552,
+    "reused_nodes": 0,
+    "edit_nodes": 19114,
+    "valid_failures": [],
+    "unflagged_invalid": [
+      "rust_21_missing_parameter"
+    ],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2552
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2702
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 3027
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2702
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2702
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2727
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2702
+      }
+    }
+  },
+  {
+    "tool": "lezer",
+    "language": "cpp",
+    "valid_accepted": 16,
+    "valid_total": 18,
+    "invalid_flagged": 7,
+    "invalid_total": 7,
+    "invalid_surrounding_anchors": 7,
+    "position_checks": 25,
+    "comment_checks": 1,
+    "comment_applicable": 1,
+    "differential_pass": 875,
+    "differential_total": 875,
+    "full_corpus_ms": {
+      "median": 3.397455,
+      "variance": 0.28616817530999994,
+      "samples": [
+        4.23376,
+        3.60133,
+        3.397455,
+        2.72868,
+        2.901775
+      ]
+    },
+    "incremental_edits_ms": {
+      "median": 20.212935,
+      "variance": 8.077573026316001,
+      "samples": [
+        24.55318,
+        22.423305,
+        20.212935,
+        16.783515,
+        17.964425
+      ]
+    },
+    "full_edits_ms": {
+      "median": 19.651025,
+      "variance": 6.0163652619959995,
+      "samples": [
+        22.94085,
+        21.53145,
+        19.651025,
+        16.26236,
+        17.5881
+      ]
+    },
+    "peak_rss_mib": {
+      "median": 121.99609375,
+      "variance": 1.995072021484375,
+      "samples": [
+        121.890625,
+        121.921875,
+        121.99609375,
+        124.90234375,
+        124.73046875
+      ]
+    },
+    "baseline_rss_mib": {
+      "median": 110.25,
+      "variance": 1.84748779296875,
+      "samples": [
+        110.25,
+        110.23828125,
+        110.20703125,
+        112.91796875,
+        113.08984375
+      ]
+    },
+    "cst_nodes": 2188,
+    "reused_nodes": 0,
+    "edit_nodes": 16566,
+    "valid_failures": [
+      "cpp_09_dependent_names",
+      "cpp_17_unicode_crlf_comments"
+    ],
+    "unflagged_invalid": [],
+    "differential_failures": [],
+    "edit_kinds": {
+      "token": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2188
+      },
+      "expression": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2338
+      },
+      "insert_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2663
+      },
+      "delete_function": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2338
+      },
+      "import": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2338
+      },
+      "introduce_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2363
+      },
+      "repair_error": {
+        "equal": 25,
+        "reused_nodes": 0,
+        "nodes": 2338
+      }
+    }
+  }
+]

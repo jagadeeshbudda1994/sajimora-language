@@ -41,14 +41,8 @@ CIR_JSON_SCHEMA = cir_mod.CIR_JSON_SCHEMA
 intent_mod = SourceFileLoader("intent_schema", "ai-engine/candidate-schema/intent_schema.py").load_module()
 INTENT_JSON_SCHEMA = intent_mod.INTENT_JSON_SCHEMA
 
-from importlib.machinery import SourceFileLoader
-
-_resolver_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "binary_resolver.py"))
-if os.path.exists(_resolver_path):
-    _resolver_mod = SourceFileLoader("binary_resolver", _resolver_path).load_module()
-    SJM_CLI = _resolver_mod.resolve_sajimora_binary()
-else:
-    SJM_CLI = os.environ.get("SAJIMORA_BIN", r"E:\sajimora\target\release\sjm.exe")
+bin_res_mod = SourceFileLoader("binary_resolver", "ai-engine/binary_resolver.py").load_module()
+SJM_CLI = bin_res_mod.resolve_sajimora_binary()
 
 ACTION_SYNONYMS = {
     "verify_contract": "check_contract",
@@ -87,41 +81,57 @@ ACTION_SYNONYMS = {
     "stream": "bind_stream"
 }
 
+def resolve_model_file(name: str) -> str:
+    candidates = [
+        os.path.join("models", name),
+        os.path.join("models", "production", name),
+    ]
+    for c in candidates:
+        if os.path.exists(c):
+            return c
+    return candidates[0]
+
 MODELS = {
     "0.5B": {
         "model_id": "Qwen2.5-Coder-0.5B-Instruct",
         "tag": "0.5B",
-        "path": "models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+        "path": resolve_model_file("qwen2.5-coder-0.5b-instruct-q4_k_m.gguf"),
         "parameters": "0.49B"
     },
     "1.5B": {
         "model_id": "Qwen2.5-Coder-1.5B-Instruct-Base",
         "tag": "1.5B",
-        "path": "models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+        "path": resolve_model_file("qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"),
         "parameters": "1.54B"
     },
     "1.5B_SFT": {
         "model_id": "Sajimora-Intelligent-1.5B-SFT-Q4_K_M",
         "tag": "1.5B_SFT",
-        "path": "models/sajimora-intelligent-1.5b-q4_k_m.gguf",
+        "path": resolve_model_file("sajimora-intelligent-1.5b-q4_k_m.gguf"),
         "parameters": "1.54B"
     },
     "1.5B_Round2": {
         "model_id": "Sajimora-Intelligent-1.5B-Round2-Q4_K_M",
         "tag": "1.5B_Round2",
-        "path": "models/sajimora-round2-q4_k_m.gguf",
+        "path": resolve_model_file("sajimora-round2-q4_k_m.gguf"),
+        "parameters": "1.54B"
+    },
+    "1.5B_Round3": {
+        "model_id": "Sajimora-Intelligent-1.5B-Round3-Q4_K_M",
+        "tag": "1.5B_Round3",
+        "path": resolve_model_file("sajimora-round3-q4_k_m.gguf"),
         "parameters": "1.54B"
     },
     "1.5B_SFT_Compact": {
         "model_id": "Sajimora-Intelligent-1.5B-SFT-Q3_K_M",
         "tag": "1.5B_SFT_Compact",
-        "path": "models/sajimora-intelligent-1.5b-q3_k_m.gguf",
+        "path": resolve_model_file("sajimora-intelligent-1.5b-q3_k_m.gguf"),
         "parameters": "1.54B"
     },
     "3.0B": {
         "model_id": "Sajimora-Intelligent-AI-3B-Baseline",
         "tag": "3.0B",
-        "path": "models/sajimora-intelligent-ai-q4_k_m.gguf",
+        "path": resolve_model_file("sajimora-intelligent-ai-q4_k_m.gguf"),
         "parameters": "3.09B"
     }
 }

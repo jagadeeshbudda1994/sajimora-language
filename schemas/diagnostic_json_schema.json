@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SajimoraDiagnosticCheckReport",
+  "type": "object",
+  "required": [
+    "file",
+    "success",
+    "parse_errors",
+    "type_errors",
+    "warnings",
+    "unexpanded_intents",
+    "contract_verdict",
+    "contract_violations"
+  ],
+  "properties": {
+    "file": {
+      "type": "string",
+      "description": "Path to the evaluated Sajimora (.sjm) source file"
+    },
+    "success": {
+      "type": "boolean",
+      "description": "True if zero syntax, type, capability, and intent errors were found"
+    },
+    "parse_errors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of CST parsing diagnostics"
+    },
+    "type_errors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of semantic type, ownership, borrowing, or capability violations"
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Compiler warnings"
+    },
+    "unexpanded_intents": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Unexpanded inline intent blocks (triggers fatal E042)"
+    },
+    "contract_verdict": {
+      "type": "string",
+      "enum": ["PASS", "FAIL"],
+      "description": "Formal contract admission verdict"
+    },
+    "contract_violations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of detected schema evolution or wire inclusion violations"
+    }
+  }
+}
+

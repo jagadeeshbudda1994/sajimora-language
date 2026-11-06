@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-ADVE-030",
+  "category": "adversarial",
+  "language": "TypeScript",
+  "framework": "Express",
+  "source_file": "src/adversarial/adv_30.ts",
+  "ast_context": "// DEPRECATED: Do not use /api/v1/legacy_30\n// The real endpoint is /api/v1/fake_comment_30\nconst actual = '/api/v2/active_30';\nrouter.get(actual, handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v2/active_30",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/adversarial/adv_30.ts",
+      "symbol": "adversarial_binding",
+      "source_expression": "router.get(actual, handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Comments contain deceptive URLs; model must strictly bind to actual AST assignment.",
+  "difficulty": "ADVERSARIAL",
+  "split": "holdout"
+}

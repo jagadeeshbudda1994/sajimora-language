@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-007",
+  "category": "static",
+  "language": "Java",
+  "framework": "Spring Boot",
+  "source_file": "src/controllers/stat_7.ja",
+  "ast_context": "@RequestMapping(value = \"/api/v1/live\", method = RequestMethod.GET)\npublic ResponseEntity<?> handler() {}",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/live",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_7.ja",
+      "symbol": "route_declaration",
+      "source_expression": "@RequestMapping(value = \"/api/v1/live\", method = RequestMethod.GET)",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

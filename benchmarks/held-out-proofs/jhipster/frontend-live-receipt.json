@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-10-29T02:23:19.620496+00:00",
+  "purpose": "Fixture-aware FastCheck GET synthesis and live frontend contract execution against a booted JHipster dev app.",
+  "spec": {
+    "path": "E:\\sajimora-v32\\benchmarks\\held-out-proofs\\jhipster\\contract-current.spec.ts",
+    "sha256": "00248fb87737669936e0782f44072cb345ffc963cc0e06b1240197a6bcd83614",
+    "bytes": 24402,
+    "jwtPatternMatches": 0
+  },
+  "generator": {
+    "cliSha256": "16443c9ac5a96bd7d3a1259004956ff79a4d0acaf9d413e078cd39057e0c2012",
+    "contractSha256": "bbf9f8ff51414bf84c01f2c84c3979634b4c3d74ab6874349de04786478dcfbf",
+    "requestFixturesSha256": "8015540574e0b5917fb68fa5fec42b094208fc5c139ab569c24395fe17842e30",
+    "sourceDigest": "90244056ac46f14bc54471854c1bd1fda854fd76d3f3716cbb5ffac020e83b04",
+    "junitGeneratedJavaSha256": "a94400d4923db38bec5b26fe4cbe7f1b18abd01d10b6d7eb3ce725b765977a18",
+    "junitReproducedByCurrentCli": true
+  },
+  "generation": {
+    "framework": "fast-check",
+    "executableContractChecks": 12,
+    "diagnostics": 0,
+    "abstentions": 26,
+    "nonGetAbstentions": 24,
+    "noResponseSchemaAbstentions": 2,
+    "partialChecks": 9,
+    "statusOnlyChecks": 0,
+    "liveMethods": [
+      "GET"
+    ],
+    "nonGetLive": "deferred; no GET substituted"
+  },
+  "app": {
+    "corpusRevision": "6b000b5d23a36c45e01472471b84a44fa2464044",
+    "profile": "dev",
+    "healthStatus": 200,
+    "loginStatus": 200,
+    "tokenHandling": "Bearer token obtained locally and used only through SAJIMORA_TOKEN; token is not recorded in this receipt or the spec.",
+    "data": "Liquibase dev fake-data; read-only GET checks",
+    "stoppedAfterRun": true
+  },
+  "tests": {
+    "runner": "vitest 2.1.9 with fast-check 4.10.2",
+    "node": "v22.19.0",
+    "npm": "10.9.3",
+    "command": "npx vitest run contract-current.spec.ts",
+    "baseUrlEnv": "SAJIMORA_BASE_URL",
+    "tokenEnv": "SAJIMORA_TOKEN",
+    "collected": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "liveGet": 12,
+    "localShapeChecks": 6
+  },
+  "rustWorkspace": {
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--offline",
+      "--locked"
+    ],
+    "workingDirectory": "E:/sajimora-v32/rust",
+    "exit": 0,
+    "passed": 820,
+    "failed": 0,
+    "ignored": 0,
+    "suiteSummaries": 74,
+    "capturedOutput": "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-remediation-validation-9815s67a\\rerun-20261028-a\\tslane\\rust-workspace-test-final.log",
+    "capturedOutputSha256": "a8b1ae30db0be72ad64ff70b10452e06a1ae6371993749801f883d6b2a885dc0"
+  },
+  "security": {
+    "tokenInSpec": false,
+    "tokenInReceipt": false,
+    "tokenLocalOnly": true,
+    "appLogLocalOnly": true,
+    "notes": "Raw app/vitest logs and the token file remain local; only this sanitized receipt and the generated spec are committed."
+  },
+  "limitations": [
+    "Live execution covers GET endpoints only; 24 non-GET endpoints remain deferred and are not represented as passing requests.",
+    "Two endpoints have no response schema and abstain.",
+    "Nine checks are partial because nullable/ref/array shapes use key/container checks; this is not comprehensive contract proof.",
+    "The saved 20/20 spec run is historical; the current generated spec is the one executed here."
+  ],
+  "proofStatus": "PARTIAL_PASS",
+  "executionStatus": "PASS",
+  "coverageStatus": "PARTIAL",
+  "isComprehensiveProof": false,
+  "isPassEvidence": true,
+  "publicationAuthorized": false
+}

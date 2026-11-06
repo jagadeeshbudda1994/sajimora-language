@@ -1,0 +1,4035 @@
+{
+  "envelopeVersion": "SAJIMORA_CONTRACT_ARTIFACT_V2",
+  "reportSchemaVersion": "SAJIMORA_CROSS_LANGUAGE_IMPACT_V1",
+  "kind": "BACKEND_CONTRACT",
+  "snapshot": {
+    "repositoryId": "git-root:native",
+    "serviceId": "realworld-spring",
+    "apiVersion": null,
+    "parentCommit": "HEAD",
+    "candidateSnapshot": "HEAD"
+  },
+  "profile": {
+    "toolVersion": "0.1.0",
+    "frameworkProfile": "SPRING_MVC",
+    "codecProfile": "JACKSON_DEFAULT_V1",
+    "configFingerprint": "2e14708b7760a8b30149165737a564da"
+  },
+  "completeness": {
+    "complete": false,
+    "unresolvedEndpoints": [],
+    "blockers": [
+      {
+        "code": "JAVA_MAPPING_FRAMEWORK_UNPARSED",
+        "message": "File imports GraphQL (graphql.execution.DataFetcherResult). This extractor reads Spring MVC annotations only, so endpoints declared with GraphQL are absent from this artifact and its emptiness is not evidence of absence",
+        "file": "src/main/java/io/spring/graphql/ArticleDatafetcher.java"
+      },
+      {
+        "code": "JAVA_MAPPING_FRAMEWORK_UNPARSED",
+        "message": "File imports GraphQL (graphql.execution.DataFetcherResult). This extractor reads Spring MVC annotations only, so endpoints declared with GraphQL are absent from this artifact and its emptiness is not evidence of absence",
+        "file": "src/main/java/io/spring/graphql/ArticleMutation.java"
+      },
+      {
+        "code": "JAVA_MAPPING_FRAMEWORK_UNPARSED",
+        "message": "File imports GraphQL (graphql.execution.DataFetcherResult). This extractor reads Spring MVC annotations only, so endpoints declared with GraphQL are absent from this artifact and its emptiness is not evidence of absence",
+        "file": "src/main/java/io/spring/graphql/CommentDatafetcher.java"
+      },
+      {
+        "code": "JAVA_MAPPING_FRAMEWORK_UNPARSED",
+        "message": "File imports GraphQL (graphql.execution.DataFetcherResult). This extractor reads Spring MVC annotations only, so endpoints declared with GraphQL are absent from this artifact and its emptiness is not evidence of absence",
+        "file": "src/main/java/io/spring/graphql/CommentMutation.java"
+      },
+      {
+        "code": "JAVA_MAPPING_FRAMEWORK_UNPARSED",
+        "message": "File imports GraphQL (graphql.execution.DataFetcherResult). This extractor reads Spring MVC annotations only, so endpoints declared with GraphQL are absent from this artifact and its emptiness is not evidence of absence",
+        "file": "src/main/java/io/spring/graphql/MeDatafetcher.java"
+      },
+      {
+        "code": "JAVA_MAPPING_FRAMEWORK_UNPARSED",
+        "message": "File imports GraphQL (graphql.schema.DataFetchingEnvironment). This extractor reads Spring MVC annotations only, so endpoints declared with GraphQL are absent from this artifact and its emptiness is not evidence of absence",
+        "file": "src/main/java/io/spring/graphql/ProfileDatafetcher.java"
+      },
+      {
+        "code": "JAVA_MAPPING_FRAMEWORK_UNPARSED",
+        "message": "File imports GraphQL (graphql.execution.DataFetcherResult). This extractor reads Spring MVC annotations only, so endpoints declared with GraphQL are absent from this artifact and its emptiness is not evidence of absence",
+        "file": "src/main/java/io/spring/graphql/UserMutation.java"
+      },
+      {
+        "code": "JAVA_MAPPING_FRAMEWORK_UNPARSED",
+        "message": "File imports GraphQL (graphql.GraphQLError). This extractor reads Spring MVC annotations only, so endpoints declared with GraphQL are absent from this artifact and its emptiness is not evidence of absence",
+        "file": "src/main/java/io/spring/graphql/exception/GraphQLCustomizeExceptionHandler.java"
+      },
+      {
+        "code": "UNRESOLVED_JACKSON_CONFIG",
+        "message": "Profile-specific configuration cannot be selected from a static snapshot; whether it overrides the governing document depends on the active profile at runtime",
+        "file": "src/main/resources/application-test.properties"
+      },
+      {
+        "code": "UNSUPPORTED_JACKSON_FEATURE",
+        "message": "Unqualified Jackson setting `spring.jackson.deserialization.UNWRAP_ROOT_VALUE` = true; it changes which properties serialize or what they are called, and this extractor models only the naming strategy",
+        "file": "src/main/resources/application.properties"
+      }
+    ]
+  },
+  "integrity": {
+    "sha256": "ab9ceadfd0c4e48510e83872ade1ae64dd24f30b3fd38b36a693b6a923e29338"
+  },
+  "payload": {
+    "baseUrls": [],
+    "proxyPrefixes": [],
+    "endpoints": [
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/articles",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "offset",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 50,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"offset\", defaultValue = \"0\") int offset",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "limit",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 51,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"limit\", defaultValue = \"20\") int limit",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "tag",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 52,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"tag\", required = false) String tag",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "favorited",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 53,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"favorited\", required = false) String favoritedBy",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "author",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 54,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"author\", required = false) String author",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.application.data.ArticleDataList",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/application/data/ArticleDataList.java",
+            "line": 5,
+            "astIdentity": "io.spring.application.data.ArticleDataList",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "add95c7aee075416724a1b22d3d085cea44628298c780fc33c175427e97b97b9",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticlesApi.java",
+          "line": 48,
+          "astIdentity": "io.spring.api.ArticlesApi#getArticles",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/articles",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "offset",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 50,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"offset\", defaultValue = \"0\") int offset",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "limit",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 51,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"limit\", defaultValue = \"20\") int limit",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "tag",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 52,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"tag\", required = false) String tag",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "favorited",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 53,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"favorited\", required = false) String favoritedBy",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "author",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 54,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"author\", required = false) String author",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "add95c7aee075416724a1b22d3d085cea44628298c780fc33c175427e97b97b9",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticlesApi.java",
+          "line": 48,
+          "astIdentity": "io.spring.api.ArticlesApi#getArticles",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/articles",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "article",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ArticleData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ArticleData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ArticleData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "add95c7aee075416724a1b22d3d085cea44628298c780fc33c175427e97b97b9",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticlesApi.java",
+          "line": 28,
+          "astIdentity": "io.spring.api.ArticlesApi#createArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/articles",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.application.article.NewArticleParam:request",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+            "line": 5,
+            "astIdentity": "io.spring.application.article.NewArticleParam",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "add95c7aee075416724a1b22d3d085cea44628298c780fc33c175427e97b97b9",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticlesApi.java",
+          "line": 28,
+          "astIdentity": "io.spring.api.ArticlesApi#createArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/articles/feed",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "feed",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "offset",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 42,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"offset\", defaultValue = \"0\") int offset",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "limit",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 43,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"limit\", defaultValue = \"20\") int limit",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.application.data.ArticleDataList",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/application/data/ArticleDataList.java",
+            "line": 5,
+            "astIdentity": "io.spring.application.data.ArticleDataList",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "add95c7aee075416724a1b22d3d085cea44628298c780fc33c175427e97b97b9",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticlesApi.java",
+          "line": 40,
+          "astIdentity": "io.spring.api.ArticlesApi#getFeed",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/articles/feed",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "feed",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [
+          {
+            "name": "offset",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 42,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"offset\", defaultValue = \"0\") int offset",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "limit",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "required": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticlesApi.java",
+              "line": 43,
+              "column": 7,
+              "annotationOrSchema": "@RequestParam(value = \"limit\", defaultValue = \"20\") int limit",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "add95c7aee075416724a1b22d3d085cea44628298c780fc33c175427e97b97b9",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticlesApi.java",
+          "line": 40,
+          "astIdentity": "io.spring.api.ArticlesApi#getFeed",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleApi.java",
+              "line": 67,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "cd326b27635f56008aadf7d866cc36e8a37e8dd46bd86761a099a44a592d0784",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleApi.java",
+          "line": 65,
+          "astIdentity": "io.spring.api.ArticleApi#deleteArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleApi.java",
+              "line": 67,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "cd326b27635f56008aadf7d866cc36e8a37e8dd46bd86761a099a44a592d0784",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleApi.java",
+          "line": 65,
+          "astIdentity": "io.spring.api.ArticleApi#deleteArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleApi.java",
+              "line": 37,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "article",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ArticleData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ArticleData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ArticleData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "cd326b27635f56008aadf7d866cc36e8a37e8dd46bd86761a099a44a592d0784",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleApi.java",
+          "line": 35,
+          "astIdentity": "io.spring.api.ArticleApi#article",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleApi.java",
+              "line": 37,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "cd326b27635f56008aadf7d866cc36e8a37e8dd46bd86761a099a44a592d0784",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleApi.java",
+          "line": 35,
+          "astIdentity": "io.spring.api.ArticleApi#article",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleApi.java",
+              "line": 46,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "article",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ArticleData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ArticleData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ArticleData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "cd326b27635f56008aadf7d866cc36e8a37e8dd46bd86761a099a44a592d0784",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleApi.java",
+          "line": 44,
+          "astIdentity": "io.spring.api.ArticleApi#updateArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleApi.java",
+              "line": 46,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.application.article.UpdateArticleParam:request",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/application/article/UpdateArticleParam.java",
+            "line": 5,
+            "astIdentity": "io.spring.application.article.UpdateArticleParam",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "cd326b27635f56008aadf7d866cc36e8a37e8dd46bd86761a099a44a592d0784",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleApi.java",
+          "line": 44,
+          "astIdentity": "io.spring.api.ArticleApi#updateArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/comments",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "comments",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 55,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "comments",
+              "type": {
+                "kind": "ARRAY",
+                "elementType": {
+                  "kind": "REF",
+                  "ref": "java:io.spring.application.data.CommentData",
+                  "provenance": {
+                    "language": "JAVA",
+                    "file": "src/main/java/io/spring/application/data/CommentData.java",
+                    "line": 5,
+                    "astIdentity": "io.spring.application.data.CommentData",
+                    "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                  }
+                },
+                "isStreamOrFlux": false
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "c73a9aab33c40a33b8c0b192e65ac6c6c338365c52ffba262822e64f7dcf35fa",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CommentsApi.java",
+          "line": 53,
+          "astIdentity": "io.spring.api.CommentsApi#getComments",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/comments",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "comments",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 55,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "c73a9aab33c40a33b8c0b192e65ac6c6c338365c52ffba262822e64f7dcf35fa",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CommentsApi.java",
+          "line": 53,
+          "astIdentity": "io.spring.api.CommentsApi#getComments",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/comments",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "comments",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 42,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "comment",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.CommentData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/CommentData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.CommentData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "c73a9aab33c40a33b8c0b192e65ac6c6c338365c52ffba262822e64f7dcf35fa",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CommentsApi.java",
+          "line": 40,
+          "astIdentity": "io.spring.api.CommentsApi#createComment",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/comments",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "comments",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 42,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.api.NewCommentParam:request",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/api/CommentsApi.java",
+            "line": 5,
+            "astIdentity": "io.spring.api.NewCommentParam",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "c73a9aab33c40a33b8c0b192e65ac6c6c338365c52ffba262822e64f7dcf35fa",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CommentsApi.java",
+          "line": 40,
+          "astIdentity": "io.spring.api.CommentsApi#createComment",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/comments/{id}",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "comments",
+                "isParam": false
+              },
+              {
+                "text": "{1}",
+                "isParam": true,
+                "paramIndex": 1,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 69,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 70,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"id\") String commentId",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "c73a9aab33c40a33b8c0b192e65ac6c6c338365c52ffba262822e64f7dcf35fa",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CommentsApi.java",
+          "line": 67,
+          "astIdentity": "io.spring.api.CommentsApi#deleteComment",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/comments/{id}",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "comments",
+                "isParam": false
+              },
+              {
+                "text": "{1}",
+                "isParam": true,
+                "paramIndex": 1,
+                "paramName": "id"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 69,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "name": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 70,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"id\") String commentId",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "c73a9aab33c40a33b8c0b192e65ac6c6c338365c52ffba262822e64f7dcf35fa",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CommentsApi.java",
+          "line": 67,
+          "astIdentity": "io.spring.api.CommentsApi#deleteComment",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/favorite",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "favorite",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleFavoriteApi.java",
+              "line": 41,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "article",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ArticleData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ArticleData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ArticleData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "891feb0ba7a3bc6d2ea0650fac6cc39f9a0637cba92627a7cd0e314170873fbb",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleFavoriteApi.java",
+          "line": 39,
+          "astIdentity": "io.spring.api.ArticleFavoriteApi#unfavoriteArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/favorite",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "favorite",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleFavoriteApi.java",
+              "line": 41,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "891feb0ba7a3bc6d2ea0650fac6cc39f9a0637cba92627a7cd0e314170873fbb",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleFavoriteApi.java",
+          "line": 39,
+          "astIdentity": "io.spring.api.ArticleFavoriteApi#unfavoriteArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/favorite",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "favorite",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleFavoriteApi.java",
+              "line": 31,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "article",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ArticleData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ArticleData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ArticleData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "891feb0ba7a3bc6d2ea0650fac6cc39f9a0637cba92627a7cd0e314170873fbb",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleFavoriteApi.java",
+          "line": 29,
+          "astIdentity": "io.spring.api.ArticleFavoriteApi#favoriteArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/articles/{slug}/favorite",
+            "segments": [
+              {
+                "text": "articles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "slug"
+              },
+              {
+                "text": "favorite",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ArticleFavoriteApi.java",
+              "line": 31,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"slug\") String slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.core.user.User:request",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/core/user/User.java",
+            "line": 5,
+            "astIdentity": "io.spring.core.user.User",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "891feb0ba7a3bc6d2ea0650fac6cc39f9a0637cba92627a7cd0e314170873fbb",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ArticleFavoriteApi.java",
+          "line": 29,
+          "astIdentity": "io.spring.api.ArticleFavoriteApi#favoriteArticle",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/profiles/{username}",
+            "segments": [
+              {
+                "text": "profiles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "username"
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ProfileApi.java",
+              "line": 30,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"username\") String username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "profile",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ProfileData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ProfileData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ProfileData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "87593a655d896c004ece25e706b8b6bc1cebd36669c1fa964fd34bd62add005c",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ProfileApi.java",
+          "line": 28,
+          "astIdentity": "io.spring.api.ProfileApi#getProfile",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/profiles/{username}",
+            "segments": [
+              {
+                "text": "profiles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "username"
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ProfileApi.java",
+              "line": 30,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"username\") String username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "87593a655d896c004ece25e706b8b6bc1cebd36669c1fa964fd34bd62add005c",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ProfileApi.java",
+          "line": 28,
+          "astIdentity": "io.spring.api.ProfileApi#getProfile",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/profiles/{username}/follow",
+            "segments": [
+              {
+                "text": "profiles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "username"
+              },
+              {
+                "text": "follow",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ProfileApi.java",
+              "line": 53,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"username\") String username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "profile",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ProfileData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ProfileData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ProfileData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "87593a655d896c004ece25e706b8b6bc1cebd36669c1fa964fd34bd62add005c",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ProfileApi.java",
+          "line": 51,
+          "astIdentity": "io.spring.api.ProfileApi#unfollow",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "DELETE",
+          "normalizedRoute": {
+            "rawPath": "/profiles/{username}/follow",
+            "segments": [
+              {
+                "text": "profiles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "username"
+              },
+              {
+                "text": "follow",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ProfileApi.java",
+              "line": 53,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"username\") String username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": null,
+        "provenance": {
+          "sha256": "87593a655d896c004ece25e706b8b6bc1cebd36669c1fa964fd34bd62add005c",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ProfileApi.java",
+          "line": 51,
+          "astIdentity": "io.spring.api.ProfileApi#unfollow",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/profiles/{username}/follow",
+            "segments": [
+              {
+                "text": "profiles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "username"
+              },
+              {
+                "text": "follow",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [
+          {
+            "name": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ProfileApi.java",
+              "line": 39,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"username\") String username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "profile",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ProfileData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ProfileData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ProfileData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "87593a655d896c004ece25e706b8b6bc1cebd36669c1fa964fd34bd62add005c",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ProfileApi.java",
+          "line": 37,
+          "astIdentity": "io.spring.api.ProfileApi#follow",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/profiles/{username}/follow",
+            "segments": [
+              {
+                "text": "profiles",
+                "isParam": false
+              },
+              {
+                "text": "{0}",
+                "isParam": true,
+                "paramIndex": 0,
+                "paramName": "username"
+              },
+              {
+                "text": "follow",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [
+          {
+            "name": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/ProfileApi.java",
+              "line": 39,
+              "column": 7,
+              "annotationOrSchema": "@PathVariable(\"username\") String username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.core.user.User:request",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/core/user/User.java",
+            "line": 5,
+            "astIdentity": "io.spring.core.user.User",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "87593a655d896c004ece25e706b8b6bc1cebd36669c1fa964fd34bd62add005c",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/ProfileApi.java",
+          "line": 37,
+          "astIdentity": "io.spring.api.ProfileApi#follow",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/tags",
+            "segments": [
+              {
+                "text": "tags",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "tags",
+              "type": {
+                "kind": "ARRAY",
+                "elementType": {
+                  "kind": "PRIMITIVE",
+                  "scalar": "string"
+                },
+                "isStreamOrFlux": false
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "59e512af11db2be84dab9e33b22793f3a5b1c833785113e24cf25cb7cd341689",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/TagsApi.java",
+          "line": 17,
+          "astIdentity": "io.spring.api.TagsApi#getTags",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/user",
+            "segments": [
+              {
+                "text": "user",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [
+          {
+            "name": "Authorization",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CurrentUserApi.java",
+              "line": 34,
+              "column": 7,
+              "annotationOrSchema": "@RequestHeader(value = \"Authorization\") String authorization",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "user",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.UserWithToken",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.UserWithToken",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "4d8b24f1a0cd2c31a64b7276c2d91bf671ba73ee058ac08826820d70d2ddb03a",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CurrentUserApi.java",
+          "line": 31,
+          "astIdentity": "io.spring.api.CurrentUserApi#currentUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "GET",
+          "normalizedRoute": {
+            "rawPath": "/user",
+            "segments": [
+              {
+                "text": "user",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [
+          {
+            "name": "Authorization",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CurrentUserApi.java",
+              "line": 34,
+              "column": 7,
+              "annotationOrSchema": "@RequestHeader(value = \"Authorization\") String authorization",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "body": null,
+        "provenance": {
+          "sha256": "4d8b24f1a0cd2c31a64b7276c2d91bf671ba73ee058ac08826820d70d2ddb03a",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CurrentUserApi.java",
+          "line": 31,
+          "astIdentity": "io.spring.api.CurrentUserApi#currentUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/user",
+            "segments": [
+              {
+                "text": "user",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [
+          {
+            "name": "Authorization",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CurrentUserApi.java",
+              "line": 43,
+              "column": 7,
+              "annotationOrSchema": "@RequestHeader(\"Authorization\") String token",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "user",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.UserWithToken",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.UserWithToken",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "4d8b24f1a0cd2c31a64b7276c2d91bf671ba73ee058ac08826820d70d2ddb03a",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CurrentUserApi.java",
+          "line": 40,
+          "astIdentity": "io.spring.api.CurrentUserApi#updateProfile",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "PUT",
+          "normalizedRoute": {
+            "rawPath": "/user",
+            "segments": [
+              {
+                "text": "user",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [
+          {
+            "name": "Authorization",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "required": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CurrentUserApi.java",
+              "line": 43,
+              "column": 7,
+              "annotationOrSchema": "@RequestHeader(\"Authorization\") String token",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.application.user.UpdateUserParam:request",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/application/user/UpdateUserParam.java",
+            "line": 5,
+            "astIdentity": "io.spring.application.user.UpdateUserParam",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "4d8b24f1a0cd2c31a64b7276c2d91bf671ba73ee058ac08826820d70d2ddb03a",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CurrentUserApi.java",
+          "line": 40,
+          "astIdentity": "io.spring.api.CurrentUserApi#updateProfile",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/users",
+            "segments": [
+              {
+                "text": "users",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "user",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.UserWithToken",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.UserWithToken",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "e84dab2b8c5aa6d9b1a4d7a81108ac9afd386e03fe19f851711db78adda3b18d",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/UsersApi.java",
+          "line": 39,
+          "astIdentity": "io.spring.api.UsersApi#createUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/users",
+            "segments": [
+              {
+                "text": "users",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.application.user.RegisterParam:request",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+            "line": 5,
+            "astIdentity": "io.spring.application.user.RegisterParam",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "e84dab2b8c5aa6d9b1a4d7a81108ac9afd386e03fe19f851711db78adda3b18d",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/UsersApi.java",
+          "line": 39,
+          "astIdentity": "io.spring.api.UsersApi#createUser",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/users/login",
+            "segments": [
+              {
+                "text": "users",
+                "isParam": false
+              },
+              {
+                "text": "login",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "RESPONSE"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "OBJECT",
+          "properties": [
+            {
+              "wireName": "user",
+              "type": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.UserWithToken",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.UserWithToken",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "optional": false,
+              "nullable": false,
+              "validationConstraints": []
+            }
+          ],
+          "strict": false
+        },
+        "provenance": {
+          "sha256": "e84dab2b8c5aa6d9b1a4d7a81108ac9afd386e03fe19f851711db78adda3b18d",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/UsersApi.java",
+          "line": 47,
+          "astIdentity": "io.spring.api.UsersApi#userLogin",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      },
+      {
+        "identity": {
+          "service": "realworld-spring",
+          "httpMethod": "POST",
+          "normalizedRoute": {
+            "rawPath": "/users/login",
+            "segments": [
+              {
+                "text": "users",
+                "isParam": false
+              },
+              {
+                "text": "login",
+                "isParam": false
+              }
+            ]
+          },
+          "direction": "REQUEST"
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headers": [],
+        "body": {
+          "kind": "REF",
+          "ref": "java:io.spring.api.LoginParam:request",
+          "provenance": {
+            "language": "JAVA",
+            "file": "src/main/java/io/spring/api/UsersApi.java",
+            "line": 5,
+            "astIdentity": "io.spring.api.LoginParam",
+            "evidenceClassification": "IMPLEMENTATION_DERIVED"
+          }
+        },
+        "provenance": {
+          "sha256": "e84dab2b8c5aa6d9b1a4d7a81108ac9afd386e03fe19f851711db78adda3b18d",
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/UsersApi.java",
+          "line": 47,
+          "astIdentity": "io.spring.api.UsersApi#userLogin",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        },
+        "evidenceClassification": "IMPLEMENTATION_DERIVED",
+        "statusCodeFamily": "SUCCESS_2XX",
+        "mappingConditions": {
+          "params": [],
+          "complete": true
+        }
+      }
+    ],
+    "type_pool": {
+      "java:io.spring.api.LoginParam:request": {
+        "kind": "OBJECT",
+        "name": "LoginParam",
+        "properties": [
+          {
+            "wireName": "email",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/api/UsersApi.java",
+                  "line": 73,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              {
+                "kind": "EMAIL",
+                "message": "should be an email",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/api/UsersApi.java",
+                  "line": 74,
+                  "column": 3,
+                  "annotationOrSchema": "@Email(message = \"should be an email\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/UsersApi.java",
+              "line": 75,
+              "astIdentity": "io.spring.api.LoginParam.email",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "password",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/api/UsersApi.java",
+                  "line": 77,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/UsersApi.java",
+              "line": 78,
+              "astIdentity": "io.spring.api.LoginParam.password",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/UsersApi.java",
+          "line": 5,
+          "astIdentity": "io.spring.api.LoginParam",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.api.NewCommentParam:request": {
+        "kind": "OBJECT",
+        "name": "NewCommentParam",
+        "properties": [
+          {
+            "wireName": "body",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/api/CommentsApi.java",
+                  "line": 100,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/api/CommentsApi.java",
+              "line": 101,
+              "astIdentity": "io.spring.api.NewCommentParam.body",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/api/CommentsApi.java",
+          "line": 5,
+          "astIdentity": "io.spring.api.NewCommentParam",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.DateTimeCursor": {
+        "kind": "OBJECT",
+        "name": "DateTimeCursor",
+        "properties": [
+          {
+            "wireName": "data",
+            "type": {
+              "kind": "UNKNOWN",
+              "reason": "Unresolved Java type: DateTime"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/PageCursor.java",
+              "line": 4,
+              "astIdentity": "io.spring.application.DateTimeCursor.data",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/DateTimeCursor.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.DateTimeCursor",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.article.NewArticleParam:request": {
+        "kind": "OBJECT",
+        "name": "NewArticleParam",
+        "properties": [
+          {
+            "wireName": "title",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+                  "line": 17,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+              "line": 19,
+              "astIdentity": "io.spring.application.article.NewArticleParam.title",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "description",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+                  "line": 21,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+              "line": 22,
+              "astIdentity": "io.spring.application.article.NewArticleParam.description",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "body",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+                  "line": 24,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+              "line": 25,
+              "astIdentity": "io.spring.application.article.NewArticleParam.body",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "tagList",
+            "type": {
+              "kind": "ARRAY",
+              "elementType": {
+                "kind": "PRIMITIVE",
+                "scalar": "string"
+              },
+              "isStreamOrFlux": false
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+              "line": 27,
+              "astIdentity": "io.spring.application.article.NewArticleParam.tagList",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/article/NewArticleParam.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.article.NewArticleParam",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.article.UpdateArticleParam:request": {
+        "kind": "OBJECT",
+        "name": "UpdateArticleParam",
+        "properties": [
+          {
+            "wireName": "title",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/article/UpdateArticleParam.java",
+              "line": 13,
+              "astIdentity": "io.spring.application.article.UpdateArticleParam.title",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "body",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/article/UpdateArticleParam.java",
+              "line": 14,
+              "astIdentity": "io.spring.application.article.UpdateArticleParam.body",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "description",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/article/UpdateArticleParam.java",
+              "line": 15,
+              "astIdentity": "io.spring.application.article.UpdateArticleParam.description",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/article/UpdateArticleParam.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.article.UpdateArticleParam",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.data.ArticleData": {
+        "kind": "OBJECT",
+        "name": "ArticleData",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 15,
+              "astIdentity": "io.spring.application.data.ArticleData.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "slug",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 16,
+              "astIdentity": "io.spring.application.data.ArticleData.slug",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "title",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 17,
+              "astIdentity": "io.spring.application.data.ArticleData.title",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "description",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 18,
+              "astIdentity": "io.spring.application.data.ArticleData.description",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "body",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 19,
+              "astIdentity": "io.spring.application.data.ArticleData.body",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "favorited",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 20,
+              "astIdentity": "io.spring.application.data.ArticleData.favorited",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "favoritesCount",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 21,
+              "astIdentity": "io.spring.application.data.ArticleData.favoritesCount",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "createdAt",
+            "type": {
+              "kind": "UNKNOWN",
+              "reason": "Unresolved Java type: DateTime"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 22,
+              "astIdentity": "io.spring.application.data.ArticleData.createdAt",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "updatedAt",
+            "type": {
+              "kind": "UNKNOWN",
+              "reason": "Unresolved Java type: DateTime"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 23,
+              "astIdentity": "io.spring.application.data.ArticleData.updatedAt",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "tagList",
+            "type": {
+              "kind": "ARRAY",
+              "elementType": {
+                "kind": "PRIMITIVE",
+                "scalar": "string"
+              },
+              "isStreamOrFlux": false
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 24,
+              "astIdentity": "io.spring.application.data.ArticleData.tagList",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "author",
+            "type": {
+              "kind": "REF",
+              "ref": "java:io.spring.application.data.ProfileData",
+              "provenance": {
+                "language": "JAVA",
+                "file": "src/main/java/io/spring/application/data/ProfileData.java",
+                "line": 5,
+                "astIdentity": "io.spring.application.data.ProfileData",
+                "evidenceClassification": "IMPLEMENTATION_DERIVED"
+              }
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 27,
+              "astIdentity": "io.spring.application.data.ArticleData.profileData",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "cursor",
+            "type": {
+              "kind": "REF",
+              "ref": "java:io.spring.application.DateTimeCursor",
+              "provenance": {
+                "language": "JAVA",
+                "file": "src/main/java/io/spring/application/DateTimeCursor.java",
+                "line": 5,
+                "astIdentity": "io.spring.application.DateTimeCursor",
+                "evidenceClassification": "IMPLEMENTATION_DERIVED"
+              }
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleData.java",
+              "line": 29,
+              "astIdentity": "io.spring.application.data.ArticleData.cursor",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/data/ArticleData.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.data.ArticleData",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.data.ArticleDataList": {
+        "kind": "OBJECT",
+        "name": "ArticleDataList",
+        "properties": [
+          {
+            "wireName": "articles",
+            "type": {
+              "kind": "ARRAY",
+              "elementType": {
+                "kind": "REF",
+                "ref": "java:io.spring.application.data.ArticleData",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/data/ArticleData.java",
+                  "line": 5,
+                  "astIdentity": "io.spring.application.data.ArticleData",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              "isStreamOrFlux": false
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleDataList.java",
+              "line": 10,
+              "astIdentity": "io.spring.application.data.ArticleDataList.articleDatas",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "articlesCount",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "number"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ArticleDataList.java",
+              "line": 13,
+              "astIdentity": "io.spring.application.data.ArticleDataList.count",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/data/ArticleDataList.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.data.ArticleDataList",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.data.CommentData": {
+        "kind": "OBJECT",
+        "name": "CommentData",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/CommentData.java",
+              "line": 16,
+              "astIdentity": "io.spring.application.data.CommentData.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "body",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/CommentData.java",
+              "line": 17,
+              "astIdentity": "io.spring.application.data.CommentData.body",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "createdAt",
+            "type": {
+              "kind": "UNKNOWN",
+              "reason": "Unresolved Java type: DateTime"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/CommentData.java",
+              "line": 19,
+              "astIdentity": "io.spring.application.data.CommentData.createdAt",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "updatedAt",
+            "type": {
+              "kind": "UNKNOWN",
+              "reason": "Unresolved Java type: DateTime"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/CommentData.java",
+              "line": 20,
+              "astIdentity": "io.spring.application.data.CommentData.updatedAt",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "author",
+            "type": {
+              "kind": "REF",
+              "ref": "java:io.spring.application.data.ProfileData",
+              "provenance": {
+                "language": "JAVA",
+                "file": "src/main/java/io/spring/application/data/ProfileData.java",
+                "line": 5,
+                "astIdentity": "io.spring.application.data.ProfileData",
+                "evidenceClassification": "IMPLEMENTATION_DERIVED"
+              }
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/CommentData.java",
+              "line": 23,
+              "astIdentity": "io.spring.application.data.CommentData.profileData",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "cursor",
+            "type": {
+              "kind": "REF",
+              "ref": "java:io.spring.application.DateTimeCursor",
+              "provenance": {
+                "language": "JAVA",
+                "file": "src/main/java/io/spring/application/DateTimeCursor.java",
+                "line": 5,
+                "astIdentity": "io.spring.application.DateTimeCursor",
+                "evidenceClassification": "IMPLEMENTATION_DERIVED"
+              }
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/CommentData.java",
+              "line": 25,
+              "astIdentity": "io.spring.application.data.CommentData.cursor",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/data/CommentData.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.data.CommentData",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.data.ProfileData": {
+        "kind": "OBJECT",
+        "name": "ProfileData",
+        "properties": [
+          {
+            "wireName": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ProfileData.java",
+              "line": 13,
+              "astIdentity": "io.spring.application.data.ProfileData.username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "bio",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ProfileData.java",
+              "line": 14,
+              "astIdentity": "io.spring.application.data.ProfileData.bio",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "image",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ProfileData.java",
+              "line": 15,
+              "astIdentity": "io.spring.application.data.ProfileData.image",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "following",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "boolean"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/ProfileData.java",
+              "line": 16,
+              "astIdentity": "io.spring.application.data.ProfileData.following",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/data/ProfileData.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.data.ProfileData",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.data.UserWithToken": {
+        "kind": "OBJECT",
+        "name": "UserWithToken",
+        "properties": [
+          {
+            "wireName": "email",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+              "line": 7,
+              "astIdentity": "io.spring.application.data.UserWithToken.email",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+              "line": 8,
+              "astIdentity": "io.spring.application.data.UserWithToken.username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "bio",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+              "line": 9,
+              "astIdentity": "io.spring.application.data.UserWithToken.bio",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "image",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+              "line": 10,
+              "astIdentity": "io.spring.application.data.UserWithToken.image",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "token",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+              "line": 11,
+              "astIdentity": "io.spring.application.data.UserWithToken.token",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/data/UserWithToken.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.data.UserWithToken",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.user.RegisterParam:request": {
+        "kind": "OBJECT",
+        "name": "RegisterParam",
+        "properties": [
+          {
+            "wireName": "email",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+                  "line": 15,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              },
+              {
+                "kind": "EMAIL",
+                "message": "should be an email",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+                  "line": 16,
+                  "column": 3,
+                  "annotationOrSchema": "@Email(message = \"should be an email\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+              "line": 18,
+              "astIdentity": "io.spring.application.user.RegisterParam.email",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+                  "line": 20,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+              "line": 22,
+              "astIdentity": "io.spring.application.user.RegisterParam.username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "password",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": false,
+            "validationConstraints": [
+              {
+                "kind": "NOT_BLANK",
+                "message": "can't be empty",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+                  "line": 24,
+                  "column": 3,
+                  "annotationOrSchema": "@NotBlank(message = \"can't be empty\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+              "line": 25,
+              "astIdentity": "io.spring.application.user.RegisterParam.password",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/user/RegisterParam.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.user.RegisterParam",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.application.user.UpdateUserParam:request": {
+        "kind": "OBJECT",
+        "name": "UpdateUserParam",
+        "properties": [
+          {
+            "wireName": "email",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [
+              {
+                "kind": "EMAIL",
+                "message": "should be an email",
+                "provenance": {
+                  "language": "JAVA",
+                  "file": "src/main/java/io/spring/application/user/UpdateUserParam.java",
+                  "line": 18,
+                  "column": 3,
+                  "annotationOrSchema": "@Email(message = \"should be an email\")",
+                  "evidenceClassification": "IMPLEMENTATION_DERIVED"
+                }
+              }
+            ],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/user/UpdateUserParam.java",
+              "line": 19,
+              "astIdentity": "io.spring.application.user.UpdateUserParam.email",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "password",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/user/UpdateUserParam.java",
+              "line": 21,
+              "astIdentity": "io.spring.application.user.UpdateUserParam.password",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/user/UpdateUserParam.java",
+              "line": 22,
+              "astIdentity": "io.spring.application.user.UpdateUserParam.username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "bio",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/user/UpdateUserParam.java",
+              "line": 23,
+              "astIdentity": "io.spring.application.user.UpdateUserParam.bio",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "image",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/application/user/UpdateUserParam.java",
+              "line": 24,
+              "astIdentity": "io.spring.application.user.UpdateUserParam.image",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/application/user/UpdateUserParam.java",
+          "line": 5,
+          "astIdentity": "io.spring.application.user.UpdateUserParam",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      },
+      "java:io.spring.core.user.User:request": {
+        "kind": "OBJECT",
+        "name": "User",
+        "properties": [
+          {
+            "wireName": "id",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/core/user/User.java",
+              "line": 13,
+              "astIdentity": "io.spring.core.user.User.id",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "email",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/core/user/User.java",
+              "line": 14,
+              "astIdentity": "io.spring.core.user.User.email",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "username",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/core/user/User.java",
+              "line": 15,
+              "astIdentity": "io.spring.core.user.User.username",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "password",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/core/user/User.java",
+              "line": 16,
+              "astIdentity": "io.spring.core.user.User.password",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "bio",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/core/user/User.java",
+              "line": 17,
+              "astIdentity": "io.spring.core.user.User.bio",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          },
+          {
+            "wireName": "image",
+            "type": {
+              "kind": "PRIMITIVE",
+              "scalar": "string"
+            },
+            "optional": false,
+            "nullable": true,
+            "validationConstraints": [],
+            "provenance": {
+              "language": "JAVA",
+              "file": "src/main/java/io/spring/core/user/User.java",
+              "line": 18,
+              "astIdentity": "io.spring.core.user.User.image",
+              "evidenceClassification": "IMPLEMENTATION_DERIVED"
+            }
+          }
+        ],
+        "strict": false,
+        "provenance": {
+          "language": "JAVA",
+          "file": "src/main/java/io/spring/core/user/User.java",
+          "line": 5,
+          "astIdentity": "io.spring.core.user.User",
+          "evidenceClassification": "IMPLEMENTATION_DERIVED"
+        }
+      }
+    }
+  }
+}

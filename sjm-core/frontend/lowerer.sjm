@@ -831,21 +831,21 @@ to append_int with out as List of Int, n as Int -> returns List of Int:
     if x < 0:
         set b to host_buf_push(b, 45)
         set x to 0 - x
-    let mutable digs be host_buf_new()
-    for step from 0 to 24:
-        if x > 0:
-            let q be x / 10
-            let p10 be q * 10
-            let r be x - p10
-            let ch be 48 + r
-            set digs to host_buf_push(digs, ch)
-            set x to q
-    let dl be host_buf_len(digs)
-    for i from 0 to dl:
-        let a be dl - 1
-        let idx be a - i
-        let v be host_buf_get(digs, idx)
-        set b to host_buf_push(b, v)
+    let mutable d be 1
+    let mutable more be 1
+    for step from 0 to 20:
+        if more == 1:
+            let t be x / d
+            if t >= 10:
+                set d to d * 10
+            otherwise:
+                set more to 0
+    for i from 0 to 20:
+        if d > 0:
+            let q be x / d
+            set b to host_buf_push(b, 48 + q)
+            set x to x - q * d
+            set d to d / 10
     return b
 
 to append_hex_byte with out as List of Int, byte as Int -> returns List of Int:

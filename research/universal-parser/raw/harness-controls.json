@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "controls": [
+    "UTF-8 non-BMP comment with CRLF and byte/point conversion",
+    "Incremental/full signature agreement for a length-changing edit",
+    "Negative control: old/wrong tree differs from edited-tree signature",
+    "Original snapshot stays unchanged after copy/edit/parse",
+    "Independent before/after identifier and comment marker positions",
+    "Missing/ERROR nodes are detected on intentionally broken syntax"
+  ]
+}

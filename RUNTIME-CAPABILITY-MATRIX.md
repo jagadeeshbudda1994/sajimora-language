@@ -26,9 +26,9 @@ Classification: **PASS** = implemented and execution-tested; **PARTIAL** = imple
 | 16 | Capability restrictions | PASS | PASS | BLOCKED | **PASS** | Only declared `io.fs.read/write`; memory builtins require no capability. |
 | 17 | No hidden global state | PARTIAL | PARTIAL | BLOCKED | **PARTIAL** | File I/O uses OS cwd/handles; no compiler globals. Raw index abort uses a process exit. |
 | 18 | Deterministic cleanup/free | BLOCKED | BLOCKED | BLOCKED | **PARTIAL** | No `host_free`; buffers are reclaimed at process exit. Single-owner rules documented. |
-| 19 | Command-line args (`host_argc/arg`) | BLOCKED | BLOCKED | BLOCKED | **BLOCKED** | Not implemented; fixed relative paths used by the proof. |
+| 19 | Command-line args (`host_argc/arg`) | PASS | PASS | BLOCKED | **PASS** | Implemented via `GetCommandLineA` with quote stripping and bounds check; verified across 4-stage native pipeline. |
 | 20 | Raw allocation (`host_alloc/realloc/free`) | NOT EXPOSED | NOT EXPOSED | NOT EXPOSED | **PARTIAL / not required** | Growable buffer is the allocation primitive; no unrestricted pointer API. |
-| 21 | Process spawn/exec | BLOCKED | BLOCKED | BLOCKED | **BLOCKED** | Harness executes artifacts; compiler does not spawn. |
+| 21 | Process spawn/exec | PASS | PASS | BLOCKED | **PASS** | Implemented via `CreateProcessA`, `WaitForSingleObject`, `GetExitCodeProcess`, `CloseHandle`. |
 | 22 | Stage 0 parse/type fail-closed | PASS | PASS | PASS | **PASS** | `sjm run` now rejects parse/type errors before execution; 5 Rust tests. |
 | 23 | Stage 1 compiler | BLOCKED | BLOCKED | BLOCKED | **BLOCKED** | Not implemented; foundation only. |
 | 24 | Stage 2/3 self-hosting | BLOCKED | BLOCKED | BLOCKED | **BLOCKED** | No Stage 1. |

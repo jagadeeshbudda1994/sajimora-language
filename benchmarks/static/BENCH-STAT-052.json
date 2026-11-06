@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-052",
+  "category": "static",
+  "language": "Python",
+  "framework": "FastAPI",
+  "source_file": "src/controllers/stat_52.py",
+  "ast_context": "@app.get('/api/v2/metrics')\ndef handler(): pass",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v2/metrics",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_52.py",
+      "symbol": "route_declaration",
+      "source_expression": "@app.get('/api/v2/metrics')",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "holdout"
+}

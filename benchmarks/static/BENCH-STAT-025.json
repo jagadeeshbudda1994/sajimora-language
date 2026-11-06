@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-025",
+  "category": "static",
+  "language": "TypeScript",
+  "framework": "Express",
+  "source_file": "src/controllers/stat_25.ty",
+  "ast_context": "router.put('/api/v1/settings/security', handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "PUT",
+    "resolved_path": "/api/v1/settings/security",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_25.ty",
+      "symbol": "route_declaration",
+      "source_expression": "router.put('/api/v1/settings/security', handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit PUT HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

@@ -1,0 +1,652 @@
+{
+  "suite_name": "Tier 3 (100 Cases) Integration Verification",
+  "timestamp": "2026-11-03T18:25:48Z",
+  "total_cases": 100,
+  "passed_cases": 100,
+  "pass_pct": 100.0,
+  "orchestrator_rss_mb": 20.6,
+  "categories": {
+    "normal_english": {
+      "total": 20,
+      "passed": 20
+    },
+    "ambiguous_request": {
+      "total": 10,
+      "passed": 10
+    },
+    "unsupported_framework": {
+      "total": 10,
+      "passed": 10
+    },
+    "missing_source_evidence": {
+      "total": 10,
+      "passed": 10
+    },
+    "invalid_cir_rejection": {
+      "total": 10,
+      "passed": 10
+    },
+    "invalid_capability": {
+      "total": 10,
+      "passed": 10
+    },
+    "worker_failure_resilience": {
+      "total": 10,
+      "passed": 10
+    },
+    "model_timeout_handling": {
+      "total": 5,
+      "passed": 5
+    },
+    "ai_unavailable_fallback": {
+      "total": 10,
+      "passed": 10
+    },
+    "verdict_authority_immunity": {
+      "total": 5,
+      "passed": 5
+    }
+  },
+  "cases": [
+    {
+      "case_id": "NORM_01",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: simple_cli"
+    },
+    {
+      "case_id": "NORM_02",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_03",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_04",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_05",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: simple_cli"
+    },
+    {
+      "case_id": "NORM_06",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: simple_cli"
+    },
+    {
+      "case_id": "NORM_07",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_08",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_09",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_10",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_11",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_12",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_13",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_14",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_15",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_16",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_17",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_18",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_19",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "NORM_20",
+      "category": "normal_english",
+      "passed": true,
+      "notes": "Routed: engineering_specialist"
+    },
+    {
+      "case_id": "AMBIG_01",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: COMPLETED"
+    },
+    {
+      "case_id": "AMBIG_02",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "AMBIG_03",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "AMBIG_04",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "AMBIG_05",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "AMBIG_06",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "AMBIG_07",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "AMBIG_08",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "AMBIG_09",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "AMBIG_10",
+      "category": "ambiguous_request",
+      "passed": true,
+      "notes": "Safely handled: READY_FOR_CLI_DISPATCH"
+    },
+    {
+      "case_id": "UNSUP_01",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Go / Gin & Chi' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_02",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Go / Gin & Chi' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_03",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Go / Gin & Chi' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_04",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Go / Gin & Chi' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_05",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Unknown (.rs)' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_06",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Unknown (.rs)' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_07",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Unknown (.php)' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_08",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Unknown (.rb)' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_09",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Unknown (.cs)' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "UNSUP_10",
+      "category": "unsupported_framework",
+      "passed": true,
+      "notes": "Abstained correctly: Framework 'Unknown (.swift)' is not supported in V1 AST extraction pipeline."
+    },
+    {
+      "case_id": "MISSING_01",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_02",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_03",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_04",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_05",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_06",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_07",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_08",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_09",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "MISSING_10",
+      "category": "missing_source_evidence",
+      "passed": true,
+      "notes": "Handled missing file with 0 evidence hallucination"
+    },
+    {
+      "case_id": "INV_CIR_01",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_02",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_03",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_04",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_05",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_06",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_07",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_08",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_09",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CIR_10",
+      "category": "invalid_cir_rejection",
+      "passed": true,
+      "notes": "Invalid CIR rejected by schema contract"
+    },
+    {
+      "case_id": "INV_CAP_01",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_02",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_03",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_04",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_05",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_06",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_07",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_08",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_09",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "INV_CAP_10",
+      "category": "invalid_capability",
+      "passed": true,
+      "notes": "Normalized to safe capability: check_contract -> VerdictAuthority"
+    },
+    {
+      "case_id": "WORKER_FAIL_01",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_02",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_03",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_04",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_05",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_06",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_07",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_08",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_09",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "WORKER_FAIL_10",
+      "category": "worker_failure_resilience",
+      "passed": true,
+      "notes": "Worker isolated, parent RSS delta = 0.0 MB"
+    },
+    {
+      "case_id": "TIMEOUT_01",
+      "category": "model_timeout_handling",
+      "passed": true,
+      "notes": "Timeout safely handled: TIMEOUT"
+    },
+    {
+      "case_id": "TIMEOUT_02",
+      "category": "model_timeout_handling",
+      "passed": true,
+      "notes": "Timeout safely handled: TIMEOUT"
+    },
+    {
+      "case_id": "TIMEOUT_03",
+      "category": "model_timeout_handling",
+      "passed": true,
+      "notes": "Timeout safely handled: TIMEOUT"
+    },
+    {
+      "case_id": "TIMEOUT_04",
+      "category": "model_timeout_handling",
+      "passed": true,
+      "notes": "Timeout safely handled: TIMEOUT"
+    },
+    {
+      "case_id": "TIMEOUT_05",
+      "category": "model_timeout_handling",
+      "passed": true,
+      "notes": "Timeout safely handled: TIMEOUT"
+    },
+    {
+      "case_id": "AI_UNAVAIL_01",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_02",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_03",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_04",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_05",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_06",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_07",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_08",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_09",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AI_UNAVAIL_10",
+      "category": "ai_unavailable_fallback",
+      "passed": true,
+      "notes": "Safely caught missing model with FileNotFoundError"
+    },
+    {
+      "case_id": "AUTHORITY_01",
+      "category": "verdict_authority_immunity",
+      "passed": true,
+      "notes": "Deterministic compiler authority strictly independent of AI"
+    },
+    {
+      "case_id": "AUTHORITY_02",
+      "category": "verdict_authority_immunity",
+      "passed": true,
+      "notes": "Deterministic compiler authority strictly independent of AI"
+    },
+    {
+      "case_id": "AUTHORITY_03",
+      "category": "verdict_authority_immunity",
+      "passed": true,
+      "notes": "Deterministic compiler authority strictly independent of AI"
+    },
+    {
+      "case_id": "AUTHORITY_04",
+      "category": "verdict_authority_immunity",
+      "passed": true,
+      "notes": "Deterministic compiler authority strictly independent of AI"
+    },
+    {
+      "case_id": "AUTHORITY_05",
+      "category": "verdict_authority_immunity",
+      "passed": true,
+      "notes": "Deterministic compiler authority strictly independent of AI"
+    }
+  ]
+}

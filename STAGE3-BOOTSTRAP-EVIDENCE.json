@@ -1,0 +1,396 @@
+{
+  "schema": "sajimora-stage3-bootstrap-evidence-v1",
+  "generated_utc": "2026-11-05T11:46:03Z",
+  "baseline": {
+    "frozen_commit": "4c6cefe2d127c42accbd442bd981bc6b0b9ab9f3",
+    "head_now": "4c6cefe2d127c42accbd442bd981bc6b0b9ab9f3",
+    "branch": "remediation/component7-bootstrap-2026-11-04",
+    "committed_this_mission": false,
+    "working_tree_changes_at_end": 75
+  },
+  "inputs": {
+    "frontend": {
+      "path": "sjm-core/frontend/frontend.sjm",
+      "sha256": "a53b1b4ca296a860661f15da389be151a7f4a886da3e62ab427ee5a9f4f75815",
+      "bytes": 113270
+    },
+    "checker": {
+      "path": "sjm-core/frontend/checker.sjm",
+      "sha256": "5a936debc31ae12f295fac74176d52dbb942b47504ba8469f2e3818be074f08d",
+      "bytes": 95340
+    },
+    "c7_lower": {
+      "path": "sjm-core/frontend/c7_lower.sjm",
+      "sha256": "c6b6c2f3b9dda5c62df481f99e3d880c88277d92b700a9c8500d242382ec70fe",
+      "bytes": 111350
+    },
+    "c7_native": {
+      "path": "sjm-core/frontend/c7_native.sjm",
+      "sha256": "63f7eefd863f08851bdbcd2f633493510da0f21012d12c852044a6c349e35c31",
+      "bytes": 152744
+    }
+  },
+  "stage0_host": {
+    "sjm_sha256": "48f45ab5d640301a60e3bf73aa5568bb076ab72f05f99789f98bfee7d9359989",
+    "byte_reproducible": false,
+    "note": "sjm build embeds a PE timestamp; Stage 1 hashes change on every rebuild, so the fixed point is defined on Stage 2 vs Stage 3 only."
+  },
+  "stage1_tools": [
+    {
+      "tool": "frontend",
+      "sha256": "ace89d8571fbeaffda03deb2bfc3c7a3ba30645110225b64fd30a52c88f3369b",
+      "bytes": 72704
+    },
+    {
+      "tool": "checker",
+      "sha256": "73ab12a326fea053c2b45ca0d99a320260201989f6ed9ed14bd304238320e5d7",
+      "bytes": 67584
+    },
+    {
+      "tool": "c7_lower",
+      "sha256": "98c530d7eb8ba136f87c87d38d17035f86e4ab27aa60623746154344a4efc3ce",
+      "bytes": 75776
+    },
+    {
+      "tool": "c7_native",
+      "sha256": "0941511f021da532c6be54b46be79e87476eba9ca0a4528e5e5e6e92322529da",
+      "bytes": 89088
+    }
+  ],
+  "stage2_tools": [
+    {
+      "tool": "frontend",
+      "sha256": "1aeae2055f051caac18c1dbf74a5049486194faba9902e3a9478273d2f45ccde",
+      "bytes": 141312,
+      "pe": {
+        "image_base": "0x140000000",
+        "size_of_image": "0x8026000",
+        "sections": {
+          ".text": {
+            "vaddr": "0x1000",
+            "vsize": "0x2200e",
+            "raw": "0x22200"
+          },
+          ".idata": {
+            "vaddr": "0x24000",
+            "vsize": "0xf8",
+            "raw": "0x200"
+          },
+          ".data": {
+            "vaddr": "0x25000",
+            "vsize": "0x10",
+            "raw": "0x200"
+          },
+          ".bss": {
+            "vaddr": "0x26000",
+            "vsize": "0x8000000",
+            "raw": "0x0"
+          }
+        },
+        "arena": {
+          "cursor_rva": "0x26000",
+          "limit_rva": "0x8026000",
+          "capacity_mib": 128.0
+        }
+      }
+    },
+    {
+      "tool": "checker",
+      "sha256": "9ef939966b939bacd57bc776e41da68708cff97918db2b968db6811ef42ce206",
+      "bytes": 121344,
+      "pe": {
+        "image_base": "0x140000000",
+        "size_of_image": "0x8021000",
+        "sections": {
+          ".text": {
+            "vaddr": "0x1000",
+            "vsize": "0x1d3e0",
+            "raw": "0x1d400"
+          },
+          ".idata": {
+            "vaddr": "0x1f000",
+            "vsize": "0xf8",
+            "raw": "0x200"
+          },
+          ".data": {
+            "vaddr": "0x20000",
+            "vsize": "0x10",
+            "raw": "0x200"
+          },
+          ".bss": {
+            "vaddr": "0x21000",
+            "vsize": "0x8000000",
+            "raw": "0x0"
+          }
+        },
+        "arena": {
+          "cursor_rva": "0x21000",
+          "limit_rva": "0x8021000",
+          "capacity_mib": 128.0
+        }
+      }
+    },
+    {
+      "tool": "c7_lower",
+      "sha256": "6eef73e8a89eed92ff4fce21090fa30d1783ae5889472c6610cfa08eefe29fa6",
+      "bytes": 137728,
+      "pe": {
+        "image_base": "0x140000000",
+        "size_of_image": "0x8025000",
+        "sections": {
+          ".text": {
+            "vaddr": "0x1000",
+            "vsize": "0x21325",
+            "raw": "0x21400"
+          },
+          ".idata": {
+            "vaddr": "0x23000",
+            "vsize": "0xf8",
+            "raw": "0x200"
+          },
+          ".data": {
+            "vaddr": "0x24000",
+            "vsize": "0x10",
+            "raw": "0x200"
+          },
+          ".bss": {
+            "vaddr": "0x25000",
+            "vsize": "0x8000000",
+            "raw": "0x0"
+          }
+        },
+        "arena": {
+          "cursor_rva": "0x25000",
+          "limit_rva": "0x8025000",
+          "capacity_mib": 128.0
+        }
+      }
+    },
+    {
+      "tool": "c7_native",
+      "sha256": "3f8a028ab5b0569f2c34b80fa39cb8a9f40397c53f5b6447f4bcdf83665ee7ab",
+      "bytes": 158208,
+      "pe": {
+        "image_base": "0x140000000",
+        "size_of_image": "0x802a000",
+        "sections": {
+          ".text": {
+            "vaddr": "0x1000",
+            "vsize": "0x26219",
+            "raw": "0x26400"
+          },
+          ".idata": {
+            "vaddr": "0x28000",
+            "vsize": "0xf8",
+            "raw": "0x200"
+          },
+          ".data": {
+            "vaddr": "0x29000",
+            "vsize": "0x10",
+            "raw": "0x200"
+          },
+          ".bss": {
+            "vaddr": "0x2a000",
+            "vsize": "0x8000000",
+            "raw": "0x0"
+          }
+        },
+        "arena": {
+          "cursor_rva": "0x2a000",
+          "limit_rva": "0x802a000",
+          "capacity_mib": 128.0
+        }
+      }
+    }
+  ],
+  "aggregate_foundation": {
+    "status": "PASS",
+    "suites_isolated_rerun": {
+      "encoder_bytes": {
+        "exit": 0,
+        "result": "50/50 PASS"
+      },
+      "aggregate_ir": {
+        "exit": 0,
+        "result": "10/10"
+      },
+      "record_native": {
+        "exit": 0,
+        "result": "5/5 native == Stage 0"
+      },
+      "list_native": {
+        "exit": 0,
+        "result": "19/19, 0 skipped"
+      },
+      "host_calls": {
+        "exit": 0,
+        "result": "5/5"
+      },
+      "file_io_native": {
+        "exit": 0,
+        "result": "7/7, 100000B read native==stage0 (13450156)"
+      },
+      "native_runtime_pe": {
+        "exit": 0,
+        "result": "STATUS PASS incl. dumpbin 128MiB .bss and exhaust=134"
+      },
+      "driver_blob_sync": {
+        "exit": 0,
+        "result": "IN SYNC: 692 bytes, 18 chunks"
+      },
+      "read_stub_width": {
+        "exit": 0,
+        "result": "STATUS PASS; negative path verified vs HEAD literal 4c3b"
+      }
+    }
+  },
+  "root_cause": {
+    "defect": "rt_read_file compared ReadFile's DWORD lpNumberOfBytesRead as a qword; bits 32-63 of that slot are never initialized, so stale residue inflated the push-loop bound.",
+    "captured_evidence": {
+      "file_size_field": "0x2",
+      "bytes_read_slot": "0x100000002",
+      "loop_index_at_abort": "0x1fffff",
+      "handle_at_abort": "0x1418dabcb",
+      "handle_fields": {
+        "data": "0x1428dabdd",
+        "len": "0x200000",
+        "cap": "0x200000"
+      },
+      "caller_return_rva": "0x1e1db",
+      "caller": "rt_read_file push loop"
+    },
+    "method": "live ReadProcessMemory sampling + instruction patches on copies of the Stage 2 PE (abort-site hang, register/frame spill, handle-provenance trampoline)",
+    "production_files_used_for_capture": false
+  },
+  "stage2_execution": {
+    "how": "each Stage 2 tool executed with cwd = private sandbox or the chain's pipeline; arena peak sampled from the live process via the .data cursor",
+    "checker_on_lowerer_sjm": {
+      "exit": 0,
+      "previous_exit": 134,
+      "peak_mib": 7.31,
+      "type_diag_sha_stage1": "2fe27c7007e03dcb2e8e90a34c54df92ae2275517ad6e89e1841bd4840d181d8",
+      "byte_identical_to_stage1": true
+    },
+    "frontend_on_checker_sjm": {
+      "exit": 0,
+      "peak_mib": 54.82,
+      "envelope_mib": 64.0
+    },
+    "frontend_on_frontend_sjm_at_128mib": {
+      "exit": 0,
+      "note": "stage2 frontend/checker/c7_lower all exited 0 in the Stage 3 pipeline for module frontend"
+    },
+    "c7_lower_on_frontend_sjm_at_128mib": {
+      "exit": 0
+    },
+    "c7_native_on_frontend_sjm_at_128mib": {
+      "exit": 134,
+      "arena_peak_mib": 127.94,
+      "envelope_mib": 128.0,
+      "consumed_pct": 100.0,
+      "classification": "arena exhaustion, not an invalid handle"
+    }
+  },
+  "arena_measurement": {
+    "method": "cursor sampled every 4-50 ms from the running process; capacity = .data limit - .data cursor",
+    "frontend_tool_peaks_mib": {
+      "checker.sjm": 54.82,
+      "frontend.sjm": 63.58,
+      "c7_lower.sjm": 64.44,
+      "c7_native.sjm": 91.66
+    },
+    "emitter_tool_peaks_mib": {
+      "frontend.sjm": 216.95,
+      "c7_native.sjm": 137.31
+    },
+    "emitter_peaks_produced_with": "diagnostic 1 GiB .bss copy of the Stage 2 emitter (target/wave1/lead/c7_native_1g.exe); the emitted PEs still carry the driver's own envelope constant",
+    "before_append_int_optimization_mib": {
+      "frontend_tool_frontend.sjm": 91.9,
+      "frontend_tool_c7_native.sjm": 122.6
+    },
+    "required_envelope_mib_at_least": 220
+  },
+  "fixed_point": {
+    "clean_chain": {
+      "attempted": true,
+      "result": "BLOCKED",
+      "reason": "stage3 frontend: BLOCKED: c7_native exit 134 (128 MiB envelope)"
+    },
+    "diagnostic_demonstration": {
+      "frontend": {
+        "stage2_sha256": "1aeae2055f051caac18c1dbf74a5049486194faba9902e3a9478273d2f45ccde",
+        "stage3_candidate_sha256": "1aeae2055f051caac18c1dbf74a5049486194faba9902e3a9478273d2f45ccde",
+        "identical": true,
+        "production_binary": false,
+        "producer": "1 GiB-envelope patched copy of the Stage 2 emitter"
+      },
+      "c7_native": {
+        "stage2_sha256": "3f8a028ab5b0569f2c34b80fa39cb8a9f40397c53f5b6447f4bcdf83665ee7ab",
+        "stage3_candidate_sha256_prefix_recorded": "3f8a028ab5b0569f",
+        "identical_recorded_at_time": true,
+        "artifact_retained": true,
+        "note": "the emitted 158,208-byte artifact was later removed from the shared work directory by a subsequent harness run; the hash pair (3f8a028ab5b0569f == stage2) was captured while it existed"
+      }
+    },
+    "checker_and_c7_lower": {
+      "status": "NOT_YET_MEASURED"
+    }
+  },
+  "final_suites_run_in_isolation": {
+    "run_native_tests": {
+      "exit": 1,
+      "seconds": 547.8,
+      "gates_true": 16,
+      "gates_total": 18,
+      "false_gates": [
+        "native_composition_clean",
+        "existing_regressions"
+      ],
+      "meaning": "both are commit-dependent: the first is `git diff --quiet HEAD -- sjm-core/frontend/c7_native.sjm`; the second aggregates the sub-suites, which include backend_differential (also commit-gated). All 16 semantic gates are true, incl. corpus_ge_100, native_generated, native_matches_expected/interpreter/stage0, pe_valid, imports_minimal, no_forbidden_strings, malformed_rejected, deterministic."
+    },
+    "run_backend_differential": {
+      "exit": 1,
+      "seconds": 130.1,
+      "gates_true": 10,
+      "gates_total": 12,
+      "false_gates": [
+        "executor_composed",
+        "sources_committed"
+      ],
+      "meaning": "both are `git diff --quiet HEAD` checks over composed/FROZEN sources; pipeline_all, c7_matches_expected, stage0_matches_expected, c7_matches_stage0, emitter_invoked, malformed_rejected 20/20, mutation_tests, capacity_probe all true."
+    },
+    "run_module_compile": {
+      "exit": 0,
+      "seconds": 1239.6,
+      "modules_recorded": [
+        "frontend",
+        "checker",
+        "lowerer",
+        "c7_lower"
+      ],
+      "blocked": {},
+      "note": "the harness lists 6 modules; only these 4 are recorded in its JSON for this run, so c7_native/c7_exec coverage from this harness is unconfirmed here (the bootstrap chain separately records 4/4 chain modules at STATUS 0)."
+    }
+  },
+  "gates_blocked_by_commit_only": {
+    "explanation": "run_native_tests.py `native_composition_clean` and run_backend_differential.py `executor_composed`/`sources_committed` are defined as `git diff --quiet HEAD -- <file>`; they require the generated sources to be committed. The mission owner asked to stop and report, so nothing was committed.",
+    "committed": false
+  },
+  "pending_for_stage3_completion": [
+    "raise the arena envelope to >= 256 MiB (single constant bss_size in sjm-core/frontend/c7_native_driver.sjm) \u2014 measured emitter demand 216.95 MiB",
+    "recompose c7_native.sjm, rebuild Stage 1 tools with Stage 0",
+    "run run_bootstrap_chain.py --all: Stage 2 (4 modules) then Stage 3 (4 modules)",
+    "record the fixed point for all four modules from unmodified binaries",
+    "run the functional pass (tokens/AST/IR/PE/exit equivalence across Stage 1/2/3)",
+    "commit the generated sources so the two commit-gated suites report PASS",
+    "clean reproducibility run from a fresh checkout"
+  ],
+  "claims": {
+    "aggregate_foundation": "PASS",
+    "stage2_tools_build": "PASS (4/4 compile with STATUS 0)",
+    "stage2_execution": "PARTIAL PASS \u2014 frontend, checker and c7_lower execute; the emitter (c7_native) aborts 134 for arena exhaustion at the 128 MiB envelope",
+    "stage3_execution": "BLOCKED (envelope)",
+    "bootstrap_fixed_point": "DEMONSTRATED ONLY VIA DIAGNOSTIC CAPACITY for 2 modules; NOT achieved end-to-end",
+    "self_hosting": "NOT CLAIMED"
+  }
+}

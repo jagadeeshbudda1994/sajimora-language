@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-065",
+  "category": "static",
+  "language": "Python",
+  "framework": "Flask",
+  "source_file": "src/controllers/stat_65.py",
+  "ast_context": "@app.post('/api/v2/users')\ndef handler(): pass",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v2/users",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_65.py",
+      "symbol": "route_declaration",
+      "source_expression": "@app.post('/api/v2/users')",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit POST HTTP verb.",
+  "difficulty": "EASY",
+  "split": "holdout"
+}

@@ -1,0 +1,1 @@
+?> get user by id from "/api/users/{id}" or fail with 404

@@ -1,0 +1,29 @@
+{
+  "case_id": "BENCH-DYNA-018",
+  "category": "dynamic",
+  "language": "Python",
+  "framework": "Django",
+  "source_file": "src/services/dyn_18.py",
+  "ast_context": "let base = \"/api/v4/clusters\";\nlet url = format!(\"{}/{}/nodes/{}/drain\", base, cluster_id, node_id);\nclient.post(&url);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v4/clusters/:clusterId/nodes/:nodeId/drain",
+    "path_variables": [
+      "clusterId",
+      "nodeId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_18.py",
+      "symbol": "template_expression",
+      "source_expression": "client.post(&url);",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "dev"
+}

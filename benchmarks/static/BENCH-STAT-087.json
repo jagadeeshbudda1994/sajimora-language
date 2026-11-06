@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-087",
+  "category": "static",
+  "language": "JavaScript",
+  "framework": "Express",
+  "source_file": "src/controllers/stat_87.ja",
+  "ast_context": "router.post('/api/v2/webhooks/stripe', handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v2/webhooks/stripe",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_87.ja",
+      "symbol": "route_declaration",
+      "source_expression": "router.post('/api/v2/webhooks/stripe', handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit POST HTTP verb.",
+  "difficulty": "EASY",
+  "split": "holdout"
+}

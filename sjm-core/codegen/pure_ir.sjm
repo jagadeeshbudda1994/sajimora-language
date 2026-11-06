@@ -26,7 +26,8 @@ define choices for PureIrOpcode:
     OpRecordAlloc,  # 16: dest = alloc_record(type_id)
     OpFieldStore,   # 17: dest.field_idx = src1
     OpFieldLoad,    # 18: dest = src1.field_idx
-    OpTrap,         # 19: trap / panic
+    OpWordUnion,    # 19: dest = src1 | src2
+    OpWordDiff,     # 20: dest = src1 & ~src2
     OpInvalid       # 99: invalid opcode
 
 define record PureIrInstruction:
@@ -220,15 +221,13 @@ to validate_basic_block with bb as PureIrBlock, total_blocks as Int -> returns I
     # E403: Missing terminator
     if bb.has_terminator == 0:
         return make_ir_diag(403, 0, 0, 0, bb.block_id)
-    # Terminator opcode must be OpJump (12), OpBranchIf (13), OpReturn (15), or OpTrap (19)
+    # Terminator opcode must be OpJump (12), OpBranchIf (13), or OpReturn (15)
     let mutable is_term be 0
     if bb.terminator_opcode == 12:
         set is_term to 1
     if bb.terminator_opcode == 13:
         set is_term to 1
     if bb.terminator_opcode == 15:
-        set is_term to 1
-    if bb.terminator_opcode == 19:
         set is_term to 1
     if is_term == 0:
         return make_ir_diag(403, 0, 0, 0, bb.block_id)

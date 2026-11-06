@@ -1,0 +1,47 @@
+[
+  {
+    "model": "Qwen2.5-Coder-0.5B-Instruct",
+    "tag": "0.5B",
+    "params": "0.49B",
+    "disk_mb": 468.6356201171875,
+    "cold_load_ms": 970.4391999403015,
+    "p50_latency_ms": 2821.3663999922574,
+    "p95_latency_ms": 13091.223610041203,
+    "tokens_per_sec": 5.648406876344455,
+    "peak_rss_gb": 0.5607833862304688,
+    "accuracy_pct": 25.0,
+    "schema_valid_pct": 95.0,
+    "unsupported_rate_pct": 0.0,
+    "abstention_pct": 100.0
+  },
+  {
+    "model": "Qwen2.5-Coder-1.5B-Instruct",
+    "tag": "1.5B",
+    "params": "1.54B",
+    "disk_mb": 1065.5601196289062,
+    "cold_load_ms": 1460.3452000301331,
+    "p50_latency_ms": 3577.0559999509715,
+    "p95_latency_ms": 13309.517024987144,
+    "tokens_per_sec": 6.024165280597408,
+    "peak_rss_gb": 1.706329345703125,
+    "accuracy_pct": 25.0,
+    "schema_valid_pct": 85.0,
+    "unsupported_rate_pct": 0.0,
+    "abstention_pct": 100.0
+  },
+  {
+    "model": "Sajimora-Intelligent-AI-3B (Baseline)",
+    "tag": "3.0B",
+    "params": "3.09B",
+    "disk_mb": 1840.4985961914062,
+    "cold_load_ms": 2413.31520001404,
+    "p50_latency_ms": 14260.478499985766,
+    "p95_latency_ms": 18231.435515068006,
+    "tokens_per_sec": 4.676208319311939,
+    "peak_rss_gb": 3.2791786193847656,
+    "accuracy_pct": 25.0,
+    "schema_valid_pct": 50.0,
+    "unsupported_rate_pct": 0.0,
+    "abstention_pct": 100.0
+  }
+]

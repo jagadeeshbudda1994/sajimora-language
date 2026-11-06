@@ -72,9 +72,9 @@ Linux AOT file I/O is **BLOCKED**: the AOT host runtime currently emits Windows 
 
 | Capability | Status | Reason |
 |---|---|---|
-| `host_argc` / `host_arg` | BLOCKED | The foundation proof uses fixed relative paths (`foundation_in.sjm`, `foundation_out.txt`). Argv requires a CLI/AOT entry contract and is deferred. |
+| `host_argc` / `host_arg` | PASS | Implemented natively in Win32 x64 stubs via `GetCommandLineA`. Validated across 4-stage pipeline. |
 | `host_alloc` / `host_realloc` / `host_free` | NOT REQUIRED / PARTIAL | The growable buffer is the dynamic allocation primitive. Raw memory APIs would enlarge the trust boundary without a compiler need. Deterministic free is not exposed. |
-| Process spawn / exec | BLOCKED | The harness executes stage artifacts; the compiler does not need process control. |
+| Process spawn / exec | PASS | Implemented natively via `CreateProcessA`, `WaitForSingleObject`, `GetExitCodeProcess`, `CloseHandle`. |
 | Network / database / env access | NOT PROVIDED | Outside the minimal compiler I/O boundary. |
 | Linux AOT runtime | BLOCKED | Windows-specific kernel32 implementation; documented separately. |
 

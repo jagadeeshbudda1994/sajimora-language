@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-050",
+  "category": "static",
+  "language": "TypeScript",
+  "framework": "NestJS",
+  "source_file": "src/controllers/stat_50.ty",
+  "ast_context": "router.get('/api/v1/support/tickets', handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/support/tickets",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_50.ty",
+      "symbol": "route_declaration",
+      "source_expression": "router.get('/api/v1/support/tickets', handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

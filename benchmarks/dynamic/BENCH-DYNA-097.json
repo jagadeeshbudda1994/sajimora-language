@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-DYNA-097",
+  "category": "dynamic",
+  "language": "TypeScript",
+  "framework": "Express",
+  "source_file": "src/services/dyn_97.ty",
+  "ast_context": "prefix := \"/api/v3/resource_97\"\nroute := fmt.Sprintf(\"%s/%s/data\", prefix, sensorId)\nr.GET(route, handler)",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v3/resource_97/:sensorId/data",
+    "path_variables": [
+      "sensorId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_97.ty",
+      "symbol": "template_expression",
+      "source_expression": "r.GET(route, handler)",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "holdout"
+}

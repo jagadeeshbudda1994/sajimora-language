@@ -1,6 +1,6 @@
 {
   "schema": "sajimora-encoder-bytes-v1",
-  "cases": 44,
+  "cases": 50,
   "results": [
     {
       "id": 1,
@@ -356,6 +356,60 @@
     {
       "id": 40,
       "opcode": 28,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "488b4310",
+      "actual_hex": "488b4310",
+      "ok": true
+    },
+    {
+      "id": 45,
+      "opcode": 28,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4d8bbc2480000000",
+      "actual_hex": "4d8bbc2480000000",
+      "ok": true
+    },
+    {
+      "id": 46,
+      "opcode": 29,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4c897b7f",
+      "actual_hex": "4c897b7f",
+      "ok": true
+    },
+    {
+      "id": 47,
+      "opcode": 29,
+      "expected_valid": 1,
+      "actual_valid": 1,
+      "expected_hex": "4d89bc2400010000",
+      "actual_hex": "4d89bc2400010000",
+      "ok": true
+    },
+    {
+      "id": 48,
+      "opcode": 28,
+      "expected_valid": 0,
+      "actual_valid": 0,
+      "expected_hex": "",
+      "actual_hex": "",
+      "ok": true
+    },
+    {
+      "id": 49,
+      "opcode": 29,
+      "expected_valid": 0,
+      "actual_valid": 0,
+      "expected_hex": "",
+      "actual_hex": "",
+      "ok": true
+    },
+    {
+      "id": 50,
+      "opcode": 30,
       "expected_valid": 0,
       "actual_valid": 0,
       "expected_hex": "",

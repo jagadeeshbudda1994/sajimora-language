@@ -1,0 +1,302 @@
+Sajimora™ — Native AST Contract Verification for Java & TypeScript
+Private Beta Active
+•
+Measured on ThingsBoard: 841 distinct Spring endpoints (1,669 contract records) and 687 TypeScript contracts
+Request pilot access →
+Sajimora™
+Rust CLI
+New1,000-Repo Benchmark
+PDFWhitepaper
+HeroAuto-Heal
+Live Break Demo
+Architecture
+Polyrepo
+Zero-Telemetry
+Roadmap
+Comparison
+FAQ
+v0.1.0
+Request Team Pilot
+LLM PROPOSES. SAJIMORA™ VERIFIES.
+|
+Deterministic Cross-Language Contract Guardrail
+Stop backend PRs from breaking your frontend in production.
+Sajimora™ compares the wire shapes Java (Spring MVC / JAX-RS) and TypeScript (NestJS, Express/Fastify, Next.js App Router) endpoints produce against the contracts React / Angular (TypeScript) consumers call, then reports a deterministic verdict in the CI pipeline you already run — or fails closed when the evidence is missing.
+Zero mock files. Zero running Docker containers. Zero specification drift.
+Get Free Pilot for Your Engineering Team
+Watch 60s Live Simulation
+Private Pilot Pre-release • Ed25519 Signed Native Binaries
+pilot
+cargo (source)
+brew / winget
+$
+curl -fsSL https://releases.sajimora.com/pilot/install.sh | sh
+Copied!
+Single Compiled Rust Binary
+Zero Business Logic Leaves Runner
+Cryptographically Deterministic
+Interactive CI Simulator
+Experience Sajimora™ in Real Time
+Toggle between a breaking refactor and a safe commit to watch Sajimora's™ AST engine react instantaneously.
+1. Breaking Refactor (Field Renamed)
+2. Safe PR (@JsonProperty Alias)
+1. Backend Code (Java)
+2. Frontend Consumer (TypeScript)
+3. CI Guardrail Verdict (2s)
+CI Gate:
+PR #89 BLOCKED
+📁 src/main/java/com/company/dto/DashboardDTO.java
+⚠️ Unsafe refactor in PR
+public class DashboardDTO {
+private Long id;
+// ⚠️ DEVELOPER REFACTOR: Renamed 'lowStock' to 'lowStockAlerts'
+- private int lowStock;
++ private int lowStockAlerts;
+public int getLowStockAlerts() {
+return this.lowStockAlerts;
+}
+}
+💡 Why unit tests pass locally: The backend developer ran mvn test. All Java unit tests passed 100% because the Java getter matches. The developer opened a PR unaware that the frontend dashboard will crash at runtime.
+📁 frontend/src/api/dashboardApi.ts
+Untouched on main
+import { DashboardDTO } from '../types/dashboard';
+export const fetchDashboard = async (): Promise<DashboardDTO> => {
+const res = await api.get<DashboardDTO>('/api/dashboard');
+// 💥 RUNTIME DISASTER: res.data.lowStock is now undefined!
+if (res.data.lowStock > 5) {
+showInventoryWarning();
+}
+return res.data;
+};
+💡 The Silent Outage: The frontend type file expects $.lowStock. In production, users see a blank screen: TypeError: Cannot read properties of undefined.
+⚡ GitHub Actions Runner — sajimora verify --fail-on-violation
+Completed in 1.91s
+[+] Parsing Java AST: 93 endpoints, 43 DTOs (1.05s)
+[+] Parsing TypeScript AST: 36 client contracts (0.82s)
+[+] JCS Canonical Differential Comparison (0.04s)
+CONTRACT BREAKING VIOLATION: $.lowStock (required ➔ missing)
+• Endpoint: GET /api/dashboard
+• Backend Origin: DashboardDTO.java:18 (field renamed to lowStockAlerts)
+• Broken Consumer: frontend/src/api/dashboardApi.ts:22
+• Contracts: 35 client contracts ingested (3 traversal-complete, 32 fail-closed UNRESOLVED)
+❌ LIKELY_VIOLATED — exit 1 with enforcement enabled (--strict / --fail-on-violation).
+Run this verification gate on your repositories
+Air-gapped, zero-telemetry CLI qualification available for enterprise engineering teams.
+Request Pilot Access
+Honest Comparison
+Why hasn't this problem been solved?
+Because every previous tool imposed massive manual developer friction.
+Manual Consumer Contracts
+Manual DSLs & Broker Tools
+Requires developers to write, mock, and maintain dedicated contract JSON/DSL files for every single endpoint call.
+✕ High developer paperwork
+✕ Teams abandon it within 6 months
+✕ Slow contract broker synchronization
+Outcome: Too much maintenance overhead
+Schema Code Generation
+Schema & Spec Generators
+Relies on human developers to keep schema annotations and YAML specs up-to-date. In real-world enterprise repos, documentation silently drifts from true wire behavior.
+✕ Vulnerable to spec drift
+✕ Bloated annotations on every Java DTO
+✕ Doesn't verify what the client actually calls
+Outcome: False sense of security
+Zero-Paperwork
+Pure Native AST Verification
+Sajimora
+Directly parses native Java and TypeScript ASTs using Tree-sitter. Derives wire contracts automatically without any human input.
+✓ Zero contract files to write or maintain
+✓ One CI step, no services to start or keep warm
+✓ Catches renamed, deleted, or retyped fields
+✓ Zero Docker or running servers needed
+Outcome: Automated CI protection that devs love
+Under the Hood
+How one CI step does the whole job
+Pure static AST analysis. No JVM spinning up. No headless browsers. No mocked servers.
+Zero-Mock Verification Pipeline
+Single Native Rust Binary
+Backend Ingestion (Java)
+Tree-sitter extracts @RestController paths, Jackson @JsonProperty names, Lombok getters & generic DTOs.
+Frontend Ingestion (TypeScript)
+Extracts Axios, Fetch, & Angular HttpClient calls, URL templates, and expected response interfaces.
+Deterministic Linker
+JCS RFC-8785 Canonical Diff
+✓ Path normalization
+✓ Wire shape expansion
+✓ Fast-check invariants
+Delta Clean: Exit 0
+PR check turns green. Zero added breaking wire changes. PR is completely safe to merge.
+Breaking Wire Change: Exit 1
+PR check blocked. Pinpoints exact file, line number, endpoint, and broken frontend client.
+01
+Tree-sitter Parsing
+Parallel multi-threaded Rust threads walk Java controllers, records, Lombok accessors, and TypeScript Axios/Fetch calls file by file — on the ThingsBoard corpus named in the benchmarks below (1,354 production .java files in the served module, 5,479 across every module its build declares, and 2,280 .ts files under ui-ngx/src) the backend extraction takes 6–8 s and the frontend about 10 s on a laptop CPU.
+02
+Type Normalization
+Resolves class inheritance, constructor properties, type aliases (RestOf<T>, Partial), nullability, and Spring Pageable wrappers.
+03
+JCS RFC 8785 Hashing
+Canonical JSON (RFC-8785) contract envelopes are hashed and signed with Ed25519. Repeated runs on the same commit produce byte-identical artifacts.
+04
+Differential Ratchet
+Compares candidate changes against the baseline. Only new breaking wire changes fail the build; legacy debt is safely quarantined.
+Empirical Results
+Measured on real public repositories
+Thousand-endpoint backends, not hello-world apps. Every figure names the corpus that produced it.
+841
+Distinct Java Endpoints Parsed
+ThingsBoard application • 1,669 contract records (887 responses + 782 requests)
+Shape-distance and unresolved positions are reported per artifact
+690
+TypeScript Consumer Contracts
+ThingsBoard ui-ngx • annotated .ts • --ts-root src • 9,318 leaf positions
+81.4% leaf positions resolved • 128 of 690 roots fully shaped
+32 of 35
+Contracts Abstained, Not Passed
+Groceries frontend • untyped JS / JSX • 1 fully-shaped response
+3 traversal-complete • 0 verdicts fabricated
+Measurement Methodology, Reproduction Commands & Footnotes
+Expand Specs
+• Sealed Artifact Reproduction: Re-measured 2026-10-25 against the checked-out public repositories at their current revisions, with one canonical walker over the sealed artifacts. Each figure comes from a run recorded in scripts/measurement/runs/ with its repository commit, command line and artifact hash, and each artifact reproduced byte-identically across two consecutive runs.
+• Leaf Positions & UNKNOWN Reporting: A "leaf position" is one wire node reachable from a contract — following every type reference and counting an unresolvable reference as unresolved — so "resolved" is the share of those positions that are not UNKNOWN, and an UNKNOWN always carries the reason it stayed unresolved.
+• Signature & Traversal Integrity: Endpoint counts are distinct method + path signatures; the artifact stores one record per direction, which is why the record count is roughly double. Traversal-complete means the consumer walk finished, not that a response shape was found.
+Beta Hero Feature & Tech Previews • Zero LLMs
+Self-Healing Tests & Autonomous Synthesis
+When you refactor a service method signature, dozens of unit tests break. Sajimora uses native Tree-sitter AST rewriting to auto-repair test call sites in milliseconds — with 100% determinism.
+🌟 Hero Feature • Ready for Beta
+< 50ms native
+AST Signature Auto-Healer
+Never waste engineering hours updating broken test calls after method refactorings. Sajimora updates call sites with type-safe default inference, atomic file writes, and zero side effects.
+$ sajimora heal --test-dir src/test/java
+[SCAN] Discovered 28 broken test call sites across 7 suites
+[HEAL] Injected default parameter `(total, false /* isVip */)`
+[OK] Preserved inline comments verbatim. All tests compile cleanly.
+✓
+Comment Preservation: Never strips inline comments or docstrings
+✓
+Fixed-Point Idempotent: heal(heal(x)) == heal(x)
+✓
+Strict Abstention: Fails closed on side-effecting arguments
+🧪 Developer Tech Previews
+Early Access
+Compiler-Sound Test Synthesis
+Autonomous verification and test synthesis running 100% locally with zero LLMs and zero hallucinations.
+sajimora gen-invariants
+Synthesizes property tests (jqwik & fast-check) proving idempotence, null-safety, and domain boundaries.
+sajimora gen-unit
+Pure Rust Tier 1 constraint branch solver with strict 2-hop Demeter mock budget. Zero phantom tests.
+sajimora verify-behavior
+Differential bisimulation gate: detects regressions between Git revisions with SHA-256 witnesses.
+Status: Evaluated and verified across 73 formal regression suites.
+Polyrepo Architecture
+How verification works when frontend and backend live in separate repos
+Monorepos verify in a single step. For polyrepos, Sajimora replaces slow staging environments with sealed cryptographic contract artifacts.
+Step 1 • Backend Repo
+Java CI
+Export Sealed Contract
+On every backend commit or release tag, the Java pipeline runs static AST export to generate a canonical contract envelope:
+$ sajimora extract-backend --repo . --java-root src/main/java --out backend-contract.json
+➔ Emits backend-contract.json sealed with an Ed25519 signature and SHA-256 JCS digest.
+✓ Zero business logic exported (structural AST schema, field names & line pointers only)
+Step 2 • Storage
+Any Artifact Store
+Publish Envelope
+The sealed contract envelope is a plain JSON file — 12 MB for the 1,669-record ThingsBoard backend above (841 distinct endpoints), and it scales with the number of wire shapes rather than with lines of source. It is published to your existing infrastructure:
+✓
+GitHub Release / Actions Asset
+✓
+Private AWS S3 / GCS bucket
+✓
+Internal OCI registry / Artifactory
+✓ No external broker SaaS required
+Step 3 • Frontend Repo
+TypeScript CI
+Zero-Server CI Verification
+In the React or Angular PR pipeline, Sajimora compares the backend envelope it pulled against the client contracts extracted from this repo. On the ThingsBoard pair above that is 690 client contracts against 841 distinct endpoints and took 26.6–26.7 s at a 346 MB peak, on the laptop named in the FAQ below:
+$ sajimora check-contract --trusted-local \
+--base backend-baseline.json --candidate backend-contract.json \
+--target frontend-contract.json
+➔ Flags broken client calls without running the Java backend, database, or Docker. --trusted-local accepts unsigned artifacts and stays advisory; with --trust-policy a signed producer list governs admission instead.
+✓ Complete isolation across teams
+Security Model
+Air-Gapped by Design. Zero Telemetry Phone-Home.
+Built specifically for financial institutions, defense contractors, and healthcare organizations whose source code cannot touch external SaaS servers.
+Runs Entirely On Your Runner
+Distributed as a single compiled native binary. Operates completely offline inside private, firewalled runners.
+Zero Telemetry Beacons
+No tracking pings. No usage counters. No background daemons. The binary makes zero outbound network calls by default.
+RFC-8785 Sealed Digests
+Contract envelopes are canonicalized and signed locally using Ed25519. A modified envelope fails verification at admission time.
+Fail-Closed Boundary Gate
+Untracked or ambiguous boundaries abstain as UNRESOLVED rather than guessing or fabricating claims.
+Product Roadmap
+The Path to Universal AST Contract Governance
+From Java and TypeScript to enterprise-wide multi-language API verification.
+Phase 1 • Active Now
+Java & TypeScript Core
+Production static AST extraction calibrated on enterprise monorepos and polyrepos.
+✓
+Java Spring Boot 2.x & 3.x (Spring MVC, JAX-RS, Records, Lombok)
+✓
+TypeScript providers: NestJS, Express/Fastify, Next.js App Router
+✓
+TypeScript consumers: React & Angular (Axios, Fetch, HttpClient)
+✓
+RFC-8785 JCS Canonical Diff Engine
+✓
+GitHub Actions CI Guardrail CLI
+✓
+AST Signature Auto-Healer (sajimora heal)
+Phase 2 • Q1 2027
+Polyrepo Hub & Python AST
+Expanding language extractors and multi-cloud artifact registry synchronization.
+○
+Python AST: FastAPI & Django REST Framework
+○
+Native GitLab CI & Azure DevOps pipeline steps
+○
+OCI & S3 automated contract artifact sync
+○
+Next.js & Remix server-action wire extraction
+Phase 3 • Q2 2027
+Go, .NET & Enterprise Matrix
+Universal multi-protocol contract verification and deployment safety gating.
+○
+Go AST Extractor (net/http, gin, fiber)
+○
+C# / .NET Core 8 & 9 WebAPI extractors
+○
+gRPC & Protobuf wire differential analysis
+○
+"Can I Deploy?" Cross-Service Release Matrix
+Cohort Limited to 10 Engineering Teams
+Get Sajimora in your CI runner next week.
+We personally pair with your platform or backend leads to configure Sajimora in your GitHub Actions or GitLab CI in 15 minutes. Free 30-day trial: every rate we quote names the corpus and command that produced it, and anything the engine cannot prove is reported as UNKNOWN instead of passed.
+Work email for your pilot slot
+Request Pilot
+✓ Your mail client should open with the request pre-filled. If nothing opened, write to partner@sajimora.com.
+This page has no server and fires no request: submitting opens your own mail client, so your address leaves only when you press send.
+✓ Runs Entirely On Your CI Runner
+✓ Zero Business Logic Leaves Infra
+✓ No Credit Card Required
+Common Inquiries
+Frequently Asked Questions
+Does our proprietary source code ever leave our CI runner?
+Never. Sajimora is a single compiled native Rust binary that links no HTTP or socket client, so it has no way to send your source, AST nodes, or results anywhere. It runs inside your private GitHub Actions runner, GitLab CI job, or local terminal.
+What happens if a repository has a non-standard or custom HTTP wrapper?
+Sajimora fails closed: a call whose URL or response type it cannot resolve stays UNKNOWN with the reason attached, and the artifact carries a TS_UNRESOLVED_CLIENT_URL blocker instead of a guess — 16 of them on the ThingsBoard ui-ngx corpus above. Known wrapper shapes (Axios config-object calls, one-hop HTTP helper modules, Angular HttpClient) are extracted directly. What is not configurable today is a custom base URL prefix or your own helper name list; the only config file is .sajimora/config.json, whose single supported key (polyrepo.localSiblings) tells the MCP lane where sibling checkouts live.
+What frameworks and languages are supported today?
+Backend: Java Spring MVC / JAX-RS (Spring Boot 2.x and 3.x, Java Records, Lombok getters, Jackson serialization), NestJS, Express/Fastify, and Next.js App Router (JSON route handlers).
+Frontend: TypeScript and JavaScript applications running React or Angular (Axios, Fetch API, Angular HttpClient), plus declarative Java HTTP clients (Feign / HTTP Interface / MicroProfile REST Client).
+Not extracted: Micronaut, Play MVC, Vert.x, Spark, Struts2, JSF, Spring WebFlux functional routes, RSocket, gRPC, GraphQL, Next.js Pages Router, Koa, Hapi, Hono, Restify, Polka and Elysia. A detected framework is named in a blocker; it is never silently reported as an empty complete service.
+How fast does Sajimora run in pull request checks?
+It is static analysis only — no JVM boot, no container, no running service — so it is one more step rather than a new pipeline. On the ThingsBoard corpus above, extract-backend took 6.2–8.2 s and peaked at a 112 MB working set, and extract-frontend took 9.9–10.4 s and peaked at 182–184 MB. Those are two consecutive warm runs of each command; the backend step walks every module the root pom.xml declares — 5,479 .java files, of which 1,354 sit in the served application module — so that it can resolve a DTO that lives in a sibling module, while serving endpoints only from the module you asked it to verify. The frontend step walks 2,280 .ts files under ui-ngx/src. Machine: AMD Ryzen 5 5625U, 12 logical cores, 15.3 GB RAM, Windows 11 (build 26200). Every artifact was byte-identical across its repeated runs. Reproduce it with
+sajimora extract-backend --repo <thingsboard> --java-root application/src/main/java --service-id thingsboard --out backend.json.
+We publish timings only with the machine, corpus and command that produced them, because a bare second count is not reproducible.
+Sajimora™
+• © 2026 The Sajimora™ Project. All rights reserved.
+Architecture
+Comparison
+Security
+partner@sajimora.com
+Architecture Pilot
+→

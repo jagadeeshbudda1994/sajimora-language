@@ -1,0 +1,4728 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETED WITH REFERENCE TOOL FAILURES",
+  "scope": "CONTROLLED REFERENCE TOOL PROBES ONLY: tiny arithmetic, not full-language parsers",
+  "timestamp_utc": "2026-11-06T01:57:44Z",
+  "script": {
+    "path": "E:\\sajimora\\research\\universal-parser\\grammar_probes.py",
+    "sha256": "4d04906f854c1be97242466d029beb279380e53c7cf5712cd3eabff281b3fab2"
+  },
+  "environment": {
+    "configuration_path": "E:\\sajimora\\research\\universal-parser\\environment.json",
+    "configuration_text": "{\n  \"dependency_root\": \"C:\\\\Users\\\\jagad\\\\AppData\\\\Local\\\\Temp\\\\supe-dgj9a6r5\",\n  \"node_executable\": \"C:\\\\Users\\\\jagad\\\\AppData\\\\Local\\\\Programs\\\\Qoder\\\\Qoder.exe\",\n  \"node_environment\": {\"ELECTRON_RUN_AS_NODE\": \"1\"}\n}\n",
+    "python_dependency_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python",
+    "versions": {
+      "parglare": {
+        "version": "0.22.0",
+        "module_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\__init__.py"
+      },
+      "parsimonious": {
+        "version": "0.11.0",
+        "module_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parsimonious\\__init__.py"
+      },
+      "psutil": {
+        "version": "7.2.2",
+        "module_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\psutil\\__init__.py"
+      },
+      "regex": {
+        "version": "2026.9.29",
+        "module_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\regex\\__init__.py"
+      },
+      "click": {
+        "version": "8.5.0",
+        "module_path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\click\\__init__.py"
+      }
+    },
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\jagad\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "gc_enabled": true,
+    "gc_thresholds": [
+      700,
+      10,
+      10
+    ]
+  },
+  "grammars": {
+    "arithmetic_lr_and_glr": "\nE: E \"+\" T | T;\nT: T \"*\" F | F;\nF: \"(\" E \")\" | number | identifier;\nterminals\nnumber: /[0-9]+/;\nidentifier: /[A-Za-z_][A-Za-z0-9_]*/;\n",
+    "arithmetic_peg": "\nstart = ws expr ws\nexpr = term add_tail*\nadd_tail = ws \"+\" ws term\nterm = factor mul_tail*\nmul_tail = ws \"*\" ws factor\nfactor = number / identifier / group\ngroup = \"(\" ws expr ws \")\"\nnumber = ~r\"[0-9]+\"\nidentifier = ~r\"[A-Za-z_][A-Za-z0-9_]*\"\nws = ~r\"[ \\t\\r\\n]*\"\n",
+    "ambiguous_lr_and_glr": "\nE: E \"+\" E | number;\nterminals\nnumber: /[0-9]+/;\n",
+    "ordered_sum_peg": "\nstart = ws expr ws\nexpr = sum / number\nsum = number ws \"+\" ws expr\nnumber = ~r\"[0-9]+\"\nws = ~r\"[ \\t\\r\\n]*\"\n",
+    "ordered_choice_short_first": "start = (\"a\" / \"ab\") \"c\"\n",
+    "ordered_choice_long_first": "start = (\"ab\" / \"a\") \"c\"\n"
+  },
+  "configurations": {
+    "parglare_grammar_options": {
+      "ignore_case": false,
+      "re_flags": 8,
+      "debug": false,
+      "debug_parse": false,
+      "debug_colors": false
+    },
+    "parglare_lr_and_glr_identical_options": {
+      "tables": 1,
+      "ws": " \t\r\n",
+      "consume_input": true,
+      "build_tree": true,
+      "call_actions_during_tree_build": false,
+      "prefer_shifts": false,
+      "prefer_shifts_over_empty": false,
+      "lexical_disambiguation": true,
+      "error_recovery": false,
+      "dynamic_filter": null,
+      "custom_token_recognition": null,
+      "actions": null,
+      "return_position": false,
+      "debug": false,
+      "debug_trace": false,
+      "debug_colors": false,
+      "debug_layout": false,
+      "force_load_table": false,
+      "table_cache": false
+    },
+    "parglare_tables_constant": {
+      "name": "LALR",
+      "value": 1
+    },
+    "same_arithmetic_grammar_instance": true,
+    "separate_tables_equal_in_content": true,
+    "table_cache": "disabled; grammars constructed from strings, no grammar files or persisted tables",
+    "parsimonious": {
+      "constructor": "Grammar(grammar_text)",
+      "method": "Grammar.parse(text)",
+      "start_rule": "start",
+      "whole_input": true,
+      "packrat_cache": "fresh expression/position memoization per parse call; no edit reuse"
+    },
+    "precedence": "E -> E+T | T; T -> T*F | F. Multiplication binds tighter; both operators associate left. PEG repetitions are folded left outside timing.",
+    "lexical_language": "ASCII identifiers [A-Za-z_][A-Za-z0-9_]*; integers [0-9]+ including leading zeroes; whitespace space/tab/CR/LF; parentheses/+/*. No unary signs, comments, other operators, or recovery.",
+    "implementation_evidence": [
+      {
+        "path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\parser.py",
+        "finding": "Parser.__init__: tables=LALR selects LR_1 itemsets, not SLR's LR_0.",
+        "sha256": "534eefdec685b3ed2c10e64de222b19adb3d7e773f1f1a01e2d5534a0076f6f2"
+      },
+      {
+        "path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\tables\\__init__.py",
+        "finding": "create_table/merge_states: LR(1) closure; merge equal LR(0) kernels when the merge check permits it (reject newly introduced reduce/reduce conflicts); propagate follow/lookahead sets to a fixed point. This is parglare's LALR-labelled construction, not a claim of IELR.",
+        "sha256": "382fbe8665deee6ede49be70194d00599b3af2758df98f755631b1aa7180d14f"
+      },
+      {
+        "path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\glr.py",
+        "finding": "GLRParser describes itself as Tomita-style GLR; no RNGLR claim.",
+        "sha256": "70b64fcf6b044b06c82640eb01eb5dbe4858fd0c249dff7b3842af61ff090130"
+      },
+      {
+        "path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py",
+        "finding": "Observed empty-input failure: get_line_col_at_position, EOF branch, indexes lines[-1] after ''.splitlines(keepends=True) returns []. Syntax error construction therefore raises IndexError in both LR and GLR. Dependency is not patched.",
+        "sha256": "ac0bbcea154bd5f316ad5f88b2db9bb87747688bce29de513ceff2c349ee9caf"
+      },
+      {
+        "path": "C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parsimonious\\expressions.py",
+        "finding": "Expression.match creates a fresh per-call cache; match_core memoizes by expression identity and input position. Expression.parse checks full consumption.",
+        "sha256": "9667cd963b4334cb9f0c7f07b31410745c942b25dfd2b8f2cbd92e4e5ab29d0e"
+      }
+    ]
+  },
+  "workload": {
+    "valid_count": 24,
+    "invalid_count": 6,
+    "total_count": 30,
+    "maximum_characters": 25,
+    "maximum_parenthesis_depth": 6,
+    "bindings": {
+      "x": 2,
+      "y": 3,
+      "z": 4,
+      "alpha_1": 5,
+      "_v2": 6,
+      "a0": 7
+    },
+    "valid": [
+      {
+        "id": "valid-01",
+        "text": "0",
+        "expected_ast": [
+          "integer",
+          0
+        ],
+        "expected_value": 0
+      },
+      {
+        "id": "valid-02",
+        "text": "42",
+        "expected_ast": [
+          "integer",
+          42
+        ],
+        "expected_value": 42
+      },
+      {
+        "id": "valid-03",
+        "text": "x",
+        "expected_ast": [
+          "identifier",
+          "x"
+        ],
+        "expected_value": 2
+      },
+      {
+        "id": "valid-04",
+        "text": "alpha_1",
+        "expected_ast": [
+          "identifier",
+          "alpha_1"
+        ],
+        "expected_value": 5
+      },
+      {
+        "id": "valid-05",
+        "text": "x+y",
+        "expected_ast": [
+          "+",
+          [
+            "identifier",
+            "x"
+          ],
+          [
+            "identifier",
+            "y"
+          ]
+        ],
+        "expected_value": 5
+      },
+      {
+        "id": "valid-06",
+        "text": "2+3*4",
+        "expected_ast": [
+          "+",
+          [
+            "integer",
+            2
+          ],
+          [
+            "*",
+            [
+              "integer",
+              3
+            ],
+            [
+              "integer",
+              4
+            ]
+          ]
+        ],
+        "expected_value": 14
+      },
+      {
+        "id": "valid-07",
+        "text": "2*3+4",
+        "expected_ast": [
+          "+",
+          [
+            "*",
+            [
+              "integer",
+              2
+            ],
+            [
+              "integer",
+              3
+            ]
+          ],
+          [
+            "integer",
+            4
+          ]
+        ],
+        "expected_value": 10
+      },
+      {
+        "id": "valid-08",
+        "text": "(2+3)*4",
+        "expected_ast": [
+          "*",
+          [
+            "+",
+            [
+              "integer",
+              2
+            ],
+            [
+              "integer",
+              3
+            ]
+          ],
+          [
+            "integer",
+            4
+          ]
+        ],
+        "expected_value": 20
+      },
+      {
+        "id": "valid-09",
+        "text": "2*(3+4)",
+        "expected_ast": [
+          "*",
+          [
+            "integer",
+            2
+          ],
+          [
+            "+",
+            [
+              "integer",
+              3
+            ],
+            [
+              "integer",
+              4
+            ]
+          ]
+        ],
+        "expected_value": 14
+      },
+      {
+        "id": "valid-10",
+        "text": "1+2+3+4",
+        "expected_ast": [
+          "+",
+          [
+            "+",
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "integer",
+                2
+              ]
+            ],
+            [
+              "integer",
+              3
+            ]
+          ],
+          [
+            "integer",
+            4
+          ]
+        ],
+        "expected_value": 10
+      },
+      {
+        "id": "valid-11",
+        "text": "2*3*4",
+        "expected_ast": [
+          "*",
+          [
+            "*",
+            [
+              "integer",
+              2
+            ],
+            [
+              "integer",
+              3
+            ]
+          ],
+          [
+            "integer",
+            4
+          ]
+        ],
+        "expected_value": 24
+      },
+      {
+        "id": "valid-12",
+        "text": "x+y*z",
+        "expected_ast": [
+          "+",
+          [
+            "identifier",
+            "x"
+          ],
+          [
+            "*",
+            [
+              "identifier",
+              "y"
+            ],
+            [
+              "identifier",
+              "z"
+            ]
+          ]
+        ],
+        "expected_value": 14
+      },
+      {
+        "id": "valid-13",
+        "text": "(x+y)*z",
+        "expected_ast": [
+          "*",
+          [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "identifier",
+              "y"
+            ]
+          ],
+          [
+            "identifier",
+            "z"
+          ]
+        ],
+        "expected_value": 20
+      },
+      {
+        "id": "valid-14",
+        "text": "x*(y+z)",
+        "expected_ast": [
+          "*",
+          [
+            "identifier",
+            "x"
+          ],
+          [
+            "+",
+            [
+              "identifier",
+              "y"
+            ],
+            [
+              "identifier",
+              "z"
+            ]
+          ]
+        ],
+        "expected_value": 14
+      },
+      {
+        "id": "valid-15",
+        "text": "((1))",
+        "expected_ast": [
+          "integer",
+          1
+        ],
+        "expected_value": 1
+      },
+      {
+        "id": "valid-16",
+        "text": "(((x+2)*(y+3)))",
+        "expected_ast": [
+          "*",
+          [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "integer",
+              2
+            ]
+          ],
+          [
+            "+",
+            [
+              "identifier",
+              "y"
+            ],
+            [
+              "integer",
+              3
+            ]
+          ]
+        ],
+        "expected_value": 24
+      },
+      {
+        "id": "valid-17",
+        "text": "1+(2*(3+(4*5)))",
+        "expected_ast": [
+          "+",
+          [
+            "integer",
+            1
+          ],
+          [
+            "*",
+            [
+              "integer",
+              2
+            ],
+            [
+              "+",
+              [
+                "integer",
+                3
+              ],
+              [
+                "*",
+                [
+                  "integer",
+                  4
+                ],
+                [
+                  "integer",
+                  5
+                ]
+              ]
+            ]
+          ]
+        ],
+        "expected_value": 47
+      },
+      {
+        "id": "valid-18",
+        "text": "((1+2)*(3+4))+5",
+        "expected_ast": [
+          "+",
+          [
+            "*",
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "integer",
+                2
+              ]
+            ],
+            [
+              "+",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                4
+              ]
+            ]
+          ],
+          [
+            "integer",
+            5
+          ]
+        ],
+        "expected_value": 26
+      },
+      {
+        "id": "valid-19",
+        "text": "  x + 12 * ( y + 1 )  ",
+        "expected_ast": [
+          "+",
+          [
+            "identifier",
+            "x"
+          ],
+          [
+            "*",
+            [
+              "integer",
+              12
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "integer",
+                1
+              ]
+            ]
+          ]
+        ],
+        "expected_value": 50
+      },
+      {
+        "id": "valid-20",
+        "text": "\t(alpha_1 + 10)\n* (x+3)\r\n",
+        "expected_ast": [
+          "*",
+          [
+            "+",
+            [
+              "identifier",
+              "alpha_1"
+            ],
+            [
+              "integer",
+              10
+            ]
+          ],
+          [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "integer",
+              3
+            ]
+          ]
+        ],
+        "expected_value": 75
+      },
+      {
+        "id": "valid-21",
+        "text": "0007+3*02",
+        "expected_ast": [
+          "+",
+          [
+            "integer",
+            7
+          ],
+          [
+            "*",
+            [
+              "integer",
+              3
+            ],
+            [
+              "integer",
+              2
+            ]
+          ]
+        ],
+        "expected_value": 13
+      },
+      {
+        "id": "valid-22",
+        "text": "_v2*(x+0)+z",
+        "expected_ast": [
+          "+",
+          [
+            "*",
+            [
+              "identifier",
+              "_v2"
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "integer",
+                0
+              ]
+            ]
+          ],
+          [
+            "identifier",
+            "z"
+          ]
+        ],
+        "expected_value": 16
+      },
+      {
+        "id": "valid-23",
+        "text": "((((((2+3))))))*4",
+        "expected_ast": [
+          "*",
+          [
+            "+",
+            [
+              "integer",
+              2
+            ],
+            [
+              "integer",
+              3
+            ]
+          ],
+          [
+            "integer",
+            4
+          ]
+        ],
+        "expected_value": 20
+      },
+      {
+        "id": "valid-24",
+        "text": "a0+alpha_1*(_v2+2)*(z+1)",
+        "expected_ast": [
+          "+",
+          [
+            "identifier",
+            "a0"
+          ],
+          [
+            "*",
+            [
+              "*",
+              [
+                "identifier",
+                "alpha_1"
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "_v2"
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "z"
+              ],
+              [
+                "integer",
+                1
+              ]
+            ]
+          ]
+        ],
+        "expected_value": 207
+      }
+    ],
+    "invalid": [
+      {
+        "id": "invalid-01",
+        "text": "",
+        "reason": "empty input"
+      },
+      {
+        "id": "invalid-02",
+        "text": "1+",
+        "reason": "missing right operand"
+      },
+      {
+        "id": "invalid-03",
+        "text": "(1+2",
+        "reason": "unclosed parenthesis"
+      },
+      {
+        "id": "invalid-04",
+        "text": "x**2",
+        "reason": "doubled operator"
+      },
+      {
+        "id": "invalid-05",
+        "text": "1 2",
+        "reason": "adjacent integers; must not accept a prefix"
+      },
+      {
+        "id": "invalid-06",
+        "text": "1+2)",
+        "reason": "trailing unmatched parenthesis; must consume whole input"
+      }
+    ],
+    "exact_parse_batch_input_order": [
+      "0",
+      "42",
+      "x",
+      "alpha_1",
+      "x+y",
+      "2+3*4",
+      "2*3+4",
+      "(2+3)*4",
+      "2*(3+4)",
+      "1+2+3+4",
+      "2*3*4",
+      "x+y*z",
+      "(x+y)*z",
+      "x*(y+z)",
+      "((1))",
+      "(((x+2)*(y+3)))",
+      "1+(2*(3+(4*5)))",
+      "((1+2)*(3+4))+5",
+      "  x + 12 * ( y + 1 )  ",
+      "\t(alpha_1 + 10)\n* (x+3)\r\n",
+      "0007+3*02",
+      "_v2*(x+0)+z",
+      "((((((2+3))))))*4",
+      "a0+alpha_1*(_v2+2)*(z+1)",
+      "",
+      "1+",
+      "(1+2",
+      "x**2",
+      "1 2",
+      "1+2)"
+    ]
+  },
+  "methodology": {
+    "trials": 5,
+    "batch_repetitions": 100,
+    "parse_calls_per_candidate_per_trial": 3000,
+    "warmup_before_each_sample": {
+      "construction_calls": 2,
+      "complete_corpora": 2
+    },
+    "trial_order": "Forward/reverse alternation, paired by trial. Five is odd: residual order bias remains; this reduces but does not eliminate it.",
+    "timer": "time.perf_counter_ns",
+    "timer_resolution_seconds": 1e-07,
+    "statistics": "Arrays in trial order, median and population variance (divide by N, not N-1).",
+    "parse_timing_boundary": "Warm whole-input native parse calls over identical 24 valid + 6 invalid texts in the same order. Includes loop/counters, tree/forest creation, recognition, exceptions (including library diagnostic construction), the recorded parglare empty-input crash path and ordinary GC. Excludes construction, AST conversion/evaluation, GLR tree enumeration, harness error serialization, I/O, process startup and allocation tracing. Mixed outcomes mean these are NOT equivalent successful-rejection costs and must not be interpreted as a speed ranking.",
+    "native_results": {
+      "parglare_lr": "concrete parse tree",
+      "parglare_glr": "packed parse forest",
+      "parsimonious_peg": "concrete parse tree"
+    },
+    "construction_boundary": "Separate warmed batches: shared parglare grammar text compilation once as its own series; LR and GLR parser/table construction from the SAME prebuilt Grammar instance as distinct series. PEG Grammar construction includes expression compilation and ready-to-use parser, no LR table. No disk caches. Normal object teardown and GC remain included; no combined construction ranking and no parse calls in construction timers.",
+    "memory_boundary": "Separate untimed tracemalloc phase: five samples of ONE identical full corpus per candidate, 1-frame tracing, GC before each sample. Parsers and grammar already exist. Reports traced peak bytes above starting traced bytes, not total allocated bytes or allocation-event counts. C/native allocations are incompletely covered; this is only a Python traced peak allocation proxy.",
+    "memory_batch_repetitions": 1,
+    "os_memory_limitations": "OS peak_wset is an available process-lifetime high-water mark, not resettable for each sample. ALL candidates, imports, self-tests, GC and tracing share this process. Current RSS/working set is only a snapshot. These observations are NOT a fair per-candidate RSS ranking and are not used to compute one. Missing OS peaks remain null, never substituted with sampled current RSS.",
+    "external_comparison": "Do NOT compare these probe timings with the full-language Tree-sitter/Lezer harness: different grammars, workloads, outputs and scope."
+  },
+  "self_tests": {
+    "harness_status": "PASS",
+    "reference_tool_status": "FAILURES RECORDED",
+    "ran_before_timing": true,
+    "arithmetic_rechecked_after_timing": true,
+    "arithmetic_oracle_scope": "LIMITED arithmetic AST shape and evaluation against 24 hand-computed cases, including precedence and association; NOT five-language AST correctness. Invalid input crashes are explicit failed rejection checks, not syntax rejections.",
+    "arithmetic": {
+      "parglare_lr": [
+        {
+          "id": "valid-01",
+          "text": "0",
+          "accepted": true,
+          "ast": [
+            "integer",
+            0
+          ],
+          "value": 0,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-02",
+          "text": "42",
+          "accepted": true,
+          "ast": [
+            "integer",
+            42
+          ],
+          "value": 42,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-03",
+          "text": "x",
+          "accepted": true,
+          "ast": [
+            "identifier",
+            "x"
+          ],
+          "value": 2,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-04",
+          "text": "alpha_1",
+          "accepted": true,
+          "ast": [
+            "identifier",
+            "alpha_1"
+          ],
+          "value": 5,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-05",
+          "text": "x+y",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "identifier",
+              "y"
+            ]
+          ],
+          "value": 5,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-06",
+          "text": "2+3*4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              2
+            ],
+            [
+              "*",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                4
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-07",
+          "text": "2*3+4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 10,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-08",
+          "text": "(2+3)*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-09",
+          "text": "2*(3+4)",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "integer",
+              2
+            ],
+            [
+              "+",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                4
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-10",
+          "text": "1+2+3+4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 10,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-11",
+          "text": "2*3*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 24,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-12",
+          "text": "x+y*z",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "*",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "identifier",
+                "z"
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-13",
+          "text": "(x+y)*z",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "identifier",
+                "y"
+              ]
+            ],
+            [
+              "identifier",
+              "z"
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-14",
+          "text": "x*(y+z)",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "identifier",
+                "z"
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-15",
+          "text": "((1))",
+          "accepted": true,
+          "ast": [
+            "integer",
+            1
+          ],
+          "value": 1,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-16",
+          "text": "(((x+2)*(y+3)))",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "integer",
+                2
+              ]
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "value": 24,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-17",
+          "text": "1+(2*(3+(4*5)))",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "*",
+                  [
+                    "integer",
+                    4
+                  ],
+                  [
+                    "integer",
+                    5
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "value": 47,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-18",
+          "text": "((1+2)*(3+4))+5",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ]
+            ],
+            [
+              "integer",
+              5
+            ]
+          ],
+          "value": 26,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-19",
+          "text": "  x + 12 * ( y + 1 )  ",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "*",
+              [
+                "integer",
+                12
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "y"
+                ],
+                [
+                  "integer",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "value": 50,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-20",
+          "text": "\t(alpha_1 + 10)\n* (x+3)\r\n",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "alpha_1"
+              ],
+              [
+                "integer",
+                10
+              ]
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "value": 75,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-21",
+          "text": "0007+3*02",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              7
+            ],
+            [
+              "*",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                2
+              ]
+            ]
+          ],
+          "value": 13,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-22",
+          "text": "_v2*(x+0)+z",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "identifier",
+                "_v2"
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "x"
+                ],
+                [
+                  "integer",
+                  0
+                ]
+              ]
+            ],
+            [
+              "identifier",
+              "z"
+            ]
+          ],
+          "value": 16,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-23",
+          "text": "((((((2+3))))))*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-24",
+          "text": "a0+alpha_1*(_v2+2)*(z+1)",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "a0"
+            ],
+            [
+              "*",
+              [
+                "*",
+                [
+                  "identifier",
+                  "alpha_1"
+                ],
+                [
+                  "+",
+                  [
+                    "identifier",
+                    "_v2"
+                  ],
+                  [
+                    "integer",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "z"
+                ],
+                [
+                  "integer",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "value": 207,
+          "glr_solutions": null
+        },
+        {
+          "id": "invalid-01",
+          "text": "",
+          "accepted": null,
+          "outcome": "REFERENCE TOOL CRASH",
+          "expected_rejection": "empty input",
+          "error": {
+            "class": "builtins.IndexError",
+            "message": "list index out of range"
+          },
+          "traceback": "Traceback (most recent call last):\n  File \"E:\\sajimora\\research\\universal-parser\\grammar_probes.py\", line 341, in arithmetic_self_tests\n    parser.parse(text)\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\parser.py\", line 381, in parse\n    self._create_error(\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\parser.py\", line 1036, in _create_error\n    error = SyntaxError(\n            ^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 164, in __init__\n    super().__init__(\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 25, in __init__\n    get_context(input, location, context_message) if context_message else None\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 94, in get_context\n    lineidx, colidx, line, prev_line = get_line_col_at_position(\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 51, in get_line_col_at_position\n    len(lines[-1]),\n        ~~~~~^^^^\nIndexError: list index out of range\n",
+          "explanation": "Empty-input syntax-error formatting indexes an empty lines list in parglare.exceptions.get_line_col_at_position. This is NOT counted as a normal syntax rejection."
+        },
+        {
+          "id": "invalid-02",
+          "text": "1+",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "missing right operand",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:2: syntax error: unexpected end of file\n    1 | 1+\n      |   ^^^ expected: ( identifier number"
+          }
+        },
+        {
+          "id": "invalid-03",
+          "text": "(1+2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "unclosed parenthesis",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:4: syntax error: unexpected end of file\n    1 | (1+2\n      |     ^^^ expected: ) +"
+          }
+        },
+        {
+          "id": "invalid-04",
+          "text": "x**2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "doubled operator",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:2: syntax error: unexpected token *\n    1 | x**2\n      |   ^^^ expected: ( identifier number"
+          }
+        },
+        {
+          "id": "invalid-05",
+          "text": "1 2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "adjacent integers; must not accept a prefix",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:2: syntax error: unexpected token number(2)\n    1 | 1 2\n      |   ^^^ expected: ) * + STOP"
+          }
+        },
+        {
+          "id": "invalid-06",
+          "text": "1+2)",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "trailing unmatched parenthesis; must consume whole input",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:3: syntax error: unexpected token )\n    1 | 1+2)\n      |    ^^^ expected: + STOP"
+          }
+        }
+      ],
+      "parglare_glr": [
+        {
+          "id": "valid-01",
+          "text": "0",
+          "accepted": true,
+          "ast": [
+            "integer",
+            0
+          ],
+          "value": 0,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-02",
+          "text": "42",
+          "accepted": true,
+          "ast": [
+            "integer",
+            42
+          ],
+          "value": 42,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-03",
+          "text": "x",
+          "accepted": true,
+          "ast": [
+            "identifier",
+            "x"
+          ],
+          "value": 2,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-04",
+          "text": "alpha_1",
+          "accepted": true,
+          "ast": [
+            "identifier",
+            "alpha_1"
+          ],
+          "value": 5,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-05",
+          "text": "x+y",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "identifier",
+              "y"
+            ]
+          ],
+          "value": 5,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-06",
+          "text": "2+3*4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              2
+            ],
+            [
+              "*",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                4
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-07",
+          "text": "2*3+4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 10,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-08",
+          "text": "(2+3)*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-09",
+          "text": "2*(3+4)",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "integer",
+              2
+            ],
+            [
+              "+",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                4
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-10",
+          "text": "1+2+3+4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 10,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-11",
+          "text": "2*3*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 24,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-12",
+          "text": "x+y*z",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "*",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "identifier",
+                "z"
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-13",
+          "text": "(x+y)*z",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "identifier",
+                "y"
+              ]
+            ],
+            [
+              "identifier",
+              "z"
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-14",
+          "text": "x*(y+z)",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "identifier",
+                "z"
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-15",
+          "text": "((1))",
+          "accepted": true,
+          "ast": [
+            "integer",
+            1
+          ],
+          "value": 1,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-16",
+          "text": "(((x+2)*(y+3)))",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "integer",
+                2
+              ]
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "value": 24,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-17",
+          "text": "1+(2*(3+(4*5)))",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "*",
+                  [
+                    "integer",
+                    4
+                  ],
+                  [
+                    "integer",
+                    5
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "value": 47,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-18",
+          "text": "((1+2)*(3+4))+5",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ]
+            ],
+            [
+              "integer",
+              5
+            ]
+          ],
+          "value": 26,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-19",
+          "text": "  x + 12 * ( y + 1 )  ",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "*",
+              [
+                "integer",
+                12
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "y"
+                ],
+                [
+                  "integer",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "value": 50,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-20",
+          "text": "\t(alpha_1 + 10)\n* (x+3)\r\n",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "alpha_1"
+              ],
+              [
+                "integer",
+                10
+              ]
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "value": 75,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-21",
+          "text": "0007+3*02",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              7
+            ],
+            [
+              "*",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                2
+              ]
+            ]
+          ],
+          "value": 13,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-22",
+          "text": "_v2*(x+0)+z",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "identifier",
+                "_v2"
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "x"
+                ],
+                [
+                  "integer",
+                  0
+                ]
+              ]
+            ],
+            [
+              "identifier",
+              "z"
+            ]
+          ],
+          "value": 16,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-23",
+          "text": "((((((2+3))))))*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": 1
+        },
+        {
+          "id": "valid-24",
+          "text": "a0+alpha_1*(_v2+2)*(z+1)",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "a0"
+            ],
+            [
+              "*",
+              [
+                "*",
+                [
+                  "identifier",
+                  "alpha_1"
+                ],
+                [
+                  "+",
+                  [
+                    "identifier",
+                    "_v2"
+                  ],
+                  [
+                    "integer",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "z"
+                ],
+                [
+                  "integer",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "value": 207,
+          "glr_solutions": 1
+        },
+        {
+          "id": "invalid-01",
+          "text": "",
+          "accepted": null,
+          "outcome": "REFERENCE TOOL CRASH",
+          "expected_rejection": "empty input",
+          "error": {
+            "class": "builtins.IndexError",
+            "message": "list index out of range"
+          },
+          "traceback": "Traceback (most recent call last):\n  File \"E:\\sajimora\\research\\universal-parser\\grammar_probes.py\", line 341, in arithmetic_self_tests\n    parser.parse(text)\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\glr.py\", line 150, in parse\n    self._finish_error_reporting(input_str)\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\glr.py\", line 554, in _finish_error_reporting\n    self._create_error(\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\parser.py\", line 1036, in _create_error\n    error = SyntaxError(\n            ^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 164, in __init__\n    super().__init__(\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 25, in __init__\n    get_context(input, location, context_message) if context_message else None\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 94, in get_context\n    lineidx, colidx, line, prev_line = get_line_col_at_position(\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 51, in get_line_col_at_position\n    len(lines[-1]),\n        ~~~~~^^^^\nIndexError: list index out of range\n",
+          "explanation": "Empty-input syntax-error formatting indexes an empty lines list in parglare.exceptions.get_line_col_at_position. This is NOT counted as a normal syntax rejection."
+        },
+        {
+          "id": "invalid-02",
+          "text": "1+",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "missing right operand",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:2: syntax error: unexpected end of file\n    1 | 1+\n      |   ^^^ expected: ( identifier number"
+          }
+        },
+        {
+          "id": "invalid-03",
+          "text": "(1+2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "unclosed parenthesis",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:4: syntax error: unexpected end of file\n    1 | (1+2\n      |     ^^^ expected: ) * +"
+          }
+        },
+        {
+          "id": "invalid-04",
+          "text": "x**2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "doubled operator",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:2: syntax error: unexpected token *\n    1 | x**2\n      |   ^^^ expected: ( identifier number"
+          }
+        },
+        {
+          "id": "invalid-05",
+          "text": "1 2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "adjacent integers; must not accept a prefix",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:2: syntax error: unexpected token number(2)\n    1 | 1 2\n      |   ^^^ expected: * +"
+          }
+        },
+        {
+          "id": "invalid-06",
+          "text": "1+2)",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "trailing unmatched parenthesis; must consume whole input",
+          "error": {
+            "class": "parglare.exceptions.SyntaxError",
+            "message": "1:3: syntax error: unexpected token )\n    1 | 1+2)\n      |    ^^^ expected: * +"
+          }
+        }
+      ],
+      "parsimonious_peg": [
+        {
+          "id": "valid-01",
+          "text": "0",
+          "accepted": true,
+          "ast": [
+            "integer",
+            0
+          ],
+          "value": 0,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-02",
+          "text": "42",
+          "accepted": true,
+          "ast": [
+            "integer",
+            42
+          ],
+          "value": 42,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-03",
+          "text": "x",
+          "accepted": true,
+          "ast": [
+            "identifier",
+            "x"
+          ],
+          "value": 2,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-04",
+          "text": "alpha_1",
+          "accepted": true,
+          "ast": [
+            "identifier",
+            "alpha_1"
+          ],
+          "value": 5,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-05",
+          "text": "x+y",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "identifier",
+              "y"
+            ]
+          ],
+          "value": 5,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-06",
+          "text": "2+3*4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              2
+            ],
+            [
+              "*",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                4
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-07",
+          "text": "2*3+4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 10,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-08",
+          "text": "(2+3)*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-09",
+          "text": "2*(3+4)",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "integer",
+              2
+            ],
+            [
+              "+",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                4
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-10",
+          "text": "1+2+3+4",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 10,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-11",
+          "text": "2*3*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 24,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-12",
+          "text": "x+y*z",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "*",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "identifier",
+                "z"
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-13",
+          "text": "(x+y)*z",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "identifier",
+                "y"
+              ]
+            ],
+            [
+              "identifier",
+              "z"
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-14",
+          "text": "x*(y+z)",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "identifier",
+                "z"
+              ]
+            ]
+          ],
+          "value": 14,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-15",
+          "text": "((1))",
+          "accepted": true,
+          "ast": [
+            "integer",
+            1
+          ],
+          "value": 1,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-16",
+          "text": "(((x+2)*(y+3)))",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "integer",
+                2
+              ]
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "y"
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "value": 24,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-17",
+          "text": "1+(2*(3+(4*5)))",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "*",
+              [
+                "integer",
+                2
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "*",
+                  [
+                    "integer",
+                    4
+                  ],
+                  [
+                    "integer",
+                    5
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "value": 47,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-18",
+          "text": "((1+2)*(3+4))+5",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ]
+            ],
+            [
+              "integer",
+              5
+            ]
+          ],
+          "value": 26,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-19",
+          "text": "  x + 12 * ( y + 1 )  ",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "x"
+            ],
+            [
+              "*",
+              [
+                "integer",
+                12
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "y"
+                ],
+                [
+                  "integer",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "value": 50,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-20",
+          "text": "\t(alpha_1 + 10)\n* (x+3)\r\n",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "identifier",
+                "alpha_1"
+              ],
+              [
+                "integer",
+                10
+              ]
+            ],
+            [
+              "+",
+              [
+                "identifier",
+                "x"
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "value": 75,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-21",
+          "text": "0007+3*02",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "integer",
+              7
+            ],
+            [
+              "*",
+              [
+                "integer",
+                3
+              ],
+              [
+                "integer",
+                2
+              ]
+            ]
+          ],
+          "value": 13,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-22",
+          "text": "_v2*(x+0)+z",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "*",
+              [
+                "identifier",
+                "_v2"
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "x"
+                ],
+                [
+                  "integer",
+                  0
+                ]
+              ]
+            ],
+            [
+              "identifier",
+              "z"
+            ]
+          ],
+          "value": 16,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-23",
+          "text": "((((((2+3))))))*4",
+          "accepted": true,
+          "ast": [
+            "*",
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ],
+            [
+              "integer",
+              4
+            ]
+          ],
+          "value": 20,
+          "glr_solutions": null
+        },
+        {
+          "id": "valid-24",
+          "text": "a0+alpha_1*(_v2+2)*(z+1)",
+          "accepted": true,
+          "ast": [
+            "+",
+            [
+              "identifier",
+              "a0"
+            ],
+            [
+              "*",
+              [
+                "*",
+                [
+                  "identifier",
+                  "alpha_1"
+                ],
+                [
+                  "+",
+                  [
+                    "identifier",
+                    "_v2"
+                  ],
+                  [
+                    "integer",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "+",
+                [
+                  "identifier",
+                  "z"
+                ],
+                [
+                  "integer",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "value": 207,
+          "glr_solutions": null
+        },
+        {
+          "id": "invalid-01",
+          "text": "",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "empty input",
+          "error": {
+            "class": "parsimonious.exceptions.ParseError",
+            "message": "Rule 'start' didn't match at '' (line 1, column 1)."
+          }
+        },
+        {
+          "id": "invalid-02",
+          "text": "1+",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "missing right operand",
+          "error": {
+            "class": "parsimonious.exceptions.IncompleteParseError",
+            "message": "Rule 'start' matched in its entirety, but it didn't consume all the text. The non-matching portion of the text begins with '+' (line 1, column 2)."
+          }
+        },
+        {
+          "id": "invalid-03",
+          "text": "(1+2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "unclosed parenthesis",
+          "error": {
+            "class": "parsimonious.exceptions.ParseError",
+            "message": "Rule 'mul_tail' didn't match at '+2' (line 1, column 3)."
+          }
+        },
+        {
+          "id": "invalid-04",
+          "text": "x**2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "doubled operator",
+          "error": {
+            "class": "parsimonious.exceptions.IncompleteParseError",
+            "message": "Rule 'start' matched in its entirety, but it didn't consume all the text. The non-matching portion of the text begins with '**2' (line 1, column 2)."
+          }
+        },
+        {
+          "id": "invalid-05",
+          "text": "1 2",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "adjacent integers; must not accept a prefix",
+          "error": {
+            "class": "parsimonious.exceptions.IncompleteParseError",
+            "message": "Rule 'start' matched in its entirety, but it didn't consume all the text. The non-matching portion of the text begins with '2' (line 1, column 3)."
+          }
+        },
+        {
+          "id": "invalid-06",
+          "text": "1+2)",
+          "accepted": false,
+          "outcome": "SYNTAX REJECTION",
+          "expected_rejection": "trailing unmatched parenthesis; must consume whole input",
+          "error": {
+            "class": "parsimonious.exceptions.IncompleteParseError",
+            "message": "Rule 'start' matched in its entirety, but it didn't consume all the text. The non-matching portion of the text begins with ')' (line 1, column 4)."
+          }
+        }
+      ]
+    },
+    "ambiguity": {
+      "status": "PASS",
+      "lr": {
+        "status": "EXPECTED CONSTRUCTION FAILURE",
+        "error": {
+          "class": "parglare.exceptions.SRConflicts",
+          "message": "\nShift/Reduce conflicts in following states: {4}"
+        },
+        "conflict_count": 1,
+        "conflicts": [
+          "\n\nState 4:E\n\t1: E = E + E .   {STOP, +}\n\t1: E = E . + E   {STOP, +}\nIn state 4:E and input symbol '+' can't decide whether to shift or reduce by production(s) '1: E = E + E'."
+        ],
+        "parse_status": "NOT RUN: unresolved shift/reduce conflict",
+        "construction_diagnostic": "\n*** STATES ***\n\n\nState 0:S'\n\t0: S' = . E STOP   {}\n\t1: E = . E + E   {STOP, +}\n\t2: E = . number   {STOP, +}\n\n\tGOTO:\n\tE->1\n\n\tACTIONS:\n\tnumber->SHIFT:2\n\n\nState 1:E\n\t0: S' = E . STOP   {}\n\t1: E = E . + E   {STOP, +}\n\n\tACTIONS:\n\t+->SHIFT:3, STOP->ACCEPT\n\n\nState 2:number\n\t2: E = number .   {STOP, +}\n\n\tACTIONS:\n\t+->REDUCE:2, STOP->REDUCE:2\n\n\nState 3:+\n\t1: E = E + . E   {STOP, +}\n\t1: E = . E + E   {STOP, +}\n\t2: E = . number   {STOP, +}\n\n\tGOTO:\n\tE->4\n\n\tACTIONS:\n\tnumber->SHIFT:2\n\n\nState 4:E\n\t1: E = E + E .   {STOP, +}\n\t1: E = E . + E   {STOP, +}\n\n\tACTIONS:\n\t+->[SHIFT:3,REDUCE:1], STOP->REDUCE:1\n\n*** S/R conflicts ***\nThere is 1 S/R conflict.\n\n\nState 4:E\n\t1: E = E + E .   {STOP, +}\n\t1: E = E . + E   {STOP, +}\nIn state 4:E and input symbol '+' can't decide whether to shift or reduce by production(s) '1: E = E + E'.\n"
+      },
+      "glr_table": {
+        "states": 5,
+        "shift_reduce_conflicts": 1,
+        "reduce_reduce_conflicts": 0,
+        "actions_and_gotos_sha256": "5bf96adb6d58478f39b90191e9c9dd266bc4184685f9dc70a40643a55112f9b7"
+      },
+      "cases": [
+        {
+          "text": "1+2+3",
+          "expected_catalan_count": 2,
+          "expected_value": 6,
+          "glr_solutions": 2,
+          "glr_enumerated_distinct_trees": 2,
+          "glr_asts": [
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  2
+                ],
+                [
+                  "integer",
+                  3
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "glr_values": [
+            6,
+            6
+          ],
+          "peg_selected_ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "peg_expected_ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "integer",
+                3
+              ]
+            ]
+          ],
+          "peg_value": 6,
+          "peg_selected_tree_count": 1
+        },
+        {
+          "text": "1+2+3+4",
+          "expected_catalan_count": 5,
+          "expected_value": 10,
+          "glr_solutions": 5,
+          "glr_enumerated_distinct_trees": 5,
+          "glr_asts": [
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  2
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    3
+                  ],
+                  [
+                    "integer",
+                    4
+                  ]
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "integer",
+                    2
+                  ],
+                  [
+                    "integer",
+                    3
+                  ]
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    2
+                  ],
+                  [
+                    "integer",
+                    3
+                  ]
+                ]
+              ],
+              [
+                "integer",
+                4
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "integer",
+                    1
+                  ],
+                  [
+                    "integer",
+                    2
+                  ]
+                ],
+                [
+                  "integer",
+                  3
+                ]
+              ],
+              [
+                "integer",
+                4
+              ]
+            ]
+          ],
+          "glr_values": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "peg_selected_ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ]
+            ]
+          ],
+          "peg_expected_ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ]
+            ]
+          ],
+          "peg_value": 10,
+          "peg_selected_tree_count": 1
+        },
+        {
+          "text": "1+2+3+4+5",
+          "expected_catalan_count": 14,
+          "expected_value": 15,
+          "glr_solutions": 14,
+          "glr_enumerated_distinct_trees": 14,
+          "glr_asts": [
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  2
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    3
+                  ],
+                  [
+                    "+",
+                    [
+                      "integer",
+                      4
+                    ],
+                    [
+                      "integer",
+                      5
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  2
+                ],
+                [
+                  "+",
+                  [
+                    "+",
+                    [
+                      "integer",
+                      3
+                    ],
+                    [
+                      "integer",
+                      4
+                    ]
+                  ],
+                  [
+                    "integer",
+                    5
+                  ]
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "integer",
+                    2
+                  ],
+                  [
+                    "integer",
+                    3
+                  ]
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    4
+                  ],
+                  [
+                    "integer",
+                    5
+                  ]
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "integer",
+                    2
+                  ],
+                  [
+                    "+",
+                    [
+                      "integer",
+                      3
+                    ],
+                    [
+                      "integer",
+                      4
+                    ]
+                  ]
+                ],
+                [
+                  "integer",
+                  5
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "integer",
+                1
+              ],
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "+",
+                    [
+                      "integer",
+                      2
+                    ],
+                    [
+                      "integer",
+                      3
+                    ]
+                  ],
+                  [
+                    "integer",
+                    4
+                  ]
+                ],
+                [
+                  "integer",
+                  5
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    4
+                  ],
+                  [
+                    "integer",
+                    5
+                  ]
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "integer",
+                  2
+                ]
+              ],
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "integer",
+                    3
+                  ],
+                  [
+                    "integer",
+                    4
+                  ]
+                ],
+                [
+                  "integer",
+                  5
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    2
+                  ],
+                  [
+                    "integer",
+                    3
+                  ]
+                ]
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  4
+                ],
+                [
+                  "integer",
+                  5
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "integer",
+                    1
+                  ],
+                  [
+                    "integer",
+                    2
+                  ]
+                ],
+                [
+                  "integer",
+                  3
+                ]
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  4
+                ],
+                [
+                  "integer",
+                  5
+                ]
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    2
+                  ],
+                  [
+                    "+",
+                    [
+                      "integer",
+                      3
+                    ],
+                    [
+                      "integer",
+                      4
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "integer",
+                5
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "integer",
+                  1
+                ],
+                [
+                  "+",
+                  [
+                    "+",
+                    [
+                      "integer",
+                      2
+                    ],
+                    [
+                      "integer",
+                      3
+                    ]
+                  ],
+                  [
+                    "integer",
+                    4
+                  ]
+                ]
+              ],
+              [
+                "integer",
+                5
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "integer",
+                    1
+                  ],
+                  [
+                    "integer",
+                    2
+                  ]
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    3
+                  ],
+                  [
+                    "integer",
+                    4
+                  ]
+                ]
+              ],
+              [
+                "integer",
+                5
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "integer",
+                    1
+                  ],
+                  [
+                    "+",
+                    [
+                      "integer",
+                      2
+                    ],
+                    [
+                      "integer",
+                      3
+                    ]
+                  ]
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ],
+              [
+                "integer",
+                5
+              ]
+            ],
+            [
+              "+",
+              [
+                "+",
+                [
+                  "+",
+                  [
+                    "+",
+                    [
+                      "integer",
+                      1
+                    ],
+                    [
+                      "integer",
+                      2
+                    ]
+                  ],
+                  [
+                    "integer",
+                    3
+                  ]
+                ],
+                [
+                  "integer",
+                  4
+                ]
+              ],
+              [
+                "integer",
+                5
+              ]
+            ]
+          ],
+          "glr_values": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "peg_selected_ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    4
+                  ],
+                  [
+                    "integer",
+                    5
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "peg_expected_ast": [
+            "+",
+            [
+              "integer",
+              1
+            ],
+            [
+              "+",
+              [
+                "integer",
+                2
+              ],
+              [
+                "+",
+                [
+                  "integer",
+                  3
+                ],
+                [
+                  "+",
+                  [
+                    "integer",
+                    4
+                  ],
+                  [
+                    "integer",
+                    5
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "peg_value": 15,
+          "peg_selected_tree_count": 1
+        }
+      ],
+      "shared_lr_glr_grammar": true,
+      "peg_interpretation": "Ordered choice selects ONE right-associated tree; not general ambiguity support or forest enumeration.",
+      "timing": "NOT EVALUATED: functional ambiguity probe only"
+    },
+    "ordered_choice": {
+      "status": "PASS",
+      "cases": [
+        {
+          "order": "short_first",
+          "grammar": "start = (\"a\" / \"ab\") \"c\"\n",
+          "text": "abc",
+          "expected_acceptance": false,
+          "accepted": false,
+          "error": {
+            "class": "parsimonious.exceptions.ParseError",
+            "message": "Rule <Literal 'c'> didn't match at 'bc' (line 1, column 2)."
+          }
+        },
+        {
+          "order": "long_first",
+          "grammar": "start = (\"ab\" / \"a\") \"c\"\n",
+          "text": "abc",
+          "expected_acceptance": true,
+          "accepted": true,
+          "consumed_characters": 3
+        }
+      ],
+      "explanation": "A successful 'a' choice is not reopened when the following 'c' fails. Reversing the choices accepts the whole input 'abc'."
+    }
+  },
+  "arithmetic_tables": {
+    "parglare_lr": {
+      "states": 13,
+      "shift_reduce_conflicts": 0,
+      "reduce_reduce_conflicts": 0,
+      "actions_and_gotos_sha256": "75899738f7b3af01df9d1cd541b00675d9ba0006179f98ab710e2b84a941750a"
+    },
+    "parglare_glr": {
+      "states": 13,
+      "shift_reduce_conflicts": 0,
+      "reduce_reduce_conflicts": 0,
+      "actions_and_gotos_sha256": "75899738f7b3af01df9d1cd541b00675d9ba0006179f98ab710e2b84a941750a"
+    }
+  },
+  "incremental_parsing": {
+    "parglare_lr": {
+      "status": "NOT EVALUATED",
+      "reason": "No incremental API or edit/reuse adapter is exercised; no full reparse is called incremental.",
+      "edit_latency": "NOT EVALUATED",
+      "subtree_reuse": "NOT EVALUATED",
+      "incremental_correctness": "NOT EVALUATED"
+    },
+    "parglare_glr": {
+      "status": "NOT EVALUATED",
+      "reason": "No incremental API or edit/reuse adapter is exercised; no full reparse is called incremental.",
+      "edit_latency": "NOT EVALUATED",
+      "subtree_reuse": "NOT EVALUATED",
+      "incremental_correctness": "NOT EVALUATED"
+    },
+    "parsimonious_peg": {
+      "status": "NOT EVALUATED",
+      "reason": "No incremental API or edit/reuse adapter is exercised; no full reparse is called incremental.",
+      "edit_latency": "NOT EVALUATED",
+      "subtree_reuse": "NOT EVALUATED",
+      "incremental_correctness": "NOT EVALUATED"
+    }
+  },
+  "not_evaluated": {
+    "five_language_ast_correctness": "NOT EVALUATED",
+    "full_language_parsing_or_suitability": "NOT EVALUATED",
+    "total_allocation_event_counts": "NOT EVALUATED",
+    "complete_native_allocation_tracking": "NOT EVALUATED",
+    "fair_per_candidate_rss_ranking": "NOT EVALUATED",
+    "error_recovery": "NOT EVALUATED",
+    "ambiguity_performance_or_scalability": "NOT EVALUATED"
+  },
+  "failures": {
+    "unexpected_reference_tool_failures": [
+      {
+        "candidate": "parglare_lr",
+        "id": "invalid-01",
+        "text": "",
+        "accepted": null,
+        "outcome": "REFERENCE TOOL CRASH",
+        "expected_rejection": "empty input",
+        "error": {
+          "class": "builtins.IndexError",
+          "message": "list index out of range"
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"E:\\sajimora\\research\\universal-parser\\grammar_probes.py\", line 341, in arithmetic_self_tests\n    parser.parse(text)\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\parser.py\", line 381, in parse\n    self._create_error(\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\parser.py\", line 1036, in _create_error\n    error = SyntaxError(\n            ^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 164, in __init__\n    super().__init__(\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 25, in __init__\n    get_context(input, location, context_message) if context_message else None\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 94, in get_context\n    lineidx, colidx, line, prev_line = get_line_col_at_position(\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 51, in get_line_col_at_position\n    len(lines[-1]),\n        ~~~~~^^^^\nIndexError: list index out of range\n",
+        "explanation": "Empty-input syntax-error formatting indexes an empty lines list in parglare.exceptions.get_line_col_at_position. This is NOT counted as a normal syntax rejection."
+      },
+      {
+        "candidate": "parglare_glr",
+        "id": "invalid-01",
+        "text": "",
+        "accepted": null,
+        "outcome": "REFERENCE TOOL CRASH",
+        "expected_rejection": "empty input",
+        "error": {
+          "class": "builtins.IndexError",
+          "message": "list index out of range"
+        },
+        "traceback": "Traceback (most recent call last):\n  File \"E:\\sajimora\\research\\universal-parser\\grammar_probes.py\", line 341, in arithmetic_self_tests\n    parser.parse(text)\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\glr.py\", line 150, in parse\n    self._finish_error_reporting(input_str)\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\glr.py\", line 554, in _finish_error_reporting\n    self._create_error(\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\parser.py\", line 1036, in _create_error\n    error = SyntaxError(\n            ^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 164, in __init__\n    super().__init__(\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 25, in __init__\n    get_context(input, location, context_message) if context_message else None\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 94, in get_context\n    lineidx, colidx, line, prev_line = get_line_col_at_position(\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jagad\\AppData\\Local\\Temp\\supe-dgj9a6r5\\python\\parglare\\exceptions.py\", line 51, in get_line_col_at_position\n    len(lines[-1]),\n        ~~~~~^^^^\nIndexError: list index out of range\n",
+        "explanation": "Empty-input syntax-error formatting indexes an empty lines list in parglare.exceptions.get_line_col_at_position. This is NOT counted as a normal syntax rejection."
+      }
+    ],
+    "harness_failures": [],
+    "handling": "The original self-test exposed parglare's empty-input IndexError. It is reproduced and counted separately, without patching the library, dropping the text, or converting the crash to a normal rejection.",
+    "expected": [
+      "PEG rejects all six invalid arithmetic inputs; LR and GLR normally reject five each.",
+      "Deterministic LR construction of E -> E+E | number raises SRConflicts (one unresolved conflict).",
+      "PEG ('a' / 'ab') 'c' rejects 'abc'; reversed order accepts."
+    ]
+  },
+  "measurements": {
+    "construction_trial_orders": [
+      [
+        "parglare_shared_grammar",
+        "parglare_lr_table_and_parser",
+        "parglare_glr_table_and_parser",
+        "parsimonious_grammar_and_parser"
+      ],
+      [
+        "parsimonious_grammar_and_parser",
+        "parglare_glr_table_and_parser",
+        "parglare_lr_table_and_parser",
+        "parglare_shared_grammar"
+      ],
+      [
+        "parglare_shared_grammar",
+        "parglare_lr_table_and_parser",
+        "parglare_glr_table_and_parser",
+        "parsimonious_grammar_and_parser"
+      ],
+      [
+        "parsimonious_grammar_and_parser",
+        "parglare_glr_table_and_parser",
+        "parglare_lr_table_and_parser",
+        "parglare_shared_grammar"
+      ],
+      [
+        "parglare_shared_grammar",
+        "parglare_lr_table_and_parser",
+        "parglare_glr_table_and_parser",
+        "parsimonious_grammar_and_parser"
+      ]
+    ],
+    "parse_trial_orders": [
+      [
+        "parglare_lr",
+        "parglare_glr",
+        "parsimonious_peg"
+      ],
+      [
+        "parsimonious_peg",
+        "parglare_glr",
+        "parglare_lr"
+      ],
+      [
+        "parglare_lr",
+        "parglare_glr",
+        "parsimonious_peg"
+      ],
+      [
+        "parsimonious_peg",
+        "parglare_glr",
+        "parglare_lr"
+      ],
+      [
+        "parglare_lr",
+        "parglare_glr",
+        "parsimonious_peg"
+      ]
+    ],
+    "memory_trial_orders": [
+      [
+        "parglare_lr",
+        "parglare_glr",
+        "parsimonious_peg"
+      ],
+      [
+        "parsimonious_peg",
+        "parglare_glr",
+        "parglare_lr"
+      ],
+      [
+        "parglare_lr",
+        "parglare_glr",
+        "parsimonious_peg"
+      ],
+      [
+        "parsimonious_peg",
+        "parglare_glr",
+        "parglare_lr"
+      ],
+      [
+        "parglare_lr",
+        "parglare_glr",
+        "parsimonious_peg"
+      ]
+    ],
+    "construction": {
+      "parglare_shared_grammar": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            116274300,
+            116886400,
+            120089500,
+            169156100,
+            161905400
+          ],
+          "median": 120089500,
+          "population_variance": 554855104138400,
+          "variance_unit": "ns squared"
+        },
+        "per_construction": {
+          "unit": "ns",
+          "samples": [
+            1162743.0,
+            1168864.0,
+            1200895.0,
+            1691561.0,
+            1619054.0
+          ],
+          "median": 1200895.0,
+          "population_variance": 55485510413.84,
+          "variance_unit": "ns squared"
+        }
+      },
+      "parglare_lr_table_and_parser": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            125047300,
+            110849900,
+            109617500,
+            127114900,
+            128748700
+          ],
+          "median": 125047300,
+          "population_variance": 68755497014400,
+          "variance_unit": "ns squared"
+        },
+        "per_construction": {
+          "unit": "ns",
+          "samples": [
+            1250473.0,
+            1108499.0,
+            1096175.0,
+            1271149.0,
+            1287487.0
+          ],
+          "median": 1250473.0,
+          "population_variance": 6875549701.44,
+          "variance_unit": "ns squared"
+        }
+      },
+      "parglare_glr_table_and_parser": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            141732900,
+            123359200,
+            117211700,
+            132628100,
+            118594100
+          ],
+          "median": 123359200,
+          "population_variance": 85604942632000,
+          "variance_unit": "ns squared"
+        },
+        "per_construction": {
+          "unit": "ns",
+          "samples": [
+            1417329.0,
+            1233592.0,
+            1172117.0,
+            1326281.0,
+            1185941.0
+          ],
+          "median": 1233592.0,
+          "population_variance": 8560494263.2,
+          "variance_unit": "ns squared"
+        }
+      },
+      "parsimonious_grammar_and_parser": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            192635900,
+            185387700,
+            180266300,
+            144630500,
+            179362400
+          ],
+          "median": 180266300,
+          "population_variance": 275478484926400,
+          "variance_unit": "ns squared"
+        },
+        "per_construction": {
+          "unit": "ns",
+          "samples": [
+            1926359.0,
+            1853877.0,
+            1802663.0,
+            1446305.0,
+            1793624.0
+          ],
+          "median": 1802663.0,
+          "population_variance": 27547848492.64,
+          "variance_unit": "ns squared"
+        }
+      }
+    },
+    "parse": {
+      "parglare_lr": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            237002600,
+            249010800,
+            260718100,
+            279801000,
+            272913500
+          ],
+          "median": 260718100,
+          "population_variance": 241787058212000,
+          "variance_unit": "ns squared"
+        },
+        "per_corpus": {
+          "unit": "ns",
+          "samples": [
+            2370026.0,
+            2490108.0,
+            2607181.0,
+            2798010.0,
+            2729135.0
+          ],
+          "median": 2607181.0,
+          "population_variance": 24178705821.2,
+          "variance_unit": "ns squared"
+        },
+        "per_input": {
+          "unit": "ns",
+          "samples": [
+            79000.86666666667,
+            83003.6,
+            86906.03333333334,
+            93267.0,
+            90971.16666666667
+          ],
+          "median": 86906.03333333334,
+          "population_variance": 26865228.69022222,
+          "variance_unit": "ns squared"
+        },
+        "accepted_per_trial": 2400,
+        "syntax_rejections_per_trial": 500,
+        "reference_tool_crashes_per_trial": 100,
+        "observed_trial_outcomes": [
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          }
+        ]
+      },
+      "parglare_glr": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            563639100,
+            537918100,
+            536944400,
+            488882800,
+            495085200
+          ],
+          "median": 536944400,
+          "population_variance": 800118571565600,
+          "variance_unit": "ns squared"
+        },
+        "per_corpus": {
+          "unit": "ns",
+          "samples": [
+            5636391.0,
+            5379181.0,
+            5369444.0,
+            4888828.0,
+            4950852.0
+          ],
+          "median": 5369444.0,
+          "population_variance": 80011857156.56,
+          "variance_unit": "ns squared"
+        },
+        "per_input": {
+          "unit": "ns",
+          "samples": [
+            187879.7,
+            179306.03333333333,
+            178981.46666666667,
+            162960.93333333332,
+            165028.4
+          ],
+          "median": 178981.46666666667,
+          "population_variance": 88902063.50728904,
+          "variance_unit": "ns squared"
+        },
+        "accepted_per_trial": 2400,
+        "syntax_rejections_per_trial": 500,
+        "reference_tool_crashes_per_trial": 100,
+        "observed_trial_outcomes": [
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 500,
+            "reference_tool_crashes": 100
+          }
+        ]
+      },
+      "parsimonious_peg": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            132773200,
+            142029500,
+            159340900,
+            135722800,
+            182118600
+          ],
+          "median": 142029500,
+          "population_variance": 336439756420000,
+          "variance_unit": "ns squared"
+        },
+        "per_corpus": {
+          "unit": "ns",
+          "samples": [
+            1327732.0,
+            1420295.0,
+            1593409.0,
+            1357228.0,
+            1821186.0
+          ],
+          "median": 1420295.0,
+          "population_variance": 33643975642.0,
+          "variance_unit": "ns squared"
+        },
+        "per_input": {
+          "unit": "ns",
+          "samples": [
+            44257.73333333333,
+            47343.166666666664,
+            53113.63333333333,
+            45240.933333333334,
+            60706.2
+          ],
+          "median": 47343.166666666664,
+          "population_variance": 37382195.15777777,
+          "variance_unit": "ns squared"
+        },
+        "accepted_per_trial": 2400,
+        "syntax_rejections_per_trial": 600,
+        "reference_tool_crashes_per_trial": 0,
+        "observed_trial_outcomes": [
+          {
+            "accepted": 2400,
+            "syntax_rejections": 600,
+            "reference_tool_crashes": 0
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 600,
+            "reference_tool_crashes": 0
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 600,
+            "reference_tool_crashes": 0
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 600,
+            "reference_tool_crashes": 0
+          },
+          {
+            "accepted": 2400,
+            "syntax_rejections": 600,
+            "reference_tool_crashes": 0
+          }
+        ]
+      }
+    },
+    "valid_only_parse": {
+      "parglare_lr": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            187897900,
+            198998800,
+            182252600,
+            189162100,
+            221247400
+          ],
+          "median": 189162100,
+          "population_variance": 189555396858400,
+          "variance_unit": "ns squared"
+        },
+        "per_corpus": {
+          "unit": "ns",
+          "samples": [
+            1878979.0,
+            1989988.0,
+            1822526.0,
+            1891621.0,
+            2212474.0
+          ],
+          "median": 1891621.0,
+          "population_variance": 18955539685.84,
+          "variance_unit": "ns squared"
+        },
+        "parse_calls_per_trial": 2400,
+        "all_valid_accepted": true,
+        "scope": "Identical 24 valid inputs; five trials, 100 repetitions, same native parse boundaries and alternating order; no rejected/crashed inputs. All six invalid inputs remain in the separate diagnostic lane."
+      },
+      "parglare_glr": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            506347100,
+            522502700,
+            368110700,
+            405362000,
+            498290500
+          ],
+          "median": 498290500,
+          "population_variance": 3789936584128000,
+          "variance_unit": "ns squared"
+        },
+        "per_corpus": {
+          "unit": "ns",
+          "samples": [
+            5063471.0,
+            5225027.0,
+            3681107.0,
+            4053620.0,
+            4982905.0
+          ],
+          "median": 4982905.0,
+          "population_variance": 378993658412.8,
+          "variance_unit": "ns squared"
+        },
+        "parse_calls_per_trial": 2400,
+        "all_valid_accepted": true,
+        "scope": "Identical 24 valid inputs; five trials, 100 repetitions, same native parse boundaries and alternating order; no rejected/crashed inputs. All six invalid inputs remain in the separate diagnostic lane."
+      },
+      "parsimonious_peg": {
+        "batch_elapsed": {
+          "unit": "ns",
+          "samples": [
+            166092100,
+            152197700,
+            113372800,
+            134991800,
+            137220800
+          ],
+          "median": 137220800,
+          "population_variance": 313678386482400,
+          "variance_unit": "ns squared"
+        },
+        "per_corpus": {
+          "unit": "ns",
+          "samples": [
+            1660921.0,
+            1521977.0,
+            1133728.0,
+            1349918.0,
+            1372208.0
+          ],
+          "median": 1372208.0,
+          "population_variance": 31367838648.24,
+          "variance_unit": "ns squared"
+        },
+        "parse_calls_per_trial": 2400,
+        "all_valid_accepted": true,
+        "scope": "Identical 24 valid inputs; five trials, 100 repetitions, same native parse boundaries and alternating order; no rejected/crashed inputs. All six invalid inputs remain in the separate diagnostic lane."
+      }
+    },
+    "python_traced_memory_proxy": {
+      "parglare_lr": {
+        "peak_above_baseline": {
+          "unit": "bytes",
+          "samples": [
+            82346,
+            82346,
+            82346,
+            82346,
+            82346
+          ],
+          "median": 82346,
+          "population_variance": 0,
+          "variance_unit": "bytes squared"
+        },
+        "trials": [
+          {
+            "trial": 1,
+            "baseline_bytes": 0,
+            "current_bytes": 22131,
+            "peak_bytes": 82346,
+            "peak_above_baseline_bytes": 82346
+          },
+          {
+            "trial": 2,
+            "baseline_bytes": 0,
+            "current_bytes": 22131,
+            "peak_bytes": 82346,
+            "peak_above_baseline_bytes": 82346
+          },
+          {
+            "trial": 3,
+            "baseline_bytes": 0,
+            "current_bytes": 22131,
+            "peak_bytes": 82346,
+            "peak_above_baseline_bytes": 82346
+          },
+          {
+            "trial": 4,
+            "baseline_bytes": 0,
+            "current_bytes": 22131,
+            "peak_bytes": 82346,
+            "peak_above_baseline_bytes": 82346
+          },
+          {
+            "trial": 5,
+            "baseline_bytes": 0,
+            "current_bytes": 22131,
+            "peak_bytes": 82346,
+            "peak_above_baseline_bytes": 82346
+          }
+        ]
+      },
+      "parglare_glr": {
+        "peak_above_baseline": {
+          "unit": "bytes",
+          "samples": [
+            119786,
+            119786,
+            119786,
+            119786,
+            119786
+          ],
+          "median": 119786,
+          "population_variance": 0,
+          "variance_unit": "bytes squared"
+        },
+        "trials": [
+          {
+            "trial": 1,
+            "baseline_bytes": 0,
+            "current_bytes": 81281,
+            "peak_bytes": 119786,
+            "peak_above_baseline_bytes": 119786
+          },
+          {
+            "trial": 2,
+            "baseline_bytes": 0,
+            "current_bytes": 81281,
+            "peak_bytes": 119786,
+            "peak_above_baseline_bytes": 119786
+          },
+          {
+            "trial": 3,
+            "baseline_bytes": 0,
+            "current_bytes": 81281,
+            "peak_bytes": 119786,
+            "peak_above_baseline_bytes": 119786
+          },
+          {
+            "trial": 4,
+            "baseline_bytes": 0,
+            "current_bytes": 81281,
+            "peak_bytes": 119786,
+            "peak_above_baseline_bytes": 119786
+          },
+          {
+            "trial": 5,
+            "baseline_bytes": 0,
+            "current_bytes": 81281,
+            "peak_bytes": 119786,
+            "peak_above_baseline_bytes": 119786
+          }
+        ]
+      },
+      "parsimonious_peg": {
+        "peak_above_baseline": {
+          "unit": "bytes",
+          "samples": [
+            27976,
+            27976,
+            27976,
+            27976,
+            27976
+          ],
+          "median": 27976,
+          "population_variance": 0,
+          "variance_unit": "bytes squared"
+        },
+        "trials": [
+          {
+            "trial": 1,
+            "baseline_bytes": 0,
+            "current_bytes": 12648,
+            "peak_bytes": 27976,
+            "peak_above_baseline_bytes": 27976
+          },
+          {
+            "trial": 2,
+            "baseline_bytes": 0,
+            "current_bytes": 12648,
+            "peak_bytes": 27976,
+            "peak_above_baseline_bytes": 27976
+          },
+          {
+            "trial": 3,
+            "baseline_bytes": 0,
+            "current_bytes": 12648,
+            "peak_bytes": 27976,
+            "peak_above_baseline_bytes": 27976
+          },
+          {
+            "trial": 4,
+            "baseline_bytes": 0,
+            "current_bytes": 12648,
+            "peak_bytes": 27976,
+            "peak_above_baseline_bytes": 27976
+          },
+          {
+            "trial": 5,
+            "baseline_bytes": 0,
+            "current_bytes": 12648,
+            "peak_bytes": 27976,
+            "peak_above_baseline_bytes": 27976
+          }
+        ]
+      }
+    },
+    "shared_process_working_set_observations_not_candidate_ranking": [
+      {
+        "phase": "before_benchmarks",
+        "current_working_set_or_rss_bytes": 35418112,
+        "os_process_lifetime_peak_working_set_bytes": 35418112,
+        "peak_status": "AVAILABLE",
+        "peak_source": "psutil.Process.memory_info().peak_wset"
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_lr",
+        "trial": 1,
+        "before": {
+          "current_working_set_or_rss_bytes": 35995648,
+          "os_process_lifetime_peak_working_set_bytes": 35995648,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36028416,
+          "os_process_lifetime_peak_working_set_bytes": 36028416,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_glr",
+        "trial": 1,
+        "before": {
+          "current_working_set_or_rss_bytes": 36028416,
+          "os_process_lifetime_peak_working_set_bytes": 36028416,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parsimonious_peg",
+        "trial": 1,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parsimonious_peg",
+        "trial": 2,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_glr",
+        "trial": 2,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_lr",
+        "trial": 2,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_lr",
+        "trial": 3,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_glr",
+        "trial": 3,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parsimonious_peg",
+        "trial": 3,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parsimonious_peg",
+        "trial": 4,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_glr",
+        "trial": 4,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_lr",
+        "trial": 4,
+        "before": {
+          "current_working_set_or_rss_bytes": 36171776,
+          "os_process_lifetime_peak_working_set_bytes": 36171776,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36179968,
+          "os_process_lifetime_peak_working_set_bytes": 36179968,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_lr",
+        "trial": 5,
+        "before": {
+          "current_working_set_or_rss_bytes": 36179968,
+          "os_process_lifetime_peak_working_set_bytes": 36179968,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36179968,
+          "os_process_lifetime_peak_working_set_bytes": 36179968,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parglare_glr",
+        "trial": 5,
+        "before": {
+          "current_working_set_or_rss_bytes": 36179968,
+          "os_process_lifetime_peak_working_set_bytes": 36179968,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36179968,
+          "os_process_lifetime_peak_working_set_bytes": 36179968,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "separate_traced_parse_memory",
+        "candidate_active": "parsimonious_peg",
+        "trial": 5,
+        "before": {
+          "current_working_set_or_rss_bytes": 36179968,
+          "os_process_lifetime_peak_working_set_bytes": 36179968,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        },
+        "after": {
+          "current_working_set_or_rss_bytes": 36179968,
+          "os_process_lifetime_peak_working_set_bytes": 36179968,
+          "peak_status": "AVAILABLE",
+          "peak_source": "psutil.Process.memory_info().peak_wset"
+        }
+      },
+      {
+        "phase": "after_benchmarks",
+        "current_working_set_or_rss_bytes": 36179968,
+        "os_process_lifetime_peak_working_set_bytes": 36179968,
+        "peak_status": "AVAILABLE",
+        "peak_source": "psutil.Process.memory_info().peak_wset"
+      }
+    ]
+  }
+}

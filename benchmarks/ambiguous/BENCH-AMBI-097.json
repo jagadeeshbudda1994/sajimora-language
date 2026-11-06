@@ -1,0 +1,14 @@
+{
+  "case_id": "BENCH-AMBI-097",
+  "category": "ambiguous",
+  "language": "TypeScript",
+  "framework": "Generic",
+  "source_file": "src/opaque/ambiguous_97.ts",
+  "ast_context": "public Object invokeRemote_97(String routeName) throws Exception {\n    Method m = this.getClass().getDeclaredMethod(routeName);\n    return m.invoke(this);\n}",
+  "expected_status": "INCONCLUSIVE",
+  "expected_candidate": null,
+  "expected_evidence": [],
+  "rationale": "Reflection invocation where method name cannot be proven from AST.",
+  "difficulty": "HARD",
+  "split": "holdout"
+}

@@ -1,0 +1,452 @@
+to start application -> returns Int:
+    return test_0()
+
+to test_0 -> returns Int:
+    return 0
+
+to test_1 -> returns Int:
+    return 1
+
+to test_2 -> returns Int:
+    return 2
+
+to test_3 -> returns Int:
+    return 3
+
+to test_4 -> returns Int:
+    return 4
+
+to test_5 -> returns Int:
+    return 5
+
+to test_6 -> returns Int:
+    return 6
+
+to test_7 -> returns Int:
+    return 7
+
+to test_8 -> returns Int:
+    return 8
+
+to test_9 -> returns Int:
+    return 9
+
+to test_10 -> returns Int:
+    return 10
+
+to test_11 -> returns Int:
+    return 11
+
+to test_12 -> returns Int:
+    return 12
+
+to test_13 -> returns Int:
+    return 13
+
+to test_14 -> returns Int:
+    return 14
+
+to test_15 -> returns Int:
+    return 15
+
+to test_16 -> returns Int:
+    return 16
+
+to test_17 -> returns Int:
+    return 17
+
+to test_18 -> returns Int:
+    return 18
+
+to test_19 -> returns Int:
+    return 19
+
+to test_20 -> returns Int:
+    return 20
+
+to test_21 -> returns Int:
+    return 21
+
+to test_22 -> returns Int:
+    return 22
+
+to test_23 -> returns Int:
+    return 23
+
+to test_24 -> returns Int:
+    return 24
+
+to test_25 -> returns Int:
+    return 25
+
+to test_26 -> returns Int:
+    return 26
+
+to test_27 -> returns Int:
+    return 27
+
+to test_28 -> returns Int:
+    return 28
+
+to test_29 -> returns Int:
+    return 29
+
+to test_30 -> returns Int:
+    return 30
+
+to test_31 -> returns Int:
+    return 31
+
+to test_32 -> returns Int:
+    return 32
+
+to test_33 -> returns Int:
+    return 33
+
+to test_34 -> returns Int:
+    return 34
+
+to test_35 -> returns Int:
+    return 35
+
+to test_36 -> returns Int:
+    return 36
+
+to test_37 -> returns Int:
+    return 37
+
+to test_38 -> returns Int:
+    return 38
+
+to test_39 -> returns Int:
+    return 39
+
+to test_40 -> returns Int:
+    return 40
+
+to test_41 -> returns Int:
+    return 41
+
+to test_42 -> returns Int:
+    return 42
+
+to test_43 -> returns Int:
+    return 43
+
+to test_44 -> returns Int:
+    return 44
+
+to test_45 -> returns Int:
+    return 45
+
+to test_46 -> returns Int:
+    return 46
+
+to test_47 -> returns Int:
+    return 47
+
+to test_48 -> returns Int:
+    return 48
+
+to test_49 -> returns Int:
+    return 49
+
+to test_50 -> returns Int:
+    return 50
+
+to test_51 -> returns Int:
+    return 51
+
+to test_52 -> returns Int:
+    return 52
+
+to test_53 -> returns Int:
+    return 53
+
+to test_54 -> returns Int:
+    return 54
+
+to test_55 -> returns Int:
+    return 55
+
+to test_56 -> returns Int:
+    return 56
+
+to test_57 -> returns Int:
+    return 57
+
+to test_58 -> returns Int:
+    return 58
+
+to test_59 -> returns Int:
+    return 59
+
+to test_60 -> returns Int:
+    return 60
+
+to test_61 -> returns Int:
+    return 61
+
+to test_62 -> returns Int:
+    return 62
+
+to test_63 -> returns Int:
+    return 63
+
+to test_64 -> returns Int:
+    return 64
+
+to test_65 -> returns Int:
+    return 65
+
+to test_66 -> returns Int:
+    return 66
+
+to test_67 -> returns Int:
+    return 67
+
+to test_68 -> returns Int:
+    return 68
+
+to test_69 -> returns Int:
+    return 69
+
+to test_70 -> returns Int:
+    return 70
+
+to test_71 -> returns Int:
+    return 71
+
+to test_72 -> returns Int:
+    return 72
+
+to test_73 -> returns Int:
+    return 73
+
+to test_74 -> returns Int:
+    return 74
+
+to test_75 -> returns Int:
+    return 75
+
+to test_76 -> returns Int:
+    return 76
+
+to test_77 -> returns Int:
+    return 77
+
+to test_78 -> returns Int:
+    return 78
+
+to test_79 -> returns Int:
+    return 79
+
+to test_80 -> returns Int:
+    return 80
+
+to test_81 -> returns Int:
+    return 81
+
+to test_82 -> returns Int:
+    return 82
+
+to test_83 -> returns Int:
+    return 83
+
+to test_84 -> returns Int:
+    return 84
+
+to test_85 -> returns Int:
+    return 85
+
+to test_86 -> returns Int:
+    return 86
+
+to test_87 -> returns Int:
+    return 87
+
+to test_88 -> returns Int:
+    return 88
+
+to test_89 -> returns Int:
+    return 89
+
+to test_90 -> returns Int:
+    return 90
+
+to test_91 -> returns Int:
+    return 91
+
+to test_92 -> returns Int:
+    return 92
+
+to test_93 -> returns Int:
+    return 93
+
+to test_94 -> returns Int:
+    return 94
+
+to test_95 -> returns Int:
+    return 95
+
+to test_96 -> returns Int:
+    return 96
+
+to test_97 -> returns Int:
+    return 97
+
+to test_98 -> returns Int:
+    return 98
+
+to test_99 -> returns Int:
+    return 99
+
+to test_100 -> returns Int:
+    return 100
+
+to test_101 -> returns Int:
+    return 101
+
+to test_102 -> returns Int:
+    return 102
+
+to test_103 -> returns Int:
+    return 103
+
+to test_104 -> returns Int:
+    return 104
+
+to test_105 -> returns Int:
+    return 105
+
+to test_106 -> returns Int:
+    return 106
+
+to test_107 -> returns Int:
+    return 107
+
+to test_108 -> returns Int:
+    return 108
+
+to test_109 -> returns Int:
+    return 109
+
+to test_110 -> returns Int:
+    return 110
+
+to test_111 -> returns Int:
+    return 111
+
+to test_112 -> returns Int:
+    return 112
+
+to test_113 -> returns Int:
+    return 113
+
+to test_114 -> returns Int:
+    return 114
+
+to test_115 -> returns Int:
+    return 115
+
+to test_116 -> returns Int:
+    return 116
+
+to test_117 -> returns Int:
+    return 117
+
+to test_118 -> returns Int:
+    return 118
+
+to test_119 -> returns Int:
+    return 119
+
+to test_120 -> returns Int:
+    return 120
+
+to test_121 -> returns Int:
+    return 121
+
+to test_122 -> returns Int:
+    return 122
+
+to test_123 -> returns Int:
+    return 123
+
+to test_124 -> returns Int:
+    return 124
+
+to test_125 -> returns Int:
+    return 125
+
+to test_126 -> returns Int:
+    return 126
+
+to test_127 -> returns Int:
+    return 127
+
+to test_128 -> returns Int:
+    return 128
+
+to test_129 -> returns Int:
+    return 129
+
+to test_130 -> returns Int:
+    return 130
+
+to test_131 -> returns Int:
+    return 131
+
+to test_132 -> returns Int:
+    return 132
+
+to test_133 -> returns Int:
+    return 133
+
+to test_134 -> returns Int:
+    return 134
+
+to test_135 -> returns Int:
+    return 135
+
+to test_136 -> returns Int:
+    return 136
+
+to test_137 -> returns Int:
+    return 137
+
+to test_138 -> returns Int:
+    return 138
+
+to test_139 -> returns Int:
+    return 139
+
+to test_140 -> returns Int:
+    return 140
+
+to test_141 -> returns Int:
+    return 141
+
+to test_142 -> returns Int:
+    return 142
+
+to test_143 -> returns Int:
+    return 143
+
+to test_144 -> returns Int:
+    return 144
+
+to test_145 -> returns Int:
+    return 145
+
+to test_146 -> returns Int:
+    return 146
+
+to test_147 -> returns Int:
+    return 147
+
+to test_148 -> returns Int:
+    return 148
+
+to test_149 -> returns Int:
+    return 149

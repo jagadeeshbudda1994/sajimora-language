@@ -1,0 +1,2 @@
+to start application with permission to read files, write files -> returns Int:
+    return 42

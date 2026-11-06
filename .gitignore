@@ -23,6 +23,8 @@ venv/
 ENV/
 
 # Large model binaries (tracked via Git LFS or external release assets)
+*.gguf
+models/*.gguf
 models/production/*.gguf
 !models/manifest.json
 !models/checksums.sha256
@@ -34,10 +36,15 @@ logs/*.log
 scratch/
 .f0-prod-*
 .java-advisory-*
+in.txt
+io.txt
+out.txt
+verification/workspaces/
 
 # IDE & OS caches
 .vscode/
 .idea/
+.qoder/
 .DS_Store
 Thumbs.db
 

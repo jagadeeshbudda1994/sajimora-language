@@ -1,0 +1,1701 @@
+{
+  "schemaVersion": "SAJIMORA_ENDPOINT_IMPACT_V1",
+  "advisory": true,
+  "notice": "Advisory only: this report maps changed files to endpoints, consumer call sites, and synthesis markers recorded in evidence; it does not select tests, does not prove runtime behaviour, and does not block merges. Links come only from sealed artifacts whose integrity digest verifies.",
+  "revision": {
+    "mode": "commitRange",
+    "base": {
+      "kind": "GIT_TREE",
+      "id": "e06e87abe0be8a3a194381ce651164a734811b3f"
+    },
+    "candidate": {
+      "kind": "GIT_TREE",
+      "id": "6b000b5d23a36c45e01472471b84a44fa2464044"
+    },
+    "untrackedFiles": {
+      "scope": "notScanned",
+      "count": 0
+    }
+  },
+  "provider": {
+    "serviceId": "jhipster-sample-app",
+    "backendRoot": ".",
+    "extraction": "EXTRACTED",
+    "endpointCount": {
+      "base": 38,
+      "candidate": 38
+    },
+    "completeness": {
+      "base": {
+        "complete": true,
+        "unresolvedEndpoints": 0,
+        "blockerCount": 0,
+        "blockerCodes": []
+      },
+      "candidate": {
+        "complete": true,
+        "unresolvedEndpoints": 0,
+        "blockerCount": 0,
+        "blockerCodes": []
+      }
+    },
+    "clean": true
+  },
+  "summary": {
+    "changedFiles": 81,
+    "affectedEndpoints": 28,
+    "addedEndpoints": 0,
+    "removedEndpoints": 0,
+    "contractChangedEndpoints": 0,
+    "evidenceChangedEndpoints": 28,
+    "consumerLinks": 27,
+    "generatedTestMarkers": 0,
+    "incompleteLayers": [
+      "consumers",
+      "endpoints",
+      "generatedTests"
+    ],
+    "exactTestSelection": false,
+    "roleCounts": {
+      "BUILD_FILE": 1,
+      "CONSUMER_SOURCE": 9,
+      "EXCLUDED_SOURCE": 6,
+      "NOT_ANALYZED": 19,
+      "PROVIDER_SOURCE": 10,
+      "UNMODELED_BACKEND_INPUT": 36
+    }
+  },
+  "reasonCodes": [
+    {
+      "code": "CONSUMER_ARTIFACT_INCOMPLETE",
+      "layer": "consumers",
+      "count": 1,
+      "detail": "A consumer artifact marks its own extraction as incomplete; call sites inside it may be partial."
+    },
+    {
+      "code": "CONSUMER_SOURCES_CHANGED",
+      "layer": "consumers",
+      "count": 1,
+      "detail": "Frontend source files changed, but consumer call sites come from sealed artifacts extracted earlier; they are not recomputed from these files."
+    },
+    {
+      "code": "GENERATED_TEST_PROVENANCE_UNRECORDED",
+      "layer": "generatedTests",
+      "count": 1,
+      "detail": "Synthesis output records no source artifact digest or revision, so a marker proves a route was synthesized against some artifact, not against this candidate revision."
+    },
+    {
+      "code": "NO_GENERATED_TESTS_PROVIDED",
+      "layer": "generatedTests",
+      "count": 1,
+      "detail": "No generated test files were supplied, so generated-test coverage is unknown, not absent."
+    },
+    {
+      "code": "REJECTED_CONSUMER_CONTRACT",
+      "layer": "consumers",
+      "count": 4,
+      "detail": "E:/sajimora_benchmark_repos/eladmin/.sajimora/frontend-contract.json: ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+    },
+    {
+      "code": "UNATTRIBUTED_SOURCE_CHANGE",
+      "layer": "endpoints",
+      "count": 1,
+      "detail": "Provider source changed but no affected endpoint records it in provenance; effects outside the sealed contract shape (behaviour, wiring, superclass fields) cannot be attributed without a dependency graph."
+    },
+    {
+      "code": "UNLINKABLE_CONSUMER_CONTRACTS",
+      "layer": "consumers",
+      "count": 1,
+      "detail": "A same-method client route could not be linked to any affected endpoint (absolute URL outside declared base URLs, or an unresolved interpolation placeholder)."
+    },
+    {
+      "code": "UNMODELED_BACKEND_INPUT",
+      "layer": "endpoints",
+      "count": 1,
+      "detail": "Backend input changed that extraction never reads (build files, non-Java sources, or resources); endpoints were not recomputed from it."
+    }
+  ],
+  "completeness": {
+    "endpoints": {
+      "complete": false,
+      "reasons": [
+        {
+          "code": "UNATTRIBUTED_SOURCE_CHANGE",
+          "detail": "Provider source changed but no affected endpoint records it in provenance; effects outside the sealed contract shape (behaviour, wiring, superclass fields) cannot be attributed without a dependency graph.",
+          "files": [
+            "src/main/java/io/github/jhipster/sample/GeneratedByJHipster.java",
+            "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java",
+            "src/main/java/io/github/jhipster/sample/repository/UserRepository.java",
+            "src/main/java/io/github/jhipster/sample/service/UserService.java",
+            "src/main/java/io/github/jhipster/sample/web/rest/errors/ExceptionTranslator.java"
+          ]
+        },
+        {
+          "code": "UNMODELED_BACKEND_INPUT",
+          "detail": "Backend input changed that extraction never reads (build files, non-Java sources, or resources); endpoints were not recomputed from it.",
+          "files": [
+            "pom.xml",
+            "src/main/docker/monitoring.yml",
+            "src/main/docker/sonar.yml",
+            "src/main/resources/config/application-dev.yml",
+            "src/main/resources/config/tls/keystore.p12",
+            "src/main/resources/logback-spring.xml",
+            "src/main/resources/templates/error.html",
+            "src/main/webapp/app/account/password/password-strength-bar/password-strength-bar.scss",
+            "src/main/webapp/app/account/register/register.html",
+            "src/main/webapp/app/account/settings/settings.html",
+            "src/main/webapp/app/admin/docs/docs.html",
+            "src/main/webapp/app/admin/health/modal/health-modal.html",
+            "src/main/webapp/app/admin/metrics/blocks/jvm-threads/jvm-threads.html",
+            "src/main/webapp/app/admin/metrics/blocks/metrics-modal-threads/metrics-modal-threads.html",
+            "src/main/webapp/app/admin/metrics/metrics.html",
+            "src/main/webapp/app/entities/admin/authority/delete/authority-delete-dialog.html",
+            "src/main/webapp/app/entities/admin/authority/detail/authority-detail.html",
+            "src/main/webapp/app/entities/admin/authority/list/authority.html",
+            "src/main/webapp/app/entities/admin/user-management/delete/user-management-delete-dialog.html",
+            "src/main/webapp/app/entities/admin/user-management/detail/user-management-detail.html",
+            "src/main/webapp/app/entities/admin/user-management/list/user-management.html",
+            "src/main/webapp/app/entities/admin/user-management/update/user-management-update.html",
+            "src/main/webapp/app/entities/bank-account/delete/bank-account-delete-dialog.html",
+            "src/main/webapp/app/entities/bank-account/detail/bank-account-detail.html",
+            "src/main/webapp/app/entities/bank-account/list/bank-account.html",
+            "src/main/webapp/app/entities/bank-account/update/bank-account-update.html",
+            "src/main/webapp/app/entities/label/delete/label-delete-dialog.html",
+            "src/main/webapp/app/entities/label/detail/label-detail.html",
+            "src/main/webapp/app/entities/label/list/label.html",
+            "src/main/webapp/app/entities/label/update/label-update.html",
+            "src/main/webapp/app/entities/operation/delete/operation-delete-dialog.html",
+            "src/main/webapp/app/entities/operation/detail/operation-detail.html",
+            "src/main/webapp/app/entities/operation/list/operation.html",
+            "src/main/webapp/app/entities/operation/update/operation-update.html",
+            "src/main/webapp/i18n/en/global.json",
+            "src/main/webapp/i18n/en/metrics.json",
+            "src/main/webapp/index.html"
+          ]
+        }
+      ]
+    },
+    "consumers": {
+      "complete": false,
+      "reasons": [
+        {
+          "code": "CONSUMER_ARTIFACT_INCOMPLETE",
+          "detail": "A consumer artifact marks its own extraction as incomplete; call sites inside it may be partial.",
+          "artifacts": [
+            ".sajimora/frontend-contract.json"
+          ]
+        },
+        {
+          "code": "REJECTED_CONSUMER_CONTRACT",
+          "detail": "E:/sajimora_benchmark_repos/eladmin/.sajimora/frontend-contract.json: ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+        },
+        {
+          "code": "REJECTED_CONSUMER_CONTRACT",
+          "detail": "E:/sajimora_benchmark_repos/realworld-spring/.sajimora/frontend-contract.json: ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+        },
+        {
+          "code": "REJECTED_CONSUMER_CONTRACT",
+          "detail": "E:/sajimora_benchmark_repos/ruoyi-vue/.sajimora/frontend-contract.json: ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+        },
+        {
+          "code": "REJECTED_CONSUMER_CONTRACT",
+          "detail": "E:/sajimora_benchmark_repos/traccar/.sajimora/frontend-contract.json: ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+        },
+        {
+          "code": "CONSUMER_SOURCES_CHANGED",
+          "detail": "Frontend source files changed, but consumer call sites come from sealed artifacts extracted earlier; they are not recomputed from these files.",
+          "files": [
+            "src/main/webapp/app/config/endpoint.constants.ts",
+            "src/main/webapp/app/config/translation.config.ts",
+            "src/main/webapp/app/core/util/data-util.service.spec.ts",
+            "src/main/webapp/app/core/util/data-util.service.ts",
+            "src/main/webapp/app/layouts/main/main.ts",
+            "src/main/webapp/app/shared/jhipster/data-utils.ts",
+            "src/main/webapp/app/shared/language/translation.provider.ts",
+            "src/main/webapp/declarations.d.ts",
+            "src/main/webapp/i18n/index.ts"
+          ]
+        },
+        {
+          "code": "UNLINKABLE_CONSUMER_CONTRACTS",
+          "detail": "A same-method client route could not be linked to any affected endpoint (absolute URL outside declared base URLs, or an unresolved interpolation placeholder).",
+          "clients": [
+            ".sajimora/frontend-contract.json:src/main/webapp/app/admin/logs/logs.service.ts:15 POST /management/loggers/:param (consumer route contains an unresolved interpolation placeholder)",
+            ".sajimora/frontend-contract.json:src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts:72 PATCH /api/admin/users/:param (consumer route contains an unresolved interpolation placeholder)",
+            ".sajimora/frontend-contract.json:src/main/webapp/app/entities/user/service/user.service.ts:33 GET /api/users/:param (consumer route contains an unresolved interpolation placeholder)"
+          ]
+        }
+      ]
+    },
+    "generatedTests": {
+      "complete": false,
+      "reasons": [
+        {
+          "code": "GENERATED_TEST_PROVENANCE_UNRECORDED",
+          "detail": "Synthesis output records no source artifact digest or revision, so a marker proves a route was synthesized against some artifact, not against this candidate revision."
+        },
+        {
+          "code": "NO_GENERATED_TESTS_PROVIDED",
+          "detail": "No generated test files were supplied, so generated-test coverage is unknown, not absent."
+        }
+      ]
+    }
+  },
+  "changedFiles": [
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": ".jhipster/BankAccount.json",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": ".jhipster/Label.json",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": ".jhipster/Operation.json",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": ".lintstagedrc.cjs",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": ".yo-rc.json",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "README.md",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "angular.json",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "build-plugins/define-esbuild.ts",
+      "change": "ADDED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "build-plugins/i18n-esbuild.ts",
+      "change": "ADDED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "cypress.config.ts",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "package.json",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "pom.xml",
+      "change": "MODIFIED",
+      "role": "BUILD_FILE"
+    },
+    {
+      "path": "proxy.config.mjs",
+      "change": "ADDED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "src/main/docker/monitoring.yml",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/docker/sonar.yml",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/GeneratedByJHipster.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/repository/UserRepository.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/service/UserService.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/java/io/github/jhipster/sample/web/rest/errors/ExceptionTranslator.java",
+      "change": "MODIFIED",
+      "role": "PROVIDER_SOURCE"
+    },
+    {
+      "path": "src/main/resources/config/application-dev.yml",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/resources/config/tls/keystore.p12",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/resources/logback-spring.xml",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/resources/templates/error.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/account/password/password-strength-bar/password-strength-bar.scss",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/account/register/register.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/account/settings/settings.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/admin/docs/docs.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/admin/health/modal/health-modal.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/admin/metrics/blocks/jvm-threads/jvm-threads.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/admin/metrics/blocks/metrics-modal-threads/metrics-modal-threads.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/admin/metrics/metrics.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/config/endpoint.constants.ts",
+      "change": "MODIFIED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/app/config/translation.config.ts",
+      "change": "MODIFIED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/app/core/util/data-util.service.spec.ts",
+      "change": "MODIFIED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/app/core/util/data-util.service.ts",
+      "change": "MODIFIED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/app/entities/admin/authority/delete/authority-delete-dialog.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/admin/authority/detail/authority-detail.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/admin/authority/list/authority.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/admin/user-management/delete/user-management-delete-dialog.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/admin/user-management/detail/user-management-detail.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/admin/user-management/list/user-management.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/admin/user-management/update/user-management-update.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/bank-account/delete/bank-account-delete-dialog.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/bank-account/detail/bank-account-detail.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/bank-account/list/bank-account.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/bank-account/update/bank-account-update.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/label/delete/label-delete-dialog.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/label/detail/label-detail.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/label/list/label.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/label/update/label-update.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/operation/delete/operation-delete-dialog.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/operation/detail/operation-detail.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/operation/list/operation.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/entities/operation/update/operation-update.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/app/layouts/main/main.ts",
+      "change": "MODIFIED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/app/shared/jhipster/data-utils.ts",
+      "change": "MODIFIED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/app/shared/language/translation.provider.ts",
+      "change": "MODIFIED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/declarations.d.ts",
+      "change": "MODIFIED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/i18n/en/global.json",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/i18n/en/metrics.json",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/main/webapp/i18n/index.ts",
+      "change": "ADDED",
+      "role": "CONSUMER_SOURCE"
+    },
+    {
+      "path": "src/main/webapp/index.html",
+      "change": "MODIFIED",
+      "role": "UNMODELED_BACKEND_INPUT"
+    },
+    {
+      "path": "src/test/java/gatling/simulations/BankAccountGatlingTest.java",
+      "change": "MODIFIED",
+      "role": "EXCLUDED_SOURCE"
+    },
+    {
+      "path": "src/test/java/gatling/simulations/LabelGatlingTest.java",
+      "change": "MODIFIED",
+      "role": "EXCLUDED_SOURCE"
+    },
+    {
+      "path": "src/test/java/gatling/simulations/OperationGatlingTest.java",
+      "change": "MODIFIED",
+      "role": "EXCLUDED_SOURCE"
+    },
+    {
+      "path": "src/test/java/io/github/jhipster/sample/aop/logging/LoggingAspectTest.java",
+      "change": "MODIFIED",
+      "role": "EXCLUDED_SOURCE"
+    },
+    {
+      "path": "src/test/java/io/github/jhipster/sample/web/rest/AccountResourceIT.java",
+      "change": "MODIFIED",
+      "role": "EXCLUDED_SOURCE"
+    },
+    {
+      "path": "src/test/java/io/github/jhipster/sample/web/rest/TestUtil.java",
+      "change": "MODIFIED",
+      "role": "EXCLUDED_SOURCE"
+    },
+    {
+      "path": "vitest-base.config.ts",
+      "change": "MODIFIED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "webpack/environment.js",
+      "change": "DELETED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "webpack/logo-jhipster.png",
+      "change": "DELETED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "webpack/package.json",
+      "change": "DELETED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "webpack/proxy.conf.js",
+      "change": "DELETED",
+      "role": "NOT_ANALYZED"
+    },
+    {
+      "path": "webpack/webpack.custom.js",
+      "change": "DELETED",
+      "role": "NOT_ANALYZED"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "DELETE",
+      "path": "/api/admin/users/{login}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+        "line": 199
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+          "sourceLine": 91,
+          "method": "DELETE",
+          "route": "/api/admin/users/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+              "line": 91,
+              "column": null,
+              "usage": "this.http.delete<undefined>(`${this.resourceUrl}/${encodeURIComponent(login)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/authorities/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+        "line": 94
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts",
+          "sourceLine": 48,
+          "method": "DELETE",
+          "route": "/api/authorities/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts",
+              "line": 48,
+              "column": null,
+              "usage": "this.http.delete<undefined>(`${this.resourceUrl}/${encodeURIComponent(name)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/bank-accounts/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+        "line": 177
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+          "sourceLine": 64,
+          "method": "DELETE",
+          "route": "/api/bank-accounts/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+              "line": 64,
+              "column": null,
+              "usage": "this.http.delete<undefined>(`${this.resourceUrl}/${encodeURIComponent(id)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/labels/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+        "line": 167
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/label/service/label.service.ts",
+          "sourceLine": 56,
+          "method": "DELETE",
+          "route": "/api/labels/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/label/service/label.service.ts",
+              "line": 56,
+              "column": null,
+              "usage": "this.http.delete<undefined>(`${this.resourceUrl}/${encodeURIComponent(id)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/operations/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+        "line": 188
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+          "sourceLine": 89,
+          "method": "DELETE",
+          "route": "/api/operations/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+              "line": 89,
+              "column": null,
+              "usage": "this.http.delete<undefined>(`${this.resourceUrl}/${encodeURIComponent(id)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+        "line": 163
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+          "sourceLine": 85,
+          "method": "GET",
+          "route": "/api/admin/users",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+              "line": 85,
+              "column": null,
+              "usage": "this.http\r       .get<RestUserManagement[]>(this.resourceUrl, { params: options, observe: 'response' })"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users/{login}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+        "line": 186
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+          "sourceLine": 78,
+          "method": "GET",
+          "route": "/api/admin/users/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+              "line": 78,
+              "column": null,
+              "usage": "this.http\r       .get<RestUserManagement>(`${this.resourceUrl}/${encodeURIComponent(login)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/authorities",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+        "line": 67
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts",
+          "sourceLine": 44,
+          "method": "GET",
+          "route": "/api/authorities",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts",
+              "line": 44,
+              "column": null,
+              "usage": "this.http.get<IAuthority[]>(this.resourceUrl, { params: options, observe: 'response' })"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/authorities/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+        "line": 80
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts",
+          "sourceLine": 39,
+          "method": "GET",
+          "route": "/api/authorities/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts",
+              "line": 39,
+              "column": null,
+              "usage": "this.http.get<IAuthority>(`${this.resourceUrl}/${encodeURIComponent(name)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/bank-accounts",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+        "line": 146
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+          "sourceLine": 60,
+          "method": "GET",
+          "route": "/api/bank-accounts",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+              "line": 60,
+              "column": null,
+              "usage": "this.http.get<IBankAccount[]>(this.resourceUrl, { params: options, observe: 'response' })"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/bank-accounts/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+        "line": 164
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+          "sourceLine": 55,
+          "method": "GET",
+          "route": "/api/bank-accounts/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+              "line": 55,
+              "column": null,
+              "usage": "this.http.get<IBankAccount>(`${this.resourceUrl}/${encodeURIComponent(id)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/labels",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+        "line": 142
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/label/service/label.service.ts",
+          "sourceLine": 52,
+          "method": "GET",
+          "route": "/api/labels",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/label/service/label.service.ts",
+              "line": 52,
+              "column": null,
+              "usage": "this.http.get<ILabel[]>(this.resourceUrl, { params: options, observe: 'response' })"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/labels/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+        "line": 154
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/label/service/label.service.ts",
+          "sourceLine": 47,
+          "method": "GET",
+          "route": "/api/labels/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/label/service/label.service.ts",
+              "line": 47,
+              "column": null,
+              "usage": "this.http.get<ILabel>(`${this.resourceUrl}/${encodeURIComponent(id)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/operations",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+        "line": 153
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+          "sourceLine": 83,
+          "method": "GET",
+          "route": "/api/operations",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+              "line": 83,
+              "column": null,
+              "usage": "this.http\r       .get<RestOperation[]>(this.resourceUrl, { params: options, observe: 'response' })"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/operations/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+        "line": 175
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+          "sourceLine": 76,
+          "method": "GET",
+          "route": "/api/operations/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+              "line": 76,
+              "column": null,
+              "usage": "this.http\r       .get<RestOperation>(`${this.resourceUrl}/${encodeURIComponent(id)}`)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/bank-accounts/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+        "line": 107
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+          "sourceLine": 48,
+          "method": "PATCH",
+          "route": "/api/bank-accounts/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+              "line": 48,
+              "column": null,
+              "usage": "this.http.patch<IBankAccount>(\r       `${this.resourceUrl}/${encodeURIComponent(this.getBankAccountIdentifier(bankAccount))}`,\r       bankAccount,\r     )"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/labels/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+        "line": 105
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/label/service/label.service.ts",
+          "sourceLine": 43,
+          "method": "PATCH",
+          "route": "/api/labels/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/label/service/label.service.ts",
+              "line": 43,
+              "column": null,
+              "usage": "this.http.patch<ILabel>(`${this.resourceUrl}/${encodeURIComponent(this.getLabelIdentifier(label))}`, label)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/operations/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+        "line": 112
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+          "sourceLine": 70,
+          "method": "PATCH",
+          "route": "/api/operations/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+              "line": 70,
+              "column": null,
+              "usage": "this.http\r       .patch<RestOperation>(`${this.resourceUrl}/${encodeURIComponent(this.getOperationIdentifier(operation))}`, copy)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+        "line": 105
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+          "sourceLine": 60,
+          "method": "POST",
+          "route": "/api/admin/users",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+              "line": 60,
+              "column": null,
+              "usage": "this.http.post<RestUserManagement>(this.resourceUrl, copy)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/authorities",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+        "line": 49
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts",
+          "sourceLine": 35,
+          "method": "POST",
+          "route": "/api/authorities",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts",
+              "line": 35,
+              "column": null,
+              "usage": "this.http.post<IAuthority>(this.resourceUrl, authority)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/bank-accounts",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+        "line": 51
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+          "sourceLine": 37,
+          "method": "POST",
+          "route": "/api/bank-accounts",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+              "line": 37,
+              "column": null,
+              "usage": "this.http.post<IBankAccount>(this.resourceUrl, bankAccount)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/labels",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+        "line": 51
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/label/service/label.service.ts",
+          "sourceLine": 35,
+          "method": "POST",
+          "route": "/api/labels",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/label/service/label.service.ts",
+              "line": 35,
+              "column": null,
+              "usage": "this.http.post<ILabel>(this.resourceUrl, label)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/operations",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+        "line": 56
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+          "sourceLine": 58,
+          "method": "POST",
+          "route": "/api/operations",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+              "line": 58,
+              "column": null,
+              "usage": "this.http.post<RestOperation>(this.resourceUrl, copy)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/users",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+        "line": 134
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java"
+      ],
+      "consumers": [],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/users/{login}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+        "line": 134
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+          "sourceLine": 65,
+          "method": "PUT",
+          "route": "/api/admin/users/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/admin/user-management/service/user-management.service.ts",
+              "line": 65,
+              "column": null,
+              "usage": "this.http\r       .put<RestUserManagement>(`${this.resourceUrl}/${encodeURIComponent(this.getUserManagementIdentifier(userManagement))}`, copy)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/bank-accounts/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+        "line": 73
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+          "sourceLine": 41,
+          "method": "PUT",
+          "route": "/api/bank-accounts/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts",
+              "line": 41,
+              "column": null,
+              "usage": "this.http.put<IBankAccount>(\r       `${this.resourceUrl}/${encodeURIComponent(this.getBankAccountIdentifier(bankAccount))}`,\r       bankAccount,\r     )"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/labels/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+        "line": 73
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/label/service/label.service.ts",
+          "sourceLine": 39,
+          "method": "PUT",
+          "route": "/api/labels/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/label/service/label.service.ts",
+              "line": 39,
+              "column": null,
+              "usage": "this.http.put<ILabel>(`${this.resourceUrl}/${encodeURIComponent(this.getLabelIdentifier(label))}`, label)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/operations/{id}",
+      "change": "EVIDENCE_CHANGED",
+      "definedAt": {
+        "file": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+        "line": 78
+      },
+      "attributedFiles": [
+        "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java"
+      ],
+      "consumers": [
+        {
+          "artifact": ".sajimora/frontend-contract.json",
+          "artifactServiceId": "jhipster-ui",
+          "sourceFile": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+          "sourceLine": 63,
+          "method": "PUT",
+          "route": "/api/operations/:param",
+          "rule": "EXACT",
+          "heuristic": false,
+          "unverifiedRouteConstraint": false,
+          "targetServiceId": "jhipster-sample-app",
+          "decoderKind": "INFERRED_TYPE",
+          "callSites": [
+            {
+              "file": "src/main/webapp/app/entities/operation/service/operation.service.ts",
+              "line": 63,
+              "column": null,
+              "usage": "this.http\r       .put<RestOperation>(`${this.resourceUrl}/${encodeURIComponent(this.getOperationIdentifier(operation))}`, copy)"
+            }
+          ]
+        }
+      ],
+      "generatedTests": [],
+      "reasonCodes": []
+    }
+  ],
+  "consumerArtifacts": [
+    {
+      "path": ".sajimora/frontend-contract.json",
+      "step": "A-committed",
+      "serviceId": "jhipster-ui",
+      "sha256": "aad35237299fdc3c4f82e870638b6cdc0eb77d4e7237b9cf64d61ad68bb208dd",
+      "clientContracts": 46,
+      "complete": false
+    }
+  ],
+  "rejectedConsumerArtifacts": [
+    {
+      "path": "E:/sajimora_benchmark_repos/eladmin/.sajimora/frontend-contract.json",
+      "step": "C-ambient",
+      "reason": "ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+    },
+    {
+      "path": "E:/sajimora_benchmark_repos/realworld-spring/.sajimora/frontend-contract.json",
+      "step": "C-ambient",
+      "reason": "ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+    },
+    {
+      "path": "E:/sajimora_benchmark_repos/ruoyi-vue/.sajimora/frontend-contract.json",
+      "step": "C-ambient",
+      "reason": "ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+    },
+    {
+      "path": "E:/sajimora_benchmark_repos/traccar/.sajimora/frontend-contract.json",
+      "step": "C-ambient",
+      "reason": "ambient sibling contract is outside the repository boundary; add it to .sajimora/config.json localSiblings or supply an allowed root"
+    }
+  ],
+  "nonConsumerArtifacts": [],
+  "generatedTestFiles": []
+}

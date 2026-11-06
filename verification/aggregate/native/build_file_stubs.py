@@ -88,16 +88,26 @@ def parse_coff(path: Path) -> tuple[bytes, list[dict], dict]:
         va, symidx, rtype = struct.unpack_from("<IIH", data, base)
         if rtype != EXPECTED_REL32:
             raise SystemExit(f"unsupported relocation type 0x{rtype:04x} at {va:#x}")
-        # Symbol indices address the symbol table as 18-byte records; aux
-        # records occupy following slots, but relocations always name the
-        # primary record.
         name = syms[symidx]["name"]
         patches.append({"offset": va, "symbol": name})
 
+    target_syms = {
+        "rt_read_file",
+        "rt_write_file",
+        "rt_get_argc",
+        "rt_get_arg",
+        "rt_spawn_process",
+        "rt_wait_process",
+        "rt_process_exit_code",
+        "rt_close_process",
+        "rt_print",
+        "rt_delete_file",
+        "rt_create_dir",
+    }
     labels = {
         s["name"]: s["value"]
         for s in syms
-        if s["section"] == sections.index(text) + 1 and s["name"] in ("rt_read_file", "rt_write_file")
+        if s["section"] == sections.index(text) + 1 and s["name"] in target_syms
     }
     return raw, patches, labels
 
@@ -124,6 +134,9 @@ def main() -> int:
     for sym in out["symbols"]:
         offs = [patches[i]["offset"] for i in range(len(patches)) if patches[i]["symbol"] == sym]
         print(f"  {sym}: {', '.join(hex(o) for o in offs)}")
+    print("labels:")
+    for k, v in sorted(labels.items(), key=lambda x: x[1]):
+        print(f"  {k}: {v} (0x{v:x})")
     print(f"evidence: {OUT}")
     return 0
 

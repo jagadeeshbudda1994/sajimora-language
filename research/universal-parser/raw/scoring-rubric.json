@@ -1,0 +1,34 @@
+{
+  "scope": "Predeclared evidence rubric. Partial proxies are not complete language correctness or algorithm rankings. No total is calculated when required capabilities are unevaluated.",
+  "weights_percent": {
+    "parsing_correctness": 20,
+    "multi_language_grammar_coverage": 15,
+    "incremental_performance": 15,
+    "error_recovery": 10,
+    "memory_efficiency": 10,
+    "ambiguity_handling": 10,
+    "native_sjm_feasibility": 10,
+    "long_term_semantic_integration": 10
+  },
+  "full_language_partial_proxies": {
+    "parsing_correctness": "max(1, 10 * mean(valid acceptance fraction, invalid detection fraction)); partial syntactic discrimination only, not AST/CST certification",
+    "multi_language_grammar_coverage": "max(1, 10 * mean over five languages of valid-fixture acceptance fraction)); fixture coverage only, not percentage of each language specification",
+    "incremental_performance": "NOT SCORED: retain raw paired full/incremental times, variance and differential correctness; no arbitrary timing-to-quality conversion",
+    "error_recovery": "max(1, 10 * fraction of intentionally invalid originals both flagged and retaining before/after declaration anchors); partial recovery proxy",
+    "memory_efficiency": "NOT SCORED: OS worker peak includes different reference runtimes and harnesses; no native arena experiment",
+    "ambiguity_handling": "NOT SCORED on real-language corpus: successful parsing alone is not an independent ambiguity-resolution oracle",
+    "long_term_semantic_integration": "NOT SCORED: separate toy query experiment is not parser integration"
+  },
+  "micro_probe_scores": "Do not insert arithmetic-only scores into the five-language matrix. Retain probe counts, alternatives and timings separately.",
+  "engineering_scores": {
+    "native_sjm_feasibility": {
+      "deterministic_LR": 8,
+      "PEG_packrat": 5,
+      "tree_sitter_style": 4,
+      "lezer_style": 4,
+      "GLR_RNGLR": 3,
+      "hybrid_adaptive": 3
+    },
+    "basis": "Relative implementation burden in current integer-list/record native primitives; 8 = comparatively direct runtime but substantial grammar/generator work, 5 = feasible with costly memo/lifetime design, 4 = several missing incremental/compact-tree mechanisms, 3 = graph/forest/branch lifecycle work. These are subjective assessments, not native runtime tests or 128 MiB certification."
+  }
+}

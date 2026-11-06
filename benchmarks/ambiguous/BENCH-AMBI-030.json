@@ -1,0 +1,14 @@
+{
+  "case_id": "BENCH-AMBI-030",
+  "category": "ambiguous",
+  "language": "TypeScript",
+  "framework": "Generic",
+  "source_file": "src/opaque/ambiguous_30.ts",
+  "ast_context": "function dispatchWebhook_30(targetUrl, payload) {\n    return axios.post(targetUrl, payload);\n}",
+  "expected_status": "INCONCLUSIVE",
+  "expected_candidate": null,
+  "expected_evidence": [],
+  "rationale": "Target URL is an unconstrained function parameter passed from unknown callers.",
+  "difficulty": "HARD",
+  "split": "dev"
+}

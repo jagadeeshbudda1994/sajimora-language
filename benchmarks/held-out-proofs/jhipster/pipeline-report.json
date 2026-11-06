@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "pipeline": "sajimora_run",
+  "timestamp": "1793165697s (unix epoch)",
+  "repository": "E:\\sajimora_benchmark_repos\\jhipster-sample-app",
+  "stages": [
+    {
+      "name": "health_check",
+      "status": "PASS",
+      "elapsed_ms": 0,
+      "details": {
+        "manifest_found": true,
+        "backend_root": ".",
+        "frontend_root": "src/main/webapp",
+        "service_id": "jhipster-sample-app"
+      }
+    },
+    {
+      "name": "contract_extraction",
+      "status": "PASS",
+      "elapsed_ms": 1492,
+      "details": {
+        "backend_endpoints": 70,
+        "frontend_call_sites": 46,
+        "provider": "Spring"
+      }
+    },
+    {
+      "name": "cross_language_verification",
+      "status": "VIOLATION",
+      "elapsed_ms": 534,
+      "details": {
+        "verdict": "LIKELY_VIOLATED",
+        "breaking_changes": 97,
+        "sample_violations": [
+          {
+            "endpoint": "GET /api/account",
+            "wire_path": "$.authorities",
+            "repair_hint": "consumer does not accept null for GET /api/account",
+            "client": "src/main/webapp/app/core/auth/account.service.ts:73"
+          },
+          {
+            "endpoint": "GET /api/account",
+            "wire_path": "$.email",
+            "repair_hint": "consumer does not accept null for GET /api/account",
+            "client": "src/main/webapp/app/core/auth/account.service.ts:73"
+          },
+          {
+            "endpoint": "GET /api/account",
+            "wire_path": "$.langKey",
+            "repair_hint": "consumer does not accept null for GET /api/account",
+            "client": "src/main/webapp/app/core/auth/account.service.ts:73"
+          },
+          {
+            "endpoint": "POST /api/authenticate",
+            "wire_path": "$.id_token",
+            "repair_hint": "consumer does not accept null for POST /api/authenticate",
+            "client": "src/main/webapp/app/core/auth/auth-jwt.service.ts:25"
+          },
+          {
+            "endpoint": "POST /api/authorities",
+            "wire_path": "request.$.name",
+            "repair_hint": "primitive type mismatch for POST /api/authorities",
+            "client": "src/main/webapp/app/entities/admin/authority/service/authority.service.ts:35"
+          }
+        ]
+      }
+    },
+    {
+      "name": "git_endpoint_impact",
+      "status": "PASS",
+      "elapsed_ms": 9326,
+      "details": {
+        "changed_files": 0,
+        "affected_endpoints": 0,
+        "consumer_links": 0
+      }
+    },
+    {
+      "name": "live_contract_tests",
+      "status": "SKIPPED",
+      "elapsed_ms": 0,
+      "details": {
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "assertions_completed": 0,
+        "skipped": true
+      }
+    }
+  ],
+  "overall_verdict": "LIKELY_VIOLATED",
+  "breaking_changes_count": 97,
+  "affected_endpoints_count": 0,
+  "live_assertions_completed": 0,
+  "exit_code": 0,
+  "recommendations": [
+    "Run `sajimora fix` to inspect and heal affected call sites.",
+    "Or run `sajimora init --apply` to accept wire changes as the new contract baseline."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-044",
+  "category": "static",
+  "language": "Go",
+  "framework": "Gin",
+  "source_file": "src/controllers/stat_44.go",
+  "ast_context": "r.GET(\"/api/v1/catalog/products\", handler)",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/catalog/products",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_44.go",
+      "symbol": "route_declaration",
+      "source_expression": "r.GET(\"/api/v1/catalog/products\", handler)",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit GET HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

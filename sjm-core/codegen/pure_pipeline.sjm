@@ -502,7 +502,8 @@ define choices for PureIrOpcode:
     OpRecordAlloc,  # 16: dest = alloc_record(type_id)
     OpFieldStore,   # 17: dest.field_idx = src1
     OpFieldLoad,    # 18: dest = src1.field_idx
-    OpTrap,         # 19: trap / panic
+    OpWordUnion,    # 19: dest = src1 | src2
+    OpWordDiff,     # 20: dest = src1 & ~src2
     OpInvalid       # 99: invalid opcode
 
 define record PureIrInstruction:

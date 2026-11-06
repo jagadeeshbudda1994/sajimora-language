@@ -47,7 +47,7 @@ DUMPBIN = Path(
 sys.path.insert(0, str(ROOT / "verification" / "pure_backend"))
 import inspect_pe  # noqa: E402
 
-ARENA_SIZE = 0x4000000
+ARENA_SIZE = 0x8000000
 IMAGE_BASE = 0x140000000
 
 # Reserved callee-ID namespace (must match c7_native_driver.sjm).
@@ -239,7 +239,7 @@ def probe_user_mix() -> str:
 
 def probe_exhaust() -> str:
     b = IrBuilder()
-    b.const(0, 9000000)  # 72 MB of 8-byte fields: past the 64 MiB arena
+    b.const(0, 17000000)  # 136 MB of 8-byte fields: past the 128 MiB arena
     b.call_rt(1, RT_REC_ALLOC, 0)
     b.const(2, 0)
     b.ret(2)
@@ -430,7 +430,7 @@ def check_dumpbin(artifact: Path) -> dict:
     imports = run([DUMPBIN, "-imports", artifact], timeout=120)
     itext = (imports.stdout or "") + (imports.stderr or "")
     ok = (headers.returncode == 0 and "8664 machine (x64)" in htext
-          and "20B magic # (PE32+)" in htext and "4000000 .bss" in htext
+          and "20B magic # (PE32+)" in htext and f"{ARENA_SIZE:X} .bss" in htext
           and ".data" in htext and ".idata" in htext and ".text" in htext
           and imports.returncode == 0 and "kernel32.dll" in itext and "ExitProcess" in itext)
     return {"available": True, "ok": ok}
@@ -470,7 +470,7 @@ def main() -> int:
               f"exit={entry.get('exit')}, expected={expected})")
 
     pe = check_pe(ARTIFACTS / "list.exe")
-    print(f"PE sections (.text/.idata/.data/.bss, .bss zero-raw 64 MiB): "
+    print(f"PE sections (.text/.idata/.data/.bss, .bss zero-raw 128 MiB): "
           f"{'PASS' if pe['ok'] else 'FAIL'}")
     for err in pe["errors"]:
         print("  PE:", err)

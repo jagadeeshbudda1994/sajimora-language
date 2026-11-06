@@ -1,0 +1,29 @@
+{
+  "case_id": "BENCH-FRAM-093",
+  "category": "framework",
+  "language": "Go",
+  "framework": "Gin",
+  "source_file": "src/controllers/framework_93.go",
+  "ast_context": "api := r.Group(\"/api/v1/warehouses_93\")\napi.PUT(\"/:warehouseId/zones/:zoneId\", updateZone)",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "PUT",
+    "resolved_path": "/api/v1/warehouses_93/:warehouseId/zones/:zoneId",
+    "path_variables": [
+      "warehouseId",
+      "zoneId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/framework_93.go",
+      "symbol": "framework_routing",
+      "source_expression": "api := r.Group(\"/api/v1/warehouses_93\")",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Multi-level framework hierarchical router prefix and method resolution.",
+  "difficulty": "HARD",
+  "split": "holdout"
+}

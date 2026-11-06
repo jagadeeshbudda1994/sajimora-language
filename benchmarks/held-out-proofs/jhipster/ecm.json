@@ -1,0 +1,14 @@
+{
+  "ecmVersion": 1,
+  "base": "HEAD~1",
+  "candidate": "HEAD",
+  "expectedFiles": [
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/GeneratedByJHipster.java",
+      "changeType": "MODIFIED",
+      "provenance": "benchmark: one declared file, remainder expected unintended",
+      "confidence": 1.0
+    }
+  ],
+  "expectedSymbols": []
+}

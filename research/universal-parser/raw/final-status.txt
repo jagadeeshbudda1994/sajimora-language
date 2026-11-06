@@ -1,0 +1,86 @@
+ M BACKEND-DIFFERENTIAL-EVIDENCE.json
+ M BACKEND-EVIDENCE.json
+ M C7-CAPACITY-EVIDENCE.json
+ M ENCODER-BYTE-EVIDENCE.json
+ M FRONTEND-EVIDENCE.json
+ M NATIVE-ARTIFACT-EVIDENCE.json
+ M NATIVE-HEAP-DESIGN.md
+ M STAGE1-BOOTSTRAP-MASTER-REPORT.md
+ M ai-engine/candidate-schema/canonical_route.py
+ M ai-engine/candidate-schema/cir_model.py
+ M ai-engine/candidate-schema/cir_schema.py
+ M ai-engine/candidate-schema/intent_schema.py
+ M ai-engine/evaluation/benchmark_harness.py
+ M ai-engine/evaluation/eval_150_harness.py
+ M ai-engine/execution/agent_executor.py
+ M ai-engine/inference/local_runner.py
+ M ai-engine/planner/execution_planner.py
+ M ai-engine/prompts/profiles.py
+ M ai-engine/retrieval/retriever.py
+ M ai-engine/retrieval/source_index.db
+ M ai-engine/retrieval/source_indexer.py
+ M editors/vscode/package.json
+ M editors/vscode/syntaxes/sajimora.tmLanguage.json
+ M models/checksums.sha256
+ M models/manifest.json
+ M sjm-core/codegen/pure_ir.sjm
+ M sjm-core/codegen/pure_pipeline.sjm
+ M sjm-core/codegen/pure_regalloc.sjm
+ M sjm-core/codegen/pure_x86_emitter.sjm
+ M sjm-core/frontend/c7_exec.sjm
+ M sjm-core/frontend/c7_exec_driver.sjm
+ M sjm-core/frontend/c7_lower.sjm
+ M sjm-core/frontend/c7_native.sjm
+ M sjm-core/frontend/c7_native_driver.sjm
+ M sjm-core/frontend/checker.sjm
+ M sjm-core/frontend/frontend.sjm
+ M sjm-core/frontend/lowerer.sjm
+ M verification/aggregate/module_compile.json
+ M verification/aggregate/native/file_stubs.asm
+ M verification/aggregate/native/file_stubs_blob.json
+ M verification/aggregate/run_native_runtime_tests.py
+ M verification/bootstrap/bootstrap-evidence.json
+ M verification/component7/run_component7_tests.py
+ M verification/foundation/FOUNDATION-EVIDENCE.json
+?? .qoder/
+?? SAJIMORA_FILE_AND_FEATURE_CATALOG.md
+?? STAGE2-CODEGEN-FIX-REPORT.md
+?? STAGE2-CODEGEN-FORENSIC-REPORT.md
+?? STAGE2-CORRUPTION-ROOT-CAUSE.md
+?? STAGE3-BOOTSTRAP-EVIDENCE.json
+?? STAGE3-BOOTSTRAP-EXECUTION-REPORT.md
+?? STAGE3-INDEPENDENT-QA-REPORT.md
+?? ai-engine/README.md
+?? ai-engine/evaluation/analyze_model_a.py
+?? ai-engine/evaluation/check_cir.py
+?? ai-engine/evaluation/check_dynamic.py
+?? ai-engine/evaluation/eval_dual_model_suite.py
+?? ai-engine/evaluation/eval_model_a_p0_2.py
+?? ai-engine/evaluation/eval_tier3_100_cases.py
+?? ai-engine/evaluation/run_tier2_model_b_fresh.py
+?? ai-engine/orchestration/
+?? ai-engine/retrieval/test_workspace_indexing.py
+?? arena_measurements.json
+?? benchmarks/
+?? docs/ai/
+?? editors/vscode/icons/
+?? in.txt
+?? io.txt
+?? models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf
+?? models/sajimora-round2-q4_k_m.gguf
+?? models/sajimora-round3-q4_k_m.gguf
+?? out.txt
+?? research/
+?? schemas/diagnostic_json_schema.json
+?? verification/.gitignore
+?? verification/README.md
+?? verification/REPORT-2026-11-03.md
+?? verification/aggregate/native/run_read_stub_width_test.py
+?? verification/aggregate/native/sync_driver_blob.py
+?? verification/artifacts/
+?? verification/bootstrap/clean_room_test.ps1
+?? verification/g0/
+?? verification/g9/
+?? verification/measure_stage2_arena.py
+?? verification/preregistration.v1.json
+?? verification/reports/

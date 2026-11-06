@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-05T09:39:56",
+  "timestamp": "2026-11-06T00:15:36",
   "modules": [
     "frontend",
     "checker",
@@ -9,193 +9,96 @@
   "stage1": [
     {
       "tool": "frontend",
-      "sha256": "5b9d1b127781ae856e5488ecf236efe067e3d6675a2826c78381f1deb337a970",
+      "sha256": "83514e552e264af38a5a4244ec00001b8b09d540652907e4dce31413bbb9c068",
       "size": 72704
     },
     {
       "tool": "checker",
-      "sha256": "8d07061d8c95074632f24669e99ba42cc6b594619943a4f1cbcebc884fb89735",
+      "sha256": "5e4ea8806d1dd21ecd166c6143551ddd052fb8694a4faca6b8afbc45d29d9fce",
       "size": 67584
     },
     {
       "tool": "c7_lower",
-      "sha256": "8d3a550abbd8d88e9ed6de5e0e4e86e6a596bcc24c9522dbc814042102102935",
-      "size": 75776
+      "sha256": "1c54fac7575225f957b1cce8279cff5eca014a31888e7286ef91ed9cb32cdb03",
+      "size": 76800
     },
     {
       "tool": "c7_native",
-      "sha256": "813b431815371c159a53dcbefee5b8f0ddac9fc857d57cb04ec5d2335a64d1db",
-      "size": 89088
+      "sha256": "21287db5aadf1fa11b0a83718384256735a4152d99627b6d6efa769977fa73cb",
+      "size": 95744
     }
   ],
-  "stage2": [
+  "fixed_point": {
+    "frontend": {
+      "stage2": "1aeae2055f051caac18c1dbf74a5049486194faba9902e3a9478273d2f45ccde",
+      "stage3": "1aeae2055f051caac18c1dbf74a5049486194faba9902e3a9478273d2f45ccde",
+      "identical": true
+    },
+    "checker": {
+      "stage2": "9ef939966b939bacd57bc776e41da68708cff97918db2b968db6811ef42ce206",
+      "stage3": "9ef939966b939bacd57bc776e41da68708cff97918db2b968db6811ef42ce206",
+      "identical": true
+    },
+    "c7_lower": {
+      "stage2": "9b295b148fafda5cc61b81d7ab612406da3319d1f61f48a569fb26794c1821d0",
+      "stage3": "9b295b148fafda5cc61b81d7ab612406da3319d1f61f48a569fb26794c1821d0",
+      "identical": true
+    },
+    "c7_native": {
+      "stage2": "6b8909f36b0c9fb853054bc5ba88a533ff03a7ba438ce8c8e296f132af882c3e",
+      "stage3": "6b8909f36b0c9fb853054bc5ba88a533ff03a7ba438ce8c8e296f132af882c3e",
+      "identical": true
+    }
+  },
+  "functional": [
     {
-      "module": "frontend",
-      "source": "sjm-core\\frontend\\frontend.sjm",
+      "tag": "stage1",
+      "corpus": "verification\\aggregate\\list\\fixtures\\build64.sjm",
       "stages": {
-        "frontend": {
-          "exit": 0,
-          "seconds": 35.87,
-          "artifact": "ff9bccbf98140850748b4f334f09518b1b3b5c2c949f924ccf987cf5ca3c713d",
-          "artifact_size": 1044924,
-          "status": 0,
-          "stderr_tail": ""
-        },
-        "checker": {
-          "exit": 0,
-          "seconds": 27.76,
-          "artifact": "2fe27c7007e03dcb2e8e90a34c54df92ae2275517ad6e89e1841bd4840d181d8",
-          "artifact_size": 9,
-          "status": null,
-          "stderr_tail": ""
-        },
-        "c7_lower": {
-          "exit": 0,
-          "seconds": 26.58,
-          "artifact": "f6d5d9adb2ba214ae04caeb3260690acce08c3887151d55ef11029edb573d25b",
-          "artifact_size": 440839,
-          "status": 0,
-          "stderr_tail": ""
-        },
-        "c7_native": {
-          "exit": 0,
-          "seconds": 74.4,
-          "artifact": "4d485767df68ae4f0541eb6392137470385be1ba7c08b2c9bce81fa81b4b3559",
-          "artifact_size": 140800,
-          "status": 0,
-          "stderr_tail": ""
-        }
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
       },
-      "artifact": "verification\\bootstrap\\stage2\\frontend.exe",
-      "sha256": "4d485767df68ae4f0541eb6392137470385be1ba7c08b2c9bce81fa81b4b3559",
-      "size": 140800,
+      "tokens": "7a161ef4f878dca8daefffcefc746cd2229575cd46139e077463365bd2208950",
+      "ast": "9caaf03082337e1b1f81b22f0f65a38a5891c1b596676e7769f09b4a429f9446",
+      "ir": "154a3f7da4055e208be244d6f1656fc4616285580cb61939f78617b6dcc381e1",
+      "pe": "7794eacefca8930b03928e98b2e207a0be03336b21a4e254cacffa70ffe9fd30",
+      "program_exit": 4242,
       "blocked": null
     },
     {
-      "module": "checker",
-      "source": "sjm-core\\frontend\\checker.sjm",
+      "tag": "stage2",
+      "corpus": "verification\\aggregate\\list\\fixtures\\build64.sjm",
       "stages": {
-        "frontend": {
-          "exit": 0,
-          "seconds": 20.39,
-          "artifact": "dc2b56f1b7ab384044b7bd6979566562ad35ef60e4422eb0a14e604887eb71ad",
-          "artifact_size": 897917,
-          "status": 0,
-          "stderr_tail": ""
-        },
-        "checker": {
-          "exit": 0,
-          "seconds": 18.97,
-          "artifact": "2fe27c7007e03dcb2e8e90a34c54df92ae2275517ad6e89e1841bd4840d181d8",
-          "artifact_size": 9,
-          "status": null,
-          "stderr_tail": ""
-        },
-        "c7_lower": {
-          "exit": 0,
-          "seconds": 20.04,
-          "artifact": "cf0660463e5a82bddc94e123b80a7dfaee2e13da40b4511050de665591cb1a50",
-          "artifact_size": 376521,
-          "status": 0,
-          "stderr_tail": ""
-        },
-        "c7_native": {
-          "exit": 0,
-          "seconds": 55.36,
-          "artifact": "2356d0559746e9cd6770328d860d15a998e05b1585d908fdff32fff7e2dde5f8",
-          "artifact_size": 121344,
-          "status": 0,
-          "stderr_tail": ""
-        }
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
       },
-      "artifact": "verification\\bootstrap\\stage2\\checker.exe",
-      "sha256": "2356d0559746e9cd6770328d860d15a998e05b1585d908fdff32fff7e2dde5f8",
-      "size": 121344,
+      "tokens": "7a161ef4f878dca8daefffcefc746cd2229575cd46139e077463365bd2208950",
+      "ast": "9caaf03082337e1b1f81b22f0f65a38a5891c1b596676e7769f09b4a429f9446",
+      "ir": "154a3f7da4055e208be244d6f1656fc4616285580cb61939f78617b6dcc381e1",
+      "pe": "7794eacefca8930b03928e98b2e207a0be03336b21a4e254cacffa70ffe9fd30",
+      "program_exit": 4242,
       "blocked": null
     },
     {
-      "module": "c7_lower",
-      "source": "sjm-core\\frontend\\c7_lower.sjm",
+      "tag": "stage3",
+      "corpus": "verification\\aggregate\\list\\fixtures\\build64.sjm",
       "stages": {
-        "frontend": {
-          "exit": 0,
-          "seconds": 26.55,
-          "artifact": "926ce1c7064bc97819b8c22ddcef8f645ff9aef8618dc1ee8621df041f05b46f",
-          "artifact_size": 1027790,
-          "status": 0,
-          "stderr_tail": ""
-        },
-        "checker": {
-          "exit": 0,
-          "seconds": 24.58,
-          "artifact": "2fe27c7007e03dcb2e8e90a34c54df92ae2275517ad6e89e1841bd4840d181d8",
-          "artifact_size": 9,
-          "status": null,
-          "stderr_tail": ""
-        },
-        "c7_lower": {
-          "exit": 0,
-          "seconds": 24.82,
-          "artifact": "fc1598785e25f6f7f6fb91458520171b2539c57fb32becea24c16cfdcd70148c",
-          "artifact_size": 418623,
-          "status": 0,
-          "stderr_tail": ""
-        },
-        "c7_native": {
-          "exit": 0,
-          "seconds": 65.55,
-          "artifact": "e8cfcbc0636dfb160348c7b36a29b67fe46d11221ab3b51380ce196ab1fa4da7",
-          "artifact_size": 137728,
-          "status": 0,
-          "stderr_tail": ""
-        }
+        "frontend": 0,
+        "checker": 0,
+        "c7_lower": 0,
+        "c7_native": 0
       },
-      "artifact": "verification\\bootstrap\\stage2\\c7_lower.exe",
-      "sha256": "e8cfcbc0636dfb160348c7b36a29b67fe46d11221ab3b51380ce196ab1fa4da7",
-      "size": 137728,
-      "blocked": null
-    },
-    {
-      "module": "c7_native",
-      "source": "sjm-core\\frontend\\c7_native.sjm",
-      "stages": {
-        "frontend": {
-          "exit": 0,
-          "seconds": 49.27,
-          "artifact": "3576385a9351225dff3a6ca8270b8566d7ee52c3975762a55665e21a43a04354",
-          "artifact_size": 1415675,
-          "status": 0,
-          "stderr_tail": ""
-        },
-        "checker": {
-          "exit": 0,
-          "seconds": 47.12,
-          "artifact": "2fe27c7007e03dcb2e8e90a34c54df92ae2275517ad6e89e1841bd4840d181d8",
-          "artifact_size": 9,
-          "status": null,
-          "stderr_tail": ""
-        },
-        "c7_lower": {
-          "exit": 0,
-          "seconds": 46.44,
-          "artifact": "18b43166d186da76b1c8716a6e850759dded777bb3a5eb19d4d1430456871fde",
-          "artifact_size": 484868,
-          "status": 0,
-          "stderr_tail": ""
-        },
-        "c7_native": {
-          "exit": 0,
-          "seconds": 90.33,
-          "artifact": "c872b86ab06b20c1f6332137b34ff96afa4c5b356edbf8acfe9592a0bafa684d",
-          "artifact_size": 157696,
-          "status": 0,
-          "stderr_tail": ""
-        }
-      },
-      "artifact": "verification\\bootstrap\\stage2\\c7_native.exe",
-      "sha256": "c872b86ab06b20c1f6332137b34ff96afa4c5b356edbf8acfe9592a0bafa684d",
-      "size": 157696,
+      "tokens": "7a161ef4f878dca8daefffcefc746cd2229575cd46139e077463365bd2208950",
+      "ast": "9caaf03082337e1b1f81b22f0f65a38a5891c1b596676e7769f09b4a429f9446",
+      "ir": "154a3f7da4055e208be244d6f1656fc4616285580cb61939f78617b6dcc381e1",
+      "pe": "7794eacefca8930b03928e98b2e207a0be03336b21a4e254cacffa70ffe9fd30",
+      "program_exit": 4242,
       "blocked": null
     }
-  ]
+  ],
+  "functional_agree": true
 }

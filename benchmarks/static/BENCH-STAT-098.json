@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-098",
+  "category": "static",
+  "language": "TypeScript",
+  "framework": "NestJS",
+  "source_file": "src/controllers/stat_98.ty",
+  "ast_context": "router.delete('/api/v2/cart/clear', handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "DELETE",
+    "resolved_path": "/api/v2/cart/clear",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_98.ty",
+      "symbol": "route_declaration",
+      "source_expression": "router.delete('/api/v2/cart/clear', handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit DELETE HTTP verb.",
+  "difficulty": "EASY",
+  "split": "holdout"
+}

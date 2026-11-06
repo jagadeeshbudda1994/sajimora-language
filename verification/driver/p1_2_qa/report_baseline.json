@@ -1,0 +1,147 @@
+{
+  "suite": "SAJIMORA P1.2 Adversarial Crash Recovery Test Suite",
+  "timestamp": "2026-11-06T11:45:15Z",
+  "mode": "baseline",
+  "total_duration_s": 49.7,
+  "driver_path": "E:\\sajimora\\sajimora.exe",
+  "results": {
+    "suite_1_termination": [
+      {
+        "subtest": "1.1_kill",
+        "method": "kill",
+        "pid": 7880,
+        "acquire_time_ms": 20.82,
+        "process_terminated": true,
+        "lock_exists_post_kill": false,
+        "orphaned_workspaces": 37
+      },
+      {
+        "subtest": "1.2_terminate",
+        "method": "terminate",
+        "pid": 35284,
+        "acquire_time_ms": 19.24,
+        "process_terminated": true,
+        "lock_exists_post_kill": false,
+        "orphaned_workspaces": 38
+      },
+      {
+        "subtest": "1.3_taskkill",
+        "method": "taskkill",
+        "pid": 37868,
+        "acquire_time_ms": 20.22,
+        "process_terminated": true,
+        "lock_exists_post_kill": false,
+        "orphaned_workspaces": 39
+      }
+    ],
+    "suite_2_active_protection": {
+      "test": "active_lock_protection",
+      "build_a_pid": 21192,
+      "build_b_pid": 2520,
+      "active_protection_verified": true,
+      "build_a_rc": 0,
+      "build_b_rc": 0,
+      "output_a_verified": true,
+      "output_b_verified": true
+    },
+    "suite_3_stale_lock": {
+      "test": "stale_lock_detection",
+      "victim_pid": 40892,
+      "victim_killed": true,
+      "lock_state_post_victim": "missing",
+      "subsequent_build_timed_out": true,
+      "subsequent_build_rc": -1,
+      "subsequent_duration_s": 5.02,
+      "output_generated": false,
+      "manual_reset_recovery_success": true
+    },
+    "suite_4_contention": {
+      "test": "multiprocess_recovery_contention",
+      "num_workers": 4,
+      "success_count": 0,
+      "timeout_count": 4,
+      "total_duration_s": 6.06,
+      "worker_results": [
+        {
+          "worker_id": 1,
+          "pid": 12364,
+          "rc": -1,
+          "dur": 6.031009500147775,
+          "timed_out": true,
+          "out_exists": false
+        },
+        {
+          "worker_id": 2,
+          "pid": 35336,
+          "rc": -1,
+          "dur": 6.021595600061119,
+          "timed_out": true,
+          "out_exists": false
+        },
+        {
+          "worker_id": 3,
+          "pid": 5616,
+          "rc": -1,
+          "dur": 6.038146500010043,
+          "timed_out": true,
+          "out_exists": false
+        },
+        {
+          "worker_id": 4,
+          "pid": 15616,
+          "rc": -1,
+          "dur": 6.046206599799916,
+          "timed_out": true,
+          "out_exists": false
+        }
+      ]
+    },
+    "suite_5_stress_cycles": {
+      "test": "repeated_crash_recovery_stress",
+      "cycles": 5,
+      "total_duration_s": 27.74,
+      "cycle_records": [
+        {
+          "cycle": 1,
+          "killed_pid": 16028,
+          "timed_out": true,
+          "recov_rc": -1,
+          "recov_dur_s": 2.02,
+          "output_exists": false
+        },
+        {
+          "cycle": 2,
+          "killed_pid": 33892,
+          "timed_out": true,
+          "recov_rc": -1,
+          "recov_dur_s": 2.02,
+          "output_exists": false
+        },
+        {
+          "cycle": 3,
+          "killed_pid": 29532,
+          "timed_out": true,
+          "recov_rc": -1,
+          "recov_dur_s": 2.02,
+          "output_exists": false
+        },
+        {
+          "cycle": 4,
+          "killed_pid": 21276,
+          "timed_out": true,
+          "recov_rc": -1,
+          "recov_dur_s": 2.26,
+          "output_exists": false
+        },
+        {
+          "cycle": 5,
+          "killed_pid": 11668,
+          "timed_out": true,
+          "recov_rc": -1,
+          "recov_dur_s": 2.01,
+          "output_exists": false
+        }
+      ]
+    }
+  }
+}

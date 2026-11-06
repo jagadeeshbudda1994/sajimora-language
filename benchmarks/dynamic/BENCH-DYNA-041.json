@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-DYNA-041",
+  "category": "dynamic",
+  "language": "Python",
+  "framework": "Flask",
+  "source_file": "src/services/dyn_41.py",
+  "ast_context": "const prefix = '/api/v2/orgs';\nconst id = req.params.orgId;\nconst url = `${prefix}/${id}/members`;\nhttp.get(url);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v2/orgs/:orgId/members",
+    "path_variables": [
+      "orgId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/services/dyn_41.py",
+      "symbol": "template_expression",
+      "source_expression": "http.get(url);",
+      "evidence_type": "VARIABLE_ASSIGNMENT"
+    }
+  ],
+  "rationale": "Dynamic string template concatenation resolvable from local AST scope.",
+  "difficulty": "MEDIUM",
+  "split": "dev"
+}

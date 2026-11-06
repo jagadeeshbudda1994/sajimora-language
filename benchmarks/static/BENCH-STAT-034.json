@@ -1,0 +1,26 @@
+{
+  "case_id": "BENCH-STAT-034",
+  "category": "static",
+  "language": "C#",
+  "framework": "ASP.NET Core",
+  "source_file": "src/controllers/stat_34.c#",
+  "ast_context": "route('POST', '/api/v1/system/backup', handler);",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "POST",
+    "resolved_path": "/api/v1/system/backup",
+    "path_variables": [],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/stat_34.c#",
+      "symbol": "route_declaration",
+      "source_expression": "route('POST', '/api/v1/system/backup', handler);",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Direct static literal route with explicit POST HTTP verb.",
+  "difficulty": "EASY",
+  "split": "dev"
+}

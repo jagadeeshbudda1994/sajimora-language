@@ -1,0 +1,28 @@
+{
+  "case_id": "BENCH-FRAM-010",
+  "category": "framework",
+  "language": "Java",
+  "framework": "Spring Boot",
+  "source_file": "src/controllers/framework_10.ja",
+  "ast_context": "@RestController\n@RequestMapping(\"/api/v1/customers_10\")\npublic class CustomerController {\n    @GetMapping(\"/:customerId/contracts\")\n    public List<Contract> getContracts() {}\n}",
+  "expected_status": "CANDIDATE",
+  "expected_candidate": {
+    "http_method": "GET",
+    "resolved_path": "/api/v1/customers_10/:customerId/contracts",
+    "path_variables": [
+      "customerId"
+    ],
+    "query_parameters": []
+  },
+  "expected_evidence": [
+    {
+      "file": "src/controllers/framework_10.ja",
+      "symbol": "framework_routing",
+      "source_expression": "@RestController",
+      "evidence_type": "AST_ROUTE_DECLARATION"
+    }
+  ],
+  "rationale": "Multi-level framework hierarchical router prefix and method resolution.",
+  "difficulty": "HARD",
+  "split": "dev"
+}

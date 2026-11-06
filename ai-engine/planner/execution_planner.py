@@ -10,7 +10,11 @@ from importlib.machinery import SourceFileLoader
 import os
 import json
 
-cir_mod = SourceFileLoader("cir_model", "ai-engine/candidate-schema/cir_model.py").load_module()
+_curr_dir = os.path.dirname(os.path.abspath(__file__))
+_ai_engine_dir = os.path.abspath(os.path.join(_curr_dir, ".."))
+DEFAULT_MANIFEST_PATH = os.path.join(_ai_engine_dir, "registry", "sajimora_capability_manifest.json")
+
+cir_mod = SourceFileLoader("cir_model", os.path.join(_ai_engine_dir, "candidate-schema", "cir_model.py")).load_module()
 CompactIntermediateRepresentation = cir_mod.CompactIntermediateRepresentation
 
 class ExecutionStep(BaseModel):
@@ -40,7 +44,7 @@ class ExecutionPlan(BaseModel):
     constraints_enforced: Dict[str, Any]
 
 class ExecutionPlanner:
-    def __init__(self, manifest_path: str = "ai-engine/registry/sajimora_capability_manifest.json"):
+    def __init__(self, manifest_path: str = DEFAULT_MANIFEST_PATH):
         if not os.path.exists(manifest_path):
             raise FileNotFoundError(f"Capability manifest not found at {manifest_path}")
         with open(manifest_path, "r", encoding="utf-8") as f:

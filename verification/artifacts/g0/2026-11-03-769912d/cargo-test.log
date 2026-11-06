@@ -1,0 +1,3453 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling equivalent v1.0.3
+   Compiling foldhash v0.2.0
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling allocator-api2 v0.2.21
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling typenum v1.20.1
+   Compiling memchr v2.8.3
+   Compiling zmij v1.0.23
+   Compiling semver v1.0.28
+   Compiling itoa v1.0.18
+   Compiling zeroize v1.9.1
+   Compiling rustc_version v0.4.1
+   Compiling windows-link v0.2.1
+   Compiling hashbrown v0.17.1
+   Compiling subtle v2.6.1
+   Compiling serde_json v1.0.154
+   Compiling smallvec v1.16.4
+   Compiling windows-sys v0.61.2
+   Compiling ryu-js v1.0.3
+   Compiling hex v0.4.3
+   Compiling anyhow v1.0.104
+   Compiling crossbeam-utils v0.8.23
+   Compiling once_cell v1.21.4
+   Compiling crossbeam-epoch v0.9.21
+   Compiling const-oid v0.10.2
+   Compiling crossbeam-deque v0.8.8
+   Compiling hybrid-array v0.4.15
+   Compiling base64ct v1.8.3
+   Compiling rayon-core v1.13.0
+   Compiling hashlink v0.12.2
+   Compiling either v1.19.0
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling pem-rfc7468 v1.0.0
+   Compiling curve25519-dalek v5.0.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling version_check v0.9.5
+   Compiling der v0.8.3
+   Compiling cpufeatures v0.3.1
+   Compiling signature v3.0.0
+   Compiling generic-array v0.14.7
+   Compiling base64 v0.22.1
+   Compiling cpufeatures v0.2.17
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling indexmap v2.14.2
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling cc v1.11.0
+   Compiling tree-sitter-language v0.1.9
+   Compiling sha2 v0.11.1
+   Compiling pkcs8 v0.11.0
+   Compiling ed25519 v3.0.0
+   Compiling aho-corasick v1.1.5
+   Compiling rayon v1.12.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling regex-syntax v0.8.11
+   Compiling getrandom v0.4.3
+   Compiling streaming-iterator v0.1.9
+   Compiling tree-sitter-java v0.23.5
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling tree-sitter-typescript v0.23.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling bitflags v2.13.2
+   Compiling libsqlite3-sys v0.38.2
+   Compiling sha1 v0.10.6
+   Compiling pin-project-lite v0.2.17
+   Compiling parking_lot_core v0.9.12
+   Compiling scopeguard v1.2.0
+   Compiling tracing-attributes v0.1.31
+   Compiling tracing-core v0.1.36
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling regex-automata v0.4.18
+   Compiling lock_api v0.4.14
+   Compiling heck v0.5.0
+   Compiling tree-sitter v0.26.7
+   Compiling parking_lot v0.12.5
+   Compiling strsim v0.11.1
+   Compiling uuid v1.29.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling tracing v0.1.44
+   Compiling autocfg v1.5.1
+   Compiling futures-sink v0.3.34
+   Compiling futures-core v0.3.34
+   Compiling once_cell_polyfill v1.70.2
+   Compiling utf8parse v0.2.2
+   Compiling ident_case v1.0.1
+   Compiling anstyle v1.0.14
+   Compiling futures-macro v0.3.34
+   Compiling num-traits v0.2.19
+   Compiling futures-channel v0.3.34
+   Compiling anstyle-query v1.1.5
+   Compiling darling_core v0.24.1
+   Compiling anstyle-parse v1.0.0
+   Compiling regex v1.13.1
+   Compiling rusqlite v0.40.2
+   Compiling anstyle-wincon v3.0.11
+   Compiling ref-cast v1.0.27
+   Compiling futures-io v0.3.34
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling contract-core v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\contract-core)
+   Compiling colorchoice v1.0.5
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling anstream v1.0.0
+   Compiling ref-cast-impl v1.0.27
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive_internals v0.30.0
+   Compiling futures-util v0.3.34
+   Compiling mio v1.2.4
+   Compiling socket2 v0.6.5
+   Compiling bytes v1.12.1
+   Compiling clap_lex v1.1.1
+   Compiling clap_derive v4.6.7
+   Compiling schemars_derive v1.2.3
+   Compiling chrono v0.4.45
+   Compiling clap_builder v4.6.7
+   Compiling rmcp v3.8.0
+   Compiling tokio v1.54.1
+   Compiling dyn-clone v1.0.20
+   Compiling base64 v0.23.1
+   Compiling pastey v0.2.3
+   Compiling synstructure v0.14.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling writeable v0.6.4
+   Compiling schemars v1.2.3
+   Compiling clap v4.6.7
+   Compiling fastrand v2.5.0
+   Compiling futures-executor v0.3.34
+   Compiling fnv v1.0.7
+   Compiling icu_locale_fallback_data v2.4.0
+   Compiling litemap v0.8.3
+   Compiling futures v0.3.34
+   Compiling zerofrom v0.1.8
+   Compiling tempfile v3.27.0
+   Compiling quick-xml v0.36.0
+   Compiling rustc-hash v2.1.3
+   Compiling icu_segmenter_data v2.4.0
+   Compiling utf_types v1.0.0
+   Compiling darling_macro v0.24.1
+   Compiling yoke v0.8.4
+   Compiling utf8_iter v1.1.0
+   Compiling darling v0.24.1
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling source-index v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\source-index)
+   Compiling verifier v0.1.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\verifier)
+   Compiling rmcp-macros v3.8.0
+   Compiling hashbrown v0.14.5
+   Compiling rustc-hash v1.1.0
+   Compiling countme v3.0.1
+   Compiling tokio-util v0.7.20
+   Compiling text-size v1.1.1
+   Compiling rowan v0.16.1
+   Compiling telemetry-core v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\telemetry-core)
+   Compiling rustc-demangle v0.1.28
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling backtrace v0.3.77
+   Compiling unicode-width v0.2.3
+   Compiling logos-codegen v0.16.1
+   Compiling is_ci v1.2.0
+   Compiling supports-color v3.0.2
+   Compiling backtrace-ext v0.2.1
+   Compiling miette-derive v7.6.0
+   Compiling terminal_size v0.4.4
+   Compiling supports-hyperlinks v3.2.0
+   Compiling supports-unicode v3.0.0
+   Compiling owo-colors v4.4.0
+   Compiling unicode-width v0.1.14
+   Compiling typeid v1.0.3
+   Compiling portable-atomic v1.15.0
+   Compiling salsa-macros v0.28.5
+   Compiling logos-derive v0.16.1
+   Compiling crossbeam-queue v0.3.14
+   Compiling salsa-macro-rules v0.28.5
+   Compiling intrusive-collections v0.10.3
+   Compiling icu_provider v2.4.0
+   Compiling boxcar v0.2.14
+   Compiling inventory v0.3.25
+   Compiling thin-vec v0.2.21
+   Compiling libm v0.2.16
+   Compiling logos v0.16.1
+   Compiling cranelift-srcgen v0.137.1
+   Compiling wasmtime-internal-core v50.0.1
+   Compiling cranelift-assembler-x64-meta v0.137.1
+   Compiling curve25519-dalek v4.1.3
+   Compiling icu_locale_fallback v2.4.0
+   Compiling sajimora-syntax v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-syntax)
+   Compiling cranelift-isle v0.137.1
+   Compiling signature v2.2.0
+   Compiling icu_segmenter v2.4.0
+   Compiling sha2 v0.10.9
+   Compiling ed25519 v2.2.3
+   Compiling cranelift-codegen-shared v0.137.1
+   Compiling target-lexicon v0.13.5
+   Compiling textwrap v0.16.4
+   Compiling cranelift-codegen-meta v0.137.1
+   Compiling salsa v0.28.5
+   Compiling cranelift-assembler-x64 v0.137.1
+   Compiling miette v7.6.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling bumpalo v3.20.3
+   Compiling hashbrown v0.16.1
+   Compiling log v0.4.35
+   Compiling arbitrary v1.5.0
+   Compiling regalloc2 v0.15.2
+   Compiling gimli v0.33.0
+   Compiling sajimora-mcp v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\platform\sajimora-mcp)
+   Compiling sajimora-parser v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-parser)
+   Compiling cranelift-bitset v0.137.1
+   Compiling cranelift-codegen v0.137.1
+   Compiling cranelift-entity v0.137.1
+   Compiling sajimora-hir v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-hir)
+   Compiling cranelift-bforest v0.137.1
+   Compiling cranelift-control v0.137.1
+   Compiling sajimora-types v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-types)
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling libc v0.2.191
+   Compiling bitflags v1.3.2
+   Compiling wasmtime-internal-jit-icache-coherence v50.0.1
+   Compiling sajimora-contract v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-contract)
+   Compiling windows-targets v0.52.6
+   Compiling windows-sys v0.52.0
+   Compiling memmap2 v0.9.12
+   Compiling dissimilar v1.0.11
+   Compiling region v3.0.2
+   Compiling sajimora-ai v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-ai)
+   Compiling expect-test v1.5.1
+   Compiling sajimora-lsp v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-lsp)
+   Compiling sajimora-platform-cli v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\cli\sajimora-cli)
+   Compiling cranelift-native v0.137.1
+   Compiling cranelift-frontend v0.137.1
+   Compiling cranelift-module v0.137.1
+   Compiling cranelift v0.137.1
+   Compiling cranelift-jit v0.137.1
+   Compiling sajimora-codegen v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-codegen)
+   Compiling sajimora-runtime v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-runtime)
+   Compiling sajimora-ffi v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\compiler\sajimora-ffi)
+   Compiling sajimora-lang-cli v0.5.0 (E:\sajimora-verify\g0\20261103-769912d\crates\cli\sjm-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5m 24s
+     Running unittests src\lib.rs (target\debug\deps\contract_core-c548ab3f410e9a28.exe)
+
+running 112 tests
+test admission::tests::test_envelope_sign_payload_layout ... ok
+test canonical::tests::canonical_bool ... ok
+test canonical::tests::canonical_empty_object ... ok
+test advisory::tests::advisory_serializes_with_screaming_code_tag ... ok
+test canonical::tests::canonical_array_order_preserved ... ok
+test advisory::tests::refreshed_advisory_reports_liveness ... ok
+test admission::tests::test_trusted_local_unauthorized_producer_rejected ... ok
+test canonical::tests::canonical_nested_object ... ok
+test admission::tests::test_revoked_key_rejected_before_signature_checks ... ok
+test admission::tests::test_valid_until_expiry_enforced_with_explicit_evaluation_time ... ok
+test canonical::tests::canonical_number_integer ... ok
+test canonical::tests::canonical_null ... ok
+test canonical::tests::canonical_object_key_sort_ascii ... ok
+test canonical::tests::canonical_null_value_retained ... ok
+test canonical::tests::canonical_string_basic ... ok
+test admission::tests::test_environment_scope_binding ... ok
+test admission::tests::test_revoked_derived_key_id_rejected ... ok
+test canonical::tests::canonical_string_escapes ... ok
+test canonical::tests::utf16_sort_order_non_ascii ... ok
+test canonical::tests::duplicate_keys_rejected ... ok
+test canonical::tests::utf16_sort_order_surrogate_pair_vs_bmp_e000 ... ok
+test envelope::tests::complete_artifact_allows_likely_preserved ... ok
+test envelope::tests::incomplete_artifact_upgrades_preserved_to_inconclusive ... ok
+test envelope::tests::verdict_precedence_analysis_error_wins ... ok
+test inclusion::tests::depth_budget_exceeded ... ok
+test inclusion::tests::identical_primitives_no_issues ... ok
+test inclusion::tests::literal_mismatch_rejected ... ok
+test envelope::tests::seal_and_verify ... ok
+test canonical::tests::rfc8785_full_key_order_vector ... ok
+test envelope::tests::tampered_payload_fails_verify ... ok
+test canonical::tests::ecmascript_numeric_boundaries ... ok
+test inclusion::tests::nullable_enum_over_union_missing_value_reports_null_and_coverage_once ... ok
+test inclusion::tests::literal_string_vs_string_primitive_ok ... ok
+test inclusion::tests::nullable_produced_not_accepted_is_issue ... ok
+test inclusion::tests::nullable_enum_over_covering_union_reports_nullability_once ... ok
+test inclusion::tests::nullable_produced_nullable_accepted_ok ... ok
+test inclusion::tests::nullable_union_branch_admits_nullable_produced ... ok
+test inclusion::tests::object_field_issues_follow_declaration_order ... ok
+test inclusion::tests::primitive_mismatch ... ok
+test inclusion::tests::optional_enum_over_covering_union_reports_omission_once ... ok
+test inclusion::tests::property_alias_matches_accepted_property ... ok
+test inclusion::tests::strict_extra_field_issues_follow_producer_declaration_order ... ok
+test inclusion::tests::producer_alias_does_not_satisfy_accepted_property ... ok
+test inclusion::tests::union_accepted_no_branch_covers ... ok
+test inclusion::tests::union_accepted_covers_produced ... ok
+test inclusion::tests::property_alias_mismatch_fails ... ok
+test inclusion::tests::unknown_produced_is_unresolved ... ok
+test observed::tests::iterating_a_non_array_property_is_unknowable ... ok
+test observed::tests::optional_wrappers_keep_presence_answerable ... ok
+test observed::tests::reference_cycles_are_unknowable ... ok
+test observed::tests::refs_resolve_through_the_pool ... ok
+test observed::tests::root_array_paths_are_answered ... ok
+test replay::tests::lineage_descent_enforced_for_real_shas_and_skipped_for_placeholders ... ok
+test replay::tests::advancing_sequence_from_recorded_head_is_admitted ... ok
+test replay::tests::ledger_identity_mismatch_fails_closed ... ok
+test replay::tests::lower_sequence_is_rejected_as_stale ... ok
+test observed::tests::nested_object_field_is_present ... ok
+test observed::tests::unknown_and_map_are_unknowable ... ok
+test replay::tests::missing_or_nonnumeric_deployment_id_is_replay_proof_missing ... ok
+test observed::tests::union_arms_must_agree ... ok
+test replay::tests::record_advances_monotonically ... ok
+test replay::tests::same_sequence_requires_identical_snapshot ... ok
+test report::tests::assessed_property_names_the_producer_lane ... ok
+test report::tests::factory_reports_carry_verdict_scope_label ... ok
+test report::tests::finding_id_v2_is_line_number_independent ... ok
+test report::tests::finding_id_v2_matches_independent_jcs_digest ... ok
+test report::tests::ratchet_reports_resolved_baseline_findings ... ok
+test report::tests::reason_code_classification_names_specific_causes ... ok
+test report::tests::ratchet_classifies_new_frozen_and_resolved ... ok
+test report::tests::ratchet_line_drift_still_counts_as_legacy_debt ... ok
+test routes::specificity_tests::test_ambiguous_collision_fails_closed ... ok
+test report::tests::infer_change_kind_mapping_is_frozen ... ok
+test report::tests::v2_identity_separates_changes_v1_conflates ... ok
+test report::tests::reason_code_record_carries_family_and_context ... ok
+test report::tests::test_abstention_code_classification_covers_all_twelve_classes ... ok
+test routes::specificity_tests::test_ambiguous_params_marked_untracked ... ok
+test routes::specificity_tests::test_different_regex_params_at_same_position_are_ambiguous ... ok
+test routes::specificity_tests::test_param_precedence_over_wildcard ... ok
+test routes::specificity_tests::test_literal_route_precedence_over_param ... ok
+test routes::specificity_tests::test_double_wildcard_less_specific_than_literal ... ok
+test admission::tests::test_v1_signing_still_admits_under_default_format ... ok
+test routes::specificity_tests::test_match_concrete_literal_wins_over_param ... ok
+test routes::specificity_tests::test_trailing_slash_normalized_before_matching ... ok
+test routes::tests::a_route_without_a_leading_slash_keeps_every_segment ... ok
+test routes::tests::a_wildcard_proxy_route_does_not_match_an_unrelated_path ... ok
+test routes::specificity_tests::test_regex_param_precedence_over_unconstrained_param ... ok
+test routes::tests::colon_outside_segment_start_stays_static ... ok
+test routes::tests::colon_param_does_not_widen_matching_to_static_segments ... ok
+test routes::specificity_tests::test_match_me_not_confused_with_id_param ... ok
+test routes::tests::colon_param_gets_the_same_canonical_text_as_spring_param_at_that_position ... ok
+test routes::specificity_tests::test_query_string_stripped_before_matching ... ok
+test routes::tests::colon_param_links_to_spring_param_of_any_name ... ok
+test routes::tests::double_wildcard_matches_remaining ... ok
+test routes::tests::dynamic_routes_never_match_concrete_or_dynamic_routes ... ok
+test routes::tests::no_match_different_segment_count ... ok
+test routes::tests::no_match_different_static ... ok
+test routes::tests::match_identical_static ... ok
+test routes::tests::normalize_colon_placeholder_param ... ok
+test routes::tests::match_params_positional ... ok
+test routes::tests::normalize_double_wildcard ... ok
+test routes::tests::normalize_root ... ok
+test routes::tests::normalize_spring_param ... ok
+test routes::tests::normalize_static_path ... ok
+test routes::tests::normalize_spring_param_with_regex ... ok
+test routes::tests::strip_authority_anchored_scheme ... ok
+test routes::tests::normalize_wildcard ... ok
+test shape_report::tests::any_token_scan_does_not_read_words_as_types ... ok
+test shape_report::tests::distance_counts_every_position_that_blocks_a_route ... ok
+test shape_report::tests::debt_class_separates_untyped_source_from_extractor_gap ... ok
+test shape_report::tests::reason_normalisation_collapses_identifiers_not_classes ... ok
+test shape_report::tests::every_reason_emitted_by_the_two_shipped_lanes_is_claimed ... ok
+test admission::tests::test_v2_envelope_signature_roundtrip ... ok
+
+test result: ok. 112 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\candidate_integrity_bypass.rs (target\debug\deps\candidate_integrity_bypass-2f638a0d85382c41.exe)
+
+running 2 tests
+test test_identical_unmodified_contract_still_succeeds ... FAILED
+test test_candidate_tampered_payload_with_copied_integrity_fails_admission ... FAILED
+
+failures:
+
+---- test_identical_unmodified_contract_still_succeeds stdout ----
+
+thread 'test_identical_unmodified_contract_still_succeeds' (29164) panicked at crates\platform\contract-core\tests\candidate_integrity_bypass.rs:11:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_candidate_tampered_payload_with_copied_integrity_fails_admission stdout ----
+
+thread 'test_candidate_tampered_payload_with_copied_integrity_fails_admission' (31852) panicked at crates\platform\contract-core\tests\candidate_integrity_bypass.rs:11:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_candidate_tampered_payload_with_copied_integrity_fails_admission
+    test_identical_unmodified_contract_still_succeeds
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p contract-core --test candidate_integrity_bypass`
+     Running tests\false_resolution_harness.rs (target\debug\deps\false_resolution_harness-685bbab165565af6.exe)
+
+running 7 tests
+test gap_unexpanded_ref_reads_as_a_shape_mismatch ... ok
+test gap_property_less_consumer_shape_observes_nothing ... ok
+test unknown_positions_report_unresolved_never_a_violation ... ok
+test benign_mutations_add_no_findings ... ok
+test seeded_breaks_are_caught_exactly_once ... ok
+test finding_totals_are_ratcheted ... ok
+test recursion_budget_reports_unresolved_never_a_violation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\freshness_gate.rs (target\debug\deps\freshness_gate-985570acb976570b.exe)
+
+running 1 test
+test freshness_gate_matrix ... FAILED
+
+failures:
+
+---- freshness_gate_matrix stdout ----
+
+thread 'freshness_gate_matrix' (22688) panicked at crates\platform\contract-core\tests\freshness_gate.rs:29:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    freshness_gate_matrix
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p contract-core --test freshness_gate`
+     Running tests\manifest_admission.rs (target\debug\deps\manifest_admission-936fce8fa227ace1.exe)
+
+running 9 tests
+test test_vector_01_two_shard_happy_path_succeeds ... ok
+test test_vector_03_unknown_key_fails_with_unauthorized_producer ... ok
+test test_vector_04_duplicate_shard_path_fails_with_manifest_validation_failed ... ok
+test test_vector_06_bytelength_mismatch_fails_with_manifest_validation_failed ... ok
+test test_vector_05_malformed_digest_fails_with_manifest_validation_failed ... ok
+test test_verify_shard_content ... ok
+test test_expected_repo_and_revision_mismatch_rejected ... ok
+test test_vector_02_tampered_repo_fails_with_signature_verification_failed ... ok
+test test_shard_path_traversal_rejected ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\observed_delta.rs (target\debug\deps\observed_delta-1728efe090461fee.exe)
+
+running 8 tests
+test guarded_read_of_removed_field_is_not_a_finding ... ok
+test inconclusive_observation_of_a_bodyless_candidate_is_unresolved_not_a_finding ... ok
+test not_consumed_client_tolerates_a_bodyless_candidate ... ok
+test observed_delta_resolves_references_through_the_type_pool ... ok
+test observed_read_missing_from_both_snapshots_is_not_a_finding ... ok
+test root_array_observed_read_of_a_removed_field_is_a_new_finding ... ok
+test observed_read_of_removed_field_is_a_new_finding ... ok
+test unchanged_producer_produces_no_findings_for_observed_reads ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\policy_waiver_tests.rs (target\debug\deps\policy_waiver_tests-9c5b771860981256.exe)
+
+running 10 tests
+test test_clean_report_admission_decision_is_clean ... ok
+test test_active_callers_rejects_waiver ... ok
+test test_differential_ratchet_admits_clean_when_zero_new_findings_despite_legacy_debt ... ok
+test test_strict_baseline_blocks_on_legacy_debt ... ok
+test test_short_window_rejects_waiver ... ok
+test test_differential_ratchet_blocks_when_new_findings_introduced ... ok
+test test_strict_mode_blocks_breaking_findings_regardless_of_waivers ... ok
+test test_tier_a_advisory_local_traffic_cannot_grant_waiver ... ok
+test test_expired_waiver_rejected ... ok
+test test_valid_certified_zero_traffic_and_signed_waiver_admitted ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\readiness.rs (target\debug\deps\readiness-2c7cb67d88708263.exe)
+
+running 16 tests
+test extraction_warnings_preserve_verdict_and_codes ... FAILED
+test parameter_obligations_are_unresolved_and_counted ... FAILED
+test error_4xx_5xx_status_family_does_not_satisfy_client_200_expectation ... FAILED
+test consumer_200_expectation_matches_success_endpoint_not_error_envelope ... FAILED
+test bodyless_backend_target_is_not_preserved ... FAILED
+test numeric_shortest_roundtrip_and_integer_binary64_match_javascript ... ok
+test artifact_incompleteness_is_evidence_not_an_unresolved_link ... FAILED
+test reason_codes_keep_each_occurrence_while_the_census_deduplicates_messages ... FAILED
+test missing_kind_specific_profiles_are_rejected ... FAILED
+test bodyless_unknown_expectation_is_inconclusive_in_both_directions ... FAILED
+test evidence_conflict_yields_inconclusive_verdict ... FAILED
+test scalar_changes_use_wire_names_for_stable_finding_ids ... FAILED
+test unmatched_target_service_id_blocks_instead_of_reporting_nothing ... FAILED
+test warnings_do_not_hide_violations_and_tool_failures_stay_fatal ... FAILED
+test unknown_wire_shapes_name_the_extractor_reason ... FAILED
+test unresolved_parameters_carry_specific_codes_and_endpoint_context ... FAILED
+
+failures:
+
+---- extraction_warnings_preserve_verdict_and_codes stdout ----
+
+thread 'extraction_warnings_preserve_verdict_and_codes' (19624) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- parameter_obligations_are_unresolved_and_counted stdout ----
+
+thread 'parameter_obligations_are_unresolved_and_counted' (41340) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- error_4xx_5xx_status_family_does_not_satisfy_client_200_expectation stdout ----
+
+thread 'error_4xx_5xx_status_family_does_not_satisfy_client_200_expectation' (8704) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- consumer_200_expectation_matches_success_endpoint_not_error_envelope stdout ----
+
+thread 'consumer_200_expectation_matches_success_endpoint_not_error_envelope' (31256) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- bodyless_backend_target_is_not_preserved stdout ----
+
+thread 'bodyless_backend_target_is_not_preserved' (40824) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- artifact_incompleteness_is_evidence_not_an_unresolved_link stdout ----
+
+thread 'artifact_incompleteness_is_evidence_not_an_unresolved_link' (34216) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- reason_codes_keep_each_occurrence_while_the_census_deduplicates_messages stdout ----
+
+thread 'reason_codes_keep_each_occurrence_while_the_census_deduplicates_messages' (9456) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- missing_kind_specific_profiles_are_rejected stdout ----
+
+thread 'missing_kind_specific_profiles_are_rejected' (27456) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- bodyless_unknown_expectation_is_inconclusive_in_both_directions stdout ----
+
+thread 'bodyless_unknown_expectation_is_inconclusive_in_both_directions' (33516) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- evidence_conflict_yields_inconclusive_verdict stdout ----
+
+thread 'evidence_conflict_yields_inconclusive_verdict' (41568) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- scalar_changes_use_wire_names_for_stable_finding_ids stdout ----
+
+thread 'scalar_changes_use_wire_names_for_stable_finding_ids' (8560) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- unmatched_target_service_id_blocks_instead_of_reporting_nothing stdout ----
+
+thread 'unmatched_target_service_id_blocks_instead_of_reporting_nothing' (36208) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- warnings_do_not_hide_violations_and_tool_failures_stay_fatal stdout ----
+
+thread 'warnings_do_not_hide_violations_and_tool_failures_stay_fatal' (29388) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- unknown_wire_shapes_name_the_extractor_reason stdout ----
+
+thread 'unknown_wire_shapes_name_the_extractor_reason' (20484) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- unresolved_parameters_carry_specific_codes_and_endpoint_context stdout ----
+
+thread 'unresolved_parameters_carry_specific_codes_and_endpoint_context' (13180) panicked at crates\platform\contract-core\tests\readiness.rs:14:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    artifact_incompleteness_is_evidence_not_an_unresolved_link
+    bodyless_backend_target_is_not_preserved
+    bodyless_unknown_expectation_is_inconclusive_in_both_directions
+    consumer_200_expectation_matches_success_endpoint_not_error_envelope
+    error_4xx_5xx_status_family_does_not_satisfy_client_200_expectation
+    evidence_conflict_yields_inconclusive_verdict
+    extraction_warnings_preserve_verdict_and_codes
+    missing_kind_specific_profiles_are_rejected
+    parameter_obligations_are_unresolved_and_counted
+    reason_codes_keep_each_occurrence_while_the_census_deduplicates_messages
+    scalar_changes_use_wire_names_for_stable_finding_ids
+    unknown_wire_shapes_name_the_extractor_reason
+    unmatched_target_service_id_blocks_instead_of_reporting_nothing
+    unresolved_parameters_carry_specific_codes_and_endpoint_context
+    warnings_do_not_hide_violations_and_tool_failures_stay_fatal
+
+test result: FAILED. 1 passed; 15 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p contract-core --test readiness`
+     Running tests\request_synthesis_test.rs (target\debug\deps\request_synthesis_test-a6c72179b6613ec4.exe)
+
+running 54 tests
+test authentication_session_scalars_and_transactional_sql_validation ... ok
+test ambiguous_request_records_fail_even_with_explicit_body ... ok
+test decoded_path_segments_encode_utf8_but_preserve_unreserved_static_paths_and_slashes ... ok
+test client_supplied_ids_remain_inputs_without_generated_metadata ... ok
+test bean_validation_password_email_quantity_and_nonempty_array_samples_conform ... ok
+test empty_complete_mapping_params_leave_existing_request_samples_unchanged ... ok
+test defined_null_literals_are_not_guesses_and_nonnull_union_enum_values_are_preferred ... ok
+test constraints_generate_bounded_nonblank_email_numbers_and_nonempty_arrays ... ok
+test explicit_json_bodies_preserve_scalars_null_and_empty_objects ... ok
+test exact_request_matching_uses_service_method_raw_path_and_conditions ... ok
+test deterministic_nested_objects_references_enums_literals_arrays_and_nullable ... ok
+test explicit_params_override_required_schema_and_env_headers_are_not_read ... ok
+test fixture_parameter_typos_are_rejected_when_endpoint_evidence_is_known ... ok
+test fixture_keys_reject_malformed_unmatched_and_ambiguous_response_identity ... ok
+test contradictions_unsupported_constraints_and_size_budgets_fail_closed ... ok
+test fixture_schema_defaults_camel_case_and_rejects_unknown_fields ... ok
+test mapping_only_equality_selectors_accept_fixtures_and_autofill_without_mutation ... ok
+test header_token_crlf_env_names_and_case_insensitive_duplicates_are_validated ... ok
+test explicit_query_selector_conflicts_are_rejected_without_mutating_fixtures ... ok
+test negative_selectors_satisfy_absence_without_sampling_optional_parameters ... ok
+test no_request_record_never_invents_a_body_from_http_verb_or_response_schema ... ok
+test malformed_and_contradictory_selectors_are_insufficient_endpoint_evidence ... ok
+test pattern_contradictory_predicates_cannot_certify_a_sample ... ok
+test mapping_selector_keys_reject_typos_and_incomplete_conditions_keep_the_limitation ... ok
+test pattern_backreferences_cannot_be_treated_as_literal_digits ... ok
+test pattern_length_and_alternative_budgets_fail_closed ... ok
+test pattern_uppercase_and_size_cannot_certify_a_lowercase_fallback ... ok
+test positive_is_not_fabricated_as_minimum_one_for_fractional_values ... ok
+test positive_and_pattern_allow_null_unless_not_null_is_present ... ok
+test pattern_unverified_predicates_abstain_for_literals_enums_and_parameters ... ok
+test post_generated_ids_require_fixtures_but_updates_keep_them ... ok
+test required_query_inequalities_check_samples_and_allow_explicit_satisfying_values ... ok
+test presence_selectors_sample_bound_parameters_and_route_only_names ... ok
+test request_parameter_metadata_takes_precedence_over_response_metadata ... ok
+test required_cycles_unresolved_references_any_unknown_and_void_are_errors ... ok
+test post_generated_not_null_identifier_cannot_be_silently_omitted ... ok
+test route_regex_samples_digits_literals_and_checks_even_explicit_values ... ok
+test post_generated_nullable_identifier_requires_explicit_operation_semantics ... ok
+test response_metadata_fallback_required_params_only_and_static_raw_path_preserved ... ok
+test selector_conjunctions_are_order_independent_and_preserve_exact_equality_values ... ok
+test status_range_and_204_never_disable_nonvoid_or_unresolved_body_assertions ... ok
+test root_level_string_body_is_marked_raw_text_and_requires_a_string_fixture ... ok
+test temporal_format_round_trips_and_never_changes_wire_compatibility ... ok
+test supported_pattern_samples_respect_size_and_other_constraints ... ok
+test temporal_route_regex_cannot_replace_a_formatted_sample_with_a_word ... ok
+test union_constraints_apply_to_every_selected_branch_and_pattern_is_never_certified ... ok
+test unsupported_route_regex_needs_fixture_and_labels_configured_responsibility ... ok
+test unsafe_explicit_path_values_and_wildcards_are_rejected ... ok
+test temporal_samples_keep_explicit_format_through_refs_and_validate_constraints ... ok
+test unverified_atomic_groups_classes_and_lookarounds_require_fixtures ... ok
+test temporal_scalars_sample_iso_8601_instead_of_a_word ... ok
+test unsupported_runtime_request_never_manufactures_a_payload ... ok
+test unsupported_pattern_has_reason_code_and_requires_explicit_fixture ... ok
+test unsupported_reason_code_round_trips_and_wins_over_generic_wording ... ok
+
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\signing_test.rs (target\debug\deps\signing_test-197fb4e3192701ca.exe)
+
+running 3 tests
+test test_trust_policy_defaults_require_signatures_to_true ... ok
+test test_ed25519_envelope_signing_and_verification ... FAILED
+test test_admission_policy_enforces_required_signature ... FAILED
+
+failures:
+
+---- test_ed25519_envelope_signing_and_verification stdout ----
+
+thread 'test_ed25519_envelope_signing_and_verification' (8884) panicked at crates\platform\contract-core\tests\signing_test.rs:15:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_admission_policy_enforces_required_signature stdout ----
+
+thread 'test_admission_policy_enforces_required_signature' (39376) panicked at crates\platform\contract-core\tests\signing_test.rs:15:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_admission_policy_enforces_required_signature
+    test_ed25519_envelope_signing_and_verification
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p contract-core --test signing_test`
+     Running tests\synthesis_test.rs (target\debug\deps\synthesis_test-fdd02b135e5fb459.exe)
+
+running 43 tests
+test explicit_request_fixture_api_rejects_other_frameworks_without_changing_legacy_wrappers ... FAILED
+test junit5_never_infers_a_request_body_from_response_or_http_method ... FAILED
+test fast_check_fixtures_supply_path_values_headers_and_bearer_auth ... FAILED
+test fast_check_deep_nested_nullable_and_array_validation ... FAILED
+test fast_check_nested_array_and_deep_entity_projections ... FAILED
+test junit5_nullable_container_properties_get_nested_assertions ... FAILED
+test fast_check_fixtures_supply_non_get_request_method_body_and_status ... FAILED
+test deeply_nested_unsupported_response_cannot_become_a_status_only_pass ... FAILED
+test junit5_auth_sql_session_and_result_lifecycle_are_opt_in_and_exception_safe ... FAILED
+test junit5_import_matches_the_target_spring_boot_major ... FAILED
+test junit5_explicit_object_and_scalar_bodies_are_json_and_java_escaped ... FAILED
+test junit5_helpers_preserve_java8_syntax_and_classify_thrown_auth_causes ... FAILED
+test junit5_required_query_and_path_values_use_request_schema_and_explicit_overrides ... FAILED
+test junit5_root_level_string_body_is_sent_as_raw_text ... FAILED
+test junit5_status_is_exact_204_requires_explicit_void_and_response_matchers_are_unchanged ... FAILED
+test junit5_unknown_required_request_body_emits_a_failing_test_and_zero_attempt_record ... FAILED
+test junit5_wrappers_automatically_sample_only_the_exact_request_pair ... FAILED
+test nullable_union_response_still_fails_closed ... FAILED
+test recursive_shape_abstains_instead_of_emitting_true ... FAILED
+test remediation_generated_java_matchers_reject_enum_and_nullable_mutations ... ok
+test remediation_enum_asserts_membership_not_just_scalar_type ... FAILED
+test remediation_fast_check_never_gets_nonget_endpoints ... FAILED
+test remediation_generated_redaction_helper_compiles_and_redacts_at_runtime ... ok
+test remediation_java_json_paths_are_literal_escaped ... FAILED
+test remediation_legacy_java_routes_escape_literals_and_comment_newlines ... FAILED
+test remediation_partial_and_status_only_are_not_full_contract_passes ... FAILED
+test remediation_recursive_and_unresolved_refs_abstain_without_advertised_coverage ... FAILED
+test remediation_numeric_enums_use_compilable_java_literals ... FAILED
+test remediation_request_diagnostics_do_not_advertise_contract_checks ... FAILED
+test remediation_required_nullable_checks_nonnull_type_or_abstains ... FAILED
+test remediation_runtime_response_evidence_is_redacted_before_emission ... FAILED
+test remediation_union_cannot_advertise_full_contract_coverage ... FAILED
+test test_fast_check_generated_test_is_not_circular ... FAILED
+test test_fast_check_synthesis_spring_sample ... FAILED
+test test_jqwik_synthesis_spring_sample ... FAILED
+test test_junit5_generated_test_asserts_contract_fields ... FAILED
+test test_junit4_synthesis_spring_sample ... FAILED
+test test_junit5_synthesis_spring_sample ... FAILED
+test test_strict_abstention_on_unknown_wire_type ... FAILED
+test test_supertest_synthesis_generates_valid_nestjs_spec ... FAILED
+test unresolved_ref_shape_abstains_instead_of_skipping_the_property ... FAILED
+test unsupported_request_emits_structured_reason_and_fixture_preserves_response_assertions ... FAILED
+test unsupported_response_is_an_executable_diagnostic_not_a_silent_skip ... FAILED
+
+failures:
+
+---- explicit_request_fixture_api_rejects_other_frameworks_without_changing_legacy_wrappers stdout ----
+
+thread 'explicit_request_fixture_api_rejects_other_frameworks_without_changing_legacy_wrappers' (28584) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- junit5_never_infers_a_request_body_from_response_or_http_method stdout ----
+
+thread 'junit5_never_infers_a_request_body_from_response_or_http_method' (32120) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- fast_check_fixtures_supply_path_values_headers_and_bearer_auth stdout ----
+
+thread 'fast_check_fixtures_supply_path_values_headers_and_bearer_auth' (33536) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- fast_check_deep_nested_nullable_and_array_validation stdout ----
+
+thread 'fast_check_deep_nested_nullable_and_array_validation' (2708) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- fast_check_nested_array_and_deep_entity_projections stdout ----
+
+thread 'fast_check_nested_array_and_deep_entity_projections' (11384) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_nullable_container_properties_get_nested_assertions stdout ----
+
+thread 'junit5_nullable_container_properties_get_nested_assertions' (7348) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- fast_check_fixtures_supply_non_get_request_method_body_and_status stdout ----
+
+thread 'fast_check_fixtures_supply_non_get_request_method_body_and_status' (29176) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- deeply_nested_unsupported_response_cannot_become_a_status_only_pass stdout ----
+
+thread 'deeply_nested_unsupported_response_cannot_become_a_status_only_pass' (30648) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_auth_sql_session_and_result_lifecycle_are_opt_in_and_exception_safe stdout ----
+
+thread 'junit5_auth_sql_session_and_result_lifecycle_are_opt_in_and_exception_safe' (19472) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_import_matches_the_target_spring_boot_major stdout ----
+
+thread 'junit5_import_matches_the_target_spring_boot_major' (33296) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_explicit_object_and_scalar_bodies_are_json_and_java_escaped stdout ----
+
+thread 'junit5_explicit_object_and_scalar_bodies_are_json_and_java_escaped' (4708) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_helpers_preserve_java8_syntax_and_classify_thrown_auth_causes stdout ----
+
+thread 'junit5_helpers_preserve_java8_syntax_and_classify_thrown_auth_causes' (11840) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_required_query_and_path_values_use_request_schema_and_explicit_overrides stdout ----
+
+thread 'junit5_required_query_and_path_values_use_request_schema_and_explicit_overrides' (29156) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_root_level_string_body_is_sent_as_raw_text stdout ----
+
+thread 'junit5_root_level_string_body_is_sent_as_raw_text' (20976) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_status_is_exact_204_requires_explicit_void_and_response_matchers_are_unchanged stdout ----
+
+thread 'junit5_status_is_exact_204_requires_explicit_void_and_response_matchers_are_unchanged' (19756) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_unknown_required_request_body_emits_a_failing_test_and_zero_attempt_record stdout ----
+
+thread 'junit5_unknown_required_request_body_emits_a_failing_test_and_zero_attempt_record' (38924) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- junit5_wrappers_automatically_sample_only_the_exact_request_pair stdout ----
+
+thread 'junit5_wrappers_automatically_sample_only_the_exact_request_pair' (30820) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- nullable_union_response_still_fails_closed stdout ----
+
+thread 'nullable_union_response_still_fails_closed' (16000) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- recursive_shape_abstains_instead_of_emitting_true stdout ----
+
+thread 'recursive_shape_abstains_instead_of_emitting_true' (27656) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_enum_asserts_membership_not_just_scalar_type stdout ----
+
+thread 'remediation_enum_asserts_membership_not_just_scalar_type' (27812) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_fast_check_never_gets_nonget_endpoints stdout ----
+
+thread 'remediation_fast_check_never_gets_nonget_endpoints' (12916) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_java_json_paths_are_literal_escaped stdout ----
+
+thread 'remediation_java_json_paths_are_literal_escaped' (33136) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_legacy_java_routes_escape_literals_and_comment_newlines stdout ----
+
+thread 'remediation_legacy_java_routes_escape_literals_and_comment_newlines' (35540) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_partial_and_status_only_are_not_full_contract_passes stdout ----
+
+thread 'remediation_partial_and_status_only_are_not_full_contract_passes' (14424) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_recursive_and_unresolved_refs_abstain_without_advertised_coverage stdout ----
+
+thread 'remediation_recursive_and_unresolved_refs_abstain_without_advertised_coverage' (2944) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_numeric_enums_use_compilable_java_literals stdout ----
+
+thread 'remediation_numeric_enums_use_compilable_java_literals' (22780) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_request_diagnostics_do_not_advertise_contract_checks stdout ----
+
+thread 'remediation_request_diagnostics_do_not_advertise_contract_checks' (37184) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_required_nullable_checks_nonnull_type_or_abstains stdout ----
+
+thread 'remediation_required_nullable_checks_nonnull_type_or_abstains' (25944) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_runtime_response_evidence_is_redacted_before_emission stdout ----
+
+thread 'remediation_runtime_response_evidence_is_redacted_before_emission' (13264) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_union_cannot_advertise_full_contract_coverage stdout ----
+
+thread 'remediation_union_cannot_advertise_full_contract_coverage' (15632) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_fast_check_generated_test_is_not_circular stdout ----
+
+thread 'test_fast_check_generated_test_is_not_circular' (23728) panicked at crates\platform\contract-core\tests\synthesis_test.rs:220:43:
+Fixture must be readable: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_fast_check_synthesis_spring_sample stdout ----
+
+thread 'test_fast_check_synthesis_spring_sample' (20264) panicked at crates\platform\contract-core\tests\synthesis_test.rs:86:43:
+Fixture must be readable: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_jqwik_synthesis_spring_sample stdout ----
+
+thread 'test_jqwik_synthesis_spring_sample' (41468) panicked at crates\platform\contract-core\tests\synthesis_test.rs:68:43:
+Fixture must be readable: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_junit5_generated_test_asserts_contract_fields stdout ----
+
+thread 'test_junit5_generated_test_asserts_contract_fields' (24816) panicked at crates\platform\contract-core\tests\synthesis_test.rs:195:43:
+Fixture must be readable: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_junit4_synthesis_spring_sample stdout ----
+
+thread 'test_junit4_synthesis_spring_sample' (17584) panicked at crates\platform\contract-core\tests\synthesis_test.rs:47:43:
+Fixture must be readable: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_junit5_synthesis_spring_sample stdout ----
+
+thread 'test_junit5_synthesis_spring_sample' (32456) panicked at crates\platform\contract-core\tests\synthesis_test.rs:20:43:
+Fixture must be readable: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_strict_abstention_on_unknown_wire_type stdout ----
+
+thread 'test_strict_abstention_on_unknown_wire_type' (10572) panicked at crates\platform\contract-core\tests\synthesis_test.rs:253:43:
+Fixture must be readable: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_supertest_synthesis_generates_valid_nestjs_spec stdout ----
+
+thread 'test_supertest_synthesis_generates_valid_nestjs_spec' (39800) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- unresolved_ref_shape_abstains_instead_of_skipping_the_property stdout ----
+
+thread 'unresolved_ref_shape_abstains_instead_of_skipping_the_property' (20188) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- unsupported_request_emits_structured_reason_and_fixture_preserves_response_assertions stdout ----
+
+thread 'unsupported_request_emits_structured_reason_and_fixture_preserves_response_assertions' (37088) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- unsupported_response_is_an_executable_diagnostic_not_a_silent_skip stdout ----
+
+thread 'unsupported_response_is_an_executable_diagnostic_not_a_silent_skip' (13968) panicked at crates\platform\contract-core\tests\synthesis_test.rs:311:36:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    deeply_nested_unsupported_response_cannot_become_a_status_only_pass
+    explicit_request_fixture_api_rejects_other_frameworks_without_changing_legacy_wrappers
+    fast_check_deep_nested_nullable_and_array_validation
+    fast_check_fixtures_supply_non_get_request_method_body_and_status
+    fast_check_fixtures_supply_path_values_headers_and_bearer_auth
+    fast_check_nested_array_and_deep_entity_projections
+    junit5_auth_sql_session_and_result_lifecycle_are_opt_in_and_exception_safe
+    junit5_explicit_object_and_scalar_bodies_are_json_and_java_escaped
+    junit5_helpers_preserve_java8_syntax_and_classify_thrown_auth_causes
+    junit5_import_matches_the_target_spring_boot_major
+    junit5_never_infers_a_request_body_from_response_or_http_method
+    junit5_nullable_container_properties_get_nested_assertions
+    junit5_required_query_and_path_values_use_request_schema_and_explicit_overrides
+    junit5_root_level_string_body_is_sent_as_raw_text
+    junit5_status_is_exact_204_requires_explicit_void_and_response_matchers_are_unchanged
+    junit5_unknown_required_request_body_emits_a_failing_test_and_zero_attempt_record
+    junit5_wrappers_automatically_sample_only_the_exact_request_pair
+    nullable_union_response_still_fails_closed
+    recursive_shape_abstains_instead_of_emitting_true
+    remediation_enum_asserts_membership_not_just_scalar_type
+    remediation_fast_check_never_gets_nonget_endpoints
+    remediation_java_json_paths_are_literal_escaped
+    remediation_legacy_java_routes_escape_literals_and_comment_newlines
+    remediation_numeric_enums_use_compilable_java_literals
+    remediation_partial_and_status_only_are_not_full_contract_passes
+    remediation_recursive_and_unresolved_refs_abstain_without_advertised_coverage
+    remediation_request_diagnostics_do_not_advertise_contract_checks
+    remediation_required_nullable_checks_nonnull_type_or_abstains
+    remediation_runtime_response_evidence_is_redacted_before_emission
+    remediation_union_cannot_advertise_full_contract_coverage
+    test_fast_check_generated_test_is_not_circular
+    test_fast_check_synthesis_spring_sample
+    test_jqwik_synthesis_spring_sample
+    test_junit4_synthesis_spring_sample
+    test_junit5_generated_test_asserts_contract_fields
+    test_junit5_synthesis_spring_sample
+    test_strict_abstention_on_unknown_wire_type
+    test_supertest_synthesis_generates_valid_nestjs_spec
+    unresolved_ref_shape_abstains_instead_of_skipping_the_property
+    unsupported_request_emits_structured_reason_and_fixture_preserves_response_assertions
+    unsupported_response_is_an_executable_diagnostic_not_a_silent_skip
+
+test result: FAILED. 2 passed; 41 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p contract-core --test synthesis_test`
+     Running tests\v2_digest_parity.rs (target\debug\deps\v2_digest_parity-88075c894ce6b454.exe)
+
+running 2 tests
+test test_spring_sample_v2_digest_parity ... FAILED
+test test_v2_struct_path_digest_parity ... ok
+
+failures:
+
+---- test_spring_sample_v2_digest_parity stdout ----
+
+thread 'test_spring_sample_v2_digest_parity' (25956) panicked at crates\platform\contract-core\tests\v2_digest_parity.rs:36:29:
+failed to read E:\sajimora-verify\g0\20261103-769912d\crates\platform\contract-core\../../fixtures/spring-sample.contract.json: The system cannot find the path specified. (os error 3)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_spring_sample_v2_digest_parity
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+error: test failed, to rerun pass `-p contract-core --test v2_digest_parity`
+     Running tests\wildcard_specificity_test.rs (target\debug\deps\wildcard_specificity_test-c26f6c460bde1f86.exe)
+
+running 2 tests
+test resolved_client_links_the_concrete_handler_not_the_catch_all ... ok
+test unresolved_prefix_client_never_links_a_catch_all ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_ai-143507356ba399cd.exe)
+
+running 3 tests
+test tests::test_slot_tagging_create_route ... ok
+test tests::test_expand_engine_e2e ... ok
+test tests::test_slot_tagging_get_route ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\week6_verification.rs (target\debug\deps\week6_verification-ba5d3d2307b2cd5c.exe)
+
+running 2 tests
+test test_sub_50ms_cached_incremental_recomputation ... ok
+test test_intent_expansion_and_fail_closed_gate ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_codegen-b55c0452d5982167.exe)
+
+running 12 tests
+test tests::test_m5_standalone_codegen_arithmetic_and_function_calls ... ok
+test tests::test_cranelift_native_route_compilation_and_execution ... ok
+test tests::test_m5_standalone_list_collection_and_in_bounds_access ... ok
+test tests::test_m5_standalone_codegen_for_range_loop_accumulation ... ok
+test tests::test_request_arena_alloc_and_reset ... ok
+test tests::test_m5_runtime_list_out_of_bounds_fail_closed_panic_e303 ... ok
+test tests::test_m5_verify_branches_nested_if_otherwise_jit_and_aot ... ok
+test tests::test_m5_verify_arithmetic_computation_jit_and_aot ... ok
+test tests::test_m5_compiled_program_invalid_list_index_fails_closed_exit_134 ... ok
+test tests::test_m5_standalone_aot_emitter_produces_compilable_native_executable ... ok
+test tests::test_m5_verify_records_field_access_and_arithmetic_jit_and_aot ... ok
+test tests::test_m5_verify_loops_range_and_collection_with_break_and_continue ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.44s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_contract-64de4865292f80b8.exe)
+
+running 6 tests
+test tests::test_canonical_json_sorting_and_digest ... ok
+test tests::test_envelope_sealing_integrity_and_signing ... FAILED
+test tests::test_cross_service_dependency_graph ... ok
+test tests::test_valid_bidirectional_evolution_passes ... FAILED
+test tests::test_breaking_outbound_evolution_fails ... ok
+test tests::test_breaking_inbound_evolution_fails ... ok
+
+failures:
+
+---- tests::test_envelope_sealing_integrity_and_signing stdout ----
+
+thread 'tests::test_envelope_sealing_integrity_and_signing' (11204) panicked at crates\compiler\sajimora-contract\src\lib.rs:52:54:
+Failed to read user_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::test_valid_bidirectional_evolution_passes stdout ----
+
+thread 'tests::test_valid_bidirectional_evolution_passes' (15108) panicked at crates\compiler\sajimora-contract\src\lib.rs:110:54:
+Failed to read user_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    tests::test_envelope_sealing_integrity_and_signing
+    tests::test_valid_bidirectional_evolution_passes
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sajimora-contract --lib`
+     Running tests\golden_v05_regression.rs (target\debug\deps\golden_v05_regression-1e148edfddde235f.exe)
+
+running 2 tests
+test test_golden_v05_order_service_regression ... FAILED
+test test_golden_v05_user_service_regression ... FAILED
+
+failures:
+
+---- test_golden_v05_order_service_regression stdout ----
+
+thread 'test_golden_v05_order_service_regression' (19116) panicked at crates\compiler\sajimora-contract\tests\golden_v05_regression.rs:74:10:
+Failed to read golden v0.5 fixture: examples/order_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_golden_v05_user_service_regression stdout ----
+
+thread 'test_golden_v05_user_service_regression' (33280) panicked at crates\compiler\sajimora-contract\tests\golden_v05_regression.rs:18:10:
+Failed to read golden v0.5 fixture: examples/user_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    test_golden_v05_order_service_regression
+    test_golden_v05_user_service_regression
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sajimora-contract --test golden_v05_regression`
+     Running unittests src\lib.rs (target\debug\deps\sajimora_ffi-e8780346cc5d9cc4.exe)
+
+running 2 tests
+test tests::test_c_header_generation_user_service ... ok
+test tests::test_two_tier_native_library_isolation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_hir-c6cd89537b7a3c16.exe)
+
+running 6 tests
+test tests::test_salsa_incremental_recomputation_sub_50ms ... FAILED
+test tests::test_m3_lower_collections_and_loops ... ok
+test tests::test_lower_m2_functions_records_and_statements ... ok
+test tests::test_m3_cst_driven_range_lowering_robustness ... ok
+test tests::test_m4_salsa_query_invalidation_on_capability_change ... ok
+test tests::test_salsa_lower_user_service ... FAILED
+
+failures:
+
+---- tests::test_salsa_incremental_recomputation_sub_50ms stdout ----
+
+thread 'tests::test_salsa_incremental_recomputation_sub_50ms' (17004) panicked at crates\compiler\sajimora-hir\src\lib.rs:144:54:
+Failed to read user_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::test_salsa_lower_user_service stdout ----
+
+thread 'tests::test_salsa_lower_user_service' (34052) panicked at crates\compiler\sajimora-hir\src\lib.rs:25:54:
+Failed to read user_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    tests::test_salsa_incremental_recomputation_sub_50ms
+    tests::test_salsa_lower_user_service
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p sajimora-hir --lib`
+     Running unittests src\main.rs (target\debug\deps\sjm-c520295fed12c1ce.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_lsp-a95fc543bd2ca87d.exe)
+
+running 4 tests
+test tests::test_lsp_server_initialize_roundtrip ... ok
+test tests::test_lsp_diagnostics_unexpanded_intent ... ok
+test tests::test_lsp_hover_schema_and_choice ... ok
+test tests::test_lsp_code_action_expand_intent ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_mcp-b2ec4a35bb2db0e0.exe)
+
+running 2 tests
+test server::summary_tests::summary_preserves_unknown_and_full_is_exact ... ok
+test server::summary_tests::summary_names_reason_codes_without_the_per_item_payload ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\sajimora_mcp-0c6c1c70942aa3bd.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\benchmark_20.rs (target\debug\deps\benchmark_20-9251fe498818c323.exe)
+
+running 1 test
+test test_20_api_changes_benchmark ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running tests\e2e_parity_cli_mcp.rs (target\debug\deps\e2e_parity_cli_mcp-7e336c94f4afe19b.exe)
+
+running 1 test
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora-e2e-parity-parity-check-30764-1793704727380110600/.git/
+[master (root-commit) d4884a0] initial commit
+ 3 files changed, 29 insertions(+)
+ create mode 100644 backend/src/main/java/com/example/ApiController.java
+ create mode 100644 frontend/package.json
+ create mode 100644 frontend/src/api.ts
+test test_cli_and_mcp_exact_parity_on_breaking_and_preserved_changes ... FAILED
+
+failures:
+
+---- test_cli_and_mcp_exact_parity_on_breaking_and_preserved_changes stdout ----
+
+thread 'test_cli_and_mcp_exact_parity_on_breaking_and_preserved_changes' (5764) panicked at crates\platform\sajimora-mcp\tests\e2e_parity_cli_mcp.rs:252:10:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_cli_and_mcp_exact_parity_on_breaking_and_preserved_changes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+error: test failed, to rerun pass `-p sajimora-mcp --test e2e_parity_cli_mcp`
+     Running tests\mcp_integration.rs (target\debug\deps\mcp_integration-51b089f766817ba8.exe)
+
+running 15 tests
+test test_mcp_gen_invariants_tool ... FAILED
+test test_mcp_heal_tool ... FAILED
+test test_mcp_gen_unit_tool ... FAILED
+test test_mcp_call_tool_valid_and_cli_equivalence ... FAILED
+test test_mcp_breaking_change_likely_violated ... FAILED
+test test_mcp_init_and_list_tools ... FAILED
+test test_mcp_tampered_artifact_admission_error ... FAILED
+test test_mcp_cancellation_and_eof_shutdown ... FAILED
+test test_mcp_parallel_call_isolation ... FAILED
+test test_mcp_invalid_arguments_rejected ... FAILED
+test test_mcp_unauthorized_path_rejected ... FAILED
+test test_mcp_verify_behavior_tool ... FAILED
+test test_mcp_run_pipeline_tool ... FAILED
+test test_mcp_verify_abstains_without_consumer_evidence ... FAILED
+test test_mcp_change_evaluate_tool ... FAILED
+
+failures:
+
+---- test_mcp_gen_invariants_tool stdout ----
+
+thread 'test_mcp_gen_invariants_tool' (13740) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_heal_tool stdout ----
+
+thread 'test_mcp_heal_tool' (17224) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_gen_unit_tool stdout ----
+
+thread 'test_mcp_gen_unit_tool' (9820) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_call_tool_valid_and_cli_equivalence stdout ----
+
+thread 'test_mcp_call_tool_valid_and_cli_equivalence' (19232) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:303:5:
+assertion failed: base_file.exists()
+
+---- test_mcp_breaking_change_likely_violated stdout ----
+
+thread 'test_mcp_breaking_change_likely_violated' (36776) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_init_and_list_tools stdout ----
+
+thread 'test_mcp_init_and_list_tools' (27180) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_mcp_tampered_artifact_admission_error stdout ----
+
+thread 'test_mcp_tampered_artifact_admission_error' (18280) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_cancellation_and_eof_shutdown stdout ----
+
+thread 'test_mcp_cancellation_and_eof_shutdown' (20640) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_parallel_call_isolation stdout ----
+
+thread 'test_mcp_parallel_call_isolation' (5732) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_invalid_arguments_rejected stdout ----
+
+thread 'test_mcp_invalid_arguments_rejected' (35548) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_unauthorized_path_rejected stdout ----
+
+thread 'test_mcp_unauthorized_path_rejected' (7368) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_verify_behavior_tool stdout ----
+
+thread 'test_mcp_verify_behavior_tool' (28820) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_run_pipeline_tool stdout ----
+
+thread 'test_mcp_run_pipeline_tool' (22560) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+---- test_mcp_verify_abstains_without_consumer_evidence stdout ----
+
+thread 'test_mcp_verify_abstains_without_consumer_evidence' (9912) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:779:6:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_mcp_change_evaluate_tool stdout ----
+
+thread 'test_mcp_change_evaluate_tool' (41768) panicked at crates\platform\sajimora-mcp\tests\mcp_integration.rs:77:9:
+mcp binary not found at "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora-mcp.exe"
+
+
+failures:
+    test_mcp_breaking_change_likely_violated
+    test_mcp_call_tool_valid_and_cli_equivalence
+    test_mcp_cancellation_and_eof_shutdown
+    test_mcp_change_evaluate_tool
+    test_mcp_gen_invariants_tool
+    test_mcp_gen_unit_tool
+    test_mcp_heal_tool
+    test_mcp_init_and_list_tools
+    test_mcp_invalid_arguments_rejected
+    test_mcp_parallel_call_isolation
+    test_mcp_run_pipeline_tool
+    test_mcp_tampered_artifact_admission_error
+    test_mcp_unauthorized_path_rejected
+    test_mcp_verify_abstains_without_consumer_evidence
+    test_mcp_verify_behavior_tool
+
+test result: FAILED. 0 passed; 15 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+
+error: test failed, to rerun pass `-p sajimora-mcp --test mcp_integration`
+     Running tests\measure_exact_tokens.rs (target\debug\deps\measure_exact_tokens-38d0623f3489e873.exe)
+
+running 1 test
+test measure_exact_tokens_per_api ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests\query_integration.rs (target\debug\deps\query_integration-cdf1a482b61175c3.exe)
+
+running 1 test
+test test_query_and_what_if_on_thingsboard ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\stat_cache_benchmark.rs (target\debug\deps\stat_cache_benchmark-f9b3362f14e26fde.exe)
+
+running 1 test
+test test_endpoint_impact_stat_cache_on_thingsboard ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.52s
+
+     Running tests\test_telemetry.rs (target\debug\deps\test_telemetry-4e85cd361aadfd1b.exe)
+
+running 1 test
+test print_sample_telemetry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\verify_revision.rs (target\debug\deps\verify_revision-024085bf7aaf20b9.exe)
+
+running 17 tests
+test escapes_and_unreadable_artifacts_are_reported_not_dropped ... ok
+test malformed_config_is_surfaced_as_a_rejection ... ok
+test discovery_precedence_is_deterministic_and_deduplicates ... ok
+test a_sibling_reached_through_a_reparse_point_cannot_escape_the_roots ... ok
+test discovered_consumer_feeds_the_comparison_service ... ok
+test missing_baseline_is_an_analysis_error_not_a_preservation ... ok
+test no_consumer_contract_abstains_and_never_preserves ... ok
+test symlinked_artifact_is_not_read ... ok
+test target_services_filter_narrows_the_consumer_set ... ok
+test two_runs_over_unchanged_inputs_produce_identical_bytes ... ok
+fatal: Needed a single revision
+test verify_rejects_a_repo_root_outside_the_allowed_roots ... ok
+test revisions_are_resolved_explicitly_and_option_like_input_is_rejected ... ok
+test staged_mode_ignores_unstaged_bytes ... ok
+test a_staged_naming_config_change_is_never_admitted_as_preserved ... ok
+test commit_range_reads_trees_without_the_working_tree ... ok
+test snake_case_manifest_roots_are_honoured ... ok
+test staged_mode_refuses_an_unmerged_index ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.65s
+
+     Running tests\what_if_semantics_test.rs (target\debug\deps\what_if_semantics_test-3fdb74a24a66d33a.exe)
+
+running 8 tests
+test delete_endpoint_requires_a_route ... ok
+test unknown_action_is_rejected ... ok
+test candidate_code_is_parsed_by_the_real_extractor ... ok
+test rename_without_annotation_is_breaking_with_exact_dto ... ok
+test rename_with_retained_json_property_is_preserved ... ok
+test unparseable_or_route_free_candidate_code_is_inconclusive ... ok
+test unknown_dto_and_field_are_inconclusive_not_breaking ... ok
+test delete_endpoint_uses_route_and_method ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_parser-d057b6b847962b61.exe)
+
+running 10 tests
+test tests::test_parse_choices ... ok
+test tests::test_parse_define_record ... ok
+test tests::test_parse_standalone_entry_point_bare ... ok
+test tests::test_parse_standalone_entry_point_with_permission ... ok
+test tests::test_parse_service_entry_point_with_mount ... ok
+test tests::test_parse_invalid_entry_point_diagnostics ... ok
+test tests::test_m3_parse_collections_and_loops ... ok
+test tests::test_parse_standalone_demo_file ... FAILED
+test tests::test_parse_top_level_functions ... ok
+test tests::test_parse_user_service ... FAILED
+
+failures:
+
+---- tests::test_parse_standalone_demo_file stdout ----
+
+thread 'tests::test_parse_standalone_demo_file' (34640) panicked at crates\compiler\sajimora-parser\src\lib.rs:70:54:
+Failed to read standalone_demo.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::test_parse_user_service stdout ----
+
+thread 'tests::test_parse_user_service' (32468) panicked at crates\compiler\sajimora-parser\src\lib.rs:37:54:
+Failed to read user_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    tests::test_parse_standalone_demo_file
+    tests::test_parse_user_service
+
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sajimora-parser --lib`
+     Running unittests src\main.rs (target\debug\deps\sajimora-bc7c2e30a8d55f71.exe)
+
+running 28 tests
+test generate_tests::boot_version_tests::detects_both_pom_layouts_and_gradle ... ok
+test clean::tests::test_safe_repo_path_confines_to_root ... ok
+test check_contract::output_tests::replaces_existing_report_and_cleans_temporary_files ... ok
+test check_contract::output_tests::locked_destination_preserves_old_report_on_failure ... ok
+test generate_tests::remediation_tests::remediation_atomic_validation_failure_preserves_prior_binary_tail ... ok
+test generate_tests::remediation_tests::remediation_explicit_backend_root_controls_paths_and_boot_version ... FAILED
+test init::detection_tests::child_module_without_an_in_repo_aggregator_is_kept ... ok
+test init::detection_tests::gradle_settings_include_collapses_to_the_root ... ok
+test init::detection_tests::java_module_keeps_the_spring_lane ... ok
+test init::detection_tests::maven_aggregator_root_wins_over_the_module_that_sorts_first ... ok
+test run::tests::assertion_counters_are_structured_or_unavailable ... ok
+test init::detection_tests::nested_maven_module_collapses_through_every_aggregator ... ok
+test run::tests::jest_counts_require_applicable_cases_and_consistency ... ok
+test run::tests::malformed_and_inconsistent_results_are_rejected ... ok
+test run::tests::no_counts_or_zero_or_skipped_or_failed_process_never_pass ... ok
+test run::tests::offline_retry_requires_resolution_failure_before_any_tests ... ok
+test run::tests::module_gradle_metadata_does_not_select_parent_maven_wrapper ... ok
+test run::tests::unrelated_suites_are_not_contract_execution_evidence ... ok
+test run::xml_hierarchy_rejects_mixed_cases_and_unreconciled_parent_summaries ... ok
+test run::tests::structured_results_aggregate_leaf_suites_and_errors_and_skips ... ok
+test run::tests::nesting_framework_is_identified_not_guessed ... ok
+test init::detection_tests::nextjs_app_router_is_detected_and_never_becomes_the_frontend ... ok
+test init::detection_tests::frontend_beside_a_nestjs_backend_is_still_found ... ok
+test init::detection_tests::nestjs_backend_is_detected_and_never_becomes_the_frontend ... ok
+test init::detection_tests::express_backend_is_detected_and_never_becomes_the_frontend ... ok
+test init::detection_tests::polyglot_nestjs_app_is_not_collapsed_into_a_maven_aggregator ... ok
+test init::detection_tests::nested_nestjs_app_outranks_a_workspace_root_that_only_contains_it ... ok
+test doctor::tests::permission_probe_preserves_existing_file ... ok
+
+failures:
+
+---- generate_tests::remediation_tests::remediation_explicit_backend_root_controls_paths_and_boot_version stdout ----
+
+thread 'generate_tests::remediation_tests::remediation_explicit_backend_root_controls_paths_and_boot_version' (33340) panicked at crates\cli\sajimora-cli\src\generate_tests.rs:1096:73:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    generate_tests::remediation_tests::remediation_explicit_backend_root_controls_paths_and_boot_version
+
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.73s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --bin sajimora`
+     Running unittests src\source_pilot.rs (target\debug\deps\sajimora_source_pilot-c0b00cc77788a88a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\build_telemetry_cli.rs (target\debug\deps\build_telemetry_cli-cc3115928b266798.exe)
+
+running 2 tests
+
+📡 Building sealed telemetry envelope for service: sample-service
+  [OK] Ingesting JaCoCo coverage from: "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-telemetry-1793704769836162000\\jacoco.xml"
+  [OK] Ingesting OpenTelemetry spans from: "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-telemetry-1793704769836162000\\otel.json"
+test build_telemetry_help_exposes_arguments ... ok
+
+✅ Sealed telemetry artifact written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-telemetry-1793704769836162000\\telemetry.contract.json"
+test build_telemetry_produces_valid_sealed_artifact ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.90s
+
+     Running tests\change_evaluate.rs (target\debug\deps\change_evaluate-ec78d7e1b204f6de.exe)
+
+running 6 tests
+test content_changing_rename_is_reported_as_a_declared_rename ... ok
+test rename_and_symbol_expectations_are_evaluated_structurally ... ok
+test invalid_ecms_are_rejected_before_any_report_is_written ... ok
+test a_symbol_rename_on_a_new_file_is_unverifiable_not_absent_from_base ... ok
+test intended_unintended_unobserved_and_boundary_are_distinguished ... ok
+test output_paths_are_guarded_and_reports_are_byte_deterministic ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.84s
+
+     Running tests\cli_integration.rs (target\debug\deps\cli_integration-514b8b0fa9f5b33d.exe)
+
+running 20 tests
+test binary_executable_without_node ... FAILED
+test help_exits_zero ... FAILED
+test finding_has_required_fields ... FAILED
+test breaking_change_likely_violated ... FAILED
+test incomplete_artifact_inconclusive_exits_zero ... FAILED
+test invalid_policy_mode_is_usage_error_exit_2 ... FAILED
+test missing_required_flags_exits_nonzero ... FAILED
+test nonexistent_file_exits_nonzero ... FAILED
+test unicode_path_with_spaces_works ... FAILED
+test no_trust_flag_exits_nonzero ... FAILED
+test output_is_deterministic ... FAILED
+test malformed_json_exits_nonzero ... FAILED
+test out_flag_writes_file_stdout_is_empty ... FAILED
+test report_has_required_top_level_fields ... FAILED
+test same_backend_preserved_or_inconclusive ... FAILED
+test tampered_artifact_admission_error ... FAILED
+test test_invalid_trust_policy_path_fails_with_exit_code_4 ... FAILED
+test trust_policy_and_trusted_local_mutually_exclusive ... FAILED
+test version_exits_zero ... FAILED
+test wrong_kind_target_analysis_error ... FAILED
+
+failures:
+
+---- binary_executable_without_node stdout ----
+
+thread 'binary_executable_without_node' (25088) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:557:5:
+sajimora binary must exist at E:\sajimora-verify\g0\20261103-769912d\crates\target\debug\sajimora.exe
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- help_exits_zero stdout ----
+
+thread 'help_exits_zero' (23976) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- finding_has_required_fields stdout ----
+
+thread 'finding_has_required_fields' (40420) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- breaking_change_likely_violated stdout ----
+
+thread 'breaking_change_likely_violated' (22908) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- incomplete_artifact_inconclusive_exits_zero stdout ----
+
+thread 'incomplete_artifact_inconclusive_exits_zero' (39524) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- invalid_policy_mode_is_usage_error_exit_2 stdout ----
+
+thread 'invalid_policy_mode_is_usage_error_exit_2' (37236) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- missing_required_flags_exits_nonzero stdout ----
+
+thread 'missing_required_flags_exits_nonzero' (11812) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- nonexistent_file_exits_nonzero stdout ----
+
+thread 'nonexistent_file_exits_nonzero' (25812) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- unicode_path_with_spaces_works stdout ----
+
+thread 'unicode_path_with_spaces_works' (32624) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:529:30:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- no_trust_flag_exits_nonzero stdout ----
+
+thread 'no_trust_flag_exits_nonzero' (37724) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- output_is_deterministic stdout ----
+
+thread 'output_is_deterministic' (31544) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- malformed_json_exits_nonzero stdout ----
+
+thread 'malformed_json_exits_nonzero' (38828) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- out_flag_writes_file_stdout_is_empty stdout ----
+
+thread 'out_flag_writes_file_stdout_is_empty' (11776) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- report_has_required_top_level_fields stdout ----
+
+thread 'report_has_required_top_level_fields' (39596) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- same_backend_preserved_or_inconclusive stdout ----
+
+thread 'same_backend_preserved_or_inconclusive' (21364) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- tampered_artifact_admission_error stdout ----
+
+thread 'tampered_artifact_admission_error' (30496) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- test_invalid_trust_policy_path_fails_with_exit_code_4 stdout ----
+
+thread 'test_invalid_trust_policy_path_fails_with_exit_code_4' (25676) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- trust_policy_and_trusted_local_mutually_exclusive stdout ----
+
+thread 'trust_policy_and_trusted_local_mutually_exclusive' (32308) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- version_exits_zero stdout ----
+
+thread 'version_exits_zero' (4436) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+---- wrong_kind_target_analysis_error stdout ----
+
+thread 'wrong_kind_target_analysis_error' (35272) panicked at crates\cli\sajimora-cli\tests\cli_integration.rs:54:29:
+failed to run "E:\\sajimora-verify\\g0\\20261103-769912d\\crates\\target\\debug\\sajimora.exe": The system cannot find the path specified. (os error 3)
+
+
+failures:
+    binary_executable_without_node
+    breaking_change_likely_violated
+    finding_has_required_fields
+    help_exits_zero
+    incomplete_artifact_inconclusive_exits_zero
+    invalid_policy_mode_is_usage_error_exit_2
+    malformed_json_exits_nonzero
+    missing_required_flags_exits_nonzero
+    no_trust_flag_exits_nonzero
+    nonexistent_file_exits_nonzero
+    out_flag_writes_file_stdout_is_empty
+    output_is_deterministic
+    report_has_required_top_level_fields
+    same_backend_preserved_or_inconclusive
+    tampered_artifact_admission_error
+    test_invalid_trust_policy_path_fails_with_exit_code_4
+    trust_policy_and_trusted_local_mutually_exclusive
+    unicode_path_with_spaces_works
+    version_exits_zero
+    wrong_kind_target_analysis_error
+
+test result: FAILED. 0 passed; 20 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test cli_integration`
+     Running tests\doctor_preflight_test.rs (target\debug\deps\doctor_preflight_test-fa7cb2eaf64cf7b6.exe)
+
+running 9 tests
+test test_doctor_initialized_valid_config ... FAILED
+test test_doctor_initialized_invalid_config ... ok
+test test_doctor_non_git_directory_fails ... ok
+test test_doctor_uninitialized_with_healthy_git_env ... ok
+test test_doctor_missing_required_tool_for_workflow ... ok
+test test_doctor_missing_optional_tools_warns_only ... ok
+test test_doctor_matching_project_wrapper_without_installed_runner ... ok
+test test_doctor_windows_exe_and_batch_resolution ... ok
+test test_doctor_workflow_toolchain_matrix ... ok
+
+failures:
+
+---- test_doctor_initialized_valid_config stdout ----
+
+thread 'test_doctor_initialized_valid_config' (39872) panicked at crates\cli\sajimora-cli\tests\doctor_preflight_test.rs:394:80:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_doctor_initialized_valid_config
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.17s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test doctor_preflight_test`
+     Running tests\e2e_dashboard_doctor.rs (target\debug\deps\e2e_dashboard_doctor-3955feb8196e0d37.exe)
+
+running 5 tests
+test dashboard_terminal_renders_topology_and_contracts ... FAILED
+test dashboard_generates_valid_html5_file ... FAILED
+test doctor_succeeds_on_healthy_repository ... FAILED
+test doctor_catches_corrupted_contract_artifact ... FAILED
+test doctor_fails_on_uninitialized_repository ... ok
+
+failures:
+
+---- dashboard_terminal_renders_topology_and_contracts stdout ----
+
+thread 'dashboard_terminal_renders_topology_and_contracts' (41848) panicked at crates\cli\sajimora-cli\tests\e2e_dashboard_doctor.rs:105:80:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- dashboard_generates_valid_html5_file stdout ----
+
+thread 'dashboard_generates_valid_html5_file' (14360) panicked at crates\cli\sajimora-cli\tests\e2e_dashboard_doctor.rs:105:80:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- doctor_succeeds_on_healthy_repository stdout ----
+
+thread 'doctor_succeeds_on_healthy_repository' (27744) panicked at crates\cli\sajimora-cli\tests\e2e_dashboard_doctor.rs:105:80:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- doctor_catches_corrupted_contract_artifact stdout ----
+
+thread 'doctor_catches_corrupted_contract_artifact' (30068) panicked at crates\cli\sajimora-cli\tests\e2e_dashboard_doctor.rs:105:80:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    dashboard_generates_valid_html5_file
+    dashboard_terminal_renders_topology_and_contracts
+    doctor_catches_corrupted_contract_artifact
+    doctor_succeeds_on_healthy_repository
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test e2e_dashboard_doctor`
+     Running tests\e2e_lifecycle_pipeline.rs (target\debug\deps\e2e_lifecycle_pipeline-36a9dac6f71e3615.exe)
+
+running 1 test
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora-e2e-pipe-lifecycle-18020-1793704801169563400/.git/
+[master (root-commit) 24bc6bf] Initial full-stack application commit
+ 5 files changed, 42 insertions(+)
+ create mode 100644 backend/pom.xml
+ create mode 100644 backend/src/main/java/com/example/api/OrderController.java
+ create mode 100644 frontend/package.json
+ create mode 100644 frontend/src/orderClient.ts
+ create mode 100644 package.json
+test test_e2e_full_lifecycle_pipeline ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.73s
+
+     Running tests\e2e_metamorphic.rs (target\debug\deps\e2e_metamorphic-e532bbd1ab0a1b64.exe)
+
+running 1 test
+test test_metamorphic_invariance_under_irrelevant_transformations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+     Running tests\e2e_security_dos.rs (target\debug\deps\e2e_security_dos-e77a6e00ec41317e.exe)
+
+running 7 tests
+test test_security_tampered_payload_triggers_admission_error ... FAILED
+test test_security_error_on_non_existent_target_path ... FAILED
+test test_security_dos_excessive_target_artifacts_rejected ... ok
+test test_security_usage_error_on_missing_required_argument ... ok
+Ed25519 keypair and trust policy generated successfully:
+  - Private key:  C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-expired-key-37612-1793704807196120700\keys\sajimora-private.pem (mode 0600)
+  - Public key:   C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-expired-key-37612-1793704807196120700\keys\sajimora-public.pem
+  - Trust policy: C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-expired-key-37612-1793704807196120700\keys\trust-policy.json
+
+Keep the private key outside the analyzed repository and pass it to
+`sajimora sign --key <path>`; ship only the public key and policy.
+Ed25519 keypair and trust policy generated successfully:
+  - Private key:  C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-sig-forgery-37612-1793704807196443700\key_a\sajimora-private.pem (mode 0600)
+  - Public key:   C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-sig-forgery-37612-1793704807196443700\key_a\sajimora-public.pem
+  - Trust policy: C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-sig-forgery-37612-1793704807196443700\key_a\trust-policy.json
+
+Keep the private key outside the analyzed repository and pass it to
+`sajimora sign --key <path>`; ship only the public key and policy.
+test test_security_corrupted_trust_policy_fails_admission ... ok
+{"error": "Artifact file not found: \"E:\\\\sajimora-verify\\\\g0\\\\20261103-769912d\\\\crates\\\\fixtures\\\\envelopes/backend_complete.json\""}
+test test_security_expired_trust_policy_rejects_admission ... FAILED
+Ed25519 keypair and trust policy generated successfully:
+  - Private key:  C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-sig-forgery-37612-1793704807196443700\key_b\sajimora-private.pem (mode 0600)
+  - Public key:   C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-sig-forgery-37612-1793704807196443700\key_b\sajimora-public.pem
+  - Trust policy: C:\Users\jagad\AppData\Local\Temp\sajimora-e2e-sec-sig-forgery-37612-1793704807196443700\key_b\trust-policy.json
+
+Keep the private key outside the analyzed repository and pass it to
+`sajimora sign --key <path>`; ship only the public key and policy.
+{"error": "Artifact file not found: \"E:\\\\sajimora-verify\\\\g0\\\\20261103-769912d\\\\crates\\\\fixtures\\\\envelopes/backend_complete.json\""}
+test test_security_signature_forgery_fails_closed ... FAILED
+
+failures:
+
+---- test_security_tampered_payload_triggers_admission_error stdout ----
+
+thread 'test_security_tampered_payload_triggers_admission_error' (40612) panicked at crates\cli\sajimora-cli\tests\e2e_security_dos.rs:74:37:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_security_error_on_non_existent_target_path stdout ----
+
+thread 'test_security_error_on_non_existent_target_path' (19544) panicked at crates\cli\sajimora-cli\tests\e2e_security_dos.rs:361:5:
+Must report specific file read failure in stderr: {"error": "Reading base artifact \"E:\\\\sajimora-verify\\\\g0\\\\20261103-769912d\\\\crates\\\\fixtures\\\\envelopes/backend_complete.json\""}
+
+
+---- test_security_expired_trust_policy_rejects_admission stdout ----
+
+thread 'test_security_expired_trust_policy_rejects_admission' (18320) panicked at crates\cli\sajimora-cli\tests\e2e_security_dos.rs:223:5:
+assertion failed: sign_status.success()
+
+---- test_security_signature_forgery_fails_closed stdout ----
+
+thread 'test_security_signature_forgery_fails_closed' (24744) panicked at crates\cli\sajimora-cli\tests\e2e_security_dos.rs:157:5:
+Signing with Key B must succeed
+
+
+failures:
+    test_security_error_on_non_existent_target_path
+    test_security_expired_trust_policy_rejects_admission
+    test_security_signature_forgery_fails_closed
+    test_security_tampered_payload_triggers_admission_error
+
+test result: FAILED. 3 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test e2e_security_dos`
+     Running tests\endpoint_impact_parity.rs (target\debug\deps\endpoint_impact_parity-4c3e830b55cbeb6c.exe)
+
+running 5 tests
+test mcp_requires_an_allowed_root ... ok
+test mcp_rejects_paths_outside_the_allowed_roots ... ok
+test mcp_output_path_rules_and_relative_resolution ... ok
+test base_and_candidate_flags_match_the_commit_range_flag ... ok
+test cli_file_and_mcp_response_are_byte_identical ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.82s
+
+     Running tests\extract_backend_cli.rs (target\debug\deps\extract_backend_cli-b0fbe648464a22a0.exe)
+
+running 12 tests
+test extract_backend_help_exposes_arguments ... ok
+{"error": "Repository directory does not exist: \"E:\\\\sajimora-verify\\\\g0\\\\20261103-769912d\\\\crates\\\\cli\\\\sajimora-cli\\\\../..\\\\fixtures/spring-sample\""}
+test extract_backend_produces_valid_contract_with_integrity ... FAILED
+Provider: H3 (unsupported TypeScript/JavaScript framework; incomplete artifact)
+Contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-express-1793704819207584200\\express.contract.json"
+test extract_backend_emits_honest_incomplete_for_unsupported_ts_framework ... ok
+Provider: EXPRESS (1 endpoint(s))
+Contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-express-cli-1793704819207924600\\express.contract.json"
+test extract_backend_express_produces_valid_contract ... ok
+Provider: EXPRESS (1 endpoint(s))
+Contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-express-auto-1793704819207261300\\express-auto.contract.json"
+test extract_backend_auto_detects_express_provider ... ok
+Provider: an unrecognized TypeScript/JavaScript server (unsupported TypeScript/JavaScript framework; incomplete artifact)
+Provider: NEXTJS (7 endpoint(s))
+Provider: EXPRESS (1 endpoint(s))
+Contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-monorepo-cli-1793704819206999000\\api.contract.json"
+Contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-next-pages-1793704819207470400\\pages.contract.json"
+Contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-unknown-ts-1793704819207125500\\unknown.contract.json"
+test auto_detection_is_scoped_to_ts_root_in_a_monorepo ... ok
+Provider: NEXTJS (1 endpoint(s))
+test extract_backend_auto_extracts_next_pages_router ... ok
+Contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-nextjs-cli-1793704819207874500\\nextjs.contract.json"
+test extract_backend_auto_blocks_unrecognized_ts_backend ... ok
+Detected Java HTTP client evidence (declarative interfaces or imperative RestTemplate/WebClient/RestClient/OkHttp/java.net.http/Jersey calls); merging with TypeScript consumers
+test extract_backend_nextjs_produces_valid_contract ... ok
+Frontend contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-feign-1793704819208002200\\feign.contract.json"
+Detected Java HTTP client evidence (declarative interfaces or imperative RestTemplate/WebClient/RestClient/OkHttp/java.net.http/Jersey calls); merging with TypeScript consumers
+Provider: JAX_RS
+test extract_frontend_java_feign_client ... ok
+Contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-jaxrs-1793704819208090200\\jaxrs.contract.json"
+Frontend contract written to "C:\\Users\\jagad\\AppData\\Local\\Temp\\sajimora-test-mixed-clients-1793704819207781200\\mixed.contract.json"
+test extract_backend_jax_rs_produces_valid_contract ... ok
+test extract_frontend_merges_java_and_typescript_consumers ... ok
+
+failures:
+
+---- extract_backend_produces_valid_contract_with_integrity stdout ----
+
+thread 'extract_backend_produces_valid_contract_with_integrity' (8404) panicked at crates\cli\sajimora-cli\tests\extract_backend_cli.rs:50:5:
+sajimora extract-backend should exit with 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    extract_backend_produces_valid_contract_with_integrity
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test extract_backend_cli`
+     Running tests\extract_frontend_cli.rs (target\debug\deps\extract_frontend_cli-6bb7b8d1ab22f52b.exe)
+
+running 2 tests
+test extract_frontend_rejects_a_repository_that_does_not_exist ... ok
+test extract_frontend_rejects_a_ts_root_that_does_not_exist ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\gen_unit_e2e_test.rs (target\debug\deps\gen_unit_e2e_test-f66d1fb09918f809.exe)
+
+running 5 tests
+test test_gen_unit_mock_budget_abstention ... ok
+test test_gen_unit_output_is_compilable_and_matches_the_output_filename ... ok
+test test_gen_unit_branch_synthesis_and_file_write ... ok
+test test_gen_unit_imported_return_type_compiles ... ok
+test test_gen_unit_zero_executable_branches_never_exits_successfully ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.41s
+
+     Running tests\generate_tests_cli.rs (target\debug\deps\generate_tests_cli-e2abe62feef3a1cc.exe)
+
+running 14 tests
+test generate_tests_request_fixture_config_errors_preserve_existing_output ... FAILED
+test remediation_failed_compilation_restores_owned_output_exactly ... FAILED
+test remediation_invalid_java_names_and_boot_major_preserve_owned_output ... FAILED
+test remediation_verify_build_does_not_claim_compile_for_standalone_destination ... FAILED
+test generate_tests_request_fixtures_use_custom_package_without_modifying_contract_seal ... FAILED
+test remediation_collision_refuses_nonutf8_and_manual_quoted_headers ... FAILED
+test remediation_wholly_diagnostic_generation_reports_failure_counts ... FAILED
+test remediation_wholly_unknown_output_reports_non_success_and_actual_summary ... FAILED
+test generate_tests_help_exposes_arguments ... ok
+{"error":"Specified contract artifact does not exist: \"E:\\\\sajimora-verify\\\\g0\\\\20261103-769912d\\\\crates\\\\cli\\\\sajimora-cli\\\\../..\\\\fixtures/spring-sample.contract.json\"","generation":{"outcome":"failed","failures":1}}
+test generate_tests_synthesizes_jqwik_and_fast_check ... FAILED
+test generate_tests_abstains_on_missing_jqwik_dependency ... FAILED
+test generate_tests_abstains_on_unsupported_structure ... FAILED
+{"error":"Specified contract artifact does not exist: \"E:\\\\sajimora-verify\\\\g0\\\\20261103-769912d\\\\crates\\\\cli\\\\sajimora-cli\\\\../..\\\\fixtures/spring-sample.contract.json\"","generation":{"outcome":"failed","failures":1}}
+test generate_tests_synthesizes_junit5_with_package ... FAILED
+test generate_tests_abstains_on_unsupported_webflux ... FAILED
+
+failures:
+
+---- generate_tests_request_fixture_config_errors_preserve_existing_output stdout ----
+
+thread 'generate_tests_request_fixture_config_errors_preserve_existing_output' (22912) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:326:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- remediation_failed_compilation_restores_owned_output_exactly stdout ----
+
+thread 'remediation_failed_compilation_restores_owned_output_exactly' (5952) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:326:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_invalid_java_names_and_boot_major_preserve_owned_output stdout ----
+
+thread 'remediation_invalid_java_names_and_boot_major_preserve_owned_output' (2824) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:326:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_verify_build_does_not_claim_compile_for_standalone_destination stdout ----
+
+thread 'remediation_verify_build_does_not_claim_compile_for_standalone_destination' (32120) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:326:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- generate_tests_request_fixtures_use_custom_package_without_modifying_contract_seal stdout ----
+
+thread 'generate_tests_request_fixtures_use_custom_package_without_modifying_contract_seal' (30248) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:326:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_collision_refuses_nonutf8_and_manual_quoted_headers stdout ----
+
+thread 'remediation_collision_refuses_nonutf8_and_manual_quoted_headers' (13368) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:326:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_wholly_diagnostic_generation_reports_failure_counts stdout ----
+
+thread 'remediation_wholly_diagnostic_generation_reports_failure_counts' (3756) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:326:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- remediation_wholly_unknown_output_reports_non_success_and_actual_summary stdout ----
+
+thread 'remediation_wholly_unknown_output_reports_non_success_and_actual_summary' (32660) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:326:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- generate_tests_synthesizes_jqwik_and_fast_check stdout ----
+
+thread 'generate_tests_synthesizes_jqwik_and_fast_check' (27560) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:62:5:
+jqwik generation should exit 0
+
+---- generate_tests_abstains_on_missing_jqwik_dependency stdout ----
+
+thread 'generate_tests_abstains_on_missing_jqwik_dependency' (13968) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:268:5:
+assertion failed: stderr.contains("DEPENDENCY_MISSING")
+
+---- generate_tests_abstains_on_unsupported_structure stdout ----
+
+thread 'generate_tests_abstains_on_unsupported_structure' (29728) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:303:5:
+assertion failed: stderr.contains("SAFE_ABSTENTION")
+
+---- generate_tests_synthesizes_junit5_with_package stdout ----
+
+thread 'generate_tests_synthesizes_junit5_with_package' (14732) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:169:5:
+junit5 generation should exit 0
+
+---- generate_tests_abstains_on_unsupported_webflux stdout ----
+
+thread 'generate_tests_abstains_on_unsupported_webflux' (2828) panicked at crates\cli\sajimora-cli\tests\generate_tests_cli.rs:222:5:
+assertion failed: stderr.contains("UNSUPPORTED_WEBFLUX_TEST_INFRASTRUCTURE")
+
+
+failures:
+    generate_tests_abstains_on_missing_jqwik_dependency
+    generate_tests_abstains_on_unsupported_structure
+    generate_tests_abstains_on_unsupported_webflux
+    generate_tests_request_fixture_config_errors_preserve_existing_output
+    generate_tests_request_fixtures_use_custom_package_without_modifying_contract_seal
+    generate_tests_synthesizes_jqwik_and_fast_check
+    generate_tests_synthesizes_junit5_with_package
+    remediation_collision_refuses_nonutf8_and_manual_quoted_headers
+    remediation_failed_compilation_restores_owned_output_exactly
+    remediation_invalid_java_names_and_boot_major_preserve_owned_output
+    remediation_verify_build_does_not_claim_compile_for_standalone_destination
+    remediation_wholly_diagnostic_generation_reports_failure_counts
+    remediation_wholly_unknown_output_reports_non_success_and_actual_summary
+
+test result: FAILED. 1 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test generate_tests_cli`
+     Running tests\heal_e2e_test.rs (target\debug\deps\heal_e2e_test-7b78bd257e7e585a.exe)
+
+running 8 tests
+test test_heal_abstention_on_side_effecting_argument ... ok
+test test_heal_advisory_detect_only_mode ... ok
+test test_heal_abstention_on_unresolvable_default ... ok
+test test_heal_preserves_inline_comments_verbatim ... ok
+test test_heal_zero_argument_call_site ... ok
+test test_heal_primitive_param_addition_and_idempotence ... ok
+test test_heal_does_not_corrupt_unrelated_methods_or_reordered_params ... ok
+test test_heal_automatic_signature_diff ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running tests\incremental.rs (target\debug\deps\incremental-cf11c997b316e882.exe)
+
+running 9 tests
+test explicit_cache_scrub_rejects_corruption_before_publishing_new_build ... ok
+test configuration_change_invalidates_entire_scope_and_never_copies_semantic_results ... ok
+test admission_changes_and_wrong_repository_preserve_snapshot_and_unknowns ... ok
+test legacy_single_build_database_upgrades_and_reuses_its_verified_units ... ok
+test incomplete_new_build_does_not_replace_published_snapshot ... ok
+test ambiguous_renames_are_additions_deletions_and_identical_commit_reuses_everything ... ok
+test partial_units_are_retried_and_language_changes_do_not_leak_old_java_facts ... ok
+test changed_added_deleted_and_renamed_files_match_fresh_and_reuse_unmodified_units ... ok
+test interrupted_incremental_writer_resumes_without_losing_old_snapshot ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.81s
+
+     Running tests\index_source_cli.rs (target\debug\deps\index_source_cli-053356de86c804ee.exe)
+
+running 2 tests
+test source_capture_rejects_missing_required_arguments ... ok
+test source_capture_help_exposes_required_database_and_pinned_revision ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\init_clean_test.rs (target\debug\deps\init_clean_test-0136b1e13392f8db.exe)
+
+running 11 tests
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen10_1793704862448800300/.git/
+test test_scenario_9_doctor_health_check ... FAILED
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen1_1793704862448912900/.git/
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen11_1793704862449073600/.git/
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen2_1793704862449225100/.git/
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen6_1793704862449569200/.git/
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen3_1793704862449345400/.git/
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen4_1793704862449423900/my-repo/.git/
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen8_1793704862449784900/.git/
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen5_1793704862449848800/.git/
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora_test_scen7_1793704862449678900/.git/
+test test_scenario_4_external_hooks_path_hard_refusal ... FAILED
+[master (root-commit) 2378b1f] init commit
+ 3 files changed, 16 insertions(+)
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+test test_scenario_10_dry_run_flag ... FAILED
+[master (root-commit) c9c8462] initial commit
+ 3 files changed, 19 insertions(+)
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+[master (root-commit) d4837e2] init commit
+ 4 files changed, 23 insertions(+)
+ create mode 100644 lefthook.yml
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+[master (root-commit) e74fdee] initial commit
+ 3 files changed, 16 insertions(+)
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+[master (root-commit) 5cc279a] init commit
+ 3 files changed, 16 insertions(+)
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+[master (root-commit) c86924c] commit with 4-space crlf
+ 3 files changed, 20 insertions(+)
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+running custom precommit
+test test_scenario_11_recursion_guard_and_lefthook ... FAILED
+test test_scenario_8_interrupted_crash_recovery ... FAILED
+test test_scenario_5_crlf_and_4space_indent_exact_preservation ... FAILED
+test test_scenario_1_greenfield_lifecycle ... FAILED
+test test_scenario_6_tracked_artifact_preservation ... FAILED
+[master (root-commit) fbf7cb9] initial commit
+ 3 files changed, 16 insertions(+)
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+[master (root-commit) fba880b] commit with custom hook
+ 3 files changed, 16 insertions(+)
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+test test_scenario_7_idempotency ... FAILED
+test test_scenario_3_bare_custom_hook_atomic_swap ... FAILED
+[master (root-commit) e084cb0] commit with husky
+ 5 files changed, 21 insertions(+)
+ create mode 100644 .husky/_/pre-commit
+ create mode 100644 .husky/pre-commit
+ create mode 100644 package.json
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/DemoController.java
+test test_scenario_2_husky_v9_compatibility ... FAILED
+
+failures:
+
+---- test_scenario_9_doctor_health_check stdout ----
+
+thread 'test_scenario_9_doctor_health_check' (24348) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_scenario_4_external_hooks_path_hard_refusal stdout ----
+
+thread 'test_scenario_4_external_hooks_path_hard_refusal' (39012) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_10_dry_run_flag stdout ----
+
+thread 'test_scenario_10_dry_run_flag' (22432) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_11_recursion_guard_and_lefthook stdout ----
+
+thread 'test_scenario_11_recursion_guard_and_lefthook' (29096) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_8_interrupted_crash_recovery stdout ----
+
+thread 'test_scenario_8_interrupted_crash_recovery' (27624) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_5_crlf_and_4space_indent_exact_preservation stdout ----
+
+thread 'test_scenario_5_crlf_and_4space_indent_exact_preservation' (32096) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_1_greenfield_lifecycle stdout ----
+
+thread 'test_scenario_1_greenfield_lifecycle' (28260) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_6_tracked_artifact_preservation stdout ----
+
+thread 'test_scenario_6_tracked_artifact_preservation' (9752) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_7_idempotency stdout ----
+
+thread 'test_scenario_7_idempotency' (33024) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_3_bare_custom_hook_atomic_swap stdout ----
+
+thread 'test_scenario_3_bare_custom_hook_atomic_swap' (27092) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_scenario_2_husky_v9_compatibility stdout ----
+
+thread 'test_scenario_2_husky_v9_compatibility' (13316) panicked at crates\cli\sajimora-cli\tests\init_clean_test.rs:32:31:
+failed to execute sajimora binary: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    test_scenario_10_dry_run_flag
+    test_scenario_11_recursion_guard_and_lefthook
+    test_scenario_1_greenfield_lifecycle
+    test_scenario_2_husky_v9_compatibility
+    test_scenario_3_bare_custom_hook_atomic_swap
+    test_scenario_4_external_hooks_path_hard_refusal
+    test_scenario_5_crlf_and_4space_indent_exact_preservation
+    test_scenario_6_tracked_artifact_preservation
+    test_scenario_7_idempotency
+    test_scenario_8_interrupted_crash_recovery
+    test_scenario_9_doctor_health_check
+
+test result: FAILED. 0 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test init_clean_test`
+     Running tests\init_hook_cli.rs (target\debug\deps\init_hook_cli-d61693dd536675d1.exe)
+
+running 9 tests
+test refuses_a_directory_that_is_not_a_git_repository ... ok
+test records_the_hook_in_an_existing_manifest ... ok
+test installs_an_advisory_hook_by_default ... ok
+test preserves_a_pre_existing_hook_as_the_original ... ok
+test clean_removes_a_hook_installed_by_init_hook ... ok
+test refuses_to_write_hooks_outside_the_repository ... ok
+test clean_restores_the_original_hook_wrapped_by_init_hook ... ok
+test blocking_opts_into_enforcement_and_switches_back ... ok
+test chains_into_an_active_husky_hook ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.90s
+
+     Running tests\invariants_e2e_test.rs (target\debug\deps\invariants_e2e_test-066c78c3a87f9187.exe)
+
+running 2 tests
+test test_gen_invariants_idempotence_and_null_safety ... ok
+test test_gen_invariants_writes_to_output_file ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\java_worker.rs (target\debug\deps\java_worker-b95d6898145e14de.exe)
+
+running 9 tests
+test shared_unit_retains_each_files_structural_and_unknown_syntax_obligations ... ok
+test deadline_kills_worker_and_leaves_unknown_obligation ... ok
+test worker_persists_structural_facts_and_keeps_parse_errors_partial ... ok
+test failed_file_rolls_back_its_tail_without_erasing_prior_or_later_files ... ok
+test seventy_files_use_bounded_batches_and_all_completions_are_committed ... ok
+test native_memory_cap_failure_does_not_kill_parent ... ok
+test failed_large_file_preserves_committed_prefix_as_blocked_without_counting_success ... ok
+test resume_after_real_process_kill_discards_incomplete_prefix_and_matches_fresh_facts ... ok
+test aggregate_tree_cap_blocks_worker_even_with_larger_individual_allowance ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.27s
+
+     Running tests\keygen_cli.rs (target\debug\deps\keygen_cli-83a687240f1ed2df.exe)
+
+running 4 tests
+test keygen_prints_json_when_no_out_dir_is_given ... ok
+test keygen_records_an_operator_supplied_key_id ... ok
+test keygen_refuses_to_overwrite_an_existing_private_key ... ok
+test keygen_writes_a_usable_keypair_and_policy ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\query_what_if_cli.rs (target\debug\deps\query_what_if_cli-57ce1f47e53aaa3d.exe)
+
+running 1 test
+test test_cli_query_and_what_if_on_thingsboard ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests\remote_contract_test.rs (target\debug\deps\remote_contract_test-876e617a58969add.exe)
+
+running 3 tests
+test test_remote_contract_fetch_and_verify_over_http ... FAILED
+test test_remote_frontend_verify_command ... FAILED
+test test_remote_contract_fetch_404_fails_closed ... FAILED
+
+failures:
+
+---- test_remote_contract_fetch_and_verify_over_http stdout ----
+
+thread 'test_remote_contract_fetch_and_verify_over_http' (24296) panicked at crates\cli\sajimora-cli\tests\remote_contract_test.rs:36:10:
+frontend_complete envelope must exist: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_remote_frontend_verify_command stdout ----
+
+thread 'test_remote_frontend_verify_command' (25572) panicked at crates\cli\sajimora-cli\tests\remote_contract_test.rs:176:10:
+frontend_complete envelope must exist: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- test_remote_contract_fetch_404_fails_closed stdout ----
+
+thread 'test_remote_contract_fetch_404_fails_closed' (41612) panicked at crates\cli\sajimora-cli\tests\remote_contract_test.rs:154:10:
+sajimora binary must execute: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    test_remote_contract_fetch_404_fails_closed
+    test_remote_contract_fetch_and_verify_over_http
+    test_remote_frontend_verify_command
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test remote_contract_test`
+     Running tests\run_pipeline_test.rs (target\debug\deps\run_pipeline_test-9ce442c053e9cb2b.exe)
+
+running 13 tests
+test test_run_help_shows_unified_pipeline ... ok
+test pipeline_missing_backend_is_an_error ... ok
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora-run-test-init-skip-live-36392-1793704908958564800/.git/
+test test_collision_refusal_on_user_authored_test ... FAILED
+test pipeline_advisory_exit_does_not_hide_a_real_comparison_finding ... ok
+Initialized empty Git repository in C:/Users/jagad/AppData/Local/Temp/sajimora-run-test-uninit-36392-1793704909060542100/.git/
+test pipeline_does_not_trust_stale_test_reports ... ok
+test pipeline_requires_results_for_the_generated_suite ... ok
+test pipeline_requires_the_emitted_generated_suite_count ... ok
+test test_run_uninitialized_repo_notices_missing_manifest ... ok
+test pipeline_corrupt_baseline_is_an_error ... ok
+test pipeline_rejects_failed_process_even_with_passing_xml ... ok
+test pipeline_reports_fresh_execution_counts_and_all_six_stages ... ok
+[master (root-commit) c3a9b5a] Initial commit
+ 4 files changed, 18 insertions(+)
+ create mode 100644 frontend/package.json
+ create mode 100644 frontend/src/api.ts
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/example/HelloController.java
+test pipeline_rejects_failed_and_skipped_and_zero_and_malformed_xml ... ok
+test test_run_initialized_repo_skip_live_completes ... ok
+
+failures:
+
+---- test_collision_refusal_on_user_authored_test stdout ----
+
+thread 'test_collision_refusal_on_user_authored_test' (37500) panicked at crates\cli\sajimora-cli\tests\run_pipeline_test.rs:228:5:
+assertion failed: String::from_utf8_lossy(&output.stderr).contains("COLLISION_REFUSAL")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_collision_refusal_on_user_authored_test
+
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.17s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test run_pipeline_test`
+     Running tests\shorthand_cli_test.rs (target\debug\deps\shorthand_cli_test-5f3a3023b5aad4f4.exe)
+
+running 3 tests
+test test_shorthand_unit_alias_and_positional_file ... ok
+test test_shorthand_props_alias_and_positional_file ... ok
+test test_shorthand_fix_alias ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\sign_cli_test.rs (target\debug\deps\sign_cli_test-ed55237eac39406c.exe)
+
+running 1 test
+test test_cli_sign_and_verify_envelope_lifecycle ... FAILED
+
+failures:
+
+---- test_cli_sign_and_verify_envelope_lifecycle stdout ----
+
+thread 'test_cli_sign_and_verify_envelope_lifecycle' (31776) panicked at crates\cli\sajimora-cli\tests\sign_cli_test.rs:10:44:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_cli_sign_and_verify_envelope_lifecycle
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test sign_cli_test`
+     Running tests\verify_advisory.rs (target\debug\deps\verify_advisory-7390fcaadf3eaa0a.exe)
+
+running 10 tests
+test frontend_override_path_is_used ... FAILED
+test repo_local_trust_policy_is_not_a_trust_anchor ... FAILED
+test caller_supplied_trust_policy_governs_admission ... FAILED
+test breaking_change_is_advisory_by_default ... FAILED
+test strict_opts_into_blocking ... FAILED
+test fail_on_violation_flag_opts_into_blocking ... FAILED
+test trusted_local_flag_is_explicit_and_advisory ... FAILED
+test trusted_local_conflicts_with_a_caller_trust_policy ... FAILED
+test a_dto_module_the_build_file_does_not_declare_stays_unindexed ... FAILED
+test a_break_in_a_sibling_module_dto_is_detected ... FAILED
+
+failures:
+
+---- frontend_override_path_is_used stdout ----
+
+thread 'frontend_override_path_is_used' (8040) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- repo_local_trust_policy_is_not_a_trust_anchor stdout ----
+
+thread 'repo_local_trust_policy_is_not_a_trust_anchor' (36976) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- caller_supplied_trust_policy_governs_admission stdout ----
+
+thread 'caller_supplied_trust_policy_governs_admission' (2684) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- breaking_change_is_advisory_by_default stdout ----
+
+thread 'breaking_change_is_advisory_by_default' (40556) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- strict_opts_into_blocking stdout ----
+
+thread 'strict_opts_into_blocking' (15400) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- fail_on_violation_flag_opts_into_blocking stdout ----
+
+thread 'fail_on_violation_flag_opts_into_blocking' (19008) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- trusted_local_flag_is_explicit_and_advisory stdout ----
+
+thread 'trusted_local_flag_is_explicit_and_advisory' (15548) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- trusted_local_conflicts_with_a_caller_trust_policy stdout ----
+
+thread 'trusted_local_conflicts_with_a_caller_trust_policy' (19016) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- a_dto_module_the_build_file_does_not_declare_stays_unindexed stdout ----
+
+thread 'a_dto_module_the_build_file_does_not_declare_stays_unindexed' (38412) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+---- a_break_in_a_sibling_module_dto_is_detected stdout ----
+
+thread 'a_break_in_a_sibling_module_dto_is_detected' (35016) panicked at crates\cli\sajimora-cli\tests\verify_advisory.rs:87:81:
+called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+
+
+failures:
+    a_break_in_a_sibling_module_dto_is_detected
+    a_dto_module_the_build_file_does_not_declare_stays_unindexed
+    breaking_change_is_advisory_by_default
+    caller_supplied_trust_policy_governs_admission
+    fail_on_violation_flag_opts_into_blocking
+    frontend_override_path_is_used
+    repo_local_trust_policy_is_not_a_trust_anchor
+    strict_opts_into_blocking
+    trusted_local_conflicts_with_a_caller_trust_policy
+    trusted_local_flag_is_explicit_and_advisory
+
+test result: FAILED. 0 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `-p sajimora-platform-cli --test verify_advisory`
+     Running tests\verify_behavior_e2e_test.rs (target\debug\deps\verify_behavior_e2e_test-3e1082299c4481f5.exe)
+
+running 6 tests
+test test_verify_behavior_catches_parameter_reorder_regression ... ok
+test test_verify_behavior_catches_local_mutation_regression ... ok
+test test_verify_behavior_catches_return_variable_divergence ... ok
+test test_verify_behavior_catches_regression ... ok
+test test_verify_behavior_signature_mismatch_exits_nonzero ... ok
+test test_verify_behavior_proves_sound_equivalence ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_runtime-adf42f509f03d4a6.exe)
+
+running 8 tests
+test tests::test_m5_service_panic_isolation_and_request_arena_recovery ... ok
+test tests::test_user_service_http_routes_e2e ... ok
+test tests::test_cranelift_jit_http_routes_e2e ... ok
+test tests::test_m5_runtime_sandboxed_fs_toctou_mitigation ... ok
+test tests::test_m5_cross_platform_read_write_isolation_and_atomic_cleanup ... ok
+test tests::test_m5_cross_platform_concurrent_symlink_replacement_toctou_defense ... ok
+test tests::test_m5_runtime_sandboxed_fs_deep_ancestor_resolution ... ok
+Junction created for C:\Users\jagad\AppData\Local\Temp\sjm_junc_test_295a7135-d6c2-4a7e-9602-b0525e2084c6\sandbox\leak_link <<===>> C:\Users\jagad\AppData\Local\Temp\sjm_junc_test_295a7135-d6c2-4a7e-9602-b0525e2084c6\outside
+test tests::test_m5_runtime_sandboxed_fs_junction_symlink_escape_rejected ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\http_e2e_test.rs (target\debug\deps\http_e2e_test-deb89225b3e7e166.exe)
+
+running 1 test
+test test_live_tcp_http_server_e2e ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src\lib.rs (target\debug\deps\sajimora_syntax-1643159dd242a9a0.exe)
+
+running 2 tests
+test lexer::tests::test_indent_dedent_basic ... ok
+test lexer::tests::test_tokenize_user_service ... FAILED
+
+failures:
+
+---- lexer::tests::test_tokenize_user_service stdout ----
+
+thread 'lexer::tests::test_tokenize_user_service' (26148) panicked at crates\compiler\sajimora-syntax\src\lexer.rs:190:54:
+Failed to read user_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lexer::tests::test_tokenize_user_service
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p sajimora-syntax --lib`
+     Running unittests src\lib.rs (target\debug\deps\sajimora_types-b216ed5115a7c786.exe)
+
+running 43 tests
+test tests::test_m2_record_duplicate_field_rejected ... ok
+test tests::test_m2_audit_unreachable_code_warning_w103 ... ok
+test tests::test_m2_local_reference_escape_rejected_e106 ... ok
+test tests::test_m2_nested_scope_shadowing_warning_w102 ... ok
+test tests::test_m2_missing_return_on_execution_path_e104 ... ok
+test tests::test_m2_immutability_by_default_rejects_reassign_e103 ... ok
+test tests::test_m2_audit_comment_and_escaped_string_handling ... ok
+test tests::test_m2_explicit_mutability_allows_reassign ... ok
+test tests::test_m2_internal_define_record_validation ... ok
+test tests::test_m2_lexical_scope_outer_access_and_lexical_borrow_release ... ok
+test tests::test_m2_ownership_value_copy_vs_heap_move ... ok
+test tests::test_m2_same_scope_shadowing_rejection_e101 ... ok
+test tests::test_m2_exclusive_mutable_borrowing_aliasing_xor_mutability_e107_e108 ... ok
+test tests::test_m2_type_mismatch_in_binary_expression ... ok
+test tests::test_m2_use_after_move_reinitialization ... ok
+test tests::test_m3_break_and_continue_outside_loop_rejected_e302 ... ok
+test tests::test_m3_break_and_continue_inside_loop_passes ... ok
+test tests::test_m3_cannot_mutate_collection_during_iteration_e301 ... ok
+test tests::test_m3_collection_single_owner_move_semantics ... ok
+test tests::test_m3_collection_types_and_indexing_passes ... ok
+test tests::test_m3_map_duplicate_key_rejected_e101 ... ok
+test tests::test_m3_for_range_bounds_type_checking ... ok
+test tests::test_m3_indexing_with_invalid_type_rejected ... ok
+test tests::test_m3_map_heterogeneous_key_rejected ... ok
+test tests::test_m4_application_root_permission_boundary_e201 ... ok
+test tests::test_m4_application_root_permission_boundary_passes ... ok
+test tests::test_m4_public_function_requires_explicit_declaration_e201 ... ok
+test tests::test_m4_private_function_infers_capabilities_automatically ... ok
+test tests::test_m4_read_permission_attempting_write_segregation_e201 ... ok
+test tests::test_m3_for_range_boundary_semantics ... ok
+test tests::test_m4_public_function_with_valid_requires_passes ... ok
+test tests::test_m4_sandboxed_filesystem_bounds_traversal_prevention_e202 ... ok
+test tests::test_m4_transitive_call_graph_capability_propagation_e201 ... ok
+test tests::test_m4_three_level_private_function_propagation ... ok
+test tests::test_m4_unknown_external_function_rejected_e201 ... ok
+test tests::test_m4_transitive_call_graph_capability_propagation_passes ... ok
+test tests::test_m4_write_permission_attempting_read_segregation_e201 ... ok
+test tests::test_memory_escape_violation_rejected ... ok
+test tests::test_undeclared_capability_rejected ... ok
+test tests::test_m4_nonexistent_destination_parent_symlink_escape_rejected_e202 ... ok
+test tests::test_type_check_user_service_passes ... FAILED
+test tests::test_m4_mutual_recursion_capability_propagation ... ok
+test tests::test_m4_symlink_pointing_outside_sandbox_rejected_e202 ... ok
+
+failures:
+
+---- tests::test_type_check_user_service_passes stdout ----
+
+thread 'tests::test_type_check_user_service_passes' (25404) panicked at crates\compiler\sajimora-types\src\lib.rs:35:54:
+Failed to read user_service.sjm: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::test_type_check_user_service_passes
+
+test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p sajimora-types --lib`
+     Running unittests src\lib.rs (target\debug\deps\source_index-d2a620f510e893a3.exe)
+
+running 18 tests
+test change_eval::tests::boundary_prefix_matches_whole_segments_only ... ok
+test change_eval::tests::ambiguous_rename_pairing_is_not_invented ... ok
+test git_stream::tests::records_are_bounded_and_require_complete_framing ... ok
+test git_stream::tests::tree_records_preserve_tabs_and_newlines_in_paths ... ok
+test def_use::tests::reassignment_shadows_and_stays_opaque ... ok
+test def_use::tests::literal_and_constant_concatenation_fold ... ok
+test def_use::tests::ternary_and_uri_create_fold ... ok
+test def_use::tests::calls_and_loops_do_not_invent_values ... ok
+test change_eval::tests::signature_diff_reports_a_parameter_change ... ok
+test change_eval::tests::symbol_keys_are_structural_and_nested_types_are_dot_qualified ... ok
+test wire_wrapper::tests::declared_peeling_is_recursive_and_fail_closed ... ok
+test wire_wrapper::tests::wraps_are_classified_by_payload_shape ... ok
+test java::writer_tests::dropping_uncommitted_batch_rolls_back_unacknowledged_completions ... ok
+test java::writer_tests::byte_limit_flushes_before_overflow_and_tail_rollback_preserves_prefix ... ok
+test java::writer_tests::failed_commit_does_not_acknowledge_and_drop_rolls_back ... ok
+test java::writer_tests::sql_failure_preserves_previous_file_and_acknowledges_only_on_commit ... ok
+test java::writer_tests::sqlite_full_aborts_uncommitted_batch_without_publishing_success ... ok
+test java::writer_tests::split_file_recreates_savepoint_and_rollback_keeps_committed_prefix ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\budget_watchdog.rs (target\debug\deps\budget_watchdog-585746b5bfde5c60.exe)
+
+running 2 tests
+test test_parse_statm_rss_synthetic ... ok
+test test_budget_watchdog_non_linux_platform_status ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\call_sites_test.rs (target\debug\deps\call_sites_test-b0f75c24e68b1855.exe)
+
+running 5 tests
+test test_extract_java_constructor_call_site ... ok
+test test_extract_java_with_inline_comments ... ok
+test test_extract_java_nested_and_side_effect_call_site ... ok
+test test_extract_java_primitive_call_site ... ok
+test test_extract_real_spring_sample_fixture ... FAILED
+
+failures:
+
+---- test_extract_real_spring_sample_fixture stdout ----
+
+thread 'test_extract_real_spring_sample_fixture' (30140) panicked at crates\platform\source-index\tests\call_sites_test.rs:125:10:
+Failed to read SampleController.java fixture: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    test_extract_real_spring_sample_fixture
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p source-index --test call_sites_test`
+     Running tests\capture.rs (target\debug\deps\capture-f81a69d196041042.exe)
+
+running 7 tests
+test oversized_files_remain_unknown_and_accounted ... ok
+test sha256_git_objects_are_verified ... ok
+test resume_retries_empty_database_left_before_atomic_initialization ... ok
+test resume_rejects_changed_identity_and_corrupt_sealed_content ... ok
+test missing_object_fails_the_build_instead_of_claiming_completion ... ok
+test resume_recovers_unsealed_capture_and_reconciles_all_counters ... ok
+test captures_binary_chunks_duplicates_and_immutable_commit ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.77s
+
+     Running tests\endpoint_impact_test.rs (target\debug\deps\endpoint_impact_test-1dfab010ecc401d9.exe)
+
+running 8 tests
+test output_path_restrictions ... ok
+test crlf_only_difference_is_unchanged ... ok
+test incomplete_evidence_is_reported_not_invented ... ok
+test parameterized_routes_link_through_the_contracts_db_fast_path ... ok
+test working_tree_maps_added_modified_and_deleted_files ... ok
+test consumers_require_a_verifying_artifact_and_tests_require_markers ... ok
+test commit_range_reads_committed_trees_not_the_disk ... ok
+test staged_mode_does_not_observe_unstaged_edits ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.01s
+
+     Running tests\express_routes_test.rs (target\debug\deps\express_routes_test-550a219c4c031180.exe)
+
+running 23 tests
+test browser_pathname_checks_are_not_workers_routes ... ok
+test cloudflare_workers_dynamic_path_and_missing_method_are_named ... ok
+test bun_serve_unreadable_forms_are_named_not_guessed ... ok
+test cloudflare_workers_service_worker_listener_is_extracted ... ok
+test bun_serve_object_routes_are_extracted ... ok
+test cloudflare_workers_fetch_dispatch_is_extracted ... ok
+test hono_aliases_keep_provider_detection ... ok
+test bun_serve_source_is_detected_as_a_node_backend_root ... ok
+test test_express_source_file_detection ... ok
+test express_client_calls_are_not_server_routes ... ok
+test hono_routes_and_profile_are_extracted ... ok
+test hapi_object_routes_are_extracted ... ok
+test medusa_file_routes_are_named_as_unparsed ... ok
+test express_unresolved_mount_and_route_chain_are_blocked ... ok
+test a_node_router_with_no_literal_routes_is_not_complete ... ok
+test tsx_sources_do_not_produce_false_parse_errors ... ok
+test trpc_server_on_express_is_named ... ok
+test express_json_object_literal_is_extracted ... ok
+test express_parse_error_is_a_named_blocker ... ok
+test koa_router_mount_prefix_is_applied ... ok
+test untyped_express_response_is_incomplete_not_silent ... ok
+test test_express_producer_extraction_full ... ok
+test restify_polka_and_elysia_routes_are_extracted ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\file_system_routes_test.rs (target\debug\deps\file_system_routes_test-87defa2637489360.exe)
+
+running 13 tests
+test route_derivation_covers_params_and_index_files ... ok
+test fresh_route_without_handler_or_page_export_is_blocked ... ok
+test fresh_2_vite_plugin_project_is_detected_by_its_generated_directory ... ok
+test nuxt_file_suffix_and_inline_return_shape ... ok
+test remix_loader_and_action_methods ... ok
+test remix_loader_declared_with_const_is_extracted ... ok
+test path_shapes_without_framework_evidence_are_not_file_routers ... ok
+test nuxt_proxy_routes_do_not_claim_fresh ... ok
+test astro_endpoint_exports ... ok
+test sveltekit_endpoint_route_methods_and_shapes ... ok
+test fresh_routes_are_extracted_and_ui_or_middleware_files_are_skipped ... ok
+test fresh_requires_its_config_before_a_routes_directory_counts ... ok
+test pages_and_file_router_roots_detect_as_filerouter ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\generic_argument_scope_test.rs (target\debug\deps\generic_argument_scope_test-092b7a4f4fd3990e.exe)
+
+running 5 tests
+test test_a_bound_jdk_argument_needs_the_use_site_import ... ok
+test test_type_argument_is_bound_in_the_scope_that_wrote_it ... ok
+test test_a_parameterized_argument_is_canonicalized_inside_out ... ok
+test test_an_argument_the_use_site_sees_beats_the_generic_class_own_package ... ok
+test test_a_bound_argument_survives_another_generic_hop ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\jackson_shape_test.rs (target\debug\deps\jackson_shape_test-da8610b062960810.exe)
+
+running 10 tests
+test test_a_getter_sharing_the_discriminator_name_does_not_duplicate_the_property ... ok
+test test_a_map_subclass_publishes_the_map_contract_of_its_extends_clause ... ok
+test test_self_referencing_polymorphic_base_publishes_its_own_union ... ok
+test test_a_member_annotation_leaves_the_rest_of_the_object_published ... ok
+test test_runtime_resolved_or_unnamed_polymorphism_stays_unknown ... ok
+test test_json_subtypes_publishes_a_discriminated_union ... ok
+test test_serializer_that_delegates_or_varies_its_fields_stays_unknown ... ok
+test test_guard_that_changes_a_value_kind_or_the_envelope_stays_unknown ... ok
+test test_custom_serializer_body_fixes_the_published_shape ... ok
+test test_guarded_field_write_is_an_optional_property_not_an_abstention ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\java_access_validation_test.rs (target\debug\deps\java_access_validation_test-4789efa1072c0885.exe)
+
+running 56 tests
+test annotated_non_bean_getters_and_setters_merge_wire_names ... ok
+test computed_getters_do_not_create_input_but_lombok_fields_do ... ok
+test constant_scope_nested_sibling_members_are_not_lexical_evidence ... ok
+test constant_scope_explicit_static_imports_preserve_member_identity ... ok
+test constant_scope_outer_and_nested_types_keep_lexical_precedence ... ok
+test closed_polymorphic_response_remains_proven_but_input_requires_runtime_fixture ... ok
+test escaped_pattern_keeps_regexp_value_and_original_annotation ... ok
+test constant_scope_qualified_wildcard_and_fully_qualified_owners ... ok
+test constant_scope_type_import_conflicts_and_unresolved_owners_abstain ... ok
+test field_access_modes_project_both_directions ... ok
+test constant_scope_same_package_precedes_on_demand_type_imports ... ok
+test explicit_access_conflicts_fail_closed_instead_of_selecting_a_member ... ok
+test constant_scope_unmodeled_inheritance_cannot_fall_through_to_imports ... ok
+test constant_scope_explicit_imports_precede_wildcards_and_order_is_irrelevant ... ok
+test extracted_request_projection_drives_constraint_conforming_samples ... ok
+test constant_scope_lexical_members_shadow_static_imports ... ok
+test field_validation_defaults_literals_positive_and_pattern_preserve_source ... ok
+test generated_value_identifiers_are_flagged_but_client_supplied_ids_are_not ... ok
+test generated_metadata_supports_qualified_and_explicit_jpa_imports ... ok
+test generated_required_and_nullable_post_requests_do_not_guess_creation ... ok
+test generated_accessor_metadata_abstains_without_inventing_create_semantics ... ok
+test generated_metadata_unresolved_or_conflicting_imports_abstain ... ok
+test inherited_constraints_keep_the_parent_file_and_annotation_line ... ok
+test generated_metadata_requires_the_jpa_annotation_not_a_matching_simple_name ... ok
+test custom_deserializers_block_requests_not_ordinary_responses ... ok
+test ignore_and_explicit_member_pairings_project_measured_directions ... ok
+test constant_scope_static_conflicts_and_unresolved_explicit_members_abstain ... ok
+test inherited_ignored_json_names_keep_direction_and_declaration_provenance ... ok
+test getter_and_setter_member_types_are_resolved_in_their_own_direction ... ok
+test json_type_info_none_does_not_activate_polymorphism ... ok
+test json_property_uses_value_not_unrelated_string_elements ... ok
+test json_ignore_false_is_not_inferred_from_other_strings ... ok
+test nested_arrays_maps_and_recursive_dtos_use_distinct_direction_pools ... ok
+test ignore_on_one_accessor_with_explicit_opposite_accessor_splits_direction ... ok
+test getter_access_modes_merge_real_private_fields ... ok
+test ignore_properties_named_exceptions_cover_all_flag_combinations ... ok
+test record_ignore_exceptions_restore_named_components_in_both_directions ... ok
+test numeric_annotation_bounds_fold_configured_constants ... ok
+test ordinary_response_without_access_annotations_keeps_existing_visibility ... ok
+test record_and_getter_validation_are_not_discarded ... ok
+test setter_validation_is_input_only_and_includes_formal_parameter_constraints ... ok
+test qualified_and_static_imported_constants_fold_across_classes ... ok
+test integer_constant_aliases_and_cycles_abstain_without_recursion ... ok
+test record_access_modes_and_renames_are_projected ... ok
+test same_class_string_constant_is_folded_into_the_json_name ... ok
+test setter_access_modes_merge_without_inventing_output ... ok
+test source_proven_serializer_response_is_not_reused_for_request_input ... ok
+test route_parameter_validation_populates_parameter_vectors_and_provenance ... ok
+test recursive_generic_requests_and_map_subclasses_keep_direction ... ok
+test temporal_spring_formatter_metadata_requires_explicit_parameter_fixtures ... ok
+test unresolvable_constant_owner_still_fails_closed ... ok
+test temporal_custom_json_formats_require_explicit_request_fixtures ... ok
+test unknown_jackson_names_and_ignore_arguments_fail_closed ... ok
+test statically_imported_access_constants_require_source_evidence ... ok
+test unknown_validation_bounds_and_groups_are_explicitly_unsupported ... ok
+test unmodelled_and_repeated_bean_constraints_require_explicit_input ... ok
+
+test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\java_client_scope_test.rs (target\debug\deps\java_client_scope_test-6bd373d4a7c89262.exe)
+
+running 10 tests
+test unrecognized_generated_wrapper_is_a_named_blocker ... ok
+test plain_request_line_interface_is_a_client ... ok
+test local_rest_client_receiver_is_extracted ... ok
+test invoke_api_without_an_http_client_field_is_not_a_contract ... ok
+test okhttp_build_call_with_a_local_path_is_extracted ... ok
+test jersey_style_invoke_api_argument_order_is_extracted ... ok
+test generated_sdk_invoke_api_wrapper_is_extracted ... ok
+test webclient_method_chain_is_extracted ... ok
+test imperative_only_repositories_report_client_evidence ... ok
+test client_contracts_are_scoped_to_the_requested_module ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\java_facts.rs (target\debug\deps\java_facts-fc83c6cb5dfd3fa5.exe)
+
+running 7 tests
+test malformed_sources_keep_recovered_facts_and_error_status ... ok
+test lambda_and_anonymous_members_have_separate_owners ... ok
+test comments_are_not_modifier_flags_and_enum_members_are_retained ... ok
+test file_analysis_status_table_exists_after_database_initialization ... ok
+test file_analysis_status_recording_lifecycle ... ok
+test invalid_utf8_and_oversized_fact_text_are_explicit_errors ... ok
+test structural_facts_preserve_owners_generics_annotations_and_unicode_offsets ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\java_mapping_semantics_test.rs (target\debug\deps\java_mapping_semantics_test-aaabde26eb815f99.exe)
+
+running 32 tests
+test apache_http_client5_package_is_recognized ... ok
+test helidon_static_builder_import_is_recognized ... ok
+test a_local_class_named_http_get_is_not_read_as_an_apache_client ... ok
+test apache_http_client_dynamic_url_and_untraced_requests_are_not_invented ... ok
+test feign_request_line_clients_are_extracted_or_blocked ... ok
+test async_and_response_wrappers_resolve_to_their_payloads ... ok
+test helidon_registered_services_compose_their_routes ... ok
+test jaxrs_application_path_prefixes_resource_routes ... ok
+test java_net_http_and_okhttp_builders_emit_contracts ... ok
+test apache_http_client_methods_emit_contracts ... ok
+test builder_variables_are_recognized_in_dsl_lanes ... ok
+test imperative_java_clients_emit_contracts ... ok
+test jaxrs_sub_resource_locators_are_composed ... ok
+test jaxrs_unannotated_entity_is_still_the_body ... ok
+test jaxrs_wildcard_client_import_keeps_injected_targets ... ok
+test jersey_web_target_chains_are_extracted ... ok
+test micronaut_controllers_are_extracted_with_a_micronaut_profile ... ok
+test mapping_path_constants_are_resolved_and_unresolved_paths_fail_closed ... ok
+test jersey_lookalike_chains_are_not_clients_without_jaxrs_client_imports ... ok
+test quarkus_reactive_routes_are_extracted ... ok
+test jersey_injected_uri_web_targets_are_clients ... ok
+test local_strings_fold_into_client_urls ... ok
+test request_mapping_verbs_and_conditions_are_honest ... ok
+test micronaut_http_response_payload_is_the_wire_body ... ok
+test ternary_and_opaque_local_urls_stay_fail_closed ... ok
+test spring_parameters_are_classified_not_promoted_to_body ... ok
+test wildcard_and_fully_qualified_client_imports_are_recognized ... ok
+test webflux_nested_route_without_a_composed_prefix_is_blocked ... ok
+test retrofit_interfaces_are_clients_and_unresolved_urls_block ... ok
+test webflux_base_path_is_read_without_confusing_other_base_paths ... ok
+test webflux_static_imports_and_nested_paths_are_composed ... ok
+test webflux_functional_and_helidon_dsl_routes_are_extracted ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running tests\java_routes_test.rs (target\debug\deps\java_routes_test-2a52507f211710fa.exe)
+
+running 67 tests
+test blob_fed_extraction_produces_the_identical_sealed_envelope ... FAILED
+test manifest_only_java_frameworks_are_blocked ... ok
+test test_an_undeclared_nested_checkout_is_not_indexed_as_a_module ... ok
+test test_a_single_module_repo_indexes_only_its_own_root_and_adds_no_blocker ... ok
+test mutually_recursive_response_helpers_terminate ... ok
+test jax_rs_unmodelled_surface_is_blocked_even_when_extraction_is_enabled ... ok
+test test_backend_endpoints_are_emitted_in_a_stable_order ... ok
+test scala_and_groovy_sources_are_named_unparsed_beside_java ... ok
+test test_a_gradle_include_adds_the_declared_module_root ... ok
+test struts_route_configuration_is_blocked ... ok
+test jax_rs_subresource_locator_is_composed ... ok
+test test_allow_getters_restores_named_serializable_properties ... ok
+test test_class_level_composed_controller_with_hardcoded_base_path ... ok
+test test_composed_method_annotation_without_path_uses_its_declared_base_path ... ok
+test test_composed_mapping_circular_fails_closed ... ok
+test test_circular_class_level_composed_annotation_fails_closed ... ok
+test test_controller_in_an_excluded_module_is_blocked_not_silently_dropped ... ok
+test test_composed_spring_mapping_and_alias_for ... ok
+test test_class_level_composed_controller_uses_use_site_path ... ok
+test test_controller_without_own_mappings_is_reported_incomplete ... ok
+test test_config_audit_agrees_between_working_tree_and_blobs ... ok
+test test_context_path_in_properties_and_yml_populates_base_urls ... ok
+test test_enterprise_spring_features ... ok
+test test_generated_and_build_output_directories_are_never_indexed ... ok
+test test_interface_and_fieldless_abstract_types_are_unknown_not_empty_objects ... ok
+test test_generic_wrapper_type_arguments_bind_through_composed_fields ... ok
+test test_jackson_json_alias_in_type_pool ... ok
+test test_feign_declarative_client_extraction_full ... ok
+test invisible_java_web_frameworks_are_named_blockers ... ok
+test test_jackson_snake_case_acronym_strategy ... ok
+test test_java_mapper_configuration_fails_closed_but_usage_does_not ... ok
+test test_kotlin_sources_beside_the_java_root_are_declared_not_silently_empty ... ok
+test test_directory_alias_inside_the_source_root_keeps_real_provenance ... ok
+test test_jaxrs_detection_in_working_tree_and_blob_mode ... ok
+test test_lombok_comprehensive_coverage ... ok
+test test_jax_rs_producer_extraction_full ... ok
+test test_java_collections_arrays_and_enums_are_resolved_not_unknown ... ok
+test test_jackson_visibility_accessors_records_and_class_annotations ... ok
+test test_lombok_configuration_governs_accessors_or_blocks ... ok
+test test_mapping_methods_on_a_non_controller_type_are_reported_not_dropped ... ok
+test test_micronaut_routes_are_extracted_not_blocked ... ok
+test test_nested_dto_class_is_indexed_with_getter_json_property ... ok
+test test_multi_tier_evidence_and_openapi_fallback ... ok
+test test_resolved_spring_configuration_stays_certified ... ok
+test test_request_param_and_request_header_are_published_not_discarded ... ok
+test test_raw_and_wildcard_response_entity_body_type_inference ... ok
+test test_raw_response_entity_payload_inference_and_map_wrapper ... ok
+test test_properties_config_wins_over_yaml_in_the_same_directory ... ok
+test test_non_utf8_java_source_is_blocked_but_not_dropped ... ok
+test test_plain_in_repo_annotation_is_not_a_blocker ... ok
+test test_same_named_nested_dtos_resolve_by_declaring_file ... ok
+test test_runtime_serialization_annotations_fail_closed_instead_of_ignoring_them ... ok
+test test_rfc7807_and_rfc9457_problem_details ... ok
+test test_slice_envelope_omits_page_totals ... ok
+test test_spring_sample_route_extraction_parity ... FAILED
+test test_unsupported_web_framework_is_blocked_instead_of_reporting_an_empty_complete_service ... ok
+test test_servlet_response_stream_sink_extraction ... ok
+test test_unresolvable_class_level_controller_annotation_fails_closed ... ok
+test test_unresolvable_spring_configuration_fails_closed ... ok
+test test_simple_name_resolution_prefers_imports_and_abstains_when_ambiguous ... ok
+test test_types_declared_in_a_sibling_module_resolve_instead_of_staying_unknown ... ok
+test test_task_57_module_root_excludes_test_sources_and_matches_src_main_java_spelling ... ok
+test test_unsupported_jackson_naming_strategy_fails_closed ... ok
+test test_webflux_flux_unwrapped_to_list ... ok
+test test_yaml_jackson_naming_strategy_is_inherited ... ok
+test test_unresolved_json_unwrapped_target_is_inconclusive_not_a_wrapper_field ... ok
+test webflux_functional_routes_are_named_without_an_import ... ok
+
+failures:
+
+---- blob_fed_extraction_produces_the_identical_sealed_envelope stdout ----
+
+thread 'blob_fed_extraction_produces_the_identical_sealed_envelope' (37960) panicked at crates\platform\source-index\tests\java_routes_test.rs:868:39:
+read_dir: Os { code: 3, kind: NotFound, message: "The system cannot find the path specified." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_spring_sample_route_extraction_parity stdout ----
+
+thread 'test_spring_sample_route_extraction_parity' (20832) panicked at crates\platform\source-index\tests\java_routes_test.rs:15:5:
+spring-sample extraction should be complete
+
+
+failures:
+    blob_fed_extraction_produces_the_identical_sealed_envelope
+    test_spring_sample_route_extraction_parity
+
+test result: FAILED. 65 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+error: test failed, to rerun pass `-p source-index --test java_routes_test`
+     Running tests\jdk_type_table_test.rs (target\debug\deps\jdk_type_table_test-a2941b9e357d2d12.exe)
+
+running 6 tests
+test test_project_declaration_beats_the_jdk_table ... ok
+test test_dto_field_resolves_through_the_imported_type ... ok
+test test_inherited_field_binds_in_the_declaring_file ... ok
+test test_zoneid_is_a_string_and_duration_is_not_claimed ... ok
+test test_jdk_enum_publishes_its_constant_names ... ok
+test test_the_gate_needs_import_or_a_fully_qualified_name ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\js_observed_test.rs (target\debug\deps\js_observed_test-15cfdadd27ee6069.exe)
+
+running 25 tests
+test a_promise_chain_carries_the_callback_value ... ok
+test a_pass_through_wrapper_gives_its_sites_the_transport_envelope ... ok
+test a_named_handler_in_then_is_followed ... ok
+test a_nested_named_functions_return_does_not_join_the_chain ... ok
+test a_statement_level_then_callback_records_its_reads ... ok
+test an_unwrapping_wrapper_does_not_re_apply_the_envelope_at_its_sites ... ok
+test a_then_callback_that_reads_nothing_is_still_not_consumed ... ok
+test a_catch_callback_is_not_attributed_to_the_endpoint ... ok
+test an_aliased_axios_client_still_strips_data ... ok
+test a_vue_sfc_plain_js_extracts_observed_access_and_retains_shape ... ok
+test fetch_transport_members_are_not_body_reads ... ok
+test discarded_delete_response_is_not_consumed ... ok
+test dynamic_property_access_is_inconclusive ... ok
+test explicit_null_body_is_recorded_as_no_body ... ok
+test fetch_request_body_reads_init_body_not_the_init_object ... ok
+test caller_literals_become_request_body_evidence ... ok
+test axios_default_export_wrapper_strips_the_envelope ... ok
+test superagent_status_is_transport_not_a_body_read ... ok
+test fallback_and_optional_reads_are_not_guaranteed ... ok
+test state_setter_reads_are_observed_but_not_guaranteed ... ok
+test superagent_body_reads_lose_the_envelope ... ok
+test typed_response_declaration_suppresses_observed_evidence ... ok
+test unused_exported_wrapper_is_no_callers ... ok
+test local_helper_parameter_reads_compose_onto_the_response ... ok
+test two_hop_helper_is_inconclusive_not_unconsumed ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests\nestjs_routes_test.rs (target\debug\deps\nestjs_routes_test-65e1ebd7c56c2999.exe)
+
+running 9 tests
+test test_provider_detection_from_a_revision_listing ... ok
+test test_foreign_controller_decorator_is_not_a_nest_controller ... ok
+test test_untyped_bindings_and_template_routes_are_recorded_as_blockers ... ok
+test test_recursive_interfaces_terminate_in_an_unknown_reference ... ok
+test test_provider_detection_prefers_java_on_disk ... ok
+test test_expectation_routes_are_response_and_request_contracts ... ok
+test test_routes_carry_global_prefix_and_controller_prefix ... ok
+test test_dto_shapes_are_in_the_type_pool ... ok
+test test_building_twice_is_byte_identical ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\nextjs_routes_test.rs (target\debug\deps\nextjs_routes_test-e99ee1782132bb34.exe)
+
+running 4 tests
+test test_nextjs_is_route_file ... ok
+test test_nextjs_route_from_file_path ... ok
+test nextjs_json_literal_shape_and_error_status_are_extracted ... ok
+test test_nextjs_producer_extraction_full ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\real_repo_consumers_test.rs (target\debug\deps\real_repo_consumers_test-c9adc3daa3c92d5d.exe)
+
+running 2 tests
+test jersey_managed_client_example_yields_injected_target_consumers ... ok
+test micronaut_guide_returns_wire_bodies_not_http_response_wrappers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\revision_provider_test.rs (target\debug\deps\revision_provider_test-28cce783d99d9353.exe)
+
+running 8 tests
+test revision_marks_kotlin_sources_unparsed ... ok
+test revision_extracts_sveltekit_routes ... ok
+test revision_names_unsupported_ts_backend_instead_of_empty_complete ... ok
+test revision_names_graphql_server_instead_of_empty_complete ... ok
+test revision_extracts_express_routes ... ok
+test revision_extracts_nextjs_routes ... ok
+test revision_extracts_jax_rs_routes ... ok
+test revision_marks_scala_and_groovy_sources_unparsed ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\signature_diff_test.rs (target\debug\deps\signature_diff_test-f66b8c7f746a4d97.exe)
+
+running 4 tests
+test test_diff_signatures_reorder ... ok
+test test_diff_signatures_add_param ... ok
+test test_infer_default_value ... ok
+test test_extract_java_method_signatures ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\silent_provider_families_test.rs (target\debug\deps\silent_provider_families_test-ef16775933807cdc.exe)
+
+running 6 tests
+test servlet_descriptor_is_named_when_it_maps_urls ... ok
+test a_spring_app_that_declares_the_servlet_api_dependency_stays_clean ... ok
+test nest_graphql_resolvers_are_named_alongside_rest_controllers ... ok
+test supported_lanes_stay_clean_after_the_silent_guards ... ok
+test procedure_and_dsl_only_node_servers_are_named_not_sealed_empty ... ok
+test every_unsupported_provider_family_names_itself_instead_of_sealing_clean ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests\test_contracts_db.rs (target\debug\deps\test_contracts_db-034b220c7c2a122f.exe)
+
+running 12 tests
+test test_canonical_route_key ... ok
+test canonical_route_key_is_idempotent ... ok
+test canonical_route_key_preserves_static_case ... ok
+test missing_baseline_is_an_error ... ok
+test test_sync_and_query_thingsboard ... ok
+test raw_and_canonical_route_forms_find_the_same_consumers ... ok
+test sync_ingests_sealed_artifacts_and_serves_both_route_forms ... ok
+test unreadable_artifacts_fail_closed ... ok
+test deleting_the_frontend_artifact_clears_stale_consumers ... ok
+test tampered_backend_artifact_fails_closed ... ok
+test tampered_frontend_artifact_is_cached_as_invalid_and_not_served ... ok
+test schema_version_mismatch_and_emptied_tables_rebuild ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests\ts_client_forms_test.rs (target\debug\deps\ts_client_forms_test-b9ff5224ee46a198.exe)
+
+running 9 tests
+test destructured_client_verbs_are_recognized ... ok
+test jquery_calls_are_recognized ... ok
+test axios_ref_without_the_nest_package_is_not_a_client ... ok
+test head_options_window_fetch_and_angular_request_are_recognized ... ok
+test namespace_and_named_aliases_keep_http_evidence ... ok
+test nuxt_and_swr_wrappers_require_import_evidence ... ok
+test direct_call_clients_are_recognized ... ok
+test nestjs_http_service_and_axios_ref_are_recognized ... ok
+test xhr_and_send_beacon_are_recognized ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\ts_enum_values_test.rs (target\debug\deps\ts_enum_values_test-988b82c0b67b8c2e.exe)
+
+running 8 tests
+test a_declaration_without_members_is_not_an_enumerable_shape ... ok
+test a_use_site_of_an_unenumerable_enum_stays_unresolved ... ok
+test computed_members_make_the_whole_declaration_unknown ... ok
+test quoted_member_names_enumerate_with_typescript_numbering ... ok
+test string_and_number_literals_survive_as_declared ... ok
+test cross_referenced_members_make_the_whole_declaration_unknown ... ok
+test enum_shapes_are_stable_across_two_extractions ... ok
+test implicit_numbers_follow_the_previous_member ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\ts_generics_test.rs (target\debug\deps\ts_generics_test-dbf84078f71dd809.exe)
+
+running 8 tests
+test binds_type_arguments_at_the_use_site ... ok
+test nested_generic_arguments_bind_innermost_first ... ok
+test recursive_generic_instantiation_abstains_instead_of_expanding_forever ... ok
+test unbound_type_parameter_says_so_instead_of_blaming_the_pool ... ok
+test wrong_type_argument_count_stays_unknown ... ok
+test different_use_sites_bind_different_arguments ... ok
+test generic_extends_is_not_instantiated_narrowly ... ok
+test two_generic_instantiations_of_one_route_stay_deterministic ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\ts_http_resource_test.rs (target\debug\deps\ts_http_resource_test-85695611b8d5063d.exe)
+
+running 8 tests
+test a_class_named_request_is_not_the_ambient_type ... ok
+test a_lookalike_http_resource_helper_is_not_a_client ... ok
+test request_with_a_dynamic_url_is_unresolved ... ok
+test http_resource_dynamic_url_is_unresolved_not_invented ... ok
+test guarded_resource_return_uses_the_request_and_not_the_undefined_guard ... ok
+test http_resource_with_a_dynamic_method_is_unresolved ... ok
+test fetch_with_request_objects_covers_direct_and_one_hop_forms ... ok
+test http_resource_literal_and_object_forms_are_recognized ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\ts_imported_constants_test.rs (target\debug\deps\ts_imported_constants_test-717ea17eba77591c.exe)
+
+running 4 tests
+test relative_imported_constant_resolves_the_prefix ... ok
+test a_shadowing_local_still_poisons_the_imported_constant ... ok
+test barrel_re_exported_constant_resolves_the_prefix ... ok
+test tsconfig_paths_alias_resolves_the_prefix ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\ts_interceptor_test.rs (target\debug\deps\ts_interceptor_test-0b7ee93c48ed47e2.exe)
+
+running 4 tests
+test angular_functional_interceptor_is_scanned ... ok
+test unresolved_interceptor_prefix_blocks_without_inventing_one ... ok
+test axios_interceptor_base_url_constant_is_resolved ... ok
+test angular_interceptor_literal_prefix_is_recorded ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\ts_provider_wave1_test.rs (target\debug\deps\ts_provider_wave1_test-00b4e83e7c563431.exe)
+
+running 8 tests
+test pages_router_route_derivation_handles_index_and_catch_all ... ok
+test revision_sources_extract_pages_routes ... ok
+test nest_runtime_responses_and_uri_versioning_are_blocked ... ok
+test pages_only_repo_detects_as_nextjs ... ok
+test hybrid_app_and_pages_routes_are_both_extracted_with_base_path ... ok
+test unresolved_base_path_is_reported_not_silently_dropped ... ok
+test pages_router_methods_and_shapes_are_extracted ... ok
+test fastify_route_objects_are_extracted ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\ts_routes_test.rs (target\debug\deps\ts_routes_test-b1e28c9e0fe94c58.exe)
+
+running 71 tests
+test a_wrapper_with_two_client_calls_is_not_fanned_out ... ok
+test a_wrapper_call_with_an_unreadable_argument_keeps_the_blocker ... ok
+test a_wrapper_that_names_its_own_endpoint_publishes_it_once ... ok
+test a_client_bound_through_a_wrapper_call_is_still_a_client ... ok
+test a_whole_unknown_segment_is_still_published_as_a_route ... ok
+test an_absolute_url_with_a_glued_segment_is_not_published_as_a_route ... ok
+test a_js_file_containing_jsx_keeps_its_calls ... ok
+test a_wrapper_in_another_module_is_not_fanned_out ... ok
+test a_same_module_request_wrapper_publishes_each_call_site_route ... ok
+test test_abstract_class_declaration_is_indexed_and_inherited_by_subclasses ... ok
+test a_value_glued_into_a_literal_segment_is_not_published_as_a_route ... ok
+test test_class_property_initializer_inference_resolves_literals_and_fails_closed_on_unknown_constructors ... ok
+test test_circular_barrel_re_export_terminates_safely ... ok
+test test_client_named_receiver_without_a_url_argument_is_not_an_http_call ... ok
+test test_conditional_reassignment_fails_closed_to_blocker ... ok
+test test_class_declaration_supplies_response_shape ... ok
+test test_awaited_generic_http_call_and_interface_extraction ... ok
+test test_class_field_urls_resolve_for_all_initializer_forms ... ok
+test test_config_object_dynamic_method_is_unresolved_not_guessed ... ok
+test test_config_object_dynamic_url_is_unresolved_not_fabricated ... ok
+test test_config_object_call_extracts_method_url_and_generic_response ... ok
+test test_config_object_on_non_client_member_receiver_is_not_http ... ok
+test test_form_control_get_is_not_an_http_call ... ok
+test test_extends_merges_interface_and_class_bases ... ok
+test test_augmented_and_non_literal_reassignments_fail_closed ... ok
+test test_empty_object_type_stays_unresolved ... ok
+test test_config_object_without_http_corroboration_is_not_a_contract ... ok
+test test_generic_interface_use_site_keeps_its_type_argument ... ok
+test test_generic_scope_and_template_concatenation ... ok
+test test_imported_receiver_from_plain_module_is_not_http ... ok
+test test_heritage_expressions_apply_mapped_and_generic_bases ... ok
+test test_ambiguous_duplicate_type_names_stay_unresolved_deterministically ... ok
+test test_module_level_let_is_not_folded_to_its_initializer ... ok
+test test_index_signatures_and_duplicate_declarations_are_not_flattened_away ... ok
+test test_duplicate_types_across_repo_resolve_by_barrel_import ... ok
+test test_imported_client_from_http_wrapper_module_is_recognized_by_provenance ... ok
+test test_parenthesized_url_argument_resolves_like_the_unparenthesized_expression ... ok
+test test_native_typescript_route_extraction ... ok
+test test_imported_type_inside_a_contract_response_is_resolved_not_dangling ... ok
+test test_non_json_response_type_abstains_instead_of_using_generic_as_body ... ok
+test test_nullish_and_literal_unions_map_to_wire_flags ... ok
+test test_promise_and_assertion_return_type_inference ... ok
+test test_propertyless_object_root_is_not_traversal_complete ... ok
+test test_query_named_path_variable_keeps_its_segment ... ok
+test test_property_assignment_is_not_a_rebinding_of_the_url_constant ... ok
+test test_recursive_interfaces_expand_without_leaking_refs ... ok
+test test_tests_stories_and_e2e_sources_are_not_client_contracts ... ok
+test test_type_alias_and_mapped_type_expansion ... ok
+test test_query_only_appends_keep_the_route_path_resolvable ... ok
+test test_imports_select_the_declaring_file_for_duplicate_type_names ... ok
+test test_react_tsx_component_extraction ... ok
+test test_ref_to_unknown_pool_node_is_not_traversal_complete ... ok
+test test_unresolved_or_circular_extends_stays_unknown ... ok
+test test_unresolved_leading_prefix_is_an_authority_prefix ... ok
+test test_unconditional_reassignment_resolves_value_at_each_call_site ... ok
+test test_unparsable_source_is_recorded_as_blocker ... ok
+test test_single_hop_and_multi_hop_barrel_re_exports ... ok
+test test_url_that_is_entirely_a_variable_is_unresolved_not_a_root_param_route ... ok
+test test_vue_dynamic_endpoint_is_reported_unresolved_not_fabricated ... ok
+test test_unresolved_prefix_with_query_only_does_not_collapse_to_root ... ok
+test test_vendored_and_nested_repository_sources_are_not_client_contracts ... ok
+test test_vue_mixins_are_reported_instead_of_silently_missing_their_calls ... ok
+test test_unrecognized_call_idioms_are_reported_incomplete_not_empty ... ok
+test test_vue_script_setup_calls_are_extracted_with_sfc_line_numbers ... ok
+test the_del_verb_is_a_delete ... ok
+test test_vue_options_api_methods_and_script_setup_share_the_module ... ok
+test test_vue_unparseable_scripts_fail_closed_instead_of_vanishing ... ok
+test test_vue_template_markup_is_masked_not_parsed_as_client_code ... ok
+test test_typed_request_body_identifier_resolves_instead_of_abstaining ... ok
+test test_vue_jsx_render_function_does_not_break_script_extraction ... ok
+test the_tsx_retry_only_rescues_files_that_genuinely_contain_markup ... ok
+
+test result: ok. 71 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+
+     Running tests\ts_wave1_test.rs (target\debug\deps\ts_wave1_test-17b9359fc92d57e5.exe)
+
+running 6 tests
+test svelte_script_blocks_are_scanned ... ok
+test axios_and_angular_envelope_generics_are_unwrapped ... ok
+test grouped_route_prefers_a_typed_consumer_over_an_untyped_one ... ok
+test client_provenance_follows_barrel_re_exports ... ok
+test mjs_cjs_mts_cts_sources_are_scanned ... ok
+test deeply_nested_expressions_do_not_overflow_the_observed_pass ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\type_mutation_test.rs (target\debug\deps\type_mutation_test-b2e27f505b5d2c5c.exe)
+
+running 5 tests
+test test_nullable_string_is_accepted_not_unresolved ... ok
+test test_null_and_scalar_disagreements_are_both_reported ... ok
+test test_optional_marker_does_not_claim_null_acceptance ... ok
+test test_ts_string_to_number_mutation_is_a_finding ... ok
+test test_mixed_union_is_modelled_not_guessed ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running unittests src\lib.rs (target\debug\deps\telemetry_core-67b2306cba4798f7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\telemetry_test.rs (target\debug\deps\telemetry_test-60c21c85b84072d5.exe)
+
+running 3 tests
+test test_jacoco_streaming_parser ... ok
+test test_otel_span_reduction ... ok
+test test_sealed_telemetry_artifact_integrity ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\verifier-9f1e90591e4c6336.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\bisim_tests.rs (target\debug\deps\bisim_tests-cf8a09660afc0c57.exe)
+
+running 5 tests
+test test_behavioral_signature_mismatch ... ok
+test test_commutative_refactoring_not_flagged_as_regression ... ok
+test test_behavioral_divergence_counterexample ... ok
+test test_behavioral_equivalence_sound_proof ... ok
+test test_nested_if_else_path_traversal ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\symbolic_tests.rs (target\debug\deps\symbolic_tests-6c3ed04427e07ec5.exe)
+
+running 18 tests
+test test_parse_java_conditions ... ok
+test test_synthesize_unit_tests_branch_coverage ... ok
+test test_synthesize_unit_tests_mock_depth_abstention ... ok
+test private_method_abstains_instead_of_generating_inaccessible_invocation ... ok
+test imported_return_only_reference_generates_compilable_java ... ok
+test construction_abstention_has_structured_zero_branch_count ... ok
+test supported_imported_parameter_generates_compilable_java ... ok
+test partial_abstention_retains_executable_branches_and_solver_results ... ok
+test unrelated_no_args_annotation_cannot_establish_construction ... ok
+test unsupported_imported_parameter_abstains_explicitly ... ok
+test zero_branches_has_explicit_abstention ... ok
+test structural_lombok_all_args_modifier_abstains ... ok
+test structural_lombok_non_null_field_modifier_abstains ... ok
+test lombok_private_no_argument_constructor_abstains ... ok
+test structural_lombok_value_modifier_abstains ... ok
+test structural_lombok_required_args_and_field_modifiers_abstain ... ok
+test inaccessible_or_abstract_target_abstains ... ok
+test valid_zero_argument_constructors_generate_compilable_branches ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.25s
+
+     Running tests\verifier_tests.rs (target\debug\deps\verifier_tests-a4040aea9522e00c.exe)
+
+running 8 tests
+test test_idempotence_eligibility_enforcement ... ok
+test test_solver_dynamic_enum_variant_matching ... ok
+test test_solver_integer_contradiction ... ok
+test test_solver_integer_linear_inequality ... ok
+test test_solver_string_equality ... ok
+test test_mock_budget_governor_strict_2_hop_demeter ... ok
+test test_null_safety_and_monotonicity_and_boundary_invariants ... ok
+test test_solver_unsupported_non_linear_fails_closed ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests contract_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_ai
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_codegen
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_ffi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_hir
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_lsp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_parser
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_syntax
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sajimora_types
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests source_index
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests telemetry_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests verifier
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 28 targets failed:
+    `-p contract-core --test candidate_integrity_bypass`
+    `-p contract-core --test freshness_gate`
+    `-p contract-core --test readiness`
+    `-p contract-core --test signing_test`
+    `-p contract-core --test synthesis_test`
+    `-p contract-core --test v2_digest_parity`
+    `-p sajimora-contract --lib`
+    `-p sajimora-contract --test golden_v05_regression`
+    `-p sajimora-hir --lib`
+    `-p sajimora-mcp --test e2e_parity_cli_mcp`
+    `-p sajimora-mcp --test mcp_integration`
+    `-p sajimora-parser --lib`
+    `-p sajimora-platform-cli --bin sajimora`
+    `-p sajimora-platform-cli --test cli_integration`
+    `-p sajimora-platform-cli --test doctor_preflight_test`
+    `-p sajimora-platform-cli --test e2e_dashboard_doctor`
+    `-p sajimora-platform-cli --test e2e_security_dos`
+    `-p sajimora-platform-cli --test extract_backend_cli`
+    `-p sajimora-platform-cli --test generate_tests_cli`
+    `-p sajimora-platform-cli --test init_clean_test`
+    `-p sajimora-platform-cli --test remote_contract_test`
+    `-p sajimora-platform-cli --test run_pipeline_test`
+    `-p sajimora-platform-cli --test sign_cli_test`
+    `-p sajimora-platform-cli --test verify_advisory`
+    `-p sajimora-syntax --lib`
+    `-p sajimora-types --lib`
+    `-p source-index --test call_sites_test`
+    `-p source-index --test java_routes_test`
+
+real	10m36.050s
+user	0m0.061s
+sys	0m0.062s
+EXIT_CODE=101

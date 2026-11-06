@@ -1,0 +1,47 @@
+{
+  "report_version": "SAJIMORA_PERF_V2",
+  "timestamp": "2026-11-02T04:55:30Z",
+  "hardware_environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cores": 12,
+    "gpu": "AMD Radeon(TM) Graphics (512MB VRAM - CPU AVX2 Execution Profile)"
+  },
+  "model": {
+    "path": "e:/sajimora-v32/models/sajimora-intelligent-ai-q4_k_m.gguf",
+    "sha256": "9917c965785b4f56f4f8ddca83460a067537f153c454df5027fc4da8b705bee9",
+    "format": "GGUF v3 Q4_K_M"
+  },
+  "context_scaling_benchmark": {
+    "2K": {
+      "n_ctx": 2048,
+      "load_time_ms": 2422.8158000623807,
+      "inference_latency_ms": 20935.38899999112,
+      "tokens_generated": 100,
+      "tokens_per_second": 4.776600998435827,
+      "loaded_rss_mb": 2701.40234375,
+      "peak_rss_mb": 3298.9140625,
+      "peak_rss_gb": 3.2215957641601562
+    },
+    "4K": {
+      "n_ctx": 4096,
+      "load_time_ms": 2319.8682999936864,
+      "inference_latency_ms": 19998.177299974486,
+      "tokens_generated": 100,
+      "tokens_per_second": 5.000455716538106,
+      "loaded_rss_mb": 2778.2265625,
+      "peak_rss_mb": 3381.1953125,
+      "peak_rss_gb": 3.3019485473632812
+    },
+    "8K": {
+      "n_ctx": 8192,
+      "load_time_ms": 2286.598699982278,
+      "inference_latency_ms": 19758.83559999056,
+      "tokens_generated": 100,
+      "tokens_per_second": 5.061026976713535,
+      "loaded_rss_mb": 2923.0234375,
+      "peak_rss_mb": 3522.16796875,
+      "peak_rss_gb": 3.439617156982422
+    }
+  }
+}

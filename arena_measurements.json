@@ -1,0 +1,58 @@
+[
+  {
+    "exit": 0,
+    "duration_sec": 1.12,
+    "initial_cursor": "0x2e000",
+    "peak_cursor": "0x29caa70",
+    "arena_bytes": 43633264,
+    "arena_peak_mib": 41.61,
+    "peak_rss_mib": 41.45,
+    "peak_commit_mib": 128.65,
+    "module": "frontend",
+    "ir_size": 441118,
+    "exe_size": 141312,
+    "diag": "STATUS 0"
+  },
+  {
+    "exit": 0,
+    "duration_sec": 0.98,
+    "initial_cursor": "0x2e000",
+    "peak_cursor": "0x239b1d2",
+    "arena_bytes": 37147090,
+    "arena_peak_mib": 35.43,
+    "peak_rss_mib": 36.45,
+    "peak_commit_mib": 128.65,
+    "module": "checker",
+    "ir_size": 376800,
+    "exe_size": 121344,
+    "diag": "STATUS 0"
+  },
+  {
+    "exit": 0,
+    "duration_sec": 1.06,
+    "initial_cursor": "0x2e000",
+    "peak_cursor": "0x261ee2d",
+    "arena_bytes": 39783981,
+    "arena_peak_mib": 37.94,
+    "peak_rss_mib": 41.24,
+    "peak_commit_mib": 128.65,
+    "module": "c7_lower",
+    "ir_size": 422325,
+    "exe_size": 139264,
+    "diag": "STATUS 0"
+  },
+  {
+    "exit": 0,
+    "duration_sec": 0.65,
+    "initial_cursor": "0x2e000",
+    "peak_cursor": "0x2db245b",
+    "arena_bytes": 47727707,
+    "arena_peak_mib": 45.52,
+    "peak_rss_mib": 46.31,
+    "peak_commit_mib": 128.65,
+    "module": "c7_native",
+    "ir_size": 525187,
+    "exe_size": 174080,
+    "diag": "STATUS 0"
+  }
+]

@@ -59,6 +59,11 @@ class CanonicalRoute:
         parts = [p for p in clean_path.split("/") if p]
         self.segments: List[CanonicalSegment] = [CanonicalSegment(p) for p in parts]
 
+    @classmethod
+    def normalize_route_parameters(cls, raw_path: str) -> str:
+        """Normalizes route template parameters (e.g. :id -> {id})."""
+        return cls(raw_path).render("openapi")
+
     @property
     def path_variables(self) -> List[str]:
         return [seg.param_name for seg in self.segments if seg.is_param and seg.param_name]

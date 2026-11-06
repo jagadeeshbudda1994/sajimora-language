@@ -1,0 +1,352 @@
+{
+  "suite": "Sajimora P1.2.1 Adversarial Recovery Test Suite",
+  "timestamp": "2026-11-06T14:05:38Z",
+  "target_binary": "E:\\sajimora\\sajimora.exe",
+  "target_binary_sha256": "e767a5a8a22ad09fb9766af50e2228fb9957b468e5b9b0bf73a4cccd5c30027a",
+  "total_duration_s": 210.67,
+  "results": {
+    "test_1_active_owner": {
+      "subtest_1a_dual_contention": {
+        "owner_pid": 7660,
+        "comp_pid": 15220,
+        "owner_dur_s": 3.35,
+        "comp_dur_s": 7.27,
+        "owner_rc": 0,
+        "comp_rc": 0,
+        "owner_output_exit": 101,
+        "comp_output_exit": 102,
+        "passed": true
+      },
+      "subtest_1b_heavy_load": {
+        "owner_pid": 18800,
+        "owner_dur_s": 4.67,
+        "owner_rc": 0,
+        "owner_exec_rc": 110,
+        "owner_protected": true,
+        "queries": [
+          {
+            "id": 1,
+            "pid": 37476,
+            "rc": 0,
+            "dur": 7.34,
+            "exec_rc": 121,
+            "expected": 121
+          },
+          {
+            "id": 2,
+            "pid": 20792,
+            "rc": 15,
+            "dur": 9.62,
+            "exec_rc": -1,
+            "expected": 122
+          },
+          {
+            "id": 3,
+            "pid": 9508,
+            "rc": 15,
+            "dur": 9.61,
+            "exec_rc": -1,
+            "expected": 123
+          },
+          {
+            "id": 4,
+            "pid": 23488,
+            "rc": 15,
+            "dur": 9.63,
+            "exec_rc": -1,
+            "expected": 124
+          }
+        ],
+        "all_queries_correct": false
+      }
+    },
+    "test_2_crash_recovery": [
+      {
+        "method": "kill",
+        "victim_pid": 32240,
+        "victim_dead": true,
+        "recov_pid": 10596,
+        "recov_dur_s": 12.28,
+        "recov_rc": 0,
+        "exec_rc": 211,
+        "expected_rc": 211,
+        "recovered": true
+      },
+      {
+        "method": "taskkill",
+        "victim_pid": 10392,
+        "victim_dead": true,
+        "recov_pid": 33092,
+        "recov_dur_s": 14.31,
+        "recov_rc": 0,
+        "exec_rc": 212,
+        "expected_rc": 212,
+        "recovered": true
+      },
+      {
+        "method": "terminate",
+        "victim_pid": 26804,
+        "victim_dead": true,
+        "recov_pid": 37992,
+        "recov_dur_s": 15.17,
+        "recov_rc": 0,
+        "exec_rc": 213,
+        "expected_rc": 213,
+        "recovered": true
+      }
+    ],
+    "test_3_recovery_race": {
+      "n_2": {
+        "num_competitors": 2,
+        "total_time_s": 19.8,
+        "success_count": 2,
+        "split_brain_detected": false,
+        "workers": [
+          {
+            "worker_id": 1,
+            "pid": 12232,
+            "rc": 0,
+            "dur": 19.72,
+            "exec_rc": 3121,
+            "expected": 3121
+          },
+          {
+            "worker_id": 2,
+            "pid": 33060,
+            "rc": 0,
+            "dur": 14.79,
+            "exec_rc": 3122,
+            "expected": 3122
+          }
+        ]
+      },
+      "n_3": {
+        "num_competitors": 3,
+        "total_time_s": 23.17,
+        "success_count": 2,
+        "split_brain_detected": true,
+        "workers": [
+          {
+            "worker_id": 1,
+            "pid": 27224,
+            "rc": 0,
+            "dur": 19.01,
+            "exec_rc": 3131,
+            "expected": 3131
+          },
+          {
+            "worker_id": 2,
+            "pid": 5556,
+            "rc": 0,
+            "dur": 22.21,
+            "exec_rc": 3132,
+            "expected": 3132
+          },
+          {
+            "worker_id": 3,
+            "pid": 8640,
+            "rc": 0,
+            "dur": 23.07,
+            "exec_rc": 3132,
+            "expected": 3133
+          }
+        ]
+      },
+      "n_4": {
+        "num_competitors": 4,
+        "total_time_s": 2.94,
+        "success_count": 0,
+        "split_brain_detected": false,
+        "workers": [
+          {
+            "worker_id": 1,
+            "pid": 19636,
+            "rc": 4294967295,
+            "dur": 2.93,
+            "exec_rc": -1,
+            "expected": 3141
+          },
+          {
+            "worker_id": 2,
+            "pid": 14076,
+            "rc": 4294967295,
+            "dur": 2.93,
+            "exec_rc": -1,
+            "expected": 3142
+          },
+          {
+            "worker_id": 3,
+            "pid": 39296,
+            "rc": 4294967295,
+            "dur": 2.93,
+            "exec_rc": -1,
+            "expected": 3143
+          },
+          {
+            "worker_id": 4,
+            "pid": 28392,
+            "rc": 4294967295,
+            "dur": 2.93,
+            "exec_rc": -1,
+            "expected": 3144
+          }
+        ]
+      }
+    },
+    "test_4_stress_cycles": {
+      "cycles": 5,
+      "total_time_s": 72.03,
+      "cycle_records": [
+        {
+          "cycle": 1,
+          "victim_pid": 19144,
+          "dur_s": 21.08,
+          "success_count": 2,
+          "racers": [
+            {
+              "racer_id": 1,
+              "pid": 8384,
+              "rc": 0,
+              "dur": 18.48,
+              "exec_rc": 4011,
+              "expected": 4011
+            },
+            {
+              "racer_id": 2,
+              "pid": 32564,
+              "rc": 0,
+              "dur": 20.98,
+              "exec_rc": 4012,
+              "expected": 4012
+            }
+          ]
+        },
+        {
+          "cycle": 2,
+          "victim_pid": 27972,
+          "dur_s": 12.44,
+          "success_count": 0,
+          "racers": [
+            {
+              "racer_id": 1,
+              "pid": 33520,
+              "rc": 1,
+              "dur": 12.43,
+              "exec_rc": -1,
+              "expected": 4021
+            },
+            {
+              "racer_id": 2,
+              "pid": 5472,
+              "rc": 1,
+              "dur": 12.43,
+              "exec_rc": -1,
+              "expected": 4022
+            }
+          ]
+        },
+        {
+          "cycle": 3,
+          "victim_pid": 27080,
+          "dur_s": 13.68,
+          "success_count": 2,
+          "racers": [
+            {
+              "racer_id": 1,
+              "pid": 18256,
+              "rc": 0,
+              "dur": 11.78,
+              "exec_rc": 4031,
+              "expected": 4031
+            },
+            {
+              "racer_id": 2,
+              "pid": 36728,
+              "rc": 0,
+              "dur": 13.61,
+              "exec_rc": 4032,
+              "expected": 4032
+            }
+          ]
+        },
+        {
+          "cycle": 4,
+          "victim_pid": 19200,
+          "dur_s": 3.59,
+          "success_count": 0,
+          "racers": [
+            {
+              "racer_id": 1,
+              "pid": 14760,
+              "rc": 1,
+              "dur": 3.59,
+              "exec_rc": -1,
+              "expected": 4041
+            },
+            {
+              "racer_id": 2,
+              "pid": 17048,
+              "rc": 1,
+              "dur": 3.59,
+              "exec_rc": -1,
+              "expected": 4042
+            }
+          ]
+        },
+        {
+          "cycle": 5,
+          "victim_pid": 13324,
+          "dur_s": 20.33,
+          "success_count": 1,
+          "racers": [
+            {
+              "racer_id": 1,
+              "pid": 39412,
+              "rc": 0,
+              "dur": 4.06,
+              "exec_rc": 4051,
+              "expected": 4051
+            },
+            {
+              "racer_id": 2,
+              "pid": 26488,
+              "rc": 0,
+              "dur": 19.94,
+              "exec_rc": 251,
+              "expected": 4052
+            }
+          ]
+        }
+      ]
+    },
+    "test_5_stage_termination": [
+      {
+        "delay_ms": 20.0,
+        "victim_pid": 35340,
+        "recov_pid": 21160,
+        "recov_dur_s": 9.57,
+        "recov_rc": 1,
+        "exec_rc": -1,
+        "recovered": false
+      },
+      {
+        "delay_ms": 80.0,
+        "victim_pid": 28132,
+        "recov_pid": 30556,
+        "recov_dur_s": 5.82,
+        "recov_rc": 1,
+        "exec_rc": -1,
+        "recovered": false
+      },
+      {
+        "delay_ms": 150.0,
+        "victim_pid": 16184,
+        "recov_pid": 10908,
+        "recov_dur_s": 15.19,
+        "recov_rc": 0,
+        "exec_rc": 553,
+        "recovered": true
+      }
+    ]
+  }
+}

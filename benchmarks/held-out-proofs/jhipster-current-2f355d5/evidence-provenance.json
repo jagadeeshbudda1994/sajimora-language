@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "evidenceKind": "CURRENT_EXTRACTION_RESEAL_LIVE_PROOF_NOT_RERUN",
+  "publicationAuthorized": false,
+  "publicationBlockedBy": [
+    "The live Maven proof was not rerun against these artifacts.",
+    "The frontend contract is incomplete: 7 unresolved endpoints.",
+    "Synthesis is partial: 13 executable shape checks, 9 status-only checks, 16 diagnostics.",
+    "The historical proof in ../jhipster/ is a failed audit with publicationAuthorized=false and was not overwritten."
+  ],
+  "targetProject": {
+    "repository": "jhipster-sample-app",
+    "springBootVersion": "4.1.1",
+    "springBootMajor": 4,
+    "backendRecords": 70,
+    "frontendClients": 46
+  },
+  "provenanceValidation": {
+    "recordedAtUtc": "2026-10-29T15:43:34Z",
+    "workspaceRevision": "fefb77c12815418bdceb720cfd1b415cdb2d047f",
+    "cliSha256": "50cdb03bca5adb9314ffff934efa45939d0cc8b414eb258f2de677a4747a2ab3",
+    "backendContractSha256": "70463d1d131daccb11f5426d2d885411530f8f2899fb35ef53457d6d4b9cf72f",
+    "frontendContractSha256": "1684c5e901b575a95fba801c03fa9f25d50f6e66bb7770923dad1c3f1bf39950",
+    "generatedJavaSha256": "26737cf8362eea9a65499c11a7ef29bd37ded5f8d9bfe85567f794978b9948ef",
+    "generationOutcome": "partial",
+    "contractCompleteness": {
+      "backendComplete": true,
+      "backendBlockers": 0,
+      "frontendComplete": false,
+      "frontendUnresolvedEndpoints": 7
+    },
+    "testSynthesisSummary": {
+      "framework": "junit5",
+      "executable_contract_checks": 13,
+      "abstentions": 0,
+      "partial_checks": 8,
+      "status_only_checks": 9,
+      "assertions_generated": 70,
+      "diagnostics": 16,
+      "failures": 0
+    },
+    "liveProof": "NOT_RERUN",
+    "historicalProof": "../jhipster/ remains a historical failed audit; it was not overwritten"
+  }
+}

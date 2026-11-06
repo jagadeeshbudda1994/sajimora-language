@@ -1,0 +1,728 @@
+{
+  "schemaVersion": "SAJIMORA_CHANGE_EVALUATION_V1",
+  "ecm": {
+    "path": ".sajimora/ecm.json",
+    "ecmVersion": 1,
+    "base": {
+      "requested": "HEAD~1",
+      "resolved": "e06e87abe0be8a3a194381ce651164a734811b3f",
+      "source": "OVERRIDE"
+    },
+    "candidate": {
+      "requested": "HEAD",
+      "resolved": "6b000b5d23a36c45e01472471b84a44fa2464044",
+      "source": "OVERRIDE"
+    },
+    "declaredFiles": 1,
+    "declaredSymbols": 0
+  },
+  "summary": {
+    "declaredFileExpectations": 1,
+    "declaredSymbolExpectations": 0,
+    "observedFileMutations": 81,
+    "intendedFileMutations": 1,
+    "unintendedFileMutations": 80,
+    "boundaryViolations": 0,
+    "expectationsIntended": 1,
+    "expectationsUnobserved": 0,
+    "expectationsUnverifiable": 0,
+    "observedSymbolMutations": 2,
+    "symbolEvidenceIncomplete": false
+  },
+  "verdict": "UNINTENDED_REGRESSION",
+  "verdictReason": "80 observed mutation(s) are not covered by declared intent. Declared intent covers 1 of 81 observed mutation(s).",
+  "expectations": [
+    {
+      "kind": "FILE",
+      "declared": {
+        "kind": "FILE",
+        "filePath": "src/main/java/io/github/jhipster/sample/GeneratedByJHipster.java",
+        "changeType": "MODIFIED",
+        "provenance": "benchmark: one declared file, remainder expected unintended",
+        "confidence": 1.0
+      },
+      "verdict": "INTENDED_MUTATION",
+      "reasonCode": "DECLARED_CHANGE_OBSERVED",
+      "reason": "The declared MODIFIED change was observed in the candidate tree."
+    }
+  ],
+  "actualMutations": [
+    {
+      "filePath": ".devcontainer/devcontainer.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": ".jhipster/BankAccount.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": ".jhipster/Label.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": ".jhipster/Operation.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": ".lintstagedrc.cjs",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": ".yo-rc.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "README.md",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "angular.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "build-plugins/define-esbuild.ts",
+      "changeType": "ADDED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "build-plugins/i18n-esbuild.ts",
+      "changeType": "ADDED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "cypress.config.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "package.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "pom.xml",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "proxy.config.mjs",
+      "changeType": "ADDED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/docker/monitoring.yml",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/docker/sonar.yml",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/GeneratedByJHipster.java",
+      "changeType": "MODIFIED",
+      "verdict": "INTENDED_MUTATION",
+      "reasonCode": "DECLARED_CHANGE_OBSERVED",
+      "reason": "The mutation is covered by a declared file expectation.",
+      "matchedExpectationIndex": 0,
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/repository/UserRepository.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/service/UserService.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/java/io/github/jhipster/sample/web/rest/errors/ExceptionTranslator.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/main/resources/config/application-dev.yml",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/resources/config/tls/keystore.p12",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/resources/logback-spring.xml",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/resources/templates/error.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/account/password/password-strength-bar/password-strength-bar.scss",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/account/register/register.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/account/settings/settings.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/admin/docs/docs.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/admin/health/modal/health-modal.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/admin/metrics/blocks/jvm-threads/jvm-threads.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/admin/metrics/blocks/metrics-modal-threads/metrics-modal-threads.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/admin/metrics/metrics.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/config/endpoint.constants.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/config/translation.config.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/core/util/data-util.service.spec.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/core/util/data-util.service.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/admin/authority/delete/authority-delete-dialog.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/admin/authority/detail/authority-detail.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/admin/authority/list/authority.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/admin/user-management/delete/user-management-delete-dialog.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/admin/user-management/detail/user-management-detail.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/admin/user-management/list/user-management.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/admin/user-management/update/user-management-update.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/bank-account/delete/bank-account-delete-dialog.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/bank-account/detail/bank-account-detail.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/bank-account/list/bank-account.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/bank-account/update/bank-account-update.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/label/delete/label-delete-dialog.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/label/detail/label-detail.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/label/list/label.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/label/update/label-update.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/operation/delete/operation-delete-dialog.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/operation/detail/operation-detail.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/operation/list/operation.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/entities/operation/update/operation-update.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/layouts/main/main.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/shared/jhipster/data-utils.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/app/shared/language/translation.provider.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/declarations.d.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/i18n/en/global.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/i18n/en/metrics.json",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/i18n/index.ts",
+      "changeType": "ADDED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/main/webapp/index.html",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "src/test/java/gatling/simulations/BankAccountGatlingTest.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/test/java/gatling/simulations/LabelGatlingTest.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/test/java/gatling/simulations/OperationGatlingTest.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/test/java/io/github/jhipster/sample/aop/logging/LoggingAspectTest.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/test/java/io/github/jhipster/sample/web/rest/AccountResourceIT.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [
+          "AccountResourceIT#checkUsers"
+        ],
+        "removed": [
+          "AccountResourceIT#cleanupAndCheck"
+        ],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "src/test/java/io/github/jhipster/sample/web/rest/TestUtil.java",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation.",
+      "symbols": {
+        "status": "COMPLETE",
+        "added": [],
+        "removed": [],
+        "signatureChanged": []
+      }
+    },
+    {
+      "filePath": "vitest-base.config.ts",
+      "changeType": "MODIFIED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "webpack/environment.js",
+      "changeType": "DELETED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "webpack/logo-jhipster.png",
+      "changeType": "DELETED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "webpack/package.json",
+      "changeType": "DELETED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "webpack/proxy.conf.js",
+      "changeType": "DELETED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    },
+    {
+      "filePath": "webpack/webpack.custom.js",
+      "changeType": "DELETED",
+      "verdict": "UNINTENDED_REGRESSION",
+      "reasonCode": "UNDECLARED_FILE_MUTATION",
+      "reason": "The mutation is not covered by any declared expectation."
+    }
+  ],
+  "completeness": {
+    "symbolEvidence": {
+      "complete": true,
+      "changedJavaFiles": 16,
+      "evaluatedJavaFiles": 16,
+      "reasons": []
+    }
+  },
+  "notice": "Advisory evidence only: this report compares an Expected Change Model with the structural Git change set between two revisions. It does not inspect runtime behaviour, does not select tests, and does not enforce policy. Java symbol evidence is structural (declaration names and signatures); other languages are evaluated at file level only."
+}
