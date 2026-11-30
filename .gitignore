@@ -48,3 +48,5 @@ verification/workspaces/
 .DS_Store
 Thumbs.db
 
+
+git_token.env
